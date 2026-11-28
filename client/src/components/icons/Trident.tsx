@@ -13,7 +13,7 @@ export default function Trident({ className, size = 24 }: IconProps) {
       height={size}
       width={size}
       className={className}
-      aria-hidden='true'
+      aria-hidden="true"
     >
       <path d="m3 6 2 -2v3a7 7 0 0 0 14 0V4l2 2" stroke-width="2"></path>
       <path d="M12 21V3l-2 2m4 0 -2 -2" stroke-width="2"></path>
