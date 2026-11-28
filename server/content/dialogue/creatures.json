@@ -181,7 +181,8 @@
                 "sources": [
                     { "title":"Hesiod, Theogony", "ref": "line 280 ff. and 979 ff." },
                     { "title": "Pseudo-Appollodorus, Bibliotheca", "ref": "2.42"},
-                    {"title":}
+                    {"title": "Pseudo-Hyginus, Fabulae", "ref": "Preface and 151" },
+                    {"title": "Diodorus Siculus, Library of History", "ref": "4.17.1" }
                 ]
             },
             "immersion": {
@@ -193,7 +194,42 @@
                 "angerSensitivity": "medium"
             }
 
+        },
+        {
+            "id": "triton",
+            "name": "Triton",
+            "category": "sea hybird",
+            "poseidonRelation": "Son of Poseidon and Amphitrite",
+            "summary": "A merman, Poseidon's son and herald, who calms or stirs the waves with a conch shell.",
+            "keywords": ["triton", "tritones", "merman", "conch", "shell", "trumpet", "amphitrite", "herald", "waves", "tritonis"],
+            "relatedFigures": ["poseidon", "amphitrite", "zeus", "argonauts", "athena"],
+            "keyMyths": [
+                "He is the son of Poseidon and Amphitrite and lives with them in a golden palace beneath the sea.",
+                "He is shown as a merman: a human above the waist, with a fish's tail.",
+                "He blows a conch shell to calm or raise the waves.",
+                "After the Great Deluge, Poseidon laid down his trident and told Triton to blow his conch to call the waters back.",
+                "In one account, the sound of his conch frightened the Giants into fleeing.",
+                "He was worshipped as god of Lake Tritonis in Libya, where he helped the stranded Argonauts find a way back to the sea.",
+                "Some sources give Celaneo rather than Amphitrite as his mother."
+            ],
+            "sources": [
+                { "title": "Hesiod, Theogony", "ref": "lines 930 ff."},
+                { "title": "Pseudo-Apollodorus, Bibliotheca", "ref": "1.28"},
+                { "title": "Ovid, Metamorphoses", "ref": "Book 1, lines 332 ff."},
+                { "title": "Pseudo-Hyginus, Astronomica", "ref": "2.23"}
+            ],
+            "immersion": {
+                "lines": [
+                    "My herald. When he lifts the shell, the waves remember who commands them.",
+                    "When the Great Flood had finished its work, I set down my trident and gave one order: Sound the retreat. The waters obeyed my son.",
+                    "Even the Giants fled his conch, mistaking it for some beast.Gods, how they ran. My son, Triton needs no trident."
+                ],
+                "angerSensitivity":"medium"
+            }
         }
+        
+
+        
     ]
 }
 
