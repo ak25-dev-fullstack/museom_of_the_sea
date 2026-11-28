@@ -73,6 +73,43 @@
                 ],
                 "angerSensitivity": "low"
             }
+        },
+        {
+            "id": "scylla",
+            "name": "Scylla",
+            "category": "sea-monster",
+            "poseidonRelation": "A monster of his seas, her parentage varies by souces, possibly daughter of Phorcys and Ceto, or of Poseidon and Crataeis.",
+            "summary": "A six-headed sea monster who guards a narrow strait, opposite the whirlpool Charybdis.",
+            "keywords": ["sea monster", "six heads", "strait", "charybdis", "poseidon", "whirlpool", "circe", "monster"],
+            "relatedFigures": ["charybdis", "odysseus", "circe", "glaucus", "phorcys"],
+            "keyMyths": [
+                "Scylla was once a beautiful nymph, transformed into a monster by Circe out of jealousy.",
+                "She lives in a cave on a cliff opposite Charybdis, creating a deadly strait.",
+                "Odysseus must navigate between Scylla and Charybdis during his journey home.",
+                "She is said to have six heads, each with three rows of sharp teeth and twelve dangling feet."
+            ],
+            "learning": {
+                "facts": [
+                    "In the Odyssey, Scylla has six heads, twelve feet and three rows of teeth in each mouth",
+                    "She lives in a cave on a cliff opposite the whirlpool Charybdis.",
+                    "Odysseus loses six crew members to her on his voyage home.",
+                    "In Ovid's Metamorphoses, she is described as a beautiful nymph transformed into a monster by Circe.",
+                    "Ancient sources disagree about who her parents were."
+                ],
+                "sources": [
+                    { "title": "Homer, Odyssey", "ref": "Book 12 (Scylla and Charybdis)" },
+                    { "title": "Ovid, Metamorphoses", "ref": "Book 13-14 (Glaucus, Circe and the transformation)" }
+                ]
+            },
+            "immersion": {
+                "lines": [
+                    "A beast of my waters. Sail wisely or feed her,",
+                    "Six heads, six mouths and sailors still steer towards her, You mortals never listen hmph.",
+                    "Even Odysseus paid her toll. The sea takes its share, and I take mine. Do not ask me to intervene."
+                ],
+                "angerSensitivity": "low"
+            }
+
         }
     ]
 }
