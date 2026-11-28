@@ -110,6 +110,50 @@
                 "angerSensitivity": "low"
             }
 
+        },
+        {
+            "id": "charybdis",
+            "name": "Charybdis",
+            "category": "sea-monster",
+            "poseidonRelation": "Said to be a daughter of Poseidon and Gaia in some sources; other names Pontos and Gaia",
+            "summary": "A monstrous whirlpool that swallows and spews out the sea three times a day, opposite Scylla.",
+            "keywords": ["charybdis", "Whirlpool", "maelstrom", "strait", "fig tree", "swallows the sea"],
+            "relatedFigures": ["scylla", "odysseus", "poseidon", "gaia", "circe", "hercales", "zeus"],
+            "keyMyths": [
+                "In the Odyssey, she lives beneath a wild fig tree on a rock, opposite Scylla.",
+                "Three times a day, she swallows the sea and then spews it back out.",
+                "Circe warns Oddyseus that not even Poseidon could save him if he were caught in her whirlpool.",
+                "Odysseus chose to pass Scylla and lose six men rather than risk Charybdis and lose the whole ship.",
+                "After his shipped was wrecked, Odysseus clung to the fig tree until Charybdis released his raft timbers.",
+                "In some later accounts, she was a daughter of Poseidon and Gaia, zeus cast her into the sea with a thunderbolt for stealing Heracles's cattle."
+            ],
+            "learning": {
+                "facts": [
+                    "In the Odyssey, Charybdis is a whirlpool that swallows the sea three times a day.",
+                    "She is a bowshot away from Scylla, so sailors must choose which danger to risk.",
+                    "Her whirlpool was located in the strait of Messina, between Italy and Sicily.",
+                    "In one account, she stole the cattle of Heracles, and Zeus cast her into the sea with a thunderbolt.",
+                    "Her three daily gulps of water were imagined as the cause of tides.",
+                    "Homer does not give her parents. Later sources call her a daughter of Poseidon and Gaia.",
+                    "Odysseus survives her by clinging to a fig tree and waiting for his raft to resurface."
+
+                ],
+                "sources": [
+                    { "title": "Homer, Odyssey", "ref": "Book 12 (the strait and Odysseus's escape)"},
+                    { "title": "Scholia on Homer's Odyssey", "ref": "on Book 12, as summarised on theoi.com (Kharybdis)" }
+
+                ]
+    
+            },
+            "immersion": {
+                "lines": [
+                    "The sea breathes in and out through her. I have never needed to stop it. She is it's force and I am it's master.",
+                    "Some say she is mine. Others say the Sea bore her.I do not correct them and i have no need to claim her!",
+                    "Scylla takes six. Charybdis takes all. Choose, mortal, and do not blame my sea."
+                ],
+                "angerSensitivity": "medium"
+            }
+
         }
     ]
 }
