@@ -154,6 +154,45 @@
                 "angerSensitivity": "medium"
             }
 
+        },
+        {
+            "id": "chrysaor",
+            "name": "Chrysaor",
+            "category": "giant",
+            "poseidonRelation": "Son of Poseidon and the Gorgon Medusa, twin brother of Pegasus",
+            "summary": "A golden-armed giant who sprang from Medusa's neck alongside his brother Pegasus.",
+            "keywords": ["chrysaor", "medusa", "perseus", "callirrhoe", "geryon", "heracles"],
+            "relatedFigures": ["pegasus", "medusa", "perseus", "callirrhoe", "geryon", "heracles"],
+            "keyMyths": [
+                "He sprang from Medusa's neck at the moment Perseus beheaded her, together with his brother Pegasus.",
+                "His name is usually understood to mean 'he of the golden sword'.",
+                "While Pegasus flew to Olympus, Chrysaor remained on earth.",
+                "He later became a king in the far west and married Callirrhoe, daughter of Oceanus.",
+                "He fathered Geryon, the three-bodied giant whose cattle Heracles took as one of his labours."
+            ],
+            "learning": {
+                "facts": [
+                    "In Hesiod's Theogony, Chrysaor and Pegasus are the children of Poseidon and Medusa.",
+                    "Both were born when Perseus beheaded Medusa.",
+                    "His name is usually understood to mean 'he of the golden sword'.",
+                    "In Hesiod he married Callirrhoe and becomes the father of Geryon.",
+                    "Heracles later killed Geryon as one of his twelve labours."
+                ],
+                "sources": [
+                    { "title":"Hesiod, Theogony", "ref": "line 280 ff. and 979 ff." },
+                    { "title": "Pseudo-Appollodorus, Bibliotheca", "ref": "2.42"},
+                    {"title":}
+                ]
+            },
+            "immersion": {
+                "lines": [
+                    "Chrysaor. They name him for the golden sword he carried from the momet he was born.A son of mine arrives armed.",
+                    "He took Iberia for his kingdom and a daughter of Oceanus for his queen. I do not hand out crown mortal. My sons take them!",
+                    "From his line came Geryon, three forms in one body. Heracles crossed the world for his hers and you silly mortals call that a labour. I contest, it is a theft."
+                ],
+                "angerSensitivity": "medium"
+            }
+
         }
     ]
 }
