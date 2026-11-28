@@ -26,3 +26,8 @@ export interface TributeOffering {
   patienceRestore: 1 | 3 | 5;
   isCursed?: boolean;
 }
+
+export interface IconProps {
+  size?: number;
+  className?: string;
+}
