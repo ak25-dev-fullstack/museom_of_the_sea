@@ -263,10 +263,53 @@
                 "lines": [
                     "My steeds. Horse ot the breast, sea-serpent below. No land-bound team could cross my waves.",
                     "Four of them draw my chariot! They run the sea as mortals run a road and the foam blots out their tracks.",
-                    "Mortals once mistook the little sea-horse for their grown form. Let them fools. A grown one carries a god."
+                    "Mortals once mistook the little sea-horse for their grown form. Let them, fools. A grown one carries a god."
                 ],
                 "angerSensitivity": "low"
             }
+        },
+        {
+            "id": "cetus",
+            "name": "Cetus (the Trojan Sea Monster)",
+            "category":"sea-monster",
+            "poseidonRelation": "Sent by Poseidon to punish King Laomedon of Troy for refusing to pay for the city's walls",
+            "summary": "A giant sea monster Poseidon sent ot ravage Troy after Laomedon cheated him of his wages.",
+            "keywords": ["cetus", "ketos", "trojan sea monster", "sea monster", "laomedon", "hesione", "troy", "walls of troy", "heracles", "hercules" ],
+            "relatedFigures": ["poseidon", "apollo", "laomedon", "hesione", "heracles", "telamon", "athena"],
+            "keyMyths": [
+                "Poseidon and Apollo built the walls of Troy for King Laomedon, who then refused to pay them.",
+                "In revenge, Poseidon sent a sea monster that came inland on the flood-tide and seized people from the plain.",
+                "An oracle, said the plague said the plague would end only if Laomedon's daughter Hesione was offered to the monster, so she was chained to the rocks.",
+                "Heracles promised to save her in return for Laomedon's divine mares, and killed the monster.",
+                "Laomedon broke his promise a second time, so Heracles later sacked Troy.",
+                "Philostratus describes it with huge eyes, a spiny brow and teeth in a triple row."
+            ],
+            "learning": {
+                "facts": [
+                    "The Trojan Cetus was a sea monster sent by Poseidon to punish King Laomedon for refusing to pay for the walls of Troy.",
+                    "According to Apollodorus, it came inland on a flood-tide and seized people on the plain.",
+                    "An oracle demanded the sacrifice of Laomedon's daughter Hesione, who was chained to the rocks.",
+                    "Heracles killed the monster, and Laomedon then refused him the mares he had promised.",
+                    "Ancient sources differ on how it died: Theoi mentions a fish-hook or a volley of arrows, and Valerious Flaccus states Heracles used rocks and a club.",
+                    "Ovid calls the walls 'twice-perjured', because Laomedon cheated both Poseidon and Heracles."
+                ],
+                "sources": [
+                    { "title": "Pseudo-Apollodorus, Bibliotheca", "ref": "2.103"},
+                    { "title":"Diodorus Siculus, Library of History", "ref": "4.42.1"},
+                    { "title":"Pseudo-Hyginus, Fabulae", "ref": "89"},
+                    { "title":"Ovid, Metamorphoses", "ref":"11.207 ff."},
+                    { "title":"Philostratus the Elder, Imagines", "ref": "12"}
+                ]
+            },
+            "immersion": {
+                "lines": [
+                    "Laomedon swore me wages for his walls, then laughed in my face. I sent the sea to collect.",
+                    "My monster rode the flood-tide onto his plains and took his people from the fields. A king who cheats a god pays with his city.",
+                    "Heracles killed it, and Laomedon cheated him too. Twice-perjured walls, mortal. Troy fell for what it owed."
+                ],
+                "angerSensitivity":"high"
+            }
+
         }
         
 
