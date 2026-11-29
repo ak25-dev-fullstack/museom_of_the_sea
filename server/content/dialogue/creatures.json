@@ -226,6 +226,47 @@
                 ],
                 "angerSensitivity":"medium"
             }
+        },
+        {
+            "id": "hippocampus",
+            "name": "Hippocampus",
+            "category": "sea hybird",
+            "poseidonRelation": "Draws Poseidon's chariot acroos the sea",
+            "summary": "A fish-tailed horse of the sea that pulls Poseidon's chariot.",
+            "keywords": ["hippocampus", "hippokampus", "hippocamp", "hippocampi", "sea horse", "seahorse", "fish-tailed horse", "chariot", "steeds"],
+            "relatedFigures": ["poseidon", "amphitrite", "triton", "nereids", "peleus", "argonauts"],
+            "keyMyths": [
+                "It has a head and forequarters of a horse and the serpentine tail of a fish.",
+                "Poseidon drives a chariot by two or three of them.",
+                "Nereids and other sea-gods ride them across the waves.",
+                "The ancients believed they were the adult form of the small fish we humans call sea-horse.",
+                "In the Argonautica, a golden-maned horse leaps from the sea and gallops away. Peleus reads it as Amphitrite unyoking Poseidon's team.",
+                "Philostratus describes them as web-footed, blue-eyed and dolphin-like."
+            ],
+            "learning": {
+                "facts": [
+                    "The hippocampus is a mythical sea-horse with a horse's forequarters and a fish tail.",
+                    "Poseidon's chariot was drawn across the sea by two or four of them.",
+                    "Philostratus describes them as web-footed, blue-eyed and in all respects like dolphins.",
+                    "Nereids and sea-gods rode them and Triton appears with one in Greco-Roman mosaics.",
+                    "The ancients thought the small sea-horse fish was their adult form.",
+                    "In Apollonius Rhodius, a golden-maned horse rising from the sea is read as Amphitrite unyoking Poseidon's team."
+                ],
+                "sources": [
+                    { "title": "Apollonius Rhodius, Argonautica", "ref": "4.1533 ff."},
+                    { "title": "Pausanias, Descripion of Greece", "ref": "2.1.7-9"},
+                    { "title": "Philostratus the Elder, Imagines", "ref": "1.8"},
+                    { "title": "Statius. Thebaid", "ref": "2.45 ff."}
+                ]
+            },
+            "immersion": {
+                "lines": [
+                    "My steeds. Horse ot the breast, sea-serpent below. No land-bound team could cross my waves.",
+                    "Four of them draw my chariot! They run the sea as mortals run a road and the foam blots out their tracks.",
+                    "Mortals once mistook the little sea-horse for their grown form. Let them fools. A grown one carries a god."
+                ],
+                "angerSensitivity": "low"
+            }
         }
         
 
