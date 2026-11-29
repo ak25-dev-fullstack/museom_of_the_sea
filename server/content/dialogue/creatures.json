@@ -345,6 +345,44 @@
                 ],
                 "angerSensitivity":"low"
             }
+        },
+        {
+            "id": "minotaur",
+            "name": "The Minotaur",
+            "category": "hybrid",
+            "poseidonRelation": "Born because Poseidon punished King Minos for keeping the sacred bull he sent",
+            "summary": "A bull-headed monster, child of Queen Pasiphae and the Cretan Bull, kept in the labyrinth.",
+            "keywords": ["minotaur", "pasiphae", "theseus", "ariadne", "daedalus", "poseidon"],
+            "keyMyths": [
+                "Minos prayed to Poseidon for a bull from the sea, promising to sacrifice it.",
+                "He kept the beautiful bull and sacrificed another, so Poseidon turned it wild and made Pasiphae desire it.",
+                "Daedalus built a wooden cow for her. She bore Asterion, the Minotaur, with a bull's head and a human body. ",
+                "Daedalus built the labyrinth to hold him, and Athens sent seven youths and seven maidens as tribute.",
+                "Theseus entered with Ariadne's thread, killed the Minotaur and found his way out."
+            ],
+            "learning": {
+                "facts": [
+                    "The Minotaur's proper name was Asterion or Asterios, meaning 'the starry one'.",
+                    "According to Apollodorus, Poseidon sent Minos a bull, and angrily turned it wild when Minos did not sacrifice it.",
+                    "Diodorus says Minos scarificed an iferior bull instead, and Poseidon made Pasiphae fall for the beautifall one. ",
+                    "Athens had to send seven youths and seven maidens as tribute, everynine years in Diodorus's account.",
+                    "Theseus killed him with the help of Ariadne's ball of thread."
+                ],
+                "sources": [
+                    { "title":"Pseudo-Apollodorus, Bibliotheca", "ref": "3.8-11 and Epitome 1.7-9"},
+                    {"title": "Diodorus Siculus, Library of History", "ref": "4.77.1 and 4.61.4"},
+                    {"title":"Ovid, Metamorphoses", "ref": "8.130 ff."}
+                ]
+            },
+            "immersion": {
+                "lines": [
+                    "Minos. That name still burns. I sent him the finest bull from my sea, and he KEPT it. He swore an oath to me, mortal. Oaths to a god are not suggestions.",
+                    "He cheated me, so I broke his house. His queen was driven mad, and the shame of it crawls through that labyrinth to this day. I do not forgive. I do not forget.",
+                    "You bring up that bull again and I will show you what a god does to those who mock his wrath."
+                ],
+                "angerSensitivity":"high"
+        
+            }
         }
         
 
