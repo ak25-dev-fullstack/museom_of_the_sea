@@ -310,6 +310,41 @@
                 "angerSensitivity":"high"
             }
 
+        },
+        {
+            "id": "sirens",
+            "name": "The Sirens",
+            "category": "hybrid",
+            "poseidonRelation": "Not his children: just sea-nymphs whose song lured sailors in his waters.",
+            "summary": "Bird-bodied sea-nymphs whsoe bewitching song lured sailors to their deaths.",
+            "keywords": ["sirens", "siren", "song", "singing", "mast", "wax", "bird women"],
+            "relatedFigures": ["odysseus", "circe", "orpheus", "scylla", "charybdis"],
+            "keyMyths": [
+                "Their sonf bewitched sailors, who then wasted away on their island.",
+                "Circe warned Odysseus. H ehad his crew's ears stopped with wax and himself tied to the mast.",
+                "Orpheus drowned out their song with his lyre so the Argonauts sailed past."
+            ],
+            "learning": {
+                "facts": [
+                    "In the Odyssey, Circe warns Odysseus that the sirens bewitch any mortal who hears them.",
+                    "Odysseus had his crew's ears sealed with wax and was bound to the mast so he could hear the song and survive.",
+                    "In Apollonius Rhodius, Orpheus drowned out their song with his lyre.",
+                    "Ancient sources disagree on their number, anmes and parents, though most named Achelous as their father."
+                ],
+                "sources": [
+                    { "title": "Homer, Odyssey", "ref": "12.39 ff. and 12.200 ff"},
+                    {"title": "Apollonius Rhodius, Argonautica", "ref": "4.892 ff."},
+                    { "title":"Pseudo-Apollodorus, Bibliotheca", "ref": "Epitome 7.18-19"}
+                ]
+            },
+            "immersion": {
+                "lines": [
+                    "Not mine. River and Muse born, perched on a rock above my water, singing as if the sea was theirs.",
+                    "Odysseus sailed past them lashed to a mast, still paying for my son's eye. Even a song could not drown that debt.",
+                    "They died of being heard and then ignored. The sea has watched harder ends than that."
+                ],
+                "angerSensitivity":"low"
+            }
         }
         
 
