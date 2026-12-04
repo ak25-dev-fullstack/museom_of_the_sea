@@ -30,7 +30,6 @@ const DEMO_MESSAGES: ChatMessage[] = [
   },
 ];
 
-
 export default function App() {
   return (
     <div className="ocean-bg">
