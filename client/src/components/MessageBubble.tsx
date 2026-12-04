@@ -9,7 +9,7 @@ interface MessageBubbleProps {
 export default function MessageBubble({ message, onCopy}: MessageBubbleProps) {
     if (message.sender === 'user'){
         return (
-            <div className="message-row message-row--user">
+            <div className="message-row message-row-user">
                 <div className="user-bubble">
                     <p className="message-text">{message.text}</p>
                 </div>
