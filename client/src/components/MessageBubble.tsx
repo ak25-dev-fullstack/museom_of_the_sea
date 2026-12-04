@@ -1,10 +1,30 @@
+/**
+ * @module MessageBubble
+ *
+ * A single row in the chat feed: either a visitor's message or Poseidon's reply.
+ */
+
 import type { ChatMessage } from '../types/poseiden';
 import Trident from './icons/Trident';
 
 interface MessageBubbleProps {
+  /** The chat message to display. */
   message: ChatMessage;
+  /** Called with the reply text when the Copy button is clicked. Optional until clipboard copying is wired in. */
   onCopy?: (text: string) => void;
 }
+
+/**
+ * Renders one chat message.
+ *
+ * Visitor messages appear as a right-aligned blue pill. Poseidon's replies
+ * appear on the left with a gold trident badge and a Copy button.
+ *
+ * @param props - The component props.
+ * @param props.message - The message to render.
+ * @param props.onCopy - Optional callback fired when the Copy button is clicked.
+ * @returns The message row.
+ */
 
 export default function MessageBubble({ message, onCopy }: MessageBubbleProps) {
   if (message.sender === 'user') {
