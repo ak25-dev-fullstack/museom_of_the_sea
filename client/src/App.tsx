@@ -4,6 +4,7 @@
  */
 import type { ChatMessage } from './types/poseiden';
 import ChatFeed from './components/ChatFeed';
+import Nav from './components/Header';
 
 const DEMO_MESSAGES: ChatMessage[] = [
   {
@@ -29,10 +30,12 @@ const DEMO_MESSAGES: ChatMessage[] = [
   },
 ];
 
+
 export default function App() {
   return (
     <div className="ocean-bg">
       <div className="ocean-glow" aria-hidden="true" />
+      <Nav />
       <ChatFeed messages={DEMO_MESSAGES} />
     </div>
   );
