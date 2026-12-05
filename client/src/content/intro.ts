@@ -8,7 +8,7 @@ import { GUIDE_NAME } from './guide';
 
 export const INTRO_COPY = {
   title: 'Museum of the Sea',
-  tagline: `Interact with ${GUIDE_NAME} himself and learn about his kingdom.`,
+  tagline: `Speak with ${GUIDE_NAME}`,
   soundHint: 'Best experienced with sound on',
   begin: 'Enter the storm',
   skip: 'Skip intro',

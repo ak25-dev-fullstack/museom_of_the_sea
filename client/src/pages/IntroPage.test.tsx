@@ -31,10 +31,10 @@ describe('IntroPage', () => {
 
     act(() => vi.advanceTimersByTime(2600));
     expect(screen.getByRole('heading', { name: 'Museum of the Sea' })).toBeInTheDocument();
-    expect(screen.queryByText(/learn about his kingdom/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Speak with/)).not.toBeInTheDocument();
 
     act(() => vi.advanceTimersByTime(2000));
-    expect(screen.getByText(/learn about his kingdom/)).toBeInTheDocument();
+    expect(screen.getByText(/Speak with/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Begin your visit' })).not.toBeInTheDocument();
 
     act(() => vi.advanceTimersByTime(2200));

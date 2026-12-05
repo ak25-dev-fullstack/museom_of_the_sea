@@ -39,14 +39,16 @@
 
 .intro__title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: 'DejaVu Serif', Georgia, 'Times New Roman', serif;
   font-weight: 700;
   font-size: clamp(2.2rem, 8vw, 5.5rem);
   line-height: 1.1;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  color: #f7e1a6;
   text-shadow:
-    0 0 24px rgba(125, 211, 252, 0.45),
+    0 0 18px rgba(247, 196, 92, 0.55),
+    0 0 42px rgba(247, 196, 92, 0.25),
     0 4px 16px rgba(0, 0, 0, 0.8);
   animation: intro-title-in 2.4s ease-out both;
 }
@@ -54,10 +56,10 @@
 .intro__tagline {
   margin: 0;
   max-width: 34rem;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.15rem, 3.2vw, 1.6rem);
-  color: var(--intro-muted);
+  font-family: 'DejaVu Serif', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 3.4vw, 1.8rem);
+  color: #dde8f4;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
   animation: intro-fade-up 1.8s ease-out both;
 }
@@ -159,7 +161,7 @@
   }
   to {
     opacity: 1;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
     filter: blur(0);
   }
 }
