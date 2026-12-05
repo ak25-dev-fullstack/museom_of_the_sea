@@ -9,8 +9,9 @@ Built for the Bournemouth University Level 5 coursework _"Historical Figure – 
 Conversational Experience"_. The conversation is driven entirely by our own JSON content and
 dialogue engine, with no generative AI at the core.
 
-> **Status:** project scaffold (milestone M1). The health check works end to end; the
-> conversation engine, session routes and gallery screens are next.
+> **Status:** the changing sea room's walking skeleton works end to end over HTTP: start a
+> visit, walk the five exhibits, leave with an ending. Typed questions, mood (the flood) and
+> the quiz are the next engine slices (see `docs/rooms/changing-sea/HANDOVER.md`).
 
 ## Tech stack
 
@@ -111,9 +112,21 @@ question, and `/quit` to leave.
 
 ## API
 
-| Method | Route         | Description                                      |
-| ------ | ------------- | ------------------------------------------------ |
-| GET    | `/api/health` | Health check: `{ "status": "ok", "uptime": 12 }` |
+| Method | Route                       | Description                                                                         |
+| ------ | --------------------------- | ----------------------------------------------------------------------------------- |
+| GET    | `/api/health`               | Health check: `{ "status": "ok", "uptime": 12 }`                                    |
+| POST   | `/api/sessions`             | Start a visit: `{ "room": "changing-sea", "seed"? }` → 201 + view                   |
+| GET    | `/api/sessions/:id`         | The last view again (resume after a reload)                                         |
+| POST   | `/api/sessions/:id/turns`   | One turn: `{ "type": "choice", "choiceId" }` or `{ "type": "text", "text" }` → view |
+| POST   | `/api/sessions/:id/choices` | Alias for a choice turn: `{ "choiceId" }`                                           |
+
+Every view is a `TurnResponse` (types in `shared/src/index.ts`, spec §13.3): the guide's reply,
+facts with their sources, choices, suggestions, progress and effects. The client never gets the
+dialogue graph or the favour number. Sessions live in memory (2 hours idle, at most 1,000).
+
+Errors: `400 VALIDATION_ERROR` / `INVALID_JSON`, `404 SESSION_NOT_FOUND` / `NOT_FOUND`,
+`409 CHOICE_NOT_AVAILABLE` / `VISIT_ENDED`, `413 PAYLOAD_TOO_LARGE`, `429 RATE_LIMITED`, and
+`501 NOT_IMPLEMENTED` for a choice whose engine slice isn't built yet (temporary).
 
 Every error response has the same shape:
 
@@ -142,12 +155,13 @@ Every error response has the same shape:
 │   │   ├── config/          environment variable loading and validation
 │   │   ├── content/         content schemas (Zod), loader, text normalising
 │   │   │   └── import/      CSV parser and events import (used by import:events)
-│   │   ├── engine/          conversation engine (pure functions)
+│   │   ├── engine/          conversation engine (pure functions, seeded wording)
 │   │   ├── middleware/      validation, 404 and error handling
-│   │   ├── routes/          API routes
-│   │   └── services/        session store
+│   │   ├── routes/          API routes (health, sessions)
+│   │   ├── services/        in-memory session store and the turns service
+│   │   └── testing/         test harness for the example runner (tests only)
 │   ├── scripts/             developer scripts (chat.ts, importEvents.ts)
-│   └── tests/               api/, engine/, content/ and examples/ tests
+│   └── tests/               api/, engine/, services/, content/ and examples/ tests
 │       └── examples/        runs docs/rooms/*/examples/ through the API
 ├── shared/                  TypeScript types shared by client and server
 ├── docs/

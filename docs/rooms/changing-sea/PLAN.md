@@ -96,6 +96,29 @@ yet" error.
 - [ ] **Gate, part 2:** 10 events spot-checked by hand against the spreadsheet (you, using
       `SPOT_CHECK.md`)
 
+## Walking skeleton checklist (Phase 4 slice 1 + the core of Phase 5)
+
+The API was pulled forward so the example conversations run end to end over HTTP from the first
+engine slice. The remaining Phase 4 slices add behaviour behind the same routes.
+
+- [x] `shared/src/index.ts`: request and response types (spec §13.2–13.3)
+- [x] Engine (`server/src/engine/`): `startVisit`, `takeTurn`, `restoreView`; intro, hub,
+      exhibits (`exhibit.*`, `next`, `hub`), `leave` and the three endings, choice availability,
+      derived progress and favour band, seeded wording (mulberry32), typed-text classification
+      (§5, §6.2) with `clarify`, `meta` and `offTopic` replies
+- [x] ESLint: no `Math.random`, `Date.now` or `new Date()` in the engine; nothing in `server/src`
+      may import `testing/`
+- [x] Services: in-memory `SessionStore` (2 h idle TTL, 1,000 cap, sweeper) and `TurnsService`
+- [x] Routes: `POST /api/sessions`, `GET /api/sessions/:id`, `POST /api/sessions/:id/turns`,
+      `POST /api/sessions/:id/choices`; content loaded once at startup
+- [x] `server/src/testing/harness.ts` (`createTestHarness`)
+- [x] Examples enabled in `npm test`: 01, 02, 11, 12 (7 of 27 scenarios pass under
+      `test:examples`, 5 Dec 2026)
+- [ ] Slice 2: typed climate questions and list questions (examples 03–06, 14–16)
+- [ ] Slice 3: mood, the flood and repentance, rude and noNeed (examples 07–09, 13)
+- [ ] Slice 4: the quiz and tokens (examples 10, 17)
+- [ ] Slice 5: replay by seed; AI fallback (example 18)
+
 ## Design proposal to take into Phase 1
 
 From the backend plan (18 Nov 2026). Phase 1 turns this into the spec.

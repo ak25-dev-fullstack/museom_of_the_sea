@@ -1,108 +1,98 @@
-# Changing sea: handover after Phase 3 (data pipeline)
+# Changing sea: handover after the walking skeleton
 
-Branch `feat/changing-sea-content`, built on `feat/changing-sea-spec` (PR #8, still open, so this
-branch's PR should go in after it, or be retargeted to `main` once #8 merges). Not pushed.
+Branch `feat/changing-sea-engine`, not pushed. It sits on `feat/changing-sea-content` (Phase 3,
+the data pipeline, pushed), which sits on `feat/changing-sea-spec` (PR #8). See `PLAN.md` for both
+checklists.
 
 ## What is done
 
-| Area                 | Where                                                                                       | Notes                                                                                                                                                                                                                                                                                  |
-| -------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CSV parser           | `server/src/content/import/csv.ts`                                                          | Small RFC 4180 parser, no package. Never trims or changes a value.                                                                                                                                                                                                                     |
-| Events import        | `server/src/content/import/events.ts`, `server/scripts/importEvents.ts`                     | `npm run import:events` → `server/content/changing-sea/events.generated.json` (366 `Fact`s, spec §13.3). Word for word; only Yes/No → boolean, Year → number, empty → `null`. Fails with a full list of problems and exit code 1 on bad data. Deterministic: re-running gives no diff. |
-| Schemas              | `server/src/content/schemas/` (`fact.ts`, `node.ts`, `room.ts`, `line.ts`), `categories.ts` | Strict Zod schemas for every file in spec §12. Content types stay on the server (not `shared/`).                                                                                                                                                                                       |
-| Loader               | `server/src/content/loader.ts`                                                              | `loadContent()` validates every file plus the links between them, and throws a `ContentError` naming file and field. `server/src/index.ts` calls it before `listen`.                                                                                                                   |
-| Text helpers         | `server/src/content/normalise.ts`                                                           | `normalise()` (§6.1), `containsTerm()` (whole word), `isNormalised()`. Pure, for the engine to reuse.                                                                                                                                                                                  |
-| Hand-written content | `server/content/changing-sea/*.json`                                                        | `guide`, `exhibits`, `nodes` (intro, hub, 15 entries), `quiz` (§9.1, verbatim), `lexicon` (§12.2 + a profanity list kept out of the docs), `templates` (lines for every reply kind, openers for all 17 categories, farewells, endings, 8 suggestions).                                 |
-| Content checks       | `server/tests/content/`                                                                     | All of spec §12.3, plus import, parser, loader and lexicon tests. 164 server tests pass (plus 1 todo).                                                                                                                                                                                 |
-| Spot-check sheet     | `docs/rooms/changing-sea/SPOT_CHECK.md`                                                     | 10 events, CSV value next to JSON value, filled in by script.                                                                                                                                                                                                                          |
-| Docs                 | `README.md`, `PLAN.md` (Phase 3 checklist), `docs/AI_USE_LOG.md`                            |                                                                                                                                                                                                                                                                                        |
+The room runs end to end over HTTP: start a visit, walk the five exhibits, go back to the hub,
+and leave with one of the three endings.
 
-## What is not done
+| Area           | Where                                     | Notes                                                                                                                                                                                                                                                                                                  |
+| -------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| API types      | `shared/src/index.ts`                     | `StartSessionRequest`, `TurnRequest`, `ChoiceRequest`, `TurnResponse`, `Fact`, `Source`, `ReplyKind`… exactly as spec §13.2–13.3. API shapes only.                                                                                                                                                     |
+| Engine         | `server/src/engine/`                      | `types.ts` (VisitState §4), `random.ts` (mulberry32, seed + turn), `classify.ts` (§5 order, §6.2 filters), `view.ts` (choices §7.1, progress, favour band, fact text §11.1, `buildResponse`), `turn.ts` (`startVisit`, `takeTurn`, `restoreView`). Pure: ESLint bans I/O, `Math.random` and the clock. |
+| Services       | `server/src/services/`                    | `SessionStore` (2 h idle TTL, 1,000 cap dropping the longest idle, lazy expiry plus a sweeper started in `index.ts`), `TurnsService` (load → engine → save; refusals become `HttpError`s and never change state).                                                                                      |
+| Routes         | `server/src/routes/sessions.ts`, `app.ts` | `POST /api/sessions` (201), `GET /api/sessions/:id`, `POST /api/sessions/:id/turns`, `POST /api/sessions/:id/choices` (alias). Zod schemas from §13.2; params are checked before the body, both before the lookup. `createApp({ content, store })`.                                                    |
+| Startup        | `server/src/index.ts`                     | Loads and validates the content once, starts the session sweeper, then listens.                                                                                                                                                                                                                        |
+| Test harness   | `server/src/testing/harness.ts`           | `createTestHarness()`: fresh app and store; `setState` merges over the start state and rebuilds the view; `getState`. ESLint stops anything else in `server/src` importing `testing/`.                                                                                                                 |
+| Content        | `templates.json`, `schemas/room.ts`       | New `labels` key for the fixed button labels (Next, Back to the hall, Leave the room…).                                                                                                                                                                                                                |
+| Tests          | `server/tests/{engine,services,api}/`     | Engine with plain state objects (incl. purity: no mutation, same input → same output), session store with a fake clock, the API with Supertest, the harness. 253 server tests pass.                                                                                                                    |
+| Examples on CI | `server/tests/examples/enabled.ts`        | **01, 02, 11, 12** run in `npm test`.                                                                                                                                                                                                                                                                  |
 
-- **Phase 3 gate, part 2:** the 10 events in `SPOT_CHECK.md` have not been checked by a person.
-  This is yours to do and tick in `PLAN.md`.
-- **No engine, no API, nothing in `server/tests/examples/enabled.ts`.** That is Phase 4 and 5.
-  `npm run test:examples` is still 27 of 27 red at `POST /api/sessions` → 404, as expected.
-- `yearly-indicators.csv` is **not imported**: nothing in the spec uses it yet.
-- The guide's wording (`nodes.json`, `templates.json`) is a first draft by Claude Code. It passes
-  the rules (no cause claims, no invented figures, noMatch rule, no guide name outside
-  `guide.json`), but the team should read it for voice.
+### Examples under `npm run test:examples`: 7 of 27 scenarios pass
+
+| Example                | Result                    | Why the rest fail                                                                              |
+| ---------------------- | ------------------------- | ---------------------------------------------------------------------------------------------- |
+| 01 start visit         | ✅ pass                   |                                                                                                |
+| 02 exhibit walkthrough | ✅ pass                   |                                                                                                |
+| 11 leave and endings   | ✅ pass (all 3 scenarios) | The ending was meant for prompt 3, but it already matches.                                     |
+| 12 validation          | ✅ pass (all 13 turns)    | Nothing deferred: turn 13 (300 × "a") is a real `offTopic` −1.                                 |
+| 07 off-topic           | 1 of 2                    | "Off-topic at −4 starts the flood": the flood is slice 3.                                      |
+| 03, 04, 05, 06, 15     | ✗                         | Typed climate questions (`answer`, `alreadyTold`, `noMatch`): slice 2.                         |
+| 14, 16                 | ✗                         | List questions: slice 2.                                                                       |
+| 08, 09                 | ✗                         | Rude, the flood, repentance: slice 3.                                                          |
+| 13                     | ✗ (turn 1 `hello` passes) | `noNeed` for an apology when not flooded: slice 3.                                             |
+| 10, 17                 | ✗                         | `quiz.start` is refused with 501 `NOT_IMPLEMENTED`: the quiz is slice 4 (17 also needs lists). |
+| 18                     | ✗                         | AI fallback, plus `noMatch` from slice 2.                                                      |
+
+## What is not done (temporary behaviour to replace)
+
+- **Typed text:** rude, repent, list and climate questions are classified correctly but get a
+  temporary `meta` reply that changes nothing except `turn` (`engine/turn.ts`, the `default:`
+  branch).
+- **Off-topic never starts the flood** yet, so favour can sit at −5 without flooding (TODO in
+  `turn.ts`).
+- **Quiz, `hear.*` and `apologise` choices** are refused with `501 NOT_IMPLEMENTED` if they are on
+  screen. Only `quiz.start` can be on screen today. Remove this refusal when slice 4 lands.
+- `quiz` in every view is `null`, `list` is `null`, and `effects` is always `[]`.
+- The AI options passed to `createTestHarness` are accepted and ignored.
+- Phase 3's gate part 2 (spot-check 10 events by hand) is still open for you.
 
 ## The exact next step
 
-**Phase 4, engine slice 1: room intro and moving through the dialogue with choices.**
+**Engine slice 2: typed climate questions and list questions** (spec §6, examples 03, 04, 05, 06,
+14, 15, 16).
 
-1. Merge PR #8, then open a PR for this branch and get a review.
-2. Fresh Claude Code session, plan mode, on a new branch from this one (e.g.
-   `feat/changing-sea-engine-intro`).
-3. Write the failing engine tests first in `server/tests/engine/`, with plain state objects
-   (examples 01 and 02 show the expected views).
-4. Build pure functions in `server/src/engine/` that take `ChangingSeaContent` (from
-   `loadContent()`, passed in as an argument, never read from disk in the engine) and return
-   `{ state, view }`.
-5. Slice 2 (typed questions) should replace `server/tests/content/support/referenceMatcher.ts`
-   with the engine's matcher in `suggestions.test.ts`, then delete the reference matcher.
+1. Fresh session, plan mode, on this branch or a new one from it.
+2. In `server/src/engine/`, add the pick (§6.3) and list (§6.5) using `extractFilters` and
+   `nameTextOf` from `classify.ts`. Build `answer`, `alreadyTold`, `noMatch` and `list` replies
+   in `turn.ts` in place of the temporary `meta`. Handle `hear.<id>` choices.
+3. Point `server/tests/content/suggestions.test.ts` at the engine's matcher and delete
+   `server/tests/content/support/referenceMatcher.ts`.
+4. Enable 03, 04, 05, 06, 14, 15 and 16 in `enabled.ts` as they pass.
 
-## Data problems (reported by `npm test` as `[content check]`, never failing)
+Then slice 3 (mood: rude, flood, repent, noNeed; examples 07–09, 13), slice 4 (quiz; 10, 17) and
+slice 5 (replay by seed and the AI fallback; 18).
 
-- **Fixed in the spreadsheet during Phase 3** (committed with this branch): Climate link filled in
-  for CL-2024-019, CL-2025-018 and CL-2025-026; the 2026 caveat added to CL-2026-045's Notes.
-- **Still open, 7 cause-mismatch rows** (What happened mentions a cause, Climate link empty):
-  CL-2021-026, CL-2021-052, CL-2022-033, CL-2025-022, CL-2026-017, CL-2026-034, CL-2026-058.
-  CL-2026-034 is a curated entry (Rising seas 2). The fact text is shown as is (D15); the guide's own
-  lines there make no cause claim.
-- **Possible 11th mismatch, not in the spec's list: CL-2022-012** (East Antarctica heatwave). What
-  happened says "about 2 °C of it was attributed to warming", but Climate link is empty. I reported it
-  rather than adding it to the list; decide whether to fill its Climate link.
-- None of the 10 listed rows uses an exact §11 cause phrase, so the check reports the spec's list
-  rather than trying to find mismatches itself.
+## Spec questions (the example's reading was followed)
 
-## Open questions and decisions made along the way
-
-- **Placeholders in guide lines.** Lines may use only `{guideName}`, `{total}`, `{items}` and
-  `{more}`, and each template key allows a fixed subset (checked by the schema). The engine must
-  fill them. The guide's name reaches lines only through `{guideName}`.
-- **Template keys beyond the spec's short list:** `stillFlooded` (input while flooded, versus
-  `flood` on the turn it starts), `listMore` (the `and N more` sentence) and the quiz lines
-  `quizStart`, `quizCorrect`, `quizWrong`, `quizPass`, `quizFail`, `quizStop`. Check these suit
-  the engine slices.
-- **Speaker ids.** Every node's `speaker` is the guide's id (`poseidon`), as the agreed node schema
-  requires, and the loader checks it matches `guide.json`. Swapping the figure means changing
-  `guide.json` and the 17 `speaker` fields; the loader will say so if one is missed. The engine
-  could take the speaker from `guide.json` instead.
-- **Name index** (§6.2 step 4): the reference matcher follows `matcher.py` and leaves out words
-  that are only digits or are synonym phrases. The spec text doesn't say this; the engine should
-  match `matcher.py`, or the spec should be updated.
-- **Lexicon kept to the spec's lists** (plus the profanity list), so `matcher.py` and the examples
-  stay in step. For example, "COP28" already works through the name index, so no `cop28` synonym
-  was added.
-- **Quiz distractors from the same fact.** `q.warming-waters.1.a` (25.19 °C),
-  `q.warming-waters.2.b` (68.2%) and `q.ice-poles.1.b` (17.5 °C) are real figures from the same
-  event's What happened (the North Atlantic reading and earlier records), not the answer to the
-  question. That fits §9.1 ("use real numbers"), but they are close calls for a visitor; review them.
-- **Test output:** `server/vitest.config.ts` now sets `silent: false`. Vitest 5 otherwise hides
-  console output from passing tests, which would hide the `[content check]` report.
-- **Generated file and Prettier:** `*.generated.json` is in `.prettierignore`, so Prettier can't
-  re-wrap it and break the "re-run gives no diff" test.
+1. **Suggestions on the intro.** §13.3 says suggestions are for `meta`, `offTopic` and `noMatch`,
+   but example 01 expects them at the intro. The intro and the hub both offer 3 suggestions now.
+2. **`factKind` at the hub.** §13.3 says `myth` only for the intro, so the hub's `factKind` is
+   `null`, although `cs.hub` is a `myth` node.
+3. **Session id in the state.** §4's `VisitState` has no `sessionId`. The engine reads it from
+   `lastView.sessionId`.
+4. **Choices after typed text.** "Choices stay as they were" (§5) is built as "the current node's
+   choices". That matters once `hear.*` lists exist: a later typed message drops the `hear.*`
+   choices. Slice 2 should confirm that's intended.
+5. **`currentNodeId` after `leave`** isn't specified. It is left where the visitor was.
+6. **A 501 for on-screen choices of unbuilt slices** isn't in §13.4. It is temporary.
+7. **The name index** (§6.2 step 4) leaves out words that are only digits or are synonym phrases,
+   as `matcher.py` does. The spec text doesn't say this.
 
 ## How to check the work
 
-From the repo root:
-
 ```sh
-npm run import:events && git diff --exit-code server/content/changing-sea/events.generated.json
-npm test                 # 164 server (+1 todo) and 3 client tests; read the [content check] lines
+npm test                 # 253 server (1 skipped: the runner's no-harness fallback) + 3 client
 npm run lint
 npm run typecheck
 npm run format:check
-python3 docs/rooms/changing-sea/examples/tools/check_examples.py   # 0 problems
-npm run start            # prints "Loaded changing-sea content: 366 events", then listening
-npm run test:examples    # still 27 failing at POST /api/sessions → 404 (expected until Phase 5)
+npm run test:examples    # 7 of 27 pass (table above)
+npm run dev              # then, in another terminal:
+npm run chat -- --seed 42
 ```
 
-Then go through `SPOT_CHECK.md` against the spreadsheet and tick the gate in `PLAN.md`.
-
-To see the loader catch bad content, change `"correct": "b"` to `"d"` in `quiz.json` and run
-`npm run start`. It stops with
-`quiz.json → questions[0].correct: Invalid option: expected one of "a"|"b"|"c"`.
-Undo the change afterwards.
+In the chat: pick an exhibit, `next`, `next` (see the 2026 caveat on Warming waters 3), go back to
+the hub and leave. Typing `???` gives `clarify`; `What's for lunch?` gives `offTopic`.
