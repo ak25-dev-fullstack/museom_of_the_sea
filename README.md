@@ -1,7 +1,7 @@
 # Museum of the Sea
 
 An interactive conversational web app. You are a visitor to the Museum of the Sea, and your
-guide leads you through galleries about the ancient Greeks and the sea. You talk to them
+guide leads you through two rooms, **the changing sea** and **mythological creatures**. You talk to them
 through branching dialogue, and your choices change their mood, what you learn, which galleries
 unlock, and how your visit ends.
 
@@ -57,8 +57,14 @@ This starts both apps:
 - Client: http://localhost:5173
 - API: http://localhost:3001 (the client reaches it through the Vite proxy at `/api`)
 
-The site opens on the storm intro. **Begin your visit** starts a session (`POST /api/sessions`)
-and opens the conversation with the guide.
+The site opens on the storm intro. **Begin your visit** leads to the choice of two rooms:
+
+- **The Changing Sea** starts a session (`POST /api/sessions`) and opens the conversation
+  with the guide.
+- **Mythological Creatures** is a frontend-only room for now: an empty room page with no
+  content or API behind it.
+
+**Continue your visit** goes straight back to a saved changing sea visit.
 
 ## Scripts
 
@@ -149,9 +155,9 @@ Every error response has the same shape:
 │       ├── assets/          media bundled by Vite (e.g. intro storm video)
 │       ├── audio/           generated sound effects (Web Audio storm and thunder)
 │       ├── components/      reusable UI (chat feed, fact cards, choices, journal, StormScene…)
-│       ├── content/         UI wording that may change (guide name, intro text)
+│       ├── content/         UI wording that may change (guide name, intro text, rooms)
 │       ├── hooks/           shared React hooks (e.g. lightning timing)
-│       ├── pages/           top-level screens (IntroPage, VisitPage)
+│       ├── pages/           top-level screens (IntroPage, RoomsPage, VisitPage, PreparingRoomPage)
 │       ├── state/           visit state: pure reducer, useVisit hook, saved visit id
 │       ├── styles/          global styles and design tokens
 │       ├── test/            test setup and API response fixtures

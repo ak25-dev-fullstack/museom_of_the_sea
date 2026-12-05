@@ -12,9 +12,11 @@ demo video, a 12-page group report, and the GitHub history.
 Repo: https://github.com/ak25-dev-fullstack/museom_of_the_sea
 
 **Concept:** the user is a visitor to the Museum of the Sea. A guide/curator (currently
-Poseidon; see open decisions) leads them through four rooms (final, decided 18 Nov 2026):
-**the changing sea**, **mythological creatures**, **sea life**, and **the gods and their
-relationship with Poseidon**.
+Poseidon; see open decisions) leads them through two rooms (decided 5 Dec 2026, replacing
+the four rooms of 18 Nov): **the changing sea** and **mythological creatures**. The changing
+sea is built end to end. Mythological creatures is a frontend-only room page for now
+(`client/src/pages/PreparingRoomPage.tsx`, listed in `client/src/content/rooms.ts`), with no
+content or engine yet.
 The user talks to the guide through branching dialogue. Their choices change the guide's favour,
 what they learn, which galleries unlock, a final quiz ("the trial"), and which ending they reach.
 Content must be historically grounded and label **myth** and **historical fact** separately.

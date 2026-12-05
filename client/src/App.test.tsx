@@ -27,6 +27,7 @@ async function beginVisit(view = makeView()) {
   render(<App />);
   await skipIntro(user);
   await user.click(screen.getByRole('button', { name: 'Begin your visit' }));
+  await user.click(screen.getByRole('button', { name: 'Enter The Changing Sea' }));
   await screen.findByText(view.reply.text);
   return user;
 }
@@ -42,6 +43,38 @@ describe('App', () => {
   it('starts on the intro gate', () => {
     render(<App />);
     expect(screen.getByRole('button', { name: 'Enter the storm' })).toBeInTheDocument();
+  });
+
+  it('offers the two rooms after "Begin your visit", without starting a visit yet', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await skipIntro(user);
+    await user.click(screen.getByRole('button', { name: 'Begin your visit' }));
+
+    expect(screen.getByRole('heading', { name: 'Choose a room' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Enter The Changing Sea' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Enter Mythological Creatures' })).toHaveTextContent(
+      'In preparation',
+    );
+    expect(startSession).not.toHaveBeenCalled();
+  });
+
+  it('opens the empty mythological creatures room without the API, and goes back', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await skipIntro(user);
+    await user.click(screen.getByRole('button', { name: 'Begin your visit' }));
+    await user.click(screen.getByRole('button', { name: 'Enter Mythological Creatures' }));
+
+    expect(screen.getByRole('heading', { name: 'Mythological Creatures' })).toBeInTheDocument();
+    expect(screen.getByText('This room is being prepared')).toBeInTheDocument();
+    const cases = screen.getByRole('list', { name: 'Mythological Creatures exhibits' });
+    expect(within(cases).getAllByRole('listitem')).toHaveLength(4);
+    expect(startSession).not.toHaveBeenCalled();
+    expect(sendTurn).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: 'Back to the rooms' }));
+    expect(screen.getByRole('heading', { name: 'Choose a room' })).toBeInTheDocument();
   });
 
   it('begins a visit: the welcome is labelled as myth, with choices and suggestions', async () => {
