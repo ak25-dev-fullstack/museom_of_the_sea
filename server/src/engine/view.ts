@@ -222,6 +222,8 @@ export interface ReplyParts {
   suggestions?: string[];
   effects?: TurnResponse['effects'];
   ending?: TurnResponse['ending'];
+  /** List replies only (§6.5); defaults to `null`. */
+  list?: TurnResponse['list'];
 }
 
 /**
@@ -254,7 +256,7 @@ export function buildResponse(
       label: null,
     },
     facts,
-    list: null,
+    list: parts.list ?? null,
     choices: ended ? [] : (parts.choices ?? nodeChoices(content, state)),
     suggestions: parts.suggestions ?? [],
     input: { mode: ended ? 'none' : 'both', maxLength: MAX_TEXT_LENGTH },

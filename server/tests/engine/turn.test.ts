@@ -1,7 +1,7 @@
 /**
  * Engine tests with plain state objects (no HTTP): starting a visit, moving through exhibits,
- * leaving, choice availability, typed text, and purity (same input → same output, input never
- * mutated).
+ * leaving, choice availability, typed text (questions, lists, `hear.*` choices, choices kept
+ * after typed text), and purity (same input → same output, input never mutated).
  */
 import { describe, expect, it } from 'vitest';
 import { loadContent } from '../../src/content/loader.js';
@@ -190,7 +190,7 @@ describe('leave and the ending', () => {
   });
 });
 
-describe('typed text (walking skeleton)', () => {
+describe('typed text: kinds without a question', () => {
   it('clarify changes nothing but the turn', () => {
     const s = fresh();
     const { state, response } = turn(s, { type: 'text', text: '???' });
@@ -209,7 +209,7 @@ describe('typed text (walking skeleton)', () => {
     expect(low.favour).toBe(-10);
   });
 
-  it('meta (and, for now, other recognised kinds) replies with the guide name and suggestions', () => {
+  it('meta replies with the guide name and suggestions, and no favour change', () => {
     const { state, response } = turn(fresh(), { type: 'text', text: 'Who are you?' });
     expect(response.reply.kind).toBe('meta');
     expect(response.reply.text).not.toContain('{guideName}');
@@ -217,11 +217,197 @@ describe('typed text (walking skeleton)', () => {
     expect(state.favour).toBe(0);
   });
 
+  it('rude gets its reply kind, with no mood effect yet (slice 3 adds −3 and the flood)', () => {
+    const { state, response } = turn(fresh(), { type: 'text', text: 'You are useless' });
+    expect(response.reply).toMatchObject({ kind: 'rude', factKind: null });
+    expect(response.effects).toEqual([]);
+    expect(state.favour).toBe(0);
+  });
+
+  it('an apology when not flooded is noNeed and changes nothing, at any favour (D14)', () => {
+    for (const favour of [0, -3, 4]) {
+      const s = { ...fresh(), favour };
+      const { state, response } = turn(s, { type: 'text', text: 'I apologise' });
+      expect(response.reply.kind).toBe('noNeed');
+      expect(state.favour).toBe(favour);
+      expect(state.flags.flooded).toBe(false);
+    }
+  });
+
   it('a typed question never moves the visitor', () => {
     const at = choose(fresh(), 'exhibit.mortals').state;
     const { state, response } = turn(at, { type: 'text', text: 'hello' });
     expect(state.currentNodeId).toBe('cs.mortals.1');
     expect(ids({ response })).toEqual(['next', 'hub', 'leave']);
+  });
+});
+
+const ask = (state: VisitState, text: string) => turn(state, { type: 'text', text });
+const INTRO_CHOICES = [
+  'exhibit.warming-waters',
+  'exhibit.ice-poles',
+  'exhibit.storms-floods',
+  'exhibit.rising-seas',
+  'exhibit.mortals',
+  'leave',
+];
+
+describe('typed climate questions (§6.3, §6.4)', () => {
+  it('answers with the picked event: +1 favour, added to told, stays put (example 03)', () => {
+    const { state, response } = ask(fresh(), 'What hurricanes happened in 2020?');
+    const fact = content.eventsById.get('CL-2020-058')!;
+    expect(response.reply).toMatchObject({ kind: 'answer', factKind: 'history' });
+    expect(response.facts).toEqual([fact]);
+    expect(response.facts[0]?.sources.length).toBeGreaterThan(0);
+    expect(response.reply.text).toContain(fact.whatHappened);
+    expect(response.reply.text).toContain(fact.climateLink!);
+    expect(response.list).toBeNull();
+    expect(ids({ response })).toEqual(INTRO_CHOICES);
+    expect(state).toMatchObject({ currentNodeId: 'cs.intro', favour: 1, turn: 1 });
+    expect(state.changingSea.told).toEqual(['CL-2020-058']);
+    expect(state.visited).toEqual(['cs.intro']);
+  });
+
+  it('a repeat gives the next untold event, then alreadyTold with no favour (example 05)', () => {
+    let s = ask(fresh(), 'What hurricanes happened in 2020?').state;
+    const second = ask(s, 'What hurricanes happened in 2020?');
+    expect(second.response.facts[0]?.eventId).toBe('CL-2020-015');
+    s = ask(second.state, 'What happened with sea level in 2021?').state;
+    expect(s.favour).toBe(3);
+    const again = ask(s, 'What happened with sea level in 2021?');
+    expect(again.response.reply).toMatchObject({ kind: 'alreadyTold', factKind: 'history' });
+    expect(again.response.facts[0]?.eventId).toBe('CL-2021-020');
+    expect(again.state.favour).toBe(3);
+    expect(again.state.changingSea.told).toEqual(s.changingSea.told);
+  });
+
+  it('noMatch: in character, 3 suggestions, no favour, nothing told (example 06)', () => {
+    for (const text of ['Tell me about volcanoes in 2019', 'Any El Niño news in 2020?']) {
+      const { state, response } = ask(fresh(), text);
+      expect(response.reply).toMatchObject({ kind: 'noMatch', factKind: null, label: null });
+      expect(response.facts).toEqual([]);
+      expect(response.list).toBeNull();
+      expect(response.suggestions).toHaveLength(3);
+      expect(response.reply.text).toContain('2020');
+      expect(response.reply.text).toContain('2026');
+      expect(state.favour).toBe(0);
+      expect(state.changingSea.told).toEqual([]);
+    }
+  });
+
+  it('uses exhibit context inside an exhibit, but an exact name still wins (example 15)', () => {
+    const inside = choose(fresh(), 'exhibit.ice-poles').state;
+    const vague = ask(inside, 'What happened in 2020?');
+    expect(vague.response.facts[0]?.eventId).toBe('CL-2020-043');
+    expect(ids(vague)).toEqual(['next', 'hub', 'leave']);
+    const exact = ask(vague.state, 'Tell me about Hurricane Helene');
+    expect(exact.response.facts[0]?.eventId).toBe('CL-2024-029');
+  });
+
+  it('favour from answers is clamped at +10', () => {
+    const { state } = ask({ ...fresh(), favour: 10 }, 'What hurricanes happened in 2020?');
+    expect(state.favour).toBe(10);
+  });
+});
+
+describe('list questions and hear.* choices (§6.5)', () => {
+  it('lists 13 storms with 8 hear.* choices before the usual ones; nothing changes (example 14)', () => {
+    const { state, response } = ask(fresh(), 'How many storms were there in 2020?');
+    expect(response.reply).toMatchObject({ kind: 'list', factKind: null });
+    expect(response.facts).toEqual([]);
+    expect(response.list?.total).toBe(13);
+    expect(response.list?.items).toHaveLength(8);
+    expect(response.reply.text).toContain('and 5 more');
+    expect(ids({ response })).toEqual([
+      ...response.list!.items.map((i) => `hear.${i.eventId.toLowerCase()}`),
+      ...INTRO_CHOICES,
+    ]);
+    expect(state.favour).toBe(0);
+    expect(state.changingSea.told).toEqual([]);
+    expect(state.currentNodeId).toBe('cs.intro');
+  });
+
+  it('hear tells the event (+1), then the hear.* choices go away; hearing it again is alreadyTold', () => {
+    const listed = ask(fresh(), 'How many storms were there in 2020?').state;
+    const heard = choose(listed, 'hear.cl-2020-008');
+    expect(heard.response.reply.kind).toBe('answer');
+    expect(heard.response.facts[0]?.eventId).toBe('CL-2020-008');
+    expect(heard.response.list).toBeNull();
+    expect(ids(heard)).toEqual(INTRO_CHOICES);
+    expect(heard.state.favour).toBe(1);
+    expect(heard.state.changingSea.told).toEqual(['CL-2020-008']);
+
+    const relisted = ask(heard.state, 'How many storms were there in 2020?');
+    expect(relisted.response.list?.total).toBe(13); // told events still count
+    const again = choose(relisted.state, 'hear.cl-2020-008');
+    expect(again.response.reply.kind).toBe('alreadyTold');
+    expect(again.state.favour).toBe(1);
+  });
+
+  it('a new list replaces the old hear.* choices; an old one is then refused', () => {
+    let s = ask(fresh(), 'How many storms were there in 2020?').state;
+    s = ask(s, 'List the floods in 2022').state;
+    expect(s.lastView.choices.filter((c) => c.id.startsWith('hear.'))).toHaveLength(8);
+    expect(s.lastView.reply.text).not.toMatch(/and \d+ more/);
+    expect(takeTurn(content, s, { type: 'choice', choiceId: 'hear.cl-2020-015' })).toEqual({
+      ok: false,
+      refusal: 'CHOICE_NOT_AVAILABLE',
+    });
+  });
+
+  it('one match is still a list with one hear.* choice and no favour (example 16)', () => {
+    const { state, response } = ask(fresh(), 'How many El Niño events were there in 2023?');
+    expect(response.reply.kind).toBe('list');
+    expect(response.list).toEqual({
+      total: 1,
+      items: [{ eventId: 'CL-2023-021', event: 'El Niño returns (2023–24)', year: 2023 }],
+    });
+    expect(ids({ response })[0]).toBe('hear.cl-2023-021');
+    expect(state.favour).toBe(0);
+  });
+
+  it('a list with no matches is noMatch, and "how many?" alone is not a list', () => {
+    expect(ask(fresh(), 'How many El Niño events were there in 2020?').response).toMatchObject({
+      reply: { kind: 'noMatch' },
+      list: null,
+    });
+    expect(ask(fresh(), 'how many?').response.reply.kind).toBe('offTopic');
+  });
+
+  it("inside an exhibit, hear.* choices come before that node's choices", () => {
+    const inside = choose(fresh(), 'exhibit.ice-poles').state;
+    const { response } = ask(inside, 'list what happened in 2020');
+    expect(ids({ response }).slice(0, 4)).toEqual([
+      'hear.cl-2020-043',
+      'hear.cl-2020-042',
+      'hear.cl-2020-034',
+      'hear.cl-2020-009',
+    ]);
+    expect(ids({ response }).slice(-3)).toEqual(['next', 'hub', 'leave']);
+  });
+});
+
+describe('choices stay as they were after typed text (§5, §6.4)', () => {
+  it.each([
+    ['meta', 'hello'],
+    ['clarify', '???'],
+    ['offTopic', "What's for lunch?"],
+    ['rude', 'You are useless'],
+    ['noNeed', 'sorry'],
+    ['answer', 'What hurricanes happened in 2020?'],
+    ['alreadyTold', 'What happened with sea level in 2021?'],
+    ['noMatch', 'Tell me about volcanoes in 2019'],
+  ])('a %s reply keeps the hear.* choices of an earlier list', (kind, text) => {
+    let s = ask(fresh(), 'How many storms were there in 2020?').state;
+    if (kind === 'alreadyTold') {
+      s = { ...s, changingSea: { ...s.changingSea, told: ['CL-2021-020'] } };
+    }
+    const listed = ids({ response: s.lastView });
+    const { state, response } = ask(s, text);
+    expect(response.reply.kind).toBe(kind);
+    expect(ids({ response })).toEqual(listed);
+    // …and a hear.* choice still works afterwards.
+    expect(choose(state, 'hear.cl-2020-041').response.facts[0]?.eventId).toBe('CL-2020-041');
   });
 });
 
@@ -288,7 +474,12 @@ describe('purity', () => {
       favour: -3,
       changingSea: { ...end.changingSea, told: ['CL-2020-058'] },
     };
-    return [intro, inside, end, restoreView(frozenContent, later, SESSION).state];
+    const listed = takeTurn(frozenContent, inside, {
+      type: 'text',
+      text: 'How many storms were there in 2020?',
+    });
+    if (!listed.ok) throw new Error(listed.refusal);
+    return [intro, inside, end, restoreView(frozenContent, later, SESSION).state, listed.state];
   }
 
   it('never mutates content or state, and the same input always gives the same output', () => {

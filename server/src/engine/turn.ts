@@ -5,15 +5,25 @@
  * Pure functions: `(content, state, input) → { state, response }`. They never mutate their
  * input, read files, use the clock or call `Math.random` (wording comes from a seeded picker).
  *
- * Built so far (walking skeleton): intro, hub, exhibit entries (`exhibit.*`, `next`, `hub`),
- * `leave` and the ending, choice availability, and typed text classified into its kind with
- * `clarify`, `meta` and `offTopic` replies. Other kinds (rude, repent, list and climate
- * questions) get a temporary `meta` reply until their engine slices land; quiz, `hear.*` and
- * `apologise` choices are refused as `NOT_IMPLEMENTED`.
+ * Built so far: intro, hub, exhibit entries (`exhibit.*`, `next`, `hub`), `leave` and the
+ * ending, choice availability, typed climate questions (`answer`, `alreadyTold`, `noMatch`), list
+ * questions and their `hear.*` choices (slice 2), and `clarify`, `meta` and `offTopic` replies.
+ * Rude and repent text get their reply kinds (`rude`, `noNeed`, `repent`) but no mood effects
+ * yet; the flood and repentance are slice 3. Quiz and `apologise` choices are refused as
+ * `NOT_IMPLEMENTED`.
  */
 import type { Fact } from '../content/schemas/fact.js';
-import { classifyText } from './classify.js';
+import { matchQuestion } from './classify.js';
+import { exhibitContext } from './pick.js';
 import { createPicker, type Picker } from './random.js';
+import {
+  alreadyToldReply,
+  answerReply,
+  eventIdOfHear,
+  listReply,
+  noMatchReply,
+  withoutHear,
+} from './replies.js';
 import type { EndingId, EngineContent, TurnInput, TurnResult, VisitState } from './types.js';
 import {
   buildResponse,
@@ -32,6 +42,8 @@ export const moodConfig = {
   min: -10,
   max: 10,
   offTopic: -1,
+  /** An `answer` to a typed question or a `hear.*` choice, for an event not told before. */
+  answer: 1,
 } as const;
 
 /** The node every visit starts at. */
@@ -169,6 +181,35 @@ function goTo(content: EngineContent, state: VisitState, nodeId: string): VisitS
 }
 
 /**
+ * Tells one event (§6.4, rule "hear"): an `answer` with +1 favour and the event added to `told`
+ * if it is new, or `alreadyTold` with no change if it was told before.
+ *
+ * @param content - The room content.
+ * @param state - The state after the turn counter has moved on.
+ * @param fact - The event to tell.
+ * @param picker - The turn's seeded picker.
+ * @returns The new state and the reply (the caller sets its choices).
+ */
+function tell(
+  content: EngineContent,
+  state: VisitState,
+  fact: Fact,
+  picker: Picker,
+): { next: VisitState; parts: ReplyParts } {
+  if (state.changingSea.told.includes(fact.eventId)) {
+    return { next: state, parts: alreadyToldReply(content, fact, picker) };
+  }
+  return {
+    next: {
+      ...state,
+      favour: clampFavour(state.favour + moodConfig.answer),
+      changingSea: { ...state.changingSea, told: [...state.changingSea.told, fact.eventId] },
+    },
+    parts: answerReply(content, fact, picker),
+  };
+}
+
+/**
  * Starts a visit at the intro (§13.1 `POST /api/sessions`).
  *
  * @param content - The room content.
@@ -226,6 +267,15 @@ export function takeTurn(content: EngineContent, state: VisitState, input: TurnI
       return { ok: false, refusal: 'CHOICE_NOT_AVAILABLE' };
     }
     const id = input.choiceId;
+    const heard = eventIdOfHear(id);
+    if (heard !== null) {
+      // Rule "hear" (§6.5): tell it like an answer; the hear.* choices then disappear and the view
+      // goes back to its usual choices (the node's, or the quiz question's options).
+      const fact = content.eventsById.get(heard);
+      if (!fact) return { ok: false, refusal: 'CHOICE_NOT_AVAILABLE' };
+      const { next, parts } = tell(content, after, fact, picker);
+      return done(next, { ...parts, choices: withoutHear(state.lastView.choices) });
+    }
     let next: VisitState;
     if (id.startsWith('exhibit.')) {
       const exhibit = content.exhibits.find((x) => `exhibit.${x.id}` === id);
@@ -256,11 +306,35 @@ export function takeTurn(content: EngineContent, state: VisitState, input: TurnI
     return done(next, nodeReply(content, next, picker));
   }
 
+  // Typed text never moves the visitor, and the choices stay as they were in the last view
+  // (§5, §6.4), so hear.* choices from a list survive a later meta, clarify or other reply.
   const { templates } = content;
-  const analysis = classifyText(content, input.text);
-  switch (analysis.kind) {
+  const kept = state.lastView.choices;
+  const match = matchQuestion(content, input.text, {
+    told: state.changingSea.told,
+    exhibitId: exhibitContext(content, state.currentNodeId),
+  });
+  switch (match.kind) {
+    case 'answer':
+    case 'alreadyTold': {
+      const { next, parts } = tell(content, after, match.fact, picker);
+      return done(next, { ...parts, choices: kept });
+    }
+    case 'noMatch':
+      return done(after, { ...noMatchReply(content, picker), choices: kept });
+    case 'list':
+      // No favour change and nothing told (§6.5 rule 6); one match is still a list (rule 7).
+      return done(after, listReply(content, match.total, match.items, kept, picker));
+    case 'notQuestion':
+      break;
+  }
+  switch (match.textKind) {
     case 'clarify':
-      return done(after, { kind: 'clarify', text: picker.pick(templates.replies.clarify) });
+      return done(after, {
+        kind: 'clarify',
+        text: picker.pick(templates.replies.clarify),
+        choices: kept,
+      });
     case 'offTopic': {
       // TODO(engine slice 3): start the flood when favour reaches −5 (§8).
       const next = { ...after, favour: clampFavour(after.favour + moodConfig.offTopic) };
@@ -268,15 +342,31 @@ export function takeTurn(content: EngineContent, state: VisitState, input: TurnI
         kind: 'offTopic',
         text: picker.pick(templates.replies.offTopic),
         suggestions: suggestions(content, picker),
+        choices: kept,
       });
     }
-    default:
-      // meta, plus a temporary stand-in for rude, repent, list and climate questions until
-      // engine slices 2 and 3: a meta reply that changes nothing but the turn.
+    case 'rude':
+      // TODO(engine slice 3): −3 favour and the flood (§8). The reply kind is final already.
+      return done(after, {
+        kind: 'rude',
+        text: picker.pick(templates.replies.rude),
+        choices: kept,
+      });
+    case 'repent':
+      // TODO(engine slice 3): while flooded, end the flood and set favour to −2 (§8.2). Not
+      // flooded, an apology changes nothing at any favour level (D14), which is final.
+      return done(
+        after,
+        after.flags.flooded
+          ? { kind: 'repent', text: picker.pick(templates.replies.repent), choices: kept }
+          : { kind: 'noNeed', text: picker.pick(templates.replies.noNeed), choices: kept },
+      );
+    case 'meta':
       return done(after, {
         kind: 'meta',
         text: fill(picker.pick(templates.replies.meta), { guideName: content.guide.name }),
         suggestions: suggestions(content, picker),
+        choices: kept,
       });
   }
 }

@@ -1,9 +1,9 @@
 /**
- * @module content/normalise
+ * @module engine/normalise
  *
- * Text normalising and whole-word matching from spec §6.1. Lexicon entries are stored already
- * normalised (checked at load time), and the engine normalises what the visitor types before
- * matching. Pure functions with no I/O, so the engine can import them too.
+ * Text normalising and whole-word matching from spec §6.1. The engine normalises what the
+ * visitor types before matching; lexicon entries are stored already normalised, which the content
+ * loader checks with {@link isNormalised}. Pure functions with no imports.
  */
 
 /**
@@ -44,4 +44,26 @@ export function containsTerm(text: string, term: string): boolean {
  */
 export function isNormalised(text: string): boolean {
   return text !== '' && normalise(text) === text;
+}
+
+/**
+ * Removes every whole-word occurrence of `term` from normalised text (spec §6.2 steps 0 and 1).
+ * A `replacement` such as `"|"` keeps the words on either side from joining into a new phrase.
+ *
+ * @example removeTerm('how many storms', 'how many') === 'storms'
+ * @param text - Normalised text.
+ * @param term - A normalised word or phrase.
+ * @param replacement - What to put in its place (default: nothing).
+ * @returns The text without the term, with spaces collapsed.
+ */
+export function removeTerm(text: string, term: string, replacement = ' '): string {
+  if (term === '') return text;
+  // Split on " term " repeatedly: back-to-back occurrences share a space, so one pass can miss one.
+  let padded = ` ${text} `;
+  let previous = '';
+  while (previous !== padded) {
+    previous = padded;
+    padded = padded.split(` ${term} `).join(` ${replacement} `);
+  }
+  return padded.replace(/\s+/g, ' ').trim();
 }

@@ -9,7 +9,7 @@
  */
 import { z } from 'zod';
 import { CATEGORIES, categorySchema } from '../categories.js';
-import { isNormalised } from '../normalise.js';
+import { isNormalised } from '../../engine/normalise.js';
 import { lineSchema, linesSchema } from './line.js';
 
 const slug = z

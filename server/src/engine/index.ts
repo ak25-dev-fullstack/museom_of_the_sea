@@ -6,5 +6,6 @@
  * way). Routes and services call it; it never calls them.
  */
 export { startVisit, takeTurn, restoreView, startState, moodConfig } from './turn.js';
-export { classifyText } from './classify.js';
+export { classifyText, matchQuestion, type QuestionMatch } from './classify.js';
+export { normalise, containsTerm } from './normalise.js';
 export type { EngineContent, TurnInput, TurnRefusal, TurnResult, VisitState } from './types.js';

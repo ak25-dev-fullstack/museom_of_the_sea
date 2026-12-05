@@ -13,6 +13,14 @@
 export const enabledExamples: readonly string[] = [
   '01-start-visit',
   '02-exhibit-walkthrough',
+  '03-question-year-and-category',
+  '04-what-are-humans-doing',
+  '05-repeated-questions',
+  '06-no-match',
   '11-leave-and-endings',
   '12-validation-edge-cases',
+  '13-meta-and-no-need',
+  '14-count-and-list',
+  '15-exhibit-context',
+  '16-list-one-match',
 ];

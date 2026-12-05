@@ -4,7 +4,7 @@
  * words never match a rude term.
  */
 import { describe, expect, it } from 'vitest';
-import { containsTerm, isNormalised, normalise } from '../../src/content/normalise.js';
+import { containsTerm, isNormalised, normalise } from '../../src/engine/normalise.js';
 import { loadContent } from '../../src/content/loader.js';
 
 const { lexicon } = loadContent();
