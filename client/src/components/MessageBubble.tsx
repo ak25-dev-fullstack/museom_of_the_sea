@@ -6,11 +6,7 @@
 
 import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/poseiden';
-import FactCard from './FactCard';
 import Trident from './icons/Trident';
-
-/** Labels for the guide's kind of speech, so myth and history are never confused. */
-const KIND_LABELS = { myth: 'Myth', history: 'Historical record' } as const;
 
 interface MessageBubbleProps {
   /** The chat message to display. */
@@ -23,14 +19,7 @@ interface MessageBubbleProps {
  * Renders one chat message.
  *
  * Visitor messages appear as a right-aligned blue pill. Poseidon's replies
- * appear on the left with a gold trident badge and a Copy button, a Myth or
- * Historical record badge, any "AI, unverified" label, a list of matching
- * events, and a card for each fact the reply is based on.
- *
- * @param props - The component props.
- * @param props.message - The message to render.
- * @param props.onCopy - Optional callback fired when the Copy button is clicked.
- * @returns The message row.
+ * appear on the left with a gold trident badge and a Copy button.
  */
 
 export default function MessageBubble({ message, onCopy }: MessageBubbleProps) {
@@ -51,37 +40,7 @@ export default function MessageBubble({ message, onCopy }: MessageBubbleProps) {
       </div>
 
       <div className="poseidon-body">
-        {(message.factKind || message.label) && (
-          <div className="message-badges">
-            {message.factKind && (
-              <span className={`kind-badge kind-badge-${message.factKind}`}>
-                {KIND_LABELS[message.factKind]}
-              </span>
-            )}
-            {message.label && <span className="kind-badge kind-badge-ai">{message.label}</span>}
-          </div>
-        )}
-
         <p className="message-text">{message.text}</p>
-
-        {message.list && message.list.items.length > 0 && (
-          <ol className="event-list">
-            {message.list.items.map((item) => (
-              <li key={item.eventId}>
-                {item.event} <span className="event-list-year">({item.year})</span>
-              </li>
-            ))}
-            {message.list.total > message.list.items.length && (
-              <li className="event-list-more">
-                and {message.list.total - message.list.items.length} more
-              </li>
-            )}
-          </ol>
-        )}
-
-        {message.facts?.map((fact) => (
-          <FactCard key={fact.eventId} fact={fact} />
-        ))}
 
         <div className="poseidon-actions">
           <button
