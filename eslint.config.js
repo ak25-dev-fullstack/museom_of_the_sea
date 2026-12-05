@@ -45,8 +45,44 @@ export default tseslint.config(
           ],
           patterns: [
             {
-              group: ['**/routes/**', '**/middleware/**', '**/services/**'],
+              group: ['**/routes/**', '**/middleware/**', '**/services/**', '**/testing/**'],
               message: 'The engine must not import from the layers that call it.',
+            },
+          ],
+        },
+      ],
+      // Same input, same output: wording comes from the seeded picker (engine/random.ts).
+      'no-restricted-properties': [
+        'error',
+        {
+          object: 'Math',
+          property: 'random',
+          message: 'Use the seeded picker (engine/random.ts).',
+        },
+        { object: 'Date', property: 'now', message: 'The engine must not read the clock.' },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "NewExpression[callee.name='Date']",
+          message: 'The engine must not read the clock.',
+        },
+      ],
+    },
+  },
+
+  // The test harness (server/src/testing/) is for tests only: production code must not import it.
+  {
+    files: ['server/src/**/*.ts'],
+    ignores: ['server/src/testing/**', 'server/src/engine/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/testing/**', '**/testing/*'],
+              message: 'server/src/testing/ is for tests only. Production code must not import it.',
             },
           ],
         },
