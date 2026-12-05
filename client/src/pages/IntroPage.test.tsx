@@ -84,4 +84,47 @@ describe('IntroPage', () => {
     expect(sound).toHaveTextContent('Sound off');
     expect(sound).toHaveAttribute('aria-pressed', 'false');
   });
+  describe('spoken welcome', () => {
+    afterEach(() => vi.restoreAllMocks());
+
+    /** The audio elements a media spy was called on (the storm video is media too). */
+    const voices = (spy: { mock: { contexts: unknown[] } }) =>
+      spy.mock.contexts.filter((el): el is HTMLAudioElement => el instanceof HTMLAudioElement);
+
+    it('starts speaking when the title appears, not before', () => {
+      const play = vi.spyOn(HTMLMediaElement.prototype, 'play');
+      renderIntro();
+      fireEvent.click(screen.getByRole('button', { name: 'Enter the storm' }));
+
+      act(() => vi.advanceTimersByTime(2500));
+      expect(voices(play)).toHaveLength(0);
+
+      act(() => vi.advanceTimersByTime(100));
+      expect(voices(play)).toHaveLength(1);
+      expect(voices(play)[0]?.src).toContain('/audio/poseidon/intro.welcome.m4a');
+    });
+
+    it('is muted with the sound button', () => {
+      const play = vi.spyOn(HTMLMediaElement.prototype, 'play');
+      renderIntro();
+      fireEvent.click(screen.getByRole('button', { name: 'Enter the storm' }));
+      act(() => vi.advanceTimersByTime(2600));
+      const [voice] = voices(play);
+      if (!voice) throw new Error('the welcome did not play');
+
+      fireEvent.click(screen.getByRole('button', { name: 'Sound on' }));
+      expect(voice.muted).toBe(true);
+      fireEvent.click(screen.getByRole('button', { name: 'Sound off' }));
+      expect(voice.muted).toBe(false);
+    });
+
+    it('stops when the visitor leaves the intro', () => {
+      const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause');
+      const { unmount } = render(<IntroPage onBegin={vi.fn()} />);
+      fireEvent.click(screen.getByRole('button', { name: 'Enter the storm' }));
+
+      unmount();
+      expect(voices(pause)).toHaveLength(1);
+    });
+  });
 });

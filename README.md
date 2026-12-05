@@ -150,12 +150,13 @@ Every error response has the same shape:
 ```
 .
 ├── client/                  React frontend
+│   ├── public/audio/        recorded guide voice lines (ElevenLabs), served as-is
 │   └── src/
 │       ├── api/             typed API client (the only place that calls fetch)
 │       ├── assets/          media bundled by Vite (e.g. intro storm video)
-│       ├── audio/           generated sound effects (Web Audio storm and thunder)
+│       ├── audio/           sound: Web Audio storm and thunder, the guide's voice lines
 │       ├── components/      reusable UI (chat feed, fact cards, choices, journal, StormScene…)
-│       ├── content/         UI wording that may change (guide name, intro text, rooms)
+│       ├── content/         UI wording that may change (guide name, voice files, intro text, rooms)
 │       ├── hooks/           shared React hooks (e.g. lightning timing)
 │       ├── pages/           top-level screens (IntroPage, RoomsPage, VisitPage, PreparingRoomPage)
 │       ├── state/           visit state: pure reducer, useVisit hook, saved visit id

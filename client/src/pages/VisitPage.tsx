@@ -19,6 +19,7 @@ import { StormScene } from '../components/StormScene';
 import ThinkingIndicator from '../components/ThinkingIndicator';
 import VisitStatus from '../components/VisitStatus';
 import { StormAudio } from '../audio/stormAudio';
+import { useGuideVoice } from '../audio/useGuideVoice';
 import { VISIT_COPY } from '../content/guide';
 import { useLightning } from '../hooks/useLightning';
 import type { Visit } from '../state/useVisit';
@@ -83,6 +84,7 @@ export function VisitPage({ visit, soundOn }: VisitPageProps) {
   const [journalOpen, setJournalOpen] = useState(false);
   const [toast, setToast] = useState<{ text: string; key: number } | null>(null);
   const storm = useFloodStorm(flooded, soundOn);
+  useGuideVoice(view, soundOn);
 
   const showToast = useCallback(
     (text: string) => setToast((prev) => ({ text, key: (prev?.key ?? 0) + 1 })),

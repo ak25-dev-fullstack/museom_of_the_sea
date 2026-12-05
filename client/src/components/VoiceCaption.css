@@ -1,0 +1,50 @@
+/* Spoken-word captions, pinned near the bottom of the screen. */
+.voice-caption {
+  position: fixed;
+  left: 50%;
+  bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(40rem, calc(100% - 2 * var(--space-2)));
+  margin: 0;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-family: 'DejaVu Serif', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1rem, 2.6vw, 1.3rem);
+  line-height: 1.45;
+  color: #f2f6fa;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+  background: rgba(2, 8, 14, 0.45);
+  border-radius: 0.5rem;
+  pointer-events: none;
+}
+
+/* Every word takes its place from the start, so the line never reflows as it fills. */
+.voice-caption__word {
+  transition:
+    opacity 0.25s ease-out,
+    filter 0.25s ease-out;
+}
+
+.voice-caption__word.is-unspoken {
+  opacity: 0;
+  filter: blur(4px);
+}
+
+.voice-caption__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-caption__word {
+    transition: none;
+  }
+
+  .voice-caption__word.is-unspoken {
+    filter: none;
+  }
+}
