@@ -1,0 +1,66 @@
+/**
+ * Content check (spec §12.3): every question in `templates.suggestions` gets an `answer` or a
+ * `list` reply. Uses the test-only reference matcher, which is first pinned to the picks the
+ * spec and examples already state, so a wrong port can't make this check pass by accident.
+ */
+import { describe, expect, it } from 'vitest';
+import { loadContent } from '../../src/content/loader.js';
+import { createReferenceMatcher } from './support/referenceMatcher.js';
+
+const content = loadContent();
+const match = createReferenceMatcher(content);
+
+describe('reference matcher agrees with the spec and examples', () => {
+  it('"What hurricanes happened in 2020?" picks CL-2020-058, then CL-2020-015 (§6.3, ex. 05)', () => {
+    expect(match('What hurricanes happened in 2020?')).toEqual({
+      kind: 'answer',
+      eventId: 'CL-2020-058',
+    });
+    expect(match('What hurricanes happened in 2020?', { told: ['CL-2020-058'] })).toEqual({
+      kind: 'answer',
+      eventId: 'CL-2020-015',
+    });
+  });
+
+  it('"How many storms were there in 2020?" lists 13 (§6.5, ex. 14)', () => {
+    expect(match('How many storms were there in 2020?')).toMatchObject({ kind: 'list', total: 13 });
+  });
+
+  it('"List the floods in 2022" lists exactly 8 (ex. 14)', () => {
+    expect(match('List the floods in 2022')).toMatchObject({ kind: 'list', total: 8 });
+  });
+
+  it('exhibit context reorders "What happened in 2020?" (§6.6, ex. 15)', () => {
+    expect(match('What happened in 2020?')).toEqual({ kind: 'answer', eventId: 'CL-2020-058' });
+    expect(match('What happened in 2020?', { exhibitId: 'ice-poles' })).toEqual({
+      kind: 'answer',
+      eventId: 'CL-2020-043',
+    });
+  });
+
+  it('an exact event name wins (ex. 02/03)', () => {
+    expect(match('Tell me about Hurricane Helene')).toEqual({
+      kind: 'answer',
+      eventId: 'CL-2024-029',
+    });
+  });
+
+  it('out-of-range years and empty results are noMatch; no climate words fall through (§6.3, §16)', () => {
+    expect(match('Tell me about volcanoes in 2019')).toEqual({ kind: 'noMatch' });
+    expect(match('Any El Niño news in 2020?')).toEqual({ kind: 'noMatch' });
+    expect(match("What's for lunch?")).toEqual({ kind: 'notClimate' });
+    expect(match('how many?')).toEqual({ kind: 'notClimate' });
+  });
+});
+
+describe('templates.suggestions', () => {
+  it('has at least 3 suggestions, with no duplicates', () => {
+    const { suggestions } = content.templates;
+    expect(suggestions.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(suggestions).size).toBe(suggestions.length);
+  });
+
+  it.each(content.templates.suggestions)('"%s" gets an answer or a list', (question) => {
+    expect(['answer', 'list']).toContain(match(question).kind);
+  });
+});
