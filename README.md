@@ -70,6 +70,7 @@ Run these from the repo root.
 | `npm start`             | Start the API without hot reload                                                            |
 | `npm run test:examples` | Run **all** changing-sea example conversations through the API (red until the API is built) |
 | `npm run chat`          | Chat with the running API in the terminal (start `npm run dev` first)                       |
+| `npm run import:events` | Rebuild `server/content/changing-sea/events.generated.json` from the research CSV           |
 
 To run one workspace's tests, use `npm test -w server` or `npm test -w client`. For watch
 mode, use `npm run test:watch -w server`. For a coverage report, use
@@ -78,6 +79,31 @@ mode, use `npm run test:watch -w server`. For a coverage report, use
 `npm test` runs only the example conversations listed in `server/tests/examples/enabled.ts`, so CI
 stays green while the room is being built. `npm run test:examples` runs all of them. See
 `docs/rooms/changing-sea/examples/README.md`.
+
+### Room content and the content checks
+
+The changing sea room's data lives in `server/content/changing-sea/`:
+
+| File                    | What it holds                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------ |
+| `events.generated.json` | All 366 climate events, generated from `docs/rooms/changing-sea/research/events.csv` |
+| `nodes.json`            | Intro, hub and the 15 exhibit entries (agreed node schema plus `eventId`)            |
+| `exhibits.json`         | The five exhibits, their entries and categories                                      |
+| `quiz.json`             | Three quiz questions per exhibit                                                     |
+| `templates.json`        | The guide's lines for every kind of reply, plus suggested questions                  |
+| `lexicon.json`          | Word lists used to classify typed input (rude, repent, synonyms…)                    |
+| `guide.json`            | Who the guide is: the only file that names the figure                                |
+
+**Never edit `events.generated.json` by hand** (a Claude Code hook blocks it, and a test fails if it
+drifts). When the spreadsheet changes, export its "Events" sheet to `events.csv` and run
+`npm run import:events`. The script fails with a list of problems (missing or duplicate IDs, bad
+years, events with no source, unknown columns…) and writes nothing if the data is wrong.
+
+The server checks every content file with Zod when it starts, and stops with an error naming the
+file and the field if anything is wrong. `npm test` also runs the content checks in
+`server/tests/content/` (spec §12.3): curated events exist, quiz answers quote the facts word for
+word, no unsupported cause claims, the lexicon is normalised, and every suggested question gets an
+answer. It prints a `[content check]` report of known data problems to fix in the spreadsheet.
 
 `npm run chat` accepts `--seed N` (e.g. `npm run chat -- --seed 42`) and the `API_URL` env var
 (default `http://localhost:3001`). Type a number to pick a choice, any other text to ask a
@@ -109,16 +135,18 @@ Every error response has the same shape:
 │       └── test/            test setup
 ├── server/                  Express backend
 │   ├── content/             dialogue and gallery data (JSON)
+│   │   └── changing-sea/    the changing sea room's content (see above)
 │   ├── src/
 │   │   ├── app.ts           builds the Express app (used by tests)
-│   │   ├── index.ts         starts the server
+│   │   ├── index.ts         checks the content, then starts the server
 │   │   ├── config/          environment variable loading and validation
-│   │   ├── content/         content schema and loader
+│   │   ├── content/         content schemas (Zod), loader, text normalising
+│   │   │   └── import/      CSV parser and events import (used by import:events)
 │   │   ├── engine/          conversation engine (pure functions)
 │   │   ├── middleware/      validation, 404 and error handling
 │   │   ├── routes/          API routes
 │   │   └── services/        session store
-│   ├── scripts/             developer scripts (chat.ts: terminal chat)
+│   ├── scripts/             developer scripts (chat.ts, importEvents.ts)
 │   └── tests/               api/, engine/, content/ and examples/ tests
 │       └── examples/        runs docs/rooms/*/examples/ through the API
 ├── shared/                  TypeScript types shared by client and server

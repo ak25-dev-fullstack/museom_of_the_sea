@@ -79,6 +79,23 @@ yet" error.
 **Note for the AI-fallback slice:** include a unit test that the service's **default** timeout is
 **5000 ms** (spec §17). Example 18 passes `timeoutMs: 50` only to keep its slow-stub case fast.
 
+## Phase 3 checklist
+
+- [x] CSV parser (`server/src/content/import/csv.ts`) and import (`import/events.ts`), no packages
+- [x] `npm run import:events` writes `server/content/changing-sea/events.generated.json`: 366
+      events as `Fact` objects, word for word; fails loudly on bad data; deterministic (a test
+      checks the committed file equals a fresh build)
+- [x] Zod schemas for every content file and a loader that validates at startup, naming the file and field
+- [x] Hand-written content: `guide.json`, `exhibits.json`, `nodes.json`, `quiz.json`,
+      `lexicon.json`, `templates.json`
+- [x] Content checks in `server/tests/content/` (spec §12.3), including the suggestion check
+      through a test-only reference matcher and the `[content check]` data report
+- [x] `SPOT_CHECK.md`: 10 events, CSV next to JSON
+- [x] **Gate, part 1:** content checks pass (`npm test`, lint, typecheck and format:check green,
+      5 Dec 2026)
+- [ ] **Gate, part 2:** 10 events spot-checked by hand against the spreadsheet (you, using
+      `SPOT_CHECK.md`)
+
 ## Design proposal to take into Phase 1
 
 From the backend plan (18 Nov 2026). Phase 1 turns this into the spec.
