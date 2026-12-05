@@ -67,10 +67,19 @@ export class StormAudio {
     this.startRain();
   }
 
-  /** Fades the sound in or out without stopping it. */
+  /**
+   * Silences the sound (within a few milliseconds) or fades it back in, without
+   * stopping it. Any fade still scheduled, such as the fade-in from
+   * {@link StormAudio.start}, is cancelled first: otherwise it would carry on
+   * after muting and bring the storm back.
+   */
   setMuted(muted: boolean): void {
     if (!this.ctx || !this.master) return;
-    this.master.gain.setTargetAtTime(muted ? 0 : MASTER_VOLUME, this.ctx.currentTime, 0.25);
+    const gain = this.master.gain;
+    const now = this.ctx.currentTime;
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(gain.value, now);
+    gain.setTargetAtTime(muted ? 0 : MASTER_VOLUME, now, muted ? 0.02 : 0.25);
   }
 
   /**
@@ -121,6 +130,8 @@ export class StormAudio {
   stop(): void {
     const { ctx, master } = this;
     if (!ctx || !master) return;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
     master.gain.setTargetAtTime(0, ctx.currentTime, 0.3);
     setTimeout(() => void ctx.close(), 1500);
     this.ctx = null;
