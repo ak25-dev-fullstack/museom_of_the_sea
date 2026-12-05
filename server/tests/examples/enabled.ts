@@ -10,4 +10,9 @@
  * @example
  * export const enabledExamples: readonly string[] = ['01-start-visit', '02-exhibit-walkthrough'];
  */
-export const enabledExamples: readonly string[] = [];
+export const enabledExamples: readonly string[] = [
+  '01-start-visit',
+  '02-exhibit-walkthrough',
+  '11-leave-and-endings',
+  '12-validation-edge-cases',
+];

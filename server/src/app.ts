@@ -12,16 +12,32 @@ import helmet from 'helmet';
 import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
 import { env } from './config/env.js';
+import { loadContent, type ChangingSeaContent } from './content/loader.js';
 import { healthRouter } from './routes/health.js';
+import { sessionsRouter } from './routes/sessions.js';
+import { SessionStore } from './services/sessionStore.js';
+import { TurnsService } from './services/turnsService.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
+
+/** What {@link createApp} can be given. Everything is optional. */
+export interface AppOptions {
+  /** The validated room content. Loaded from `server/content/changing-sea/` when omitted. */
+  content?: ChangingSeaContent;
+  /** Where sessions live. A fresh in-memory store when omitted. */
+  store?: SessionStore;
+}
 
 /**
  * Creates a fully configured Express app.
  *
+ * @param options - Content and session store to use (see {@link AppOptions}).
  * @returns The Express app, ready to `listen` or to pass to Supertest.
  */
-export function createApp(): Express {
+export function createApp(options: AppOptions = {}): Express {
+  const content = options.content ?? loadContent();
+  const store = options.store ?? new SessionStore();
+
   const app = express();
 
   app.disable('x-powered-by');
@@ -42,7 +58,7 @@ export function createApp(): Express {
   );
 
   app.use('/api/health', healthRouter);
-  // TODO(#9, #10): mount session routes here, e.g. app.use('/api/sessions', sessionsRouter);
+  app.use('/api/sessions', sessionsRouter(new TurnsService(content, store)));
 
   app.use(notFound);
   app.use(errorHandler);
