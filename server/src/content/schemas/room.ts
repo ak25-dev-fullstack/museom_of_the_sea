@@ -91,6 +91,15 @@ const endingSchema = z.strictObject({ title: z.string().min(1), text: linesSchem
 /** `templates.json`. */
 export const templatesFileSchema = z.strictObject({
   replies: repliesSchema,
+  /** Button labels for the fixed choices (exhibit choices use the exhibit titles). */
+  labels: z.strictObject({
+    next: lineSchema(),
+    hub: lineSchema(),
+    leave: lineSchema(),
+    quizStart: lineSchema(),
+    quizStop: lineSchema(),
+    apologise: lineSchema(),
+  }),
   /** Answer openers, by event category: every one of the 17 categories needs lines. */
   openers: z.record(categorySchema, linesSchema()),
   /** Put before Human impact (§11.1). */

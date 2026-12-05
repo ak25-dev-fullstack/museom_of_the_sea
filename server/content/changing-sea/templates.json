@@ -91,6 +91,14 @@
       "We stop here. Come back when you are ready."
     ]
   },
+  "labels": {
+    "next": "Next",
+    "hub": "Back to the hall",
+    "leave": "Leave the room",
+    "quizStart": "Take the quiz",
+    "quizStop": "Stop the quiz",
+    "apologise": "Apologise"
+  },
   "openers": {
     "Courts & legal action": [
       "Even mortal judges have turned to the climate.",
