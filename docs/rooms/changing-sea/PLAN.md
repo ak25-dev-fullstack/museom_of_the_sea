@@ -89,7 +89,8 @@ yet" error.
 - [x] Hand-written content: `guide.json`, `exhibits.json`, `nodes.json`, `quiz.json`,
       `lexicon.json`, `templates.json`
 - [x] Content checks in `server/tests/content/` (spec §12.3), including the suggestion check
-      through a test-only reference matcher and the `[content check]` data report
+      through a test-only reference matcher (now the engine's `matchQuestion`) and the
+      `[content check]` data report
 - [x] `SPOT_CHECK.md`: 10 events, CSV next to JSON
 - [x] **Gate, part 1:** content checks pass (`npm test`, lint, typecheck and format:check green,
       5 Dec 2026)
@@ -114,7 +115,11 @@ engine slice. The remaining Phase 4 slices add behaviour behind the same routes.
 - [x] `server/src/testing/harness.ts` (`createTestHarness`)
 - [x] Examples enabled in `npm test`: 01, 02, 11, 12 (7 of 27 scenarios pass under
       `test:examples`, 5 Dec 2026)
-- [ ] Slice 2: typed climate questions and list questions (examples 03–06, 14–16)
+- [x] Slice 2: typed climate questions and list questions (examples 03–06, 14–16; 13 passes
+      too). Engine matcher in `normalise.ts`, `filters.ts`, `pick.ts`, `replies.ts`, `classify.ts`;
+      the test-only reference matcher is gone (5 Dec 2026)
+- [x] Stage 1 check: ESLint bans `node:*` and I/O built-ins, `Date()`, `performance.now()`;
+      deep-frozen purity test; §13.5 wording (D22)
 - [ ] Slice 3: mood, the flood and repentance, rude and noNeed (examples 07–09, 13)
 - [ ] Slice 4: the quiz and tokens (examples 10, 17)
 - [ ] Slice 5: replay by seed; AI fallback (example 18)

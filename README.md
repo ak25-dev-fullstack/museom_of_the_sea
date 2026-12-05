@@ -9,9 +9,10 @@ Built for the Bournemouth University Level 5 coursework _"Historical Figure – 
 Conversational Experience"_. The conversation is driven entirely by our own JSON content and
 dialogue engine, with no generative AI at the core.
 
-> **Status:** the changing sea room's walking skeleton works end to end over HTTP: start a
-> visit, walk the five exhibits, leave with an ending. Typed questions, mood (the flood) and
-> the quiz are the next engine slices (see `docs/rooms/changing-sea/HANDOVER.md`).
+> **Status:** the changing sea room works end to end over HTTP: start a visit, walk the five
+> exhibits, ask typed climate questions (answered with sourced facts) and list questions ("How
+> many storms were there in 2020?"), and leave with an ending. Mood (the flood) and the quiz
+> are the next engine slices (see `docs/rooms/changing-sea/HANDOVER.md`).
 
 ## Tech stack
 

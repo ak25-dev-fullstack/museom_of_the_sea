@@ -60,9 +60,10 @@ tests should cover it instead.
 
 | Spec  | Feature                                                                                                        | Suggested cover                 |
 | ----- | -------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| §6.2  | **Known words** (places and names, e.g. "floods in Pakistan")                                                  | New example, or unit (slice 2)  |
-| §6.3  | Exact name at the hub, and exact name of an already-told event (`alreadyTold`)                                 | Unit (slice 2)                  |
-| §6.5  | A bare "how many?" is not a list question                                                                      | Unit (slice 2)                  |
+| §6.2  | **Known words** (places and names, e.g. "floods in Pakistan")                                                  | Unit: `filters`, `pick` (done)  |
+| §6.3  | Exact name at the hub, and exact name of an already-told event (`alreadyTold`)                                 | Unit: `pick` (done)             |
+| §6.5  | A bare "how many?" is not a list question                                                                      | Unit: `filters`, `turn` (done)  |
+| §5    | Choices stay as they were after typed text, so `hear.*` choices survive a later reply                          | Unit: `turn` (done)             |
 | §5    | "sorry, you idiot" counts as rude                                                                              | Unit (slice 3)                  |
 | §8    | Favour clamped to −10..+10                                                                                     | Unit (slice 3)                  |
 | §9    | `quiz.stop` (answers lost, back to the hub)                                                                    | Unit (slice 4) or new example   |
