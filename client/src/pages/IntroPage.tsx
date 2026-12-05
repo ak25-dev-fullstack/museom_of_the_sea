@@ -3,16 +3,14 @@
  *
  * The cinematic opening. A "gate" asks the visitor to enter (browsers only allow
  * sound after a click). Then the storm video plays (Poseidon rises from the
- * sea) with lightning and thunder, the title and tagline fade in while the guide
- * speaks a short welcome (captioned word by word), and finally the
+ * sea) with lightning and thunder, the title and tagline fade in, and finally the
  * "Begin your visit" button appears (plus "Continue your visit" when there is a
  * saved visit). The visitor can skip straight to the buttons at any time.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StormAudio } from '../audio/stormAudio';
 import { StormScene } from '../components/StormScene';
-import { VoiceCaption } from '../components/VoiceCaption';
-import { INTRO_COPY, INTRO_VOICE, INTRO_VOICE_CAPTIONS } from '../content/intro';
+import { INTRO_COPY } from '../content/intro';
 import { useLightning } from '../hooks/useLightning';
 import './IntroPage.css';
 
@@ -45,10 +43,6 @@ export function IntroPage({ onBegin, onContinue, skipToChoices = false }: IntroP
   const [skipped, setSkipped] = useState(skipToChoices);
   const [soundOn, setSoundOn] = useState(false);
   const audioRef = useRef<StormAudio | null>(null);
-  /** The spoken welcome; created on the "Enter" click, when browsers allow sound. */
-  const voiceRef = useRef<HTMLAudioElement | null>(null);
-  /** The same element, as state, so the captions render once it exists. */
-  const [voice, setVoice] = useState<HTMLAudioElement | null>(null);
 
   const audio = () => (audioRef.current ??= new StormAudio());
   const reached = (s: Stage) => STAGES.indexOf(stage) >= STAGES.indexOf(s);
@@ -68,29 +62,11 @@ export function IntroPage({ onBegin, onContinue, skipToChoices = false }: IntroP
     return () => timers.forEach(clearTimeout);
   }, [started, advanceTo]);
 
-  // The guide speaks once he has risen, i.e. when the title appears.
-  const titleShown = reached('title');
-  useEffect(() => {
-    if (!titleShown) return;
-    // A missing file or a blocked play only means silence; the intro carries on.
-    voiceRef.current?.play().catch(() => undefined);
-  }, [titleShown]);
-
-  // Stop the sound when leaving the intro, so the welcome never talks over the room.
-  useEffect(
-    () => () => {
-      audioRef.current?.stop();
-      voiceRef.current?.pause();
-    },
-    [],
-  );
+  // Stop the sound when leaving the intro.
+  useEffect(() => () => audioRef.current?.stop(), []);
 
   const enter = () => {
     audio().start();
-    if (!voiceRef.current) {
-      voiceRef.current = new Audio(INTRO_VOICE);
-      setVoice(voiceRef.current);
-    }
     setSoundOn(true);
     advanceTo('storm');
   };
@@ -108,7 +84,6 @@ export function IntroPage({ onBegin, onContinue, skipToChoices = false }: IntroP
       audio().start();
       audio().setMuted(false);
     }
-    if (voiceRef.current) voiceRef.current.muted = soundOn;
     setSoundOn(!soundOn);
   };
 
@@ -149,8 +124,6 @@ export function IntroPage({ onBegin, onContinue, skipToChoices = false }: IntroP
           )}
         </main>
       )}
-
-      <VoiceCaption audio={voice} cues={INTRO_VOICE_CAPTIONS} />
 
       {started && (
         <div className="intro__controls">
