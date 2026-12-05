@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:examples": "vitest run --config vitest.examples.config.ts",
-    "chat": "tsx scripts/chat.ts"
+    "chat": "tsx scripts/chat.ts",
+    "import:events": "tsx scripts/importEvents.ts"
   },
   "dependencies": {
     "cors": "^2.8.6",
