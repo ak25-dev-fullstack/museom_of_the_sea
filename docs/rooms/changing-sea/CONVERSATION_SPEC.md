@@ -837,7 +837,7 @@ All errors use the existing `{ error: { code, message, details? } }` body.
 
 ### 13.5 Session store (Phase 5 defaults)
 
-In memory (D1). Proposed limits, kept in config: sessions expire after **2 hours** without a turn,
+In memory (D1). Proposed limits, kept in config: sessions expire after **2 hours** without a request,
 and the store holds at most **1,000** sessions (the oldest idle one is dropped first). These
 protect a small server from memory growth; they aren't decided yet (§16).
 

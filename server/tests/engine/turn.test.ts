@@ -226,13 +226,112 @@ describe('typed text (walking skeleton)', () => {
 });
 
 describe('purity', () => {
-  it('never mutates the state it is given and gives the same result for the same input', () => {
-    const s = fresh();
-    const before = structuredClone(s);
-    const a = takeTurn(content, s, { type: 'choice', choiceId: 'exhibit.warming-waters' });
-    const b = takeTurn(content, s, { type: 'choice', choiceId: 'exhibit.warming-waters' });
-    expect(s).toEqual(before);
-    expect(a).toEqual(b);
+  /**
+   * Deep-freezes a value so any write to it throws (test files are ES modules, so strict mode).
+   * Maps can't be frozen, so their writing methods are replaced with ones that throw.
+   */
+  function deepFreeze<T>(value: T, seen = new WeakSet<object>()): T {
+    if (value === null || typeof value !== 'object' || seen.has(value)) return value;
+    seen.add(value);
+    if (value instanceof Map) {
+      for (const [k, v] of value) {
+        deepFreeze(k, seen);
+        deepFreeze(v, seen);
+      }
+      for (const method of ['set', 'delete', 'clear'] as const) {
+        Object.defineProperty(value, method, {
+          value: () => {
+            throw new TypeError(`Map.${method} on frozen content`);
+          },
+        });
+      }
+    }
+    for (const key of Reflect.ownKeys(value)) {
+      deepFreeze((value as Record<string | symbol, unknown>)[key], seen);
+    }
+    return Object.freeze(value);
+  }
+
+  // Its own copy, so freezing it doesn't affect the other tests.
+  const frozenContent = deepFreeze(loadContent());
+
+  const texts = [
+    '???',
+    'hello',
+    'Who are you?',
+    "What's for lunch?",
+    'You are useless',
+    'sorry',
+    'What hurricanes happened in 2020?',
+    'Tell me about Hurricane Helene',
+    'What happened with sea level in 2021?',
+    'Tell me about volcanoes in 2019',
+    'Any El Niño news in 2020?',
+    'How many storms were there in 2020?',
+    'How many El Niño events were there in 2023?',
+    'how many?',
+  ];
+  const offScreen = ['next', 'exhibit.atlantis', 'quiz.start', 'apologise', 'hear.cl-2020-058'];
+
+  /** States to start from: the intro, inside an exhibit, the end of an exhibit, and later on. */
+  function startingStates(): VisitState[] {
+    const go = (s: VisitState, choiceId: string) => {
+      const r = takeTurn(frozenContent, s, { type: 'choice', choiceId });
+      if (!r.ok) throw new Error(r.refusal);
+      return r.state;
+    };
+    const intro = startVisit(frozenContent, { sessionId: SESSION, seed: 42 }).state;
+    const inside = go(intro, 'exhibit.ice-poles');
+    const end = go(go(go(intro, 'exhibit.warming-waters'), 'next'), 'next');
+    const later = {
+      ...end,
+      favour: -3,
+      changingSea: { ...end.changingSea, told: ['CL-2020-058'] },
+    };
+    return [intro, inside, end, restoreView(frozenContent, later, SESSION).state];
+  }
+
+  it('never mutates content or state, and the same input always gives the same output', () => {
+    let checked = 0;
+    for (const state of startingStates()) {
+      deepFreeze(state);
+      const snapshot = structuredClone(state);
+      const inputs: Parameters<typeof takeTurn>[2][] = [
+        ...texts.map((text) => ({ type: 'text' as const, text })),
+        ...state.lastView.choices.map((c) => ({ type: 'choice' as const, choiceId: c.id })),
+        ...offScreen.map((choiceId) => ({ type: 'choice' as const, choiceId })),
+      ];
+      for (const input of inputs) {
+        const a = takeTurn(frozenContent, state, input);
+        const b = takeTurn(frozenContent, state, input);
+        expect(b, JSON.stringify(input)).toEqual(a);
+        expect(state, JSON.stringify(input)).toEqual(snapshot);
+        // A follow-up turn from the result must not mutate it either.
+        if (a.ok) {
+          deepFreeze(a.state);
+          const after = structuredClone(a.state);
+          takeTurn(frozenContent, a.state, { type: 'text', text: 'hello' });
+          expect(a.state).toEqual(after);
+        }
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(60);
+  });
+
+  it('refuses without touching a frozen state (unavailable choice, ended visit)', () => {
+    const state = deepFreeze(startVisit(frozenContent, { sessionId: SESSION, seed: 1 }).state);
+    expect(takeTurn(frozenContent, state, { type: 'choice', choiceId: 'next' })).toEqual({
+      ok: false,
+      refusal: 'CHOICE_NOT_AVAILABLE',
+    });
+    const left = takeTurn(frozenContent, state, { type: 'choice', choiceId: 'leave' });
+    if (!left.ok) throw new Error(left.refusal);
+    const ended = deepFreeze(left.state);
+    expect(takeTurn(frozenContent, ended, { type: 'text', text: 'hello' })).toEqual({
+      ok: false,
+      refusal: 'VISIT_ENDED',
+    });
   });
 });
 

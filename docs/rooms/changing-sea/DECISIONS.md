@@ -238,3 +238,15 @@ and the examples.
   label makes clear its answer is not from our data. Keeping it in a service outside the pure
   engine keeps the engine testable and the core AI-free. Off by default keeps tests deterministic
   and costs at zero. (Added after review; §3, §17)
+
+### D22. Sessions expire after 2 hours without a request (wording fix to §13.5)
+
+- **Decision:** a session's idle time is counted from its last **request** that finds it (a `GET`
+  or any turn, including a refused one), not from its last successful turn. §13.5 now says
+  "without a request".
+- **Options:** count only successful turns, so a visitor who only reloads the page (`GET`) still
+  expires; count every request.
+- **Why:** the session store (`server/src/services/sessionStore.ts`) marks a session active
+  whenever it is read or written, so a visitor who has the page open and resumes it is not
+  dropped. The spec said "without a turn", which didn't match the code. This is a wording fix,
+  not a behaviour change. (Stage 1 check, 5 Dec 2026; §13.5)
