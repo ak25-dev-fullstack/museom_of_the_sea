@@ -1,0 +1,246 @@
+{
+  "replies": {
+    "alreadyTold": [
+      "I have told you of this already. Here it is again, so it stays with you.",
+      "I have told you of this already. The sea does not change its story for the asking twice.",
+      "I have told you of this already. Let it sink in a second time."
+    ],
+    "noMatch": [
+      "My records hold the years 2020 to 2026, and nothing in them answers that. They speak of Warming waters, Ice and the poles, Storms and floods, Rising seas and What mortals have done. Ask me of one of those.",
+      "The tides have carried no such record to me. What I keep covers 2020 to 2026: Warming waters, Ice and the poles, Storms and floods, Rising seas and What mortals have done. Try one of these.",
+      "That lies outside the records I keep, which run from 2020 to 2026 and tell of Warming waters, Ice and the poles, Storms and floods, Rising seas and What mortals have done. Ask me something within them."
+    ],
+    "clarify": [
+      "Speak plainly, visitor. Ask me about the climate or the seas.",
+      "Speak plainly, visitor. Those marks mean nothing to the sea.",
+      "Speak plainly, visitor. Use words, and I will answer."
+    ],
+    "meta": [
+      "Greetings, visitor. I am {guideName}, keeper of this hall. Ask me about storms, ice, warming waters, rising seas, or what mortals have done, and name a year from 2020 to 2026 if you like.",
+      "I am {guideName}, and the seas are mine. You may walk through the exhibits, or ask me questions such as the ones below.",
+      "Welcome. I am {guideName}. Ask me what happened to the climate and the oceans, or ask me how many storms or floods a year brought."
+    ],
+    "offTopic": [
+      "That is a matter for mortals on dry land. I speak of the climate and the seas. Ask me of those.",
+      "The sea has no interest in that, visitor. Ask me about storms, ice, warming waters or rising seas.",
+      "You stray from the shore. This hall is about the changing climate and the oceans."
+    ],
+    "rude": [
+      "Careful, mortal. I have sunk fleets for less.",
+      "Mind your tongue in my hall. The sea is listening.",
+      "That was unwise. My patience is not as deep as my oceans."
+    ],
+    "flood": [
+      "Enough! The waters rise. The hall floods to the ankles, then the knees. Only an apology will calm them.",
+      "You have angered the sea itself. Waves pour through the doors. Apologise, and perhaps I will hold them back.",
+      "So be it. Let the flood teach you manners. Nothing will be said here until you apologise."
+    ],
+    "stillFlooded": [
+      "The waters do not hear you. Apologise, mortal.",
+      "The flood still rises. Only an apology will reach me now.",
+      "I will hear nothing but an apology."
+    ],
+    "repent": [
+      "Very well. The waters fall back, but I will remember this.",
+      "I accept your apology. The flood drains away. Tread carefully.",
+      "So, you can be humble. The sea grows calm again, for now."
+    ],
+    "noNeed": [
+      "There is nothing to forgive, visitor.",
+      "No apology is needed. The sea is calm.",
+      "You have done me no wrong. Carry on."
+    ],
+    "list": [
+      "I count {total} in my records: {items}.",
+      "There are {total} in my records: {items}.",
+      "My scrolls hold {total} in my records that match: {items}."
+    ],
+    "listMore": [
+      "Those are the first eight, and {more} more besides.",
+      "I have named eight, and {more} more wait in my records.",
+      "Eight I have named, and {more} more remain. Choose one to hear."
+    ],
+    "quizStart": [
+      "Let us see what the sea has taught you. Three questions.",
+      "Now, a test. Answer me three questions about what you have seen.",
+      "Three questions, visitor. Answer well."
+    ],
+    "quizCorrect": [
+      "Correct. The sea approves.",
+      "Just so. You were listening.",
+      "Right. Well remembered."
+    ],
+    "quizWrong": [
+      "Not so. Here is what the record says.",
+      "No. Read the record again.",
+      "That is wrong. Let the record set you straight."
+    ],
+    "quizPass": [
+      "You have earned this exhibit's token. Keep it safe.",
+      "Well done. Take this token, a mark of what you have learned.",
+      "The token is yours. The sea remembers those who listen."
+    ],
+    "quizFail": [
+      "The sea is not yet clear to you. Read an entry of this exhibit again, then try once more.",
+      "Not enough, visitor. Return to the exhibit, read again, and come back for another try.",
+      "You have not earned the token yet. Look again at the exhibit before you retry."
+    ],
+    "quizStop": [
+      "Very well, we leave the questions for now.",
+      "As you wish. The questions can wait.",
+      "We stop here. Come back when you are ready."
+    ]
+  },
+  "labels": {
+    "next": "Next",
+    "hub": "Back to the hall",
+    "leave": "Leave the room",
+    "quizStart": "Take the quiz",
+    "quizStop": "Stop the quiz",
+    "apologise": "Apologise"
+  },
+  "openers": {
+    "Courts & legal action": [
+      "Even mortal judges have turned to the climate.",
+      "Your courts have spoken on this.",
+      "Here is a case argued before your judges."
+    ],
+    "Drought & water scarcity": [
+      "Here the water I give did not come.",
+      "Rivers shrank and the land cracked.",
+      "Hear of a thirst on dry land."
+    ],
+    "Ecosystems, health & society": [
+      "The living world felt this.",
+      "This touched mortals and creatures alike.",
+      "Here is how life on land fared."
+    ],
+    "El Niño / La Niña": [
+      "The Pacific has moods of its own, and this was one of them.",
+      "My Pacific waters shifted, and the world felt it.",
+      "The great swing of the Pacific: hear this."
+    ],
+    "Energy transition & finance": [
+      "Mortals began to change how they make their power.",
+      "Here is a matter of your fires and your fortunes.",
+      "Hear what was done with your power and your coin."
+    ],
+    "Flood, rain & landslide": [
+      "The rains came, and kept coming.",
+      "Water rose where it should not.",
+      "Hear of a flood."
+    ],
+    "Global temperature & climate records": [
+      "The whole world's warmth was measured, and a mark was set.",
+      "Here is a record your instruments wrote down.",
+      "Hear how warm the world became."
+    ],
+    "Greenhouse gases & emissions": [
+      "The air itself has changed.",
+      "Hear what your kind has put into the sky.",
+      "Here is what your instruments found in the air."
+    ],
+    "Heatwave & heat record": [
+      "The heat lay heavy on the land.",
+      "Here the sun showed no mercy.",
+      "Hear of a fierce heat."
+    ],
+    "Ocean, coral & marine life": [
+      "This happened in my own waters.",
+      "Hear what became of my seas and the creatures in them.",
+      "Listen. This is news from beneath the waves."
+    ],
+    "Policy, diplomacy & COP summits": [
+      "Your leaders gathered and made promises.",
+      "Hear what was agreed among the nations.",
+      "Mortals met and bargained over this."
+    ],
+    "Science, reports & attribution": [
+      "Your scholars studied this closely.",
+      "Here is what your scientists found.",
+      "Hear the words of those who measure the world."
+    ],
+    "Sea ice, glaciers & polar": [
+      "The ice has a story to tell.",
+      "Hear what happened at the frozen edges of the world.",
+      "Listen to the ice."
+    ],
+    "Sea level & coasts": [
+      "The shore is never where it was.",
+      "Hear what happened where the sea meets the land.",
+      "My waters crept towards your coasts."
+    ],
+    "Storm, cold & winter weather": [
+      "The wind and the cold came hard.",
+      "Hear of a storm.",
+      "The sky turned against the land."
+    ],
+    "Tropical cyclone (hurricane/typhoon/cyclone)": [
+      "A great storm rose from my warm waters.",
+      "Hear of a storm that spun out of my seas.",
+      "The wind wheeled over the ocean, and then over the land."
+    ],
+    "Wildfire": [
+      "Fire, not water, raged here.",
+      "The land burned.",
+      "Hear of a fire that I could not reach."
+    ]
+  },
+  "impactLead": [
+    "What it cost mortals:",
+    "For your kind, the cost was this:",
+    "Those on land paid this price:"
+  ],
+  "causeLead": [
+    "Of the climate, the source says this:",
+    "Those who studied it wrote:",
+    "On the climate's part in it, the record says:"
+  ],
+  "farewell": {
+    "warm": [
+      "Go well, friend of the sea. You listened, and the waters will remember you kindly.",
+      "Farewell. You were a fine visitor, and the tide goes out gently for you."
+    ],
+    "neutral": [
+      "Farewell, visitor. Remember what the sea has shown you.",
+      "Go, then. The sea will keep changing, whether you watch or not."
+    ],
+    "cold": [
+      "Leave, then. Perhaps next time you will speak more kindly.",
+      "Go. The sea will not miss your manners."
+    ]
+  },
+  "endings": {
+    "keeper-of-the-tides": {
+      "title": "Keeper of the Tides",
+      "text": [
+        "You passed every test. You leave as a Keeper of the Tides.",
+        "Five tokens: you understand my seas as few mortals do. You are a Keeper of the Tides."
+      ]
+    },
+    "student-of-the-sea": {
+      "title": "Student of the Sea",
+      "text": [
+        "You learned much, though not everything. You leave as a Student of the Sea.",
+        "Some tokens are yours. Come back and learn the rest, Student of the Sea."
+      ]
+    },
+    "landlubber": {
+      "title": "Landlubber",
+      "text": [
+        "You leave knowing little of the sea. Landlubber.",
+        "The sea kept its secrets from you this time, Landlubber."
+      ]
+    }
+  },
+  "suggestions": [
+    "What hurricanes happened in 2020?",
+    "How many storms were there in 2020?",
+    "What happened to sea ice in 2024?",
+    "Tell me about coral reefs",
+    "What are humans doing about the sea?",
+    "List the floods in 2022",
+    "Any El Niño news in 2023?",
+    "Tell me about Hurricane Helene"
+  ]
+}

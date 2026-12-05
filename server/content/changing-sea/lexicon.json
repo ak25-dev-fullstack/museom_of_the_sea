@@ -1,0 +1,300 @@
+{
+  "rude": [
+    "idiot",
+    "stupid",
+    "useless",
+    "dumb",
+    "shut up",
+    "hate you",
+    "you suck",
+    "moron",
+    "loser",
+    "fuck",
+    "fucking",
+    "fucker",
+    "fuck off",
+    "fuck you",
+    "motherfucker",
+    "shit",
+    "shitty",
+    "bullshit",
+    "bastard",
+    "bitch",
+    "asshole",
+    "arsehole",
+    "arse",
+    "ass",
+    "dickhead",
+    "dick",
+    "prick",
+    "piss off",
+    "wanker",
+    "twat",
+    "bollocks",
+    "cunt",
+    "screw you",
+    "go to hell"
+  ],
+  "repent": [
+    "sorry",
+    "apologise",
+    "apologize",
+    "apologies",
+    "my apologies",
+    "forgive me",
+    "pardon me",
+    "i apologise",
+    "i apologize"
+  ],
+  "meta": [
+    "hello",
+    "hi",
+    "hey",
+    "greetings",
+    "good morning",
+    "good afternoon",
+    "good evening",
+    "help",
+    "who are you",
+    "what are you",
+    "what can i ask",
+    "what can you tell me",
+    "what do you know",
+    "how does this work"
+  ],
+  "count": ["how many", "list", "list the", "count", "name all", "name the"],
+  "stop": [
+    "what",
+    "whats",
+    "happened",
+    "happen",
+    "happening",
+    "tell",
+    "about",
+    "the",
+    "in",
+    "of",
+    "a",
+    "an",
+    "and",
+    "did",
+    "does",
+    "do",
+    "is",
+    "are",
+    "was",
+    "were",
+    "any",
+    "news",
+    "show",
+    "how",
+    "why",
+    "when",
+    "where",
+    "which",
+    "who",
+    "you",
+    "your",
+    "i",
+    "us",
+    "we",
+    "there",
+    "have",
+    "has",
+    "had",
+    "with",
+    "on",
+    "for",
+    "to",
+    "from",
+    "at",
+    "this",
+    "that",
+    "these",
+    "those",
+    "please",
+    "know",
+    "more",
+    "give",
+    "some",
+    "year",
+    "years",
+    "much",
+    "many",
+    "big",
+    "biggest",
+    "worst",
+    "most",
+    "latest",
+    "recent",
+    "thing",
+    "things",
+    "going",
+    "me",
+    "my",
+    "it",
+    "its",
+    "s",
+    "be",
+    "been",
+    "can",
+    "could",
+    "would",
+    "should",
+    "will",
+    "last",
+    "first",
+    "new"
+  ],
+  "topic": [
+    "climate",
+    "sea",
+    "seas",
+    "ocean",
+    "oceans",
+    "weather",
+    "warming",
+    "water",
+    "waters",
+    "planet",
+    "earth",
+    "world",
+    "environment",
+    "nature",
+    "tide",
+    "tides"
+  ],
+  "synonyms": [
+    {
+      "phrases": [
+        "hurricane",
+        "hurricanes",
+        "typhoon",
+        "typhoons",
+        "cyclone",
+        "cyclones",
+        "tropical storm",
+        "tropical storms"
+      ],
+      "categories": ["Tropical cyclone (hurricane/typhoon/cyclone)"]
+    },
+    {
+      "phrases": ["storm", "storms"],
+      "categories": ["Storm, cold & winter weather", "Tropical cyclone (hurricane/typhoon/cyclone)"]
+    },
+    {
+      "phrases": ["windstorm", "blizzard", "snow", "winter", "cold"],
+      "categories": ["Storm, cold & winter weather"]
+    },
+    {
+      "phrases": [
+        "flood",
+        "floods",
+        "flooding",
+        "rain",
+        "rainfall",
+        "landslide",
+        "landslides",
+        "monsoon"
+      ],
+      "categories": ["Flood, rain & landslide"]
+    },
+    {
+      "phrases": ["wildfire", "wildfires", "fire", "fires", "bushfire", "bushfires"],
+      "categories": ["Wildfire"]
+    },
+    {
+      "phrases": ["heatwave", "heatwaves", "heat wave", "heat"],
+      "categories": ["Heatwave & heat record"]
+    },
+    {
+      "phrases": ["drought", "droughts"],
+      "categories": ["Drought & water scarcity"]
+    },
+    {
+      "phrases": [
+        "ice",
+        "sea ice",
+        "glacier",
+        "glaciers",
+        "iceberg",
+        "icebergs",
+        "arctic",
+        "antarctic",
+        "antarctica",
+        "polar",
+        "poles",
+        "greenland"
+      ],
+      "categories": ["Sea ice, glaciers & polar"]
+    },
+    {
+      "phrases": ["sea level", "sea levels", "rising seas", "coast", "coasts", "coastal"],
+      "categories": ["Sea level & coasts"]
+    },
+    {
+      "phrases": [
+        "coral",
+        "corals",
+        "reef",
+        "reefs",
+        "marine",
+        "fish",
+        "bleaching",
+        "ocean heat",
+        "acidification"
+      ],
+      "categories": ["Ocean, coral & marine life"]
+    },
+    {
+      "phrases": ["el nino", "la nina"],
+      "categories": ["El Niño / La Niña"]
+    },
+    {
+      "phrases": ["temperature", "temperatures", "hottest", "warmest"],
+      "categories": ["Global temperature & climate records"]
+    },
+    {
+      "phrases": ["co2", "carbon dioxide", "methane", "emissions", "greenhouse"],
+      "categories": ["Greenhouse gases & emissions"]
+    },
+    {
+      "phrases": [
+        "cop",
+        "treaty",
+        "treaties",
+        "paris agreement",
+        "pledge",
+        "pledges",
+        "policy",
+        "summit",
+        "summits"
+      ],
+      "categories": ["Policy, diplomacy & COP summits"]
+    },
+    {
+      "phrases": ["renewable", "renewables", "solar", "wind power", "coal", "energy"],
+      "categories": ["Energy transition & finance"]
+    },
+    {
+      "phrases": ["court", "courts", "lawsuit", "tribunal", "legal", "ruling"],
+      "categories": ["Courts & legal action"]
+    },
+    {
+      "phrases": ["study", "report", "attribution", "ipcc"],
+      "categories": ["Science, reports & attribution"]
+    },
+    {
+      "phrases": ["health", "locust", "locusts"],
+      "categories": ["Ecosystems, health & society"]
+    },
+    {
+      "phrases": ["humans doing", "people doing", "mortals doing", "doing about"],
+      "categories": [
+        "Policy, diplomacy & COP summits",
+        "Energy transition & finance",
+        "Courts & legal action"
+      ]
+    }
+  ]
+}
