@@ -38,7 +38,15 @@ const ENGINE_BANNED_BUILTINS = [
 ];
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/coverage/**', '**/node_modules/**', '_template-backup/**'] },
+  {
+    ignores: [
+      '**/dist/**',
+      '**/coverage/**',
+      '**/node_modules/**',
+      '_template-backup/**',
+      'parked/**',
+    ],
+  },
 
   js.configs.recommended,
   ...tseslint.configs.recommended,
