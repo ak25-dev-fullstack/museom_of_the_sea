@@ -2,11 +2,11 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { IntroPage } from './IntroPage';
 
-function renderIntro() {
-  const onNewUser = vi.fn();
-  const onExistingUser = vi.fn();
-  render(<IntroPage onNewUser={onNewUser} onExistingUser={onExistingUser} />);
-  return { onNewUser, onExistingUser };
+function renderIntro({ canContinue = true } = {}) {
+  const onBegin = vi.fn();
+  const onContinue = vi.fn();
+  render(<IntroPage onBegin={onBegin} onContinue={canContinue ? onContinue : undefined} />);
+  return { onBegin, onContinue };
 }
 
 describe('IntroPage', () => {
@@ -35,11 +35,11 @@ describe('IntroPage', () => {
 
     act(() => vi.advanceTimersByTime(2000));
     expect(screen.getByText(/learn about his kingdom/)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'New user' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Begin your visit' })).not.toBeInTheDocument();
 
     act(() => vi.advanceTimersByTime(2200));
-    expect(screen.getByRole('button', { name: 'New user' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Existing user' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Begin your visit' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Continue your visit' })).toBeInTheDocument();
   });
 
   it('skips straight to the buttons, and the timers do not undo the skip', () => {
@@ -49,20 +49,29 @@ describe('IntroPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Skip intro' }));
     act(() => vi.advanceTimersByTime(3000));
 
-    expect(screen.getByRole('button', { name: 'New user' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Begin your visit' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Skip intro' })).not.toBeInTheDocument();
   });
 
-  it('calls the right handler for each button', () => {
-    const { onNewUser, onExistingUser } = renderIntro();
+  it('calls the right handler for each button, passing whether the sound is on', () => {
+    const { onBegin, onContinue } = renderIntro();
     fireEvent.click(screen.getByRole('button', { name: 'Enter the storm' }));
     fireEvent.click(screen.getByRole('button', { name: 'Skip intro' }));
 
-    fireEvent.click(screen.getByRole('button', { name: 'New user' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Existing user' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Begin your visit' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Continue your visit' }));
 
-    expect(onNewUser).toHaveBeenCalledOnce();
-    expect(onExistingUser).toHaveBeenCalledOnce();
+    expect(onBegin).toHaveBeenCalledExactlyOnceWith(true);
+    expect(onContinue).toHaveBeenCalledExactlyOnceWith(true);
+  });
+
+  it('only offers to continue when there is a saved visit', () => {
+    renderIntro({ canContinue: false });
+    fireEvent.click(screen.getByRole('button', { name: 'Enter the storm' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Skip intro' }));
+
+    expect(screen.getByRole('button', { name: 'Begin your visit' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Continue your visit' })).not.toBeInTheDocument();
   });
 
   it('toggles the sound button', () => {

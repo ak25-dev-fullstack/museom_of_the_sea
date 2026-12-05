@@ -1,8 +1,9 @@
 /* Intro text and buttons, layered over the StormScene. */
 .intro {
-  --intro-text: #eef3f4;
+  /* Built on the team's tokens (styles/index.css). */
+  --intro-text: var(--text-primary);
   --intro-muted: #b9cbd2;
-  --intro-accent: #7fd0d8;
+  --intro-accent: var(--focus-cyan);
 
   position: relative;
   min-height: 100vh;
@@ -45,7 +46,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-shadow:
-    0 0 24px rgba(127, 208, 216, 0.45),
+    0 0 24px rgba(125, 211, 252, 0.45),
     0 4px 16px rgba(0, 0, 0, 0.8);
   animation: intro-title-in 2.4s ease-out both;
 }
@@ -78,9 +79,9 @@
   text-transform: uppercase;
   color: var(--intro-text);
   background: rgba(10, 30, 42, 0.6);
-  border: 1px solid rgba(127, 208, 216, 0.6);
-  border-radius: 999px;
-  box-shadow: 0 0 18px rgba(127, 208, 216, 0.2);
+  border: 1px solid rgba(125, 211, 252, 0.6);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 18px rgba(125, 211, 252, 0.2);
   backdrop-filter: blur(4px);
   cursor: pointer;
   transition:
@@ -97,9 +98,20 @@
 }
 
 .intro__button:hover {
-  background: rgba(20, 60, 74, 0.8);
-  box-shadow: 0 0 28px rgba(127, 208, 216, 0.45);
+  background: rgba(16, 40, 71, 0.85);
+  box-shadow: 0 0 28px rgba(125, 211, 252, 0.45);
   transform: translateY(-2px);
+}
+
+/* The main call to action wears the guide's gold, like the trident in the header. */
+.intro__button--primary {
+  border-color: rgba(245, 158, 11, 0.75);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+}
+
+.intro__button--primary:hover {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.45);
 }
 
 .intro__button:focus-visible,

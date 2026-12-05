@@ -3,13 +3,15 @@
  *
  * The cinematic opening. A "gate" asks the visitor to enter (browsers only allow
  * sound after a click). Then the storm video plays (Poseidon rises from the
- * sea) with lightning and thunder, the title and tagline fade in, and finally the New user / Existing user buttons
- * appear. The visitor can skip straight to the buttons at any time.
+ * sea) with lightning and thunder, the title and tagline fade in, and finally the
+ * "Begin your visit" button appears (plus "Continue your visit" when there is a
+ * saved visit). The visitor can skip straight to the buttons at any time.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StormAudio } from '../audio/stormAudio';
 import { StormScene } from '../components/StormScene';
 import { INTRO_COPY } from '../content/intro';
+import { useLightning } from '../hooks/useLightning';
 import './IntroPage.css';
 
 /** The steps of the intro, in order. */
@@ -26,24 +28,20 @@ const STAGE_TIMES: [Stage, number][] = [
   ['choices', 6800],
 ];
 
-/** Random number between min and max. */
-const between = (min: number, max: number) => min + Math.random() * (max - min);
-
 export interface IntroPageProps {
-  /** Called when the visitor picks "New user". */
-  onNewUser: () => void;
-  /** Called when the visitor picks "Existing user". */
-  onExistingUser: () => void;
-  /** Start with the buttons already showing (e.g. coming back from the login page). */
+  /** Called when the visitor starts a new visit, with whether they left the sound on. */
+  onBegin: (soundOn: boolean) => void;
+  /** Called when the visitor continues a saved visit. Omit when there is none. */
+  onContinue?: (soundOn: boolean) => void;
+  /** Start with the buttons already showing. */
   skipToChoices?: boolean;
 }
 
-/** Full-screen storm intro that ends with the New user / Existing user choice. */
-export function IntroPage({ onNewUser, onExistingUser, skipToChoices = false }: IntroPageProps) {
+/** Full-screen storm intro that ends with the Begin / Continue choice. */
+export function IntroPage({ onBegin, onContinue, skipToChoices = false }: IntroPageProps) {
   const [stage, setStage] = useState<Stage>(skipToChoices ? 'choices' : 'gate');
   const [skipped, setSkipped] = useState(skipToChoices);
   const [soundOn, setSoundOn] = useState(false);
-  const [strike, setStrike] = useState({ key: 0, x: 30 });
   const audioRef = useRef<StormAudio | null>(null);
 
   const audio = () => (audioRef.current ??= new StormAudio());
@@ -55,6 +53,7 @@ export function IntroPage({ onNewUser, onExistingUser, skipToChoices = false }: 
     [],
   );
   const started = stage !== 'gate';
+  const strike = useLightning(started, (strength) => audioRef.current?.thunder(strength));
 
   // Run the timed sequence once the visitor has entered.
   useEffect(() => {
@@ -62,23 +61,6 @@ export function IntroPage({ onNewUser, onExistingUser, skipToChoices = false }: 
     const timers = STAGE_TIMES.map(([s, ms]) => setTimeout(() => advanceTo(s), ms));
     return () => timers.forEach(clearTimeout);
   }, [started, advanceTo]);
-
-  // Lightning strikes at random intervals; thunder follows a moment later
-  // (light travels faster than sound).
-  useEffect(() => {
-    if (!started) return;
-    let timer: ReturnType<typeof setTimeout>;
-    const strikeNow = (first: boolean) => {
-      setStrike((s) => ({ key: s.key + 1, x: between(10, 85) }));
-      const delay = between(150, 900);
-      timer = setTimeout(() => {
-        audioRef.current?.thunder(first ? 1 : between(0.5, 1));
-        timer = setTimeout(() => strikeNow(false), between(5000, 11000));
-      }, delay);
-    };
-    timer = setTimeout(() => strikeNow(true), 600);
-    return () => clearTimeout(timer);
-  }, [started]);
 
   // Stop the sound when leaving the intro.
   useEffect(() => () => audioRef.current?.stop(), []);
@@ -126,12 +108,18 @@ export function IntroPage({ onNewUser, onExistingUser, skipToChoices = false }: 
           {reached('tagline') && <p className="intro__tagline">{INTRO_COPY.tagline}</p>}
           {reached('choices') && (
             <div className="intro__choices">
-              <button type="button" className="intro__button" onClick={onNewUser}>
-                {INTRO_COPY.newUser}
+              <button
+                type="button"
+                className="intro__button intro__button--primary"
+                onClick={() => onBegin(soundOn)}
+              >
+                {INTRO_COPY.newVisit}
               </button>
-              <button type="button" className="intro__button" onClick={onExistingUser}>
-                {INTRO_COPY.existingUser}
-              </button>
+              {onContinue && (
+                <button type="button" className="intro__button" onClick={() => onContinue(soundOn)}>
+                  {INTRO_COPY.continueVisit}
+                </button>
+              )}
             </div>
           )}
         </main>
