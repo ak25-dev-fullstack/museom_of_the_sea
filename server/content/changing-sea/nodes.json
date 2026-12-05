@@ -1,0 +1,227 @@
+{
+  "nodes": [
+    {
+      "id": "cs.intro",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "text": {
+        "default": "Welcome, mortal, to the hall of the changing sea. I am {guideName}, and these waters were mine long before your kind first set a sail. Between 2020 and 2026 the oceans have had much to say. Five exhibits stand before you: walk to any of them, or ask me what you wish about the climate and the seas.",
+        "variants": []
+      },
+      "kind": "myth",
+      "choices": []
+    },
+    {
+      "id": "cs.hub",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "text": {
+        "default": "The five exhibits wait where the tide left them. Choose one, ask me a question, or take your leave.",
+        "variants": [
+          {
+            "when": [
+              {
+                "type": "favour",
+                "op": ">=",
+                "value": 3
+              }
+            ],
+            "text": "You listen well, visitor, and the sea is calmer for it. Which exhibit shall we stand before next? Or ask me anything."
+          },
+          {
+            "when": [
+              {
+                "type": "favour",
+                "op": "<=",
+                "value": -2
+              }
+            ],
+            "text": "The exhibits are there. Choose one, and mind your tongue in my hall."
+          }
+        ]
+      },
+      "kind": "myth",
+      "choices": []
+    },
+    {
+      "id": "cs.warming-waters.1",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2023-027",
+      "text": {
+        "default": "Put your hand to this glass, visitor. The water behind it is the colour of the open ocean, and it remembers a summer when the whole surface of my seas ran warmer than your instruments had ever seen.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.warming-waters.2",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2025-001",
+      "text": {
+        "default": "These are the reefs, my gardens beneath the waves. Look at the white where there should be colour, and hear what your scientists found.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.warming-waters.3",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2026-044",
+      "text": {
+        "default": "One day stands alone on this plaque, a day when my seas were hotter than on any other your kind has measured.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.ice-poles.1",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2020-009",
+      "text": {
+        "default": "Far to the south lies a continent of ice that I have known since the beginning. Even there, one February day, the air turned strangely mild.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.ice-poles.2",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2024-034",
+      "text": {
+        "default": "At both ends of the world the sea freezes and thaws with the seasons. Here is what your satellites saw at the two poles in one year.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.ice-poles.3",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2026-047",
+      "text": {
+        "default": "The great ice sheets are slow, patient things. Your scientists added up how much ice they have given up to my seas.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.storms-floods.1",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2020-058",
+      "text": {
+        "default": "Hear the wind in this gallery, visitor. One Atlantic season sent storm after storm across my waters, more than any season before it.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.storms-floods.2",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2020-015",
+      "text": {
+        "default": "In the warm waters of the north Indian Ocean a great wheel of wind once turned towards the coast. This is its story.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.storms-floods.3",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2024-029",
+      "text": {
+        "default": "Not every storm spends its fury at the shore. This one carried my waters far inland, into the mountains.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.rising-seas.1",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2021-020",
+      "text": {
+        "default": "The line on this wall marks where the sea stood. Glaciers all over the world, many far from any coast, have been feeding my oceans.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.rising-seas.2",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2026-034",
+      "text": {
+        "default": "Your harbours were built for the sea as it was. Here is how often the highest floods now return to them.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.rising-seas.3",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2026-054",
+      "text": {
+        "default": "Mortals gave this glacier a grim nickname. Read what one study expects it to add to my seas.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.mortals.1",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2023-007",
+      "text": {
+        "default": "Now see what your kind has done, visitor. For the open ocean, far beyond any nation's shore, mortals finally wrote a law together.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.mortals.2",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2023-040",
+      "text": {
+        "default": "Every year your leaders gather to bargain over the fires they burn. At one of these gatherings they agreed on these words.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    },
+    {
+      "id": "cs.mortals.3",
+      "gallery": "changing-sea",
+      "speaker": "poseidon",
+      "eventId": "CL-2024-018",
+      "text": {
+        "default": "Even your courts have turned their eyes to my waters. Here is what one of your tribunals of the sea advised.",
+        "variants": []
+      },
+      "kind": "history",
+      "choices": []
+    }
+  ]
+}
