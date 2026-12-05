@@ -1,31 +1,37 @@
 /**
  * @module App
  *
- * Root component. For now it is a placeholder shell that proves the
- * client ↔ server connection works. The real screens (gallery map, dialogue,
- * trial, endings) will live in `pages/` and `components/`.
+ * Root component. Shows the storm intro first, then the visit (the conversation
+ * with the guide). The visit's state lives here, in {@link useVisit}, so the
+ * intro's buttons can start the request straight from the click.
  */
-import { useEffect, useState } from 'react';
-import { getHealth } from './api/client';
-
-type ServerStatus = 'checking' | 'online' | 'offline';
+import { useState } from 'react';
+import { IntroPage } from './pages/IntroPage';
+import { VisitPage } from './pages/VisitPage';
+import { loadVisitId } from './state/savedVisit';
+import { useVisit } from './state/useVisit';
 
 export default function App() {
-  const [status, setStatus] = useState<ServerStatus>('checking');
+  const visit = useVisit();
+  const [screen, setScreen] = useState<'intro' | 'visit'>('intro');
+  const [soundOn, setSoundOn] = useState(false);
+  // Read once: a visit saved before this page loaded can be continued.
+  const [savedId] = useState(loadVisitId);
 
-  useEffect(() => {
-    getHealth()
-      .then(() => setStatus('online'))
-      .catch(() => setStatus('offline'));
-  }, []);
+  const enter = (withSound: boolean, start: () => Promise<void>) => {
+    setSoundOn(withSound);
+    setScreen('visit');
+    void start();
+  };
+
+  if (screen === 'visit') return <VisitPage visit={visit} soundOn={soundOn} />;
 
   return (
-    <main className="shell">
-      <h1>Museum of the Sea</h1>
-      <p className="tagline">An interactive conversation with history.</p>
-      <p className="status" role="status" data-status={status}>
-        Server: {status}
-      </p>
-    </main>
+    <IntroPage
+      onBegin={(withSound) => enter(withSound, visit.begin)}
+      onContinue={
+        savedId ? (withSound) => enter(withSound, () => visit.resume(savedId)) : undefined
+      }
+    />
   );
 }

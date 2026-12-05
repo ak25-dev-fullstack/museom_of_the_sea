@@ -5,7 +5,7 @@
  * typed functions instead of using `fetch` directly, so error handling and
  * URLs stay in one place.
  */
-import type { ApiErrorBody, HealthResponse } from '@museum/shared';
+import type { ApiErrorBody, HealthResponse, TurnRequest, TurnResponse } from '@museum/shared';
 
 /** An error returned by the API (or a network failure, with status 0). */
 export class ApiError extends Error {
@@ -53,4 +53,41 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 /** Checks that the backend is up. */
 export function getHealth(): Promise<HealthResponse> {
   return request<HealthResponse>('/health');
+}
+
+/**
+ * Starts a visit to the changing sea room (`POST /api/sessions`).
+ *
+ * @returns The first view: the guide's welcome and the exhibit choices.
+ */
+export function startSession(): Promise<TurnResponse> {
+  return request<TurnResponse>('/sessions', {
+    method: 'POST',
+    body: JSON.stringify({ room: 'changing-sea' }),
+  });
+}
+
+/**
+ * Fetches the latest view of a visit (`GET /api/sessions/:id`), e.g. to resume it.
+ *
+ * @param sessionId - The visit's id.
+ * @throws {ApiError} `404 SESSION_NOT_FOUND` if the server no longer knows the visit.
+ */
+export function getSession(sessionId: string): Promise<TurnResponse> {
+  return request<TurnResponse>(`/sessions/${encodeURIComponent(sessionId)}`);
+}
+
+/**
+ * Sends one turn, a clicked choice or a typed message (`POST /api/sessions/:id/turns`).
+ *
+ * @param sessionId - The visit's id.
+ * @param turn - What the visitor did.
+ * @returns The new view.
+ * @throws {ApiError} e.g. `409 CHOICE_NOT_AVAILABLE` or `409 VISIT_ENDED`.
+ */
+export function sendTurn(sessionId: string, turn: TurnRequest): Promise<TurnResponse> {
+  return request<TurnResponse>(`/sessions/${encodeURIComponent(sessionId)}/turns`, {
+    method: 'POST',
+    body: JSON.stringify(turn),
+  });
 }
