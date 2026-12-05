@@ -1,3 +1,5 @@
+import type { Fact, TurnResponse } from '@museum/shared';
+
 export type ChatMode = 'learning' | 'immersion';
 
 export type Sender = 'user' | 'poseiden' | 'system';
@@ -17,6 +19,14 @@ export interface ChatMessage {
   citation?: string;
   isTributeAcceptance?: boolean;
   isEasterEgg?: boolean;
+  /** Guide replies only: `history` when facts are shown, `myth` for the intro (from the API). */
+  factKind?: 'history' | 'myth' | null;
+  /** Guide replies only: e.g. `AI, unverified` on an AI fallback answer. */
+  label?: string | null;
+  /** Guide replies only: the events this reply is based on, with their sources. */
+  facts?: Fact[];
+  /** Guide replies only: the matching events of a count or list question. */
+  list?: TurnResponse['list'];
 }
 
 export interface TributeOffering {

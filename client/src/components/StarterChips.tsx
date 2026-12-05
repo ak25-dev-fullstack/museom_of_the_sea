@@ -1,22 +1,33 @@
+/**
+ * @module StarterChips
+ *
+ * Example questions the visitor can tap instead of typing. The server sends
+ * suggestions that its matcher understands (`suggestions` in each view).
+ */
+
 interface StarterChipsProps {
+  /** The questions to offer. */
+  prompts: string[];
   onSelectPrompt?: (prompt: string) => void;
+  disabled?: boolean;
 }
 
-const STARTER_PROMPTS = [
-  'Who are you, Poseidon?',
-  'How deep is the Mariana Trench?',
-  'Tell me about the Odyssey',
-  'Why do ocean tides happen?',
-];
-
-export default function StarterChips({ onSelectPrompt }: StarterChipsProps) {
+/**
+ * Renders the suggested questions as chips.
+ *
+ * @param props - The component props.
+ * @returns The chips, or nothing when there are no prompts.
+ */
+export default function StarterChips({ prompts, onSelectPrompt, disabled }: StarterChipsProps) {
+  if (prompts.length === 0) return null;
   return (
-    <div className="starter-chips" aria-label="Suggested questions">
-      {STARTER_PROMPTS.map((prompt) => (
+    <div className="starter-chips" role="group" aria-label="Suggested questions">
+      {prompts.map((prompt) => (
         <button
           key={prompt}
           type="button"
           className="starter-chip"
+          disabled={disabled}
           onClick={() => onSelectPrompt?.(prompt)}
         >
           {prompt}

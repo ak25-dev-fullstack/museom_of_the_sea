@@ -1,10 +1,23 @@
+/**
+ * @module Header
+ *
+ * The brand in the top-left corner and the New Audience (start again) button
+ * in the top-right corner.
+ */
 import ResetArrow from './icons/ResetArrow';
 import Trident from './icons/Trident';
 
 interface NavProps {
+  /** Starts a new visit. The button is hidden when this is not given (e.g. on the intro). */
   onNewAudience?: () => void;
 }
 
+/**
+ * Renders the top navigation.
+ *
+ * @param props - The component props.
+ * @returns The header.
+ */
 export default function Nav({ onNewAudience }: NavProps) {
   return (
     <header className="top-nav">
