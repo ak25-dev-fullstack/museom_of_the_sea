@@ -66,11 +66,12 @@ tests should cover it instead.
 | §5    | Choices stay as they were after typed text, so `hear.*` choices survive a later reply                          | Unit: `turn` (done)             |
 | §5    | "sorry, you idiot" counts as rude, and stays flooded while flooded                                             | Unit: `turn` (done)             |
 | §8    | Favour clamped to −10..+10                                                                                     | Unit: `turn` (done)             |
-| §9    | `quiz.stop` (answers lost, back to the hub)                                                                    | Unit (slice 4) or new example   |
-| §9    | `leave` during a quiz ends the visit                                                                           | Unit (slice 4)                  |
-| §9    | Typed (non-list) question during a quiz keeps the question's options                                           | Unit (slice 4)                  |
-| §9    | No `quiz.start` once the token is held; quizzes of the other three exhibits                                    | Unit (slice 4)                  |
-| §10   | Farewell wording varies by favour band (wording only)                                                          | Unit (slice 4)                  |
+| §9    | `quiz.stop` (answers lost, back to the hub)                                                                    | Unit: `quiz` (done)             |
+| §9    | `leave` during a quiz ends the visit                                                                           | Unit: `quiz` (done)             |
+| §9    | Typed (non-list) question during a quiz keeps the question's options                                           | Unit: `quiz` (done)             |
+| §9    | No `quiz.start` once the token is held; quizzes of the other three exhibits                                    | Unit: `quiz` (done)             |
+| §10   | Farewell wording varies by favour band (wording only)                                                          | Unit: `quiz` (done)             |
+| §13.4 | Every choice the server offers is accepted (no 501), from fresh, quiz and flooded states                       | Unit: `offeredChoices` (done)   |
 | §12.3 | Content checks (lexicon, suggestions pool, cause phrases, categories)                                          | Content tests (Phase 3)         |
 | §12.4 | Seeded wording: same seed and inputs give identical responses                                                  | Unit and replay test (slice 5)  |
 | §13.1 | `/choices` alias behaves like `turns` with `type: "choice"`                                                    | API test (Phase 5)              |

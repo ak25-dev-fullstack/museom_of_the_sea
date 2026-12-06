@@ -21,7 +21,6 @@ export const MAX_SEED = 2_147_483_647;
 const REFUSALS = {
   CHOICE_NOT_AVAILABLE: [409, 'That choice is not available right now.'],
   VISIT_ENDED: [409, 'This visit has ended. Start a new one to continue.'],
-  NOT_IMPLEMENTED: [501, 'That part of the room is not built yet.'],
 } as const;
 
 /** Starts visits and takes turns for one content set and one session store. */
@@ -68,8 +67,7 @@ export class TurnsService {
    * @param sessionId - A well-formed session id.
    * @param input - A validated choice or text input.
    * @returns The new view.
-   * @throws {HttpError} 404 `SESSION_NOT_FOUND`; 409 `CHOICE_NOT_AVAILABLE` or `VISIT_ENDED`;
-   *   501 `NOT_IMPLEMENTED` for a choice whose engine slice isn't built yet.
+   * @throws {HttpError} 404 `SESSION_NOT_FOUND`; 409 `CHOICE_NOT_AVAILABLE` or `VISIT_ENDED`.
    */
   turn(sessionId: string, input: TurnInput): TurnResponse {
     const state = this.load(sessionId);

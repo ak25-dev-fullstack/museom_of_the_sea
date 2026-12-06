@@ -65,9 +65,7 @@ export type TurnRefusal =
   /** The choice is not in the last view (409). */
   | 'CHOICE_NOT_AVAILABLE'
   /** The visit has ended (409). */
-  | 'VISIT_ENDED'
-  /** The choice is on screen, but its behaviour is a later engine slice (501). */
-  | 'NOT_IMPLEMENTED';
+  | 'VISIT_ENDED';
 
 /** The result of one turn: a new state and view, or a refusal that changes nothing. */
 export type TurnResult =

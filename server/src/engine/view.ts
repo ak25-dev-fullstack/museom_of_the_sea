@@ -14,6 +14,7 @@ import type {
   TurnResponse,
 } from '@museum/shared';
 import type { Condition, DialogueNode } from '../content/schemas/node.js';
+import { quizView } from './quiz.js';
 import type { Picker } from './random.js';
 import type { EngineContent, VisitState } from './types.js';
 
@@ -229,7 +230,8 @@ export interface ReplyParts {
 /**
  * Builds the full view for a state and a reply. The choices follow the state first: none once
  * the visit has ended, and only `apologise` while flooded (§8.2), whatever the reply asked for;
- * otherwise the reply's choices, or the current node's.
+ * otherwise the reply's choices, or the current node's. The `quiz` field comes from the state
+ * (paused while flooded, D18).
  *
  * @param content - The room content.
  * @param state - The visit state *after* the turn.
@@ -266,7 +268,7 @@ export function buildResponse(
         : (parts.choices ?? nodeChoices(content, state)),
     suggestions: parts.suggestions ?? [],
     input: { mode: ended ? 'none' : 'both', maxLength: MAX_TEXT_LENGTH },
-    quiz: null,
+    quiz: quizView(state),
     progress: {
       exhibits,
       tokens: exhibits.filter((x) => x.token).length,

@@ -121,7 +121,8 @@ engine slice. The remaining Phase 4 slices add behaviour behind the same routes.
 - [x] Stage 1 check: ESLint bans `node:*` and I/O built-ins, `Date()`, `performance.now()`;
       deep-frozen purity test; §13.5 wording (D22)
 - [x] Slice 3: mood, the flood and repentance, rude and noNeed (examples 07–09, 13)
-- [ ] Slice 4: the quiz and tokens (examples 10, 17)
+- [x] Slice 4: the quiz and tokens (examples 10, 17); `NOT_IMPLEMENTED` removed, every offered
+      choice walked in a test (D24, 6 Dec 2026)
 - [ ] Slice 5: replay by seed; AI fallback (example 18)
 
 ## Design proposal to take into Phase 1

@@ -20,10 +20,12 @@ export const enabledExamples: readonly string[] = [
   '07-off-topic',
   '08-rude-to-flood',
   '09-flood-and-repentance',
+  '10-quiz',
   '11-leave-and-endings',
   '12-validation-edge-cases',
   '13-meta-and-no-need',
   '14-count-and-list',
   '15-exhibit-context',
   '16-list-one-match',
+  '17-list-during-quiz',
 ];

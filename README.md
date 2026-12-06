@@ -11,10 +11,11 @@ dialogue engine, with no generative AI at the core.
 
 > **Status:** the changing sea room works end to end over HTTP: start a visit, walk the five
 > exhibits, ask typed climate questions (answered with sourced facts) and list questions ("How
-> many storms were there in 2020?"), anger the guide into a flood and apologise to end it, and
-> leave with an ending. The quiz is the next engine slice (see
-> `docs/rooms/changing-sea/HANDOVER.md`). The chat screen in the client is still a demo and
-> doesn't call the API yet.
+> many storms were there in 2020?"), anger the guide into a flood and apologise to end it, take
+> each exhibit's three-question quiz to earn its token, and leave with one of three endings. The
+> optional AI fallback is the next engine slice (see `docs/rooms/changing-sea/HANDOVER.md`). The
+> chat screen in the client is still a demo and doesn't call the API yet; `npm run chat` is a
+> terminal client for trying the room.
 
 ## Tech stack
 
@@ -138,9 +139,9 @@ facts with their sources, choices, suggestions, progress and effects. The client
 dialogue graph or the favour number. Sessions live in memory (2 hours idle, at most 1,000).
 
 Errors: `400 VALIDATION_ERROR` / `INVALID_JSON`, `404 SESSION_NOT_FOUND` / `NOT_FOUND`,
-`409 CHOICE_NOT_AVAILABLE` / `VISIT_ENDED`, `413 PAYLOAD_TOO_LARGE`, `429 RATE_LIMITED`, and
-`501 NOT_IMPLEMENTED` for the quiz choices (`quiz.start`, `quiz.stop`, `q.*`) until the quiz slice
-is built (temporary).
+`409 CHOICE_NOT_AVAILABLE` / `VISIT_ENDED`, `413 PAYLOAD_TOO_LARGE` and `429 RATE_LIMITED`. Every
+choice the server offers is handled, so a choice from the last view never gets an error (a test
+walks the room and takes every offered choice).
 
 Every error response has the same shape:
 

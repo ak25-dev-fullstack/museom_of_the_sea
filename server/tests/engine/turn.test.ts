@@ -139,14 +139,6 @@ describe('choice availability', () => {
       refusal: 'CHOICE_NOT_AVAILABLE',
     });
   });
-
-  it('refuses choices of later slices that are on screen as NOT_IMPLEMENTED', () => {
-    const s = walk(fresh(), 'warming-waters');
-    expect(takeTurn(content, s, { type: 'choice', choiceId: 'quiz.start' })).toEqual({
-      ok: false,
-      refusal: 'NOT_IMPLEMENTED',
-    });
-  });
 });
 
 describe('leave and the ending', () => {
@@ -630,9 +622,20 @@ describe('purity', () => {
     'How many El Niño events were there in 2023?',
     'how many?',
   ];
-  const offScreen = ['next', 'exhibit.atlantis', 'quiz.start', 'apologise', 'hear.cl-2020-058'];
+  const offScreen = [
+    'next',
+    'exhibit.atlantis',
+    'quiz.start',
+    'quiz.stop',
+    'q.warming-waters.3.a',
+    'apologise',
+    'hear.cl-2020-058',
+  ];
 
-  /** States to start from: intro, inside an exhibit, its end, later on, after a list, flooded. */
+  /**
+   * States to start from: intro, inside an exhibit, its end, later on, after a list, flooded,
+   * mid-quiz and flooded mid-quiz.
+   */
   function startingStates(): VisitState[] {
     const go = (s: VisitState, choiceId: string) => {
       const r = takeTurn(frozenContent, s, { type: 'choice', choiceId });
@@ -658,6 +661,8 @@ describe('purity', () => {
       return r.state;
     };
     const flooded = say(say(inside, 'You are useless'), 'Shut up, you idiot');
+    const midQuiz = go(go(end, 'quiz.start'), 'q.warming-waters.1.b');
+    const floodedMidQuiz = say(say(midQuiz, 'You are useless'), 'Shut up, you idiot');
     return [
       intro,
       inside,
@@ -665,6 +670,8 @@ describe('purity', () => {
       restoreView(frozenContent, later, SESSION).state,
       listed.state,
       flooded,
+      midQuiz,
+      floodedMidQuiz,
     ];
   }
 

@@ -276,3 +276,36 @@ and the examples.
   one rule for what counts as rude, and an insulting "apology" shouldn't calm the sea. Enforcing
   `apologise` in one place (`buildResponse`) means no other choice can leak into a flooded view.
   (Engine slice 3, 6 Dec 2026; §5, §8.2, examples 07–09)
+
+### D24. How the quiz runs, and no more "not built yet" (engine slice 4)
+
+- **Decision:**
+  1. During a quiz the visitor stays on the entry where they chose `quiz.start`
+     (`currentNodeId` doesn't change). The result and `quiz.stop` both go to `cs.hub`.
+  2. Reply texts: `quiz.start` is a start line, then question 1. An answer is a "correct" or
+     "wrong" line, then (if wrong) the entry's fact word for word, then the next question, or
+     after the third answer the pass or fail line. So a wrong third answer still shows its fact,
+     before the result. The fact also goes in `facts` with its sources. It isn't added to `told`
+     again (the visitor read all three entries before the quiz).
+  3. `quiz.stop` uses reply kind `hub` (no new kind): a stop line, then the hub's text.
+  4. Repenting with a paused quiz is reply kind `repent`: the apology line, then the same
+     question, with its options, `quiz.stop` and `leave` (D18).
+  5. A state restored with a quiz in progress (the test harness, or `GET`) shows the current
+     question as reply kind `quiz`, or the flood if flooded.
+  6. `NOT_IMPLEMENTED` (501) is removed from the engine and the service. Every choice the engine
+     offers is handled, so a turn is only refused as `CHOICE_NOT_AVAILABLE` or `VISIT_ENDED`. A
+     test walks the room from several states and takes every offered choice.
+  7. **Known limit, not capped:** a visitor can fail a quiz on purpose, re-read an entry and retry,
+     earning +1 favour for each correct answer every time. We accept this: favour is clamped at
+     +10, it only changes the guide's wording (the band and the farewell), never the ending, and
+     the client never sees the number. If it matters later, the fix is to give the +1 only on an
+     exhibit's first attempt.
+- **Options:** move the visitor to a quiz node; a new `quizStop` reply kind; a new reply kind for
+  resuming; cancel the quiz on repent; cap quiz favour per exhibit now.
+- **Why:** staying on the entry means `leave`, typed questions and exhibit context (§6.6) work
+  during a quiz with no extra state, and the result already says where to go next. Reusing `hub`
+  and `repent` keeps the client's list of reply kinds unchanged. Showing the fact before the
+  result means a visitor always sees the right answer, even on the last question. Removing the 501
+  means the type system and a test, not a comment, guarantee that an offered choice works.
+  (Engine slice 4, 6 Dec 2026; §9, §10, §13.4, examples 10 and 17; resolves HANDOVER open
+  question 8)

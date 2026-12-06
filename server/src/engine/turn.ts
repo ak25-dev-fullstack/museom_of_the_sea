@@ -9,11 +9,15 @@
  * ending, choice availability, typed climate questions (`answer`, `alreadyTold`, `noMatch`), list
  * questions and their `hear.*` choices (slice 2), `clarify`, `meta` and `offTopic` replies, and
  * mood (slice 3): rude and off-topic cost favour, the flood starts at −5, and only an apology
- * (typed, or the `apologise` choice) ends it. Quiz choices are refused as `NOT_IMPLEMENTED`.
+ * (typed, or the `apologise` choice) ends it; and the quiz (slice 4): `quiz.start`, the `q.*`
+ * answers, a token for a pass, `review` after a fail, `quiz.stop`, and a quiz paused by the flood
+ * that resumes at the same question after repenting (D18, D24). Every choice the engine offers is
+ * handled, so a turn is only ever refused as `CHOICE_NOT_AVAILABLE` or `VISIT_ENDED`.
  */
 import type { Fact } from '../content/schemas/fact.js';
 import { classifyText, matchQuestion } from './classify.js';
 import { exhibitContext } from './pick.js';
+import { answerOf, PASS_MARK, QUESTIONS_PER_QUIZ, questionFor, quizChoices } from './quiz.js';
 import { createPicker, type Picker } from './random.js';
 import {
   alreadyToldReply,
@@ -23,7 +27,14 @@ import {
   noMatchReply,
   withoutHear,
 } from './replies.js';
-import type { EndingId, EngineContent, TurnInput, TurnResult, VisitState } from './types.js';
+import type {
+  EndingId,
+  EngineContent,
+  QuizState,
+  TurnInput,
+  TurnResult,
+  VisitState,
+} from './types.js';
 import {
   buildResponse,
   entryOf,
@@ -32,6 +43,7 @@ import {
   fill,
   hasToken,
   nodeText,
+  quizEligible,
   SUGGESTION_COUNT,
   type ReplyParts,
 } from './view.js';
@@ -46,6 +58,8 @@ export const moodConfig = {
   offTopic: -1,
   /** An `answer` to a typed question or a `hear.*` choice, for an event not told before. */
   answer: 1,
+  /** A correct quiz answer (§9). */
+  correctAnswer: 1,
   /** The flood starts when favour is at or below this after a change. */
   floodAt: -5,
   /** Repenting while flooded **sets** favour to this (D9). */
@@ -121,7 +135,9 @@ function floodReply(content: EngineContent, picker: Picker, started: boolean): R
 /**
  * One turn while flooded (§5, §8.2): only a repent is acted on. A repent (the `apologise` choice,
  * or text the classifier calls `repent`) ends the flood, sets favour to −2 and gives back the
- * current node's choices, so `hear.*` choices from before the flood are dropped (D23). Any other
+ * current node's choices, so `hear.*` choices from before the flood are dropped (D23). If the flood
+ * paused a quiz, the same question comes back instead, after the apology line, with its options
+ * and the earlier answers kept (D18). Any other
  * text, rude included ("sorry, you idiot" is rude, which is checked first), gets a `flood` reply
  * and changes nothing but the turn. Other choices never get here: they aren't on screen.
  *
@@ -142,15 +158,22 @@ function floodedTurn(
       ? input.choiceId === 'apologise'
       : classifyText(content, input.text).kind === 'repent';
   if (!repents) return { next: after, parts: floodReply(content, picker, false) };
-  // TODO(engine slice 4): a quiz paused by the flood resumes at the same question (D18).
-  return {
-    next: { ...after, favour: moodConfig.repentTo, flags: { ...after.flags, flooded: false } },
-    parts: {
-      kind: 'repent',
-      text: picker.pick(content.templates.replies.repent),
-      effects: ['calm'],
-    },
-  };
+  const next = { ...after, favour: moodConfig.repentTo, flags: { ...after.flags, flooded: false } };
+  const apology = picker.pick(content.templates.replies.repent);
+  const paused = after.changingSea.quiz;
+  if (paused) {
+    const question = questionFor(content, paused);
+    return {
+      next,
+      parts: {
+        kind: 'repent',
+        text: `${apology} ${question.question}`,
+        effects: ['calm'],
+        choices: quizChoices(content, question),
+      },
+    };
+  }
+  return { next, parts: { kind: 'repent', text: apology, effects: ['calm'] } };
 }
 
 /** Adds an item to a list unless it is already there (first-visit order, no duplicates). */
@@ -180,7 +203,8 @@ function endingFor(content: EngineContent, state: VisitState): EndingId {
 }
 
 /**
- * The reply for standing at the current node: the intro, the hub, an exhibit entry or the ending.
+ * The reply for standing at the current node: the intro, the hub, an exhibit entry, the question
+ * of a quiz in progress, or the ending.
  *
  * @param content - The room content.
  * @param state - The visit state.
@@ -190,6 +214,11 @@ function endingFor(content: EngineContent, state: VisitState): EndingId {
 function nodeReply(content: EngineContent, state: VisitState, picker: Picker): ReplyParts {
   if (state.changingSea.status === 'ended') return endingReply(content, state, picker);
   if (state.flags.flooded) return floodReply(content, picker, false);
+  const { quiz } = state.changingSea;
+  if (quiz) {
+    const question = questionFor(content, quiz);
+    return { kind: 'quiz', text: question.question, choices: quizChoices(content, question) };
+  }
   const node = content.nodesById.get(state.currentNodeId);
   if (!node) throw new Error(`Unknown node ${state.currentNodeId}`);
   if (state.currentNodeId === INTRO_NODE) {
@@ -289,6 +318,110 @@ function tell(
 }
 
 /**
+ * Starts the quiz of the exhibit the visitor is standing in (§9): question 1, after a start line.
+ * The visitor stays on the entry they started from (D24).
+ *
+ * @param content - The room content.
+ * @param after - The state with the turn counter moved on.
+ * @param picker - The turn's seeded picker.
+ * @returns The new state and the reply, or `null` if no quiz can start here (not on screen).
+ */
+function startQuiz(
+  content: EngineContent,
+  after: VisitState,
+  picker: Picker,
+): { next: VisitState; parts: ReplyParts } | null {
+  const at = entryOf(content, after.currentNodeId);
+  if (!at || after.changingSea.quiz || !quizEligible(content, after, at.exhibitId)) return null;
+  const quiz: QuizState = { exhibitId: at.exhibitId, questionIndex: 0, answers: [] };
+  const question = questionFor(content, quiz);
+  return {
+    next: { ...after, changingSea: { ...after.changingSea, quiz } },
+    parts: {
+      kind: 'quiz',
+      text: `${picker.pick(content.templates.replies.quizStart)} ${question.question}`,
+      choices: quizChoices(content, question),
+    },
+  };
+}
+
+/**
+ * Marks one quiz answer (§9). Correct: favour +1 and a "correct" line. Wrong: a "wrong" line
+ * followed by the entry's fact word for word, which is also sent in `facts` with its sources; no
+ * favour change and nothing new in `told` (all three entries were already read). Then either the
+ * next question (reply `quiz`) or, after the third answer, the result (reply `quizResult`): a pass
+ * (2 or 3 right) adds `token:<exhibitId>` with the `token` effect, a fail puts the exhibit in
+ * `review`. Either way the quiz ends and the visitor is back at the hub.
+ *
+ * @param content - The room content.
+ * @param after - The state with the turn counter moved on (a quiz in progress, not flooded).
+ * @param quiz - The quiz in progress.
+ * @param letter - The option chosen.
+ * @param picker - The turn's seeded picker.
+ * @returns The new state and the reply.
+ */
+function answerQuiz(
+  content: EngineContent,
+  after: VisitState,
+  quiz: QuizState,
+  letter: 'a' | 'b' | 'c',
+  picker: Picker,
+): { next: VisitState; parts: ReplyParts } {
+  const { replies } = content.templates;
+  const question = questionFor(content, quiz);
+  const correct = letter === question.correct;
+  // +1 can never start the flood.
+  let next = correct ? changeFavour(after, moodConfig.correctAnswer).next : after;
+  const answers = [...quiz.answers, correct];
+  const feedback = picker.pick(correct ? replies.quizCorrect : replies.quizWrong);
+  const exhibit = content.exhibits.find((x) => x.id === quiz.exhibitId);
+  const entryNode = exhibit?.entries[question.entry - 1];
+  const fact = correct || !entryNode ? null : factOf(content, entryNode);
+  const facts = fact ? [fact] : [];
+  const lead = fact ? factText(content, fact, feedback, picker) : feedback;
+
+  if (answers.length < QUESTIONS_PER_QUIZ) {
+    const nextQuiz: QuizState = {
+      ...quiz,
+      questionIndex: (quiz.questionIndex + 1) as QuizState['questionIndex'],
+      answers,
+    };
+    const nextQuestion = questionFor(content, nextQuiz);
+    next = { ...next, changingSea: { ...next.changingSea, quiz: nextQuiz } };
+    return {
+      next,
+      parts: {
+        kind: 'quiz',
+        text: `${lead} ${nextQuestion.question}`,
+        facts,
+        choices: quizChoices(content, nextQuestion),
+      },
+    };
+  }
+
+  const passed = answers.filter(Boolean).length >= PASS_MARK;
+  next = {
+    ...next,
+    knowledge: passed ? addOnce(next.knowledge, `token:${quiz.exhibitId}`) : next.knowledge,
+    changingSea: {
+      ...next.changingSea,
+      quiz: null,
+      review: passed ? next.changingSea.review : addOnce(next.changingSea.review, quiz.exhibitId),
+    },
+  };
+  next = goTo(content, next, HUB_NODE);
+  return {
+    next,
+    parts: {
+      kind: 'quizResult',
+      text: `${lead} ${picker.pick(passed ? replies.quizPass : replies.quizFail)}`,
+      facts,
+      effects: passed ? ['token'] : [],
+    },
+  };
+}
+
+/**
  * Starts a visit at the intro (§13.1 `POST /api/sessions`).
  *
  * @param content - The room content.
@@ -361,6 +494,33 @@ export function takeTurn(content: EngineContent, state: VisitState, input: TurnI
       const { next, parts } = tell(content, after, fact, picker);
       return done(next, { ...parts, choices: withoutHear(state.lastView.choices) });
     }
+    const answer = answerOf(id);
+    if (answer !== null) {
+      // Quiz answer (§5 order: before other choices). Only the current question's options are on
+      // screen, so the check at the top has already refused any other q.* id.
+      const { quiz } = state.changingSea;
+      if (!quiz || questionFor(content, quiz).id !== answer.questionId) {
+        return { ok: false, refusal: 'CHOICE_NOT_AVAILABLE' };
+      }
+      const { next, parts } = answerQuiz(content, after, quiz, answer.letter, picker);
+      return done(next, parts);
+    }
+    if (id === 'quiz.start') {
+      const started = startQuiz(content, after, picker);
+      if (!started) return { ok: false, refusal: 'CHOICE_NOT_AVAILABLE' };
+      return done(started.next, started.parts);
+    }
+    if (id === 'quiz.stop') {
+      // The answers so far are lost; back to the hall (§9), with a stop line before the hub's.
+      const stopped = goTo(
+        content,
+        { ...after, changingSea: { ...after.changingSea, quiz: null } },
+        HUB_NODE,
+      );
+      const hub = nodeReply(content, stopped, picker);
+      const line = picker.pick(content.templates.replies.quizStop);
+      return done(stopped, { ...hub, text: `${line} ${hub.text}` });
+    }
     let next: VisitState;
     if (id.startsWith('exhibit.')) {
       const exhibit = content.exhibits.find((x) => `exhibit.${x.id}` === id);
@@ -386,7 +546,8 @@ export function takeTurn(content: EngineContent, state: VisitState, input: TurnI
         },
       };
     } else {
-      return { ok: false, refusal: 'NOT_IMPLEMENTED' };
+      // Every choice the engine offers is handled above, so this is a choice it never offered.
+      return { ok: false, refusal: 'CHOICE_NOT_AVAILABLE' };
     }
     return done(next, nodeReply(content, next, picker));
   }

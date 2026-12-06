@@ -145,17 +145,39 @@ describe('POST /api/sessions/:id/turns', () => {
     expect((await agent.get(`/api/sessions/${id}`)).body.reply.kind).toBe('ending');
   });
 
-  it('501 NOT_IMPLEMENTED for an on-screen choice whose slice is not built yet', async () => {
+  it('drives a quiz over HTTP to a token; no offered choice ever answers 501', async () => {
     const { agent } = setup();
     const id = await start(agent);
-    for (const choiceId of ['exhibit.warming-waters', 'next', 'next']) {
-      await agent.post(`/api/sessions/${id}/turns`).send({ type: 'choice', choiceId });
+    const steps = [
+      'exhibit.warming-waters',
+      'next',
+      'next',
+      'quiz.start',
+      'q.warming-waters.1.b',
+      'q.warming-waters.2.a',
+      'q.warming-waters.3.c',
+      'leave',
+    ];
+    let last: request.Response | undefined;
+    for (const choiceId of steps) {
+      if (last) expect(last.body.choices.map((c: { id: string }) => c.id)).toContain(choiceId);
+      last = await agent.post(`/api/sessions/${id}/turns`).send({ type: 'choice', choiceId });
+      expect(last.status, choiceId).toBe(200);
+      if (choiceId === 'quiz.start') {
+        expect(last.body.quiz).toEqual({
+          exhibitId: 'warming-waters',
+          questionNumber: 1,
+          of: 3,
+          paused: false,
+        });
+      }
+      if (choiceId === 'q.warming-waters.3.c') {
+        expect(last.body).toMatchObject({ reply: { kind: 'quizResult' }, effects: ['token'] });
+        expect(last.body.progress.tokens).toBe(1);
+      }
     }
-    const res = await agent
-      .post(`/api/sessions/${id}/turns`)
-      .send({ type: 'choice', choiceId: 'quiz.start' });
-    expect(res.status).toBe(501);
-    expect(res.body.error.code).toBe('NOT_IMPLEMENTED');
+    expect(last?.body.ending).toMatchObject({ tokens: ['warming-waters'] });
+    expect((await agent.get(`/api/sessions/${id}`)).body.reply.kind).toBe('ending');
   });
 
   it('validates params before the body, and before the session lookup', async () => {

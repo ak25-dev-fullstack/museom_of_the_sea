@@ -24,6 +24,8 @@ interface View {
   choices?: { id: string; label: string }[];
   progress?: { favourBand?: string; tokens?: number };
   effects?: string[];
+  quiz?: { exhibitId: string; questionNumber: number; of: number; paused: boolean } | null;
+  ending?: { id: string; title: string; tokens: string[] } | null;
   error?: { code: string; message: string };
 }
 
@@ -50,7 +52,8 @@ async function post(path: string, body: unknown): Promise<{ status: number; view
 }
 
 /**
- * Prints a view: the reply, its facts and sources, mood and the numbered choices.
+ * Prints a view: the reply, its facts and sources, the quiz question number, an earned token, the
+ * ending, mood and the numbered choices.
  *
  * @param status - HTTP status of the response.
  * @param view - The response body.
@@ -65,6 +68,14 @@ function show(status: number, view: View): void {
   for (const fact of view.facts ?? []) {
     say(`  • ${fact.eventId} ${fact.event}`);
     for (const source of fact.sources ?? []) say(`      ${source.publisher}: ${source.url}`);
+  }
+  if (view.quiz) {
+    const { exhibitId, questionNumber, of, paused } = view.quiz;
+    say(`  Quiz: ${exhibitId}, question ${questionNumber} of ${of}${paused ? ' (paused)' : ''}`);
+  }
+  if (view.effects?.includes('token')) say('  Token earned!');
+  if (view.ending) {
+    say(`  Ending: ${view.ending.title} (tokens: ${view.ending.tokens.join(', ') || 'none'})`);
   }
   const effects = view.effects?.length ? ` effects: ${view.effects.join(', ')}` : '';
   say(
