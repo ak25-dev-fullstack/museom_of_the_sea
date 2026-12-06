@@ -51,7 +51,9 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
             "reply": {
               "kind": "answer",
               "textIncludes": [
-                "The first super cyclonic storm in the Bay of Bengal since 1999 and the costliest cyclone on record in the North Indian Ocean.",
+                "The first super cyclonic storm in the Bay of Bengal since 1999 and the costliest cyclone on record in the North Indian Ocean."
+              ],
+              "textExcludes": [
                 "128 deaths; 4.9 million displaced (the biggest displacement of 2020); about US$13–13.7 billion damage.",
                 "Listed by Christian Aid as influenced by climate change."
               ]

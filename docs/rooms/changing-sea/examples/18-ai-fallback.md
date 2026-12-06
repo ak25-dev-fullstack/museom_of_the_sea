@@ -228,7 +228,9 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
               "kind": "answer",
               "label": null,
               "textIncludes": [
-                "A record 30 named storms formed, including 14 hurricanes (2nd most), with record water levels at several sites.",
+                "A record 30 named storms formed, including 14 hurricanes (2nd most), with record water levels at several sites."
+              ],
+              "textExcludes": [
                 "400+ deaths; 200,000+ displaced; about US$41 billion losses (Christian Aid).",
                 "A 2022 study found climate change increased extreme 3-hour hurricane rainfall by about 11% in 2020."
               ]

@@ -309,3 +309,61 @@ and the examples.
   means the type system and a test, not a comment, guarantee that an offered choice works.
   (Engine slice 4, 6 Dec 2026; §9, §10, §13.4, examples 10 and 17; resolves HANDOVER open
   question 8)
+
+### D25. Follow-ups and layered answers
+
+- **Decision:**
+  1. A typed `answer`, a `hear.*` choice and `alreadyTold` show only **layer 1** of an event
+     (opener, Event, Date, What happened, the 2026 caveat). Human impact (layer 2), the Climate
+     link (layer 3), and the Notes and a related event (layer 4) come one at a time through
+     follow-ups. Exhibit entries and a wrong quiz answer still show layers 1–3 at once.
+  2. Follow-ups ("tell me more", "why?", "explain", "expand", "what happened next?"…) refer to
+     the last event told (`changingSea.focus`) and show the next layer that has something in it,
+     as a new reply kind **`followUp`**. They cost and earn no favour and add nothing to `told`.
+     `changingSea.depth` records the layers shown per event, so text is never repeated, even
+     when the visitor comes back to an event later.
+  3. No focus, or no layer left → `noMatch`.
+  4. "Another one" tells the **related event** (same Category and Year first, then same Category,
+     untold, in the usual sort order) as an ordinary `answer` (+1 if new), which becomes the new
+     focus.
+  5. A text is a follow-up only if nothing but stop words is left once the follow-up phrase is
+     removed, so "tell me more about hurricanes" is still an ordinary question.
+- **Options:** keep the full answer and let follow-ups jump straight to notes; a separate
+  follow-up per layer ("why" = climate link only); treat "another one" as "tell me more"; keep the
+  follow-up context on the client.
+- **Why:** visitors naturally ask "tell me more" and "why?". Before, these fell through to
+  `offTopic` and cost favour, and a full answer left nothing to expand into. Layers make the
+  conversation feel like it goes deeper, and skipping an empty Climate link keeps the cause rule
+  (D15) automatic. A "why?" about an event with no Climate link gets the next layer, never an
+  invented cause. Keeping `focus` and `depth` in the server state keeps the engine pure and the
+  client view-only. (6 Dec 2026; §4, §5, §6.4, §6.7, §11.1, example 19)
+
+### D26. Topic word with unknown words, and sea words with no match, are `noMatch`
+
+- **Decision:**
+  1. When a question's only filters are topic words ("sea", "ocean"…) and it also has a word
+     nothing recognises ("why is the sea **salty**?"), the answer is `noMatch`, not the top-ranked
+     event of all 366. Words from the meta, follow-up and "another" lists don't count as unknown.
+  2. A new `lexicon.domain` list holds sea and climate words the records don't filter on
+     (sharks, plastic, tsunami, endangered…). Text that is not a climate question but has a domain
+     word gets `noMatch` (0 favour) instead of `offTopic` (−1). It is checked after the climate
+     check, so a domain word that is also in the name index still finds its events.
+- **Options:** drop topic words as a climate signal; make every unknown word a `noMatch`;
+  stemming or fuzzy matching.
+- **Why:** answering "why is the sea salty?" with the 2020 hurricane season looks broken, and
+  punishing "are sharks endangered?" as off-topic punishes the visitor for staying on the theme.
+  `noMatch` is honest and stays in character (it names what the records hold). Topic-only
+  questions with no unknown words ("tell me about the ocean") still get an answer, as before.
+  (6 Dec 2026; §5, §6.2 step 6, §6.3 step 1, §12.2, example 19)
+
+### D27. Typed quiz answers
+
+- **Decision:** during a quiz (not flooded), typed text that isn't rude or repent counts as an
+  answer when it names exactly one option: the letter (`b`, `B)`, `option b`, `I think it's b`),
+  the option text with only stop or lead words around it, or a part of the option text of 2+
+  characters (`21.02` for `21.02 °C`). It is marked exactly like clicking the option. Text that
+  matches two options, or none, is handled as ordinary text.
+- **Options:** buttons only (as before); accept letters only; fuzzy matching of option text.
+- **Why:** visitors type answers in a chat, and "b" used to be off-topic (−1) in the middle of a
+  quiz. Requiring exactly one match keeps marking exact, and checking rude first means "b, you
+  idiot" is still rude. (6 Dec 2026; §5, §9, example 19)

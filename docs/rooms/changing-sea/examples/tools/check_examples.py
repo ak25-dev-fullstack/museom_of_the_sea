@@ -2,7 +2,7 @@
 
 - every fact object in `expect.facts` must equal the CSV row exactly (generate_examples.fact);
 - every event id used must exist;
-- every `textIncludes` string must be a fact field, an event name, the 2026 caveat, a noMatch
+- every `textIncludes` string must be a fact field (Notes included, for follow-ups), an event name, the 2026 caveat, a noMatch
   phrase, a list phrase, a quiz question, or example 18's stubbed AI reply.
 
 Exits with status 1 if anything is wrong. From the repo root:
@@ -16,7 +16,7 @@ import generate_examples as g  # noqa: E402  (importing doesn't write files)
 D = os.path.join(g.ROOT, "")
 rows = g.rows
 bad = 0; nf = 0
-fields = ["What happened", "Human impact", "Climate link (as stated by source)"]
+fields = ["What happened", "Human impact", "Climate link (as stated by source)", "Notes"]
 for p in sorted(glob.glob(D + "examples/[0-9]*.md")):
     ex = json.loads(re.search(r"```json\n(.*?)\n```", open(p, encoding="utf-8").read(), re.S).group(1))
     for s in ex["scenarios"]:

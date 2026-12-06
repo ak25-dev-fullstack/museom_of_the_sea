@@ -11,7 +11,7 @@ import type { ChoiceView } from '@museum/shared';
 import type { Fact } from '../content/schemas/fact.js';
 import type { Picker } from './random.js';
 import type { EngineContent } from './types.js';
-import { factText, fill, SUGGESTION_COUNT, type ReplyParts } from './view.js';
+import { fill, firstLayerText, SUGGESTION_COUNT, type ReplyParts } from './view.js';
 
 /** Prefix of a choice that tells one listed event (§6.5 rule 5). */
 export const HEAR_PREFIX = 'hear.';
@@ -49,9 +49,87 @@ export function withoutHear(choices: readonly ChoiceView[]): ChoiceView[] {
   return choices.filter((c) => !c.id.startsWith(HEAR_PREFIX));
 }
 
+/** The layers of an event (D25): what happened, human impact, climate link, notes and related. */
+export type Layer = 1 | 2 | 3 | 4;
+
+/** The deepest layer. */
+export const LAST_LAYER: Layer = 4;
+
 /**
- * The reply that tells an event in answer to a question or a `hear.*` choice (§6.4, §11.1).
- * The opener is one of the event category's openers.
+ * The next layer a follow-up shows (§6.7): the first layer after `shown` that has something in
+ * it. Layer 2 needs a Human impact, layer 3 a Climate link (so a cause is only ever claimed when
+ * the source states one), layer 4 Notes or a related event.
+ *
+ * @example nextLayer(fact, 1, null) === 3 // when fact.humanImpact is null and climateLink is filled
+ * @param fact - The event in focus.
+ * @param shown - The layers already shown (0–4).
+ * @param related - The related event, if there is one.
+ * @returns The layer to show, or `null` when the records have nothing more (→ `noMatch`).
+ */
+export function nextLayer(fact: Fact, shown: number, related: Fact | null): Layer | null {
+  const has: Record<Layer, boolean> = {
+    1: true,
+    2: fact.humanImpact !== null,
+    3: fact.climateLink !== null,
+    4: fact.notes !== null || related !== null,
+  };
+  for (let layer = shown + 1; layer <= LAST_LAYER; layer++) {
+    if (has[layer as Layer]) return layer as Layer;
+  }
+  return null;
+}
+
+/**
+ * A follow-up reply (§6.7): only the new layer's text, never the text already shown, with the
+ * event in `facts` so its sources go with it. Layer 4 puts the related event's `hear.*` choice in
+ * front of the kept choices.
+ *
+ * @param content - The room content.
+ * @param fact - The event in focus.
+ * @param layer - The layer to show, from {@link nextLayer} (2–4: focus always has layer 1 shown).
+ * @param related - The related event (used by layer 4).
+ * @param kept - The view's choices before the turn.
+ * @param picker - The turn's seeded picker.
+ * @returns A `followUp` reply.
+ */
+export function followUpReply(
+  content: EngineContent,
+  fact: Fact,
+  layer: Layer,
+  related: Fact | null,
+  kept: readonly ChoiceView[],
+  picker: Picker,
+): ReplyParts {
+  const { templates } = content;
+  const parts: string[] = [];
+  let choices: ChoiceView[] = [...kept];
+  if (layer === 2 && fact.humanImpact) {
+    parts.push(`${picker.pick(templates.impactLead)} ${fact.humanImpact}`);
+  }
+  if (layer === 3 && fact.climateLink) {
+    parts.push(`${picker.pick(templates.causeLead)} ${fact.climateLink}`);
+  }
+  if (layer === 4) {
+    if (fact.notes) parts.push(`${picker.pick(templates.notesLead)} ${fact.notes}`);
+    if (related) {
+      parts.push(fill(picker.pick(templates.relatedLead), { event: related.event }));
+      choices = [{ id: hearChoiceId(related.eventId), label: related.event }, ...withoutHear(kept)];
+    }
+  }
+  return { kind: 'followUp', text: parts.join(' '), facts: [fact], choices };
+}
+
+/** One of the event category's answer openers, picked by the seed. */
+function pickOpener(content: EngineContent, fact: Fact, picker: Picker): string {
+  const openers =
+    content.templates.openers[fact.category as keyof typeof content.templates.openers];
+  if (!openers) throw new Error(`No openers for category ${fact.category}`);
+  return picker.pick(openers);
+}
+
+/**
+ * The reply that tells an event in answer to a question or a `hear.*` choice (§6.4, §11.1): its
+ * first layer only (D25). The opener is one of the event category's openers.
  *
  * @param content - The room content.
  * @param fact - The event.
@@ -59,19 +137,16 @@ export function withoutHear(choices: readonly ChoiceView[]): ChoiceView[] {
  * @returns An `answer` reply with the fact.
  */
 export function answerReply(content: EngineContent, fact: Fact, picker: Picker): ReplyParts {
-  const openers =
-    content.templates.openers[fact.category as keyof typeof content.templates.openers];
-  if (!openers) throw new Error(`No openers for category ${fact.category}`);
   return {
     kind: 'answer',
-    text: factText(content, fact, picker.pick(openers), picker),
+    text: firstLayerText(fact, pickOpener(content, fact, picker)),
     facts: [fact],
   };
 }
 
 /**
- * The reply for an event already told (§6.4): "I have told you of this already", then the fact
- * again, built the same way as an answer.
+ * The reply for an event already told (§6.4): "I have told you of this already", then the
+ * event's first layer again (D25), as a reminder.
  *
  * @param content - The room content.
  * @param fact - The event (the first candidate, or the exact name or `hear.*` event).
@@ -81,7 +156,7 @@ export function answerReply(content: EngineContent, fact: Fact, picker: Picker):
 export function alreadyToldReply(content: EngineContent, fact: Fact, picker: Picker): ReplyParts {
   return {
     kind: 'alreadyTold',
-    text: factText(content, fact, picker.pick(content.templates.replies.alreadyTold), picker),
+    text: firstLayerText(fact, picker.pick(content.templates.replies.alreadyTold)),
     facts: [fact],
   };
 }

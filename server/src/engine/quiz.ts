@@ -8,6 +8,8 @@
  */
 import type { ChoiceView, TurnResponse } from '@museum/shared';
 import type { QuizQuestion } from '../content/schemas/room.js';
+import { matchIndex } from './filters.js';
+import { containsTerm, normalise, removeTerm } from './normalise.js';
 import type { EngineContent, QuizState, VisitState } from './types.js';
 
 /** Questions per quiz (one per entry). */
@@ -55,6 +57,70 @@ export function quizChoices(content: EngineContent, question: QuizQuestion): Cho
     { id: 'quiz.stop', label: labels.quizStop },
     { id: 'leave', label: labels.leave },
   ];
+}
+
+/** Words around a typed letter that don't change the answer: "option b", "I think it's b". */
+const LEAD_WORDS = new Set([
+  'option',
+  'answer',
+  'letter',
+  'choice',
+  'i',
+  'think',
+  'it',
+  'its',
+  's',
+  'is',
+  'my',
+  'the',
+  'choose',
+  'pick',
+  'go',
+  'with',
+  'say',
+  'guess',
+  'maybe',
+  'probably',
+]);
+
+/**
+ * Reads a typed quiz answer (§9, D27). The normalised text counts as an option when it is:
+ *
+ * 1. the letter alone, or with lead words: `b`, `B)`, `option b`, `answer B`, `I think it's b`;
+ * 2. that option's text, alone or with only stop and lead words around it (`21.02 °C`); or
+ * 3. a part of that option's text of 2 or more characters (`21.02` for `21.02 °C`).
+ *
+ * Rules 2 and 3 must match exactly one option, so "83.7% or 68.2%" is not an answer. Anything
+ * else returns `null` and the text is classified as usual, so an ordinary question asked during
+ * a quiz is still answered.
+ *
+ * @example typedAnswer(content, question, 'option b') === 'b'
+ * @param content - The room content (for the stop words).
+ * @param question - The question being asked.
+ * @param raw - The text as typed.
+ * @returns The letter, or `null` if the text isn't an answer.
+ */
+export function typedAnswer(
+  content: EngineContent,
+  question: QuizQuestion,
+  raw: string,
+): Letter | null {
+  const text = normalise(raw);
+  if (text === '') return null;
+  const words = text.split(' ').filter((w) => !LEAD_WORDS.has(w));
+  const letter = LETTERS.find((l) => words.length === 1 && words[0] === l);
+  if (letter) return letter;
+
+  const { stop } = matchIndex(content);
+  const filler = (rest: string) =>
+    rest.split(' ').every((w) => w === '' || stop.has(w) || LEAD_WORDS.has(w));
+  const matches = LETTERS.filter((l) => {
+    const option = normalise(question.options[l]);
+    if (option === '') return false;
+    if (containsTerm(text, option)) return filler(removeTerm(text, option));
+    return text.length >= 2 && containsTerm(option, text);
+  });
+  return matches.length === 1 ? (matches[0] as Letter) : null;
 }
 
 /**

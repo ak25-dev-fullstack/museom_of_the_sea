@@ -1,6 +1,7 @@
 # The changing sea: conversation spec
 
-Status: **draft for sign-off** (Phase 1, 21 Nov 2026). Decisions are numbered `D1`–`D21` in
+Status: **draft for sign-off** (Phase 1, 21 Nov 2026; follow-ups, layers and typed quiz answers
+added 6 Dec 2026, D25–D27). Decisions are numbered `D1`–`D27` in
 [`DECISIONS.md`](DECISIONS.md). The worked examples in [`examples/`](examples/) become the
 Phase 2 tests, so when this spec and an example disagree, fix one of them before coding.
 
@@ -123,6 +124,8 @@ interface VisitState {
       answers: boolean[]; // true = correct, one per answered question
     };
     endingId: null | 'keeper-of-the-tides' | 'student-of-the-sea' | 'landlubber';
+    focus: string | null; // the event a follow-up refers to: the last event told (§6.7, D25)
+    depth: Record<string, number>; // layers shown per event, 1–4 (§6.7, D25)
   };
 
   // bookkeeping
@@ -139,6 +142,11 @@ interface VisitState {
 > - Exhibit progress (entries seen, token held) is **derived**, not stored: an entry is seen if its
 >   node id is in `visited`; a token is held if `token:<exhibitId>` is in `knowledge`.
 > - When the flood starts, `quiz` is **kept as it is** (the quiz pauses, D18).
+> - `focus` is set to the event each time one is told: an `answer`, `alreadyTold`, a `hear.*`
+>   choice, an exhibit entry or a wrong quiz answer's fact. Other replies leave it as it is.
+> - `depth[eventId]` only ever goes up: an answer sets it to at least 1, an exhibit entry or a
+>   wrong quiz answer to at least 3 (they show layers 1–3), and each follow-up to the layer it
+>   showed (§6.7).
 
 ## 5. Kinds of input and their rules
 
@@ -146,28 +154,31 @@ The input is either a **choice** (`{ type: 'choice', choiceId }`) or **text**
 (`{ type: 'text', text }`). It is classified into exactly one kind, checking in this order (D16,
 D17, D19):
 
-> **Rule (classification order).** rude → repent → quiz answer → choice → list question →
-> climate question → meta → off-topic.
+> **Rule (classification order).** rude → repent → quiz answer → choice → follow-up → another →
+> list question → climate question → domain → meta → off-topic.
 >
-> - Text inputs can only be **rude, repent, list question, climate question, meta, off-topic** (or
->   `clarify`, see below).
+> - Text inputs can only be **rude, repent, typed quiz answer, follow-up, another, list
+>   question, climate question, domain, meta, off-topic** (or `clarify`, see below).
 > - Choice inputs can only be **repent** (`apologise`), **quiz answer** (`q.…`) or **choice**
 >   (including `hear.…`).
 > - While **flooded**, only **repent** is acted on. A text input of any other kind gets a `flood`
 >   reply and changes nothing except `turn`. The only available choice is `apologise`, so any other
 >   `choiceId` is a `409` at step 3.
 
-| Kind                 | How it is recognised                                                                                                         | What happens                                                                                                                | Favour                |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| **rude**             | Normalised text contains a rude term from `lexicon.rude` as a whole word or phrase.                                          | Reply `rude`. Choices stay as they were. If this pushes favour to ≤ −5, reply is `flood` instead (§8).                      | −3                    |
-| **repent**           | Text contains a `lexicon.repent` phrase, or the `apologise` choice. Rude is checked first, so "sorry, idiot" is rude.        | **Flooded:** reply `repent`, flood ends, favour set to −2, effect `calm`. **Not flooded:** reply `noNeed`, nothing changes. | set to −2 / 0         |
-| **quiz answer**      | A choice whose id is one of the current quiz question's options (`q.<exhibit>.<n>.<a\|b\|c>`).                               | Mark it, give feedback, then the next question or the result (§9).                                                          | +1 if correct         |
-| **choice**           | Any other available choice (`exhibit.*`, `next`, `hub`, `quiz.start`, `quiz.stop`, `leave`, `hear.*`).                       | Move to the node it names (§7). `hear.<id>` tells that event, like an `answer` (§6.5).                                      | 0 (`hear`: +1 if new) |
-| **list question**    | A `lexicon.count` phrase ("how many", "list"…) **and** the rest of the text is a climate question (§6.5).                    | Reply `list`: the count and up to 8 event names, with a `hear.*` choice for each. Or `noMatch`.                             | 0                     |
-| **climate question** | The normalised text has a year, a category synonym, a topic word, a known place or name word, or an exact event name (§6.2). | Pick an event (§6) and reply `answer`, `alreadyTold` or `noMatch`.                                                          | +1 on `answer` only   |
-| **meta**             | Text contains a `lexicon.meta` phrase (greetings, "help", "who are you", "what can I ask").                                  | Reply `meta`: who the guide is and what to ask, plus `suggestions`. Choices stay as they were.                              | 0                     |
-| **off-topic**        | None of the above (e.g. "What's for lunch?").                                                                                | Reply `offTopic`, a gentle nudge plus `suggestions`. If this pushes favour to ≤ −5, reply is `flood` instead.               | −1                    |
-| _(clarify)_          | The text passed validation but is empty after normalising (e.g. `"???"`).                                                    | Reply `clarify`: "Speak plainly, visitor." Nothing changes.                                                                 | 0                     |
+| Kind                 | How it is recognised                                                                                                                                          | What happens                                                                                                                | Favour                |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| **rude**             | Normalised text contains a rude term from `lexicon.rude` as a whole word or phrase.                                                                           | Reply `rude`. Choices stay as they were. If this pushes favour to ≤ −5, reply is `flood` instead (§8).                      | −3                    |
+| **repent**           | Text contains a `lexicon.repent` phrase, or the `apologise` choice. Rude is checked first, so "sorry, idiot" is rude.                                         | **Flooded:** reply `repent`, flood ends, favour set to −2, effect `calm`. **Not flooded:** reply `noNeed`, nothing changes. | set to −2 / 0         |
+| **quiz answer**      | A choice whose id is one of the current quiz question's options (`q.<exhibit>.<n>.<a\|b\|c>`), or, during a quiz, typed text that names one option (§9, D27). | Mark it, give feedback, then the next question or the result (§9).                                                          | +1 if correct         |
+| **choice**           | Any other available choice (`exhibit.*`, `next`, `hub`, `quiz.start`, `quiz.stop`, `leave`, `hear.*`).                                                        | Move to the node it names (§7). `hear.<id>` tells that event, like an `answer` (§6.5).                                      | 0 (`hear`: +1 if new) |
+| **follow-up**        | A `lexicon.followUp` phrase ("tell me more", "why", "explain"…) and nothing else but stop words (§6.7).                                                       | Reply `followUp` with the next layer of the last event told, or `noMatch` when there is nothing more.                       | 0                     |
+| **another**          | A `lexicon.another` phrase ("another one", "something else"…) and nothing else but stop words (§6.7).                                                         | Tell the related event like an `answer`; `noMatch` if there is none.                                                        | +1 if new             |
+| **list question**    | A `lexicon.count` phrase ("how many", "list"…) **and** the rest of the text is a climate question (§6.5).                                                     | Reply `list`: the count and up to 8 event names, with a `hear.*` choice for each. Or `noMatch`.                             | 0                     |
+| **climate question** | The normalised text has a year, a category synonym, a topic word, a known place or name word, or an exact event name (§6.2).                                  | Pick an event (§6) and reply `answer`, `alreadyTold` or `noMatch`.                                                          | +1 on `answer` only   |
+| **domain**           | Not a climate question, but contains a `lexicon.domain` word: a sea or climate word the records don't cover ("sharks").                                       | Reply `noMatch` (D26). Never off-topic, so it never costs favour.                                                           | 0                     |
+| **meta**             | Text contains a `lexicon.meta` phrase (greetings, "help", "who are you", "what can I ask").                                                                   | Reply `meta`: who the guide is and what to ask, plus `suggestions`. Choices stay as they were.                              | 0                     |
+| **off-topic**        | None of the above (e.g. "What's for lunch?").                                                                                                                 | Reply `offTopic`, a gentle nudge plus `suggestions`. If this pushes favour to ≤ −5, reply is `flood` instead.               | −1                    |
+| _(clarify)_          | The text passed validation but is empty after normalising (e.g. `"???"`).                                                                                     | Reply `clarify`: "Speak plainly, visitor." Nothing changes.                                                                 | 0                     |
 
 > **Rule (no need to apologise, D14).** An apology when not flooded gets reply `noNeed` and
 > changes nothing, **at any favour level**, including negative favour. Apologising only does
@@ -215,6 +226,9 @@ From the normalised text:
    are ignored.
 5. **Exact name:** an event whose whole normalised Event name appears in the text (e.g. "hurricane
    helene"). If several match, the longest name wins.
+6. **Unknown words** (D26): with synonym phrases and `lexicon.meta`, `followUp` and `another`
+   phrases removed, the words that are not stop words, topic words, known words or a year. They
+   filter nothing; they only matter for the rule in §6.3 step 1.
 
 > **Rule (is it a climate question?).** Yes if there is at least one year, category, topic word,
 > known word or exact name. Otherwise it goes on to meta or off-topic.
@@ -227,7 +241,11 @@ transition & finance** and **Courts & legal action**.
 
 > **Rule (pick).**
 >
-> 1. If any year is outside **2020–2026** → `noMatch` (the guide only knows this period).
+> 1. If any year is outside **2020–2026** → `noMatch` (the guide only knows this period). Also
+>    `noMatch` if the only filters are **topic words** and there is at least one **unknown word**
+>    (D26): "why is the sea salty?" is about the sea, but nothing in the records, so it must not
+>    get the top-ranked event of all 366. "Tell me about the ocean" has no unknown word and is
+>    still answered.
 > 2. If there is an exact name → that event (`answer`, or `alreadyTold` if already in `told`).
 > 3. Otherwise the candidates are all events where:
 >    - Year is one of the years (if any were given), **and**
@@ -256,11 +274,11 @@ higher ID, **CL-2020-058**, wins. Asking again gives **CL-2020-015** (example 05
 
 ### 6.4 Replies from the pick
 
-| Pick      | Reply kind    | Facts               | Favour | Notes                                                                                                |
-| --------- | ------------- | ------------------- | ------ | ---------------------------------------------------------------------------------------------------- |
-| new event | `answer`      | `[that event]`      | +1     | Event id added to `told`. Repeating a question gives the next untold event, so +1 is once per event. |
-| all told  | `alreadyTold` | `[first candidate]` | 0      | "I have told you of this already." Shows the fact again.                                             |
-| nothing   | `noMatch`     | `[]`                | 0      | In character: says what the guide's records cover, with 3 `suggestions` (rule below).                |
+| Pick      | Reply kind    | Facts               | Favour | Notes                                                                                                                               |
+| --------- | ------------- | ------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| new event | `answer`      | `[that event]`      | +1     | Event id added to `told`. Repeating a question gives the next untold event, so +1 is once per event. Shows **layer 1 only** (§6.7). |
+| all told  | `alreadyTold` | `[first candidate]` | 0      | "I have told you of this already." Shows layer 1 again, as a reminder; `depth` is kept.                                             |
+| nothing   | `noMatch`     | `[]`                | 0      | In character: says what the guide's records cover, with 3 `suggestions` (rule below).                                               |
 
 A typed question never moves the visitor: `currentNodeId` and the choices stay as they were
 (except during the flood, §8).
@@ -350,6 +368,49 @@ should bring up that exhibit's kind of event first.
 Worked example: "What happened in 2020?" (year only, 59 candidates). At the hub the top pick is
 **CL-2020-058** (Ocean link, Climate link). Inside Ice and the poles, the polar events come first,
 so the pick is **CL-2020-043** "Arctic sea ice second-lowest summer extent" (example 15).
+
+### 6.7 Follow-ups and layers
+
+(D25.) Visitors dig into an event: "tell me more", "why?", "what happened next?". A follow-up
+always refers to the **last event told** (`focus`, §4), and each one shows **one new layer**.
+
+> **Rule (layers).** An event has up to four layers:
+>
+> | Layer | Text                                                                     | Skipped when                         |
+> | ----- | ------------------------------------------------------------------------ | ------------------------------------ |
+> | 1     | opener + Event + " (" + Date + "): " + What happened (+ the 2026 caveat) | never                                |
+> | 2     | `impactLead` + Human impact                                              | Human impact is empty                |
+> | 3     | `causeLead` + Climate link                                               | Climate link is empty                |
+> | 4     | `notesLead` + Notes, then `relatedLead` naming the related event         | Notes are empty and no related event |
+>
+> - An `answer`, a `hear.*` choice and `alreadyTold` show layer 1. An exhibit entry and a wrong
+>   quiz answer's fact show layers 1–3 at once (§11.1).
+> - A **follow-up** shows only the next layer after `depth[focus]` that isn't skipped, as reply
+>   `followUp`, with `facts: [focus event]` (so its sources go with it), `factKind: "history"`,
+>   favour **0**, nothing added to `told`, and the choices kept (§5). Text already shown is never
+>   shown again.
+> - **Only claim a cause when the data does:** layer 3 is the only one with a `causeLead`, and it
+>   is skipped when the Climate link is empty. "Why?" about such an event gets the next layer that
+>   exists, never a cause.
+> - Layer 4's related event comes with a `hear.<id>` choice in front of the kept choices (and in
+>   place of any older `hear.*` ones).
+> - **No focus, or no layer left → `noMatch`** (§6.4 rule): the records have nothing more.
+> - **Related event:** the first event in the §6.3 step 5 order (exhibit context included) with
+>   the same Category **and Year** as the focus, not told and not the focus; failing that, the
+>   same Category in any year. None → no related event.
+> - **Another** ("another one", "something else"): tells the related event exactly like `hear`
+>   (an `answer`, +1 if new, and it becomes the focus). No focus or no related event → `noMatch`.
+>
+> **Rule (recognising a follow-up).** The text contains a `lexicon.followUp` phrase (or, for
+> another, a `lexicon.another` phrase) and, once every such phrase is removed, **only stop words
+> are left**. So "why?" and "why did that happen?" are follow-ups, but "why is the sea salty?"
+> (leaves `sea salty`) and "tell me more about hurricanes" (leaves `hurricanes`) are not: they go on
+> to the normal checks. A follow-up is checked before list and climate questions so that phrases
+> like "what happened next" can never be taken for a known word.
+
+Worked example (example 19): "What hurricanes happened in 2020?" → CL-2020-058, layer 1. "Tell me
+more" → its human impact. "Why?" → its climate link. "What happened next?" → no notes, so the
+related event CL-2020-015 is offered. "Expand" → `noMatch`. "Another one" → CL-2020-015, +1.
 
 ## 7. The visit: hub, exhibits and leaving
 
@@ -459,8 +520,8 @@ to −5 and floods again** (−2 − 3 = −5). This is on purpose: forgiveness,
 
 ## 9. The quiz and tokens
 
-(D10.) Each exhibit has three multiple-choice questions, one per entry. Answers are choices, not
-typed text, so marking is exact.
+(D10, D27.) Each exhibit has three multiple-choice questions, one per entry. Answers are choices,
+and a typed answer that names exactly one option counts too, so marking stays exact.
 
 > **Rule (quiz).**
 >
@@ -481,8 +542,14 @@ typed text, so marking is exact.
 >   re-reading).
 > - `quiz.stop` → `quiz = null`, answers are lost, go to `cs.hub`. `leave` during a quiz ends the
 >   visit (the quiz is dropped).
-> - Typed text during a quiz is handled as normal (§5), and the response's choices are still the
->   current question's options, so the quiz carries on.
+> - **Typed answers (D27).** During a quiz, and not flooded, typed text that is not rude or repent
+>   counts as an answer when its normalised text is: the letter alone or with lead words (`b`,
+>   `B)`, `option b`, `answer B`, `I think it's b`); the option's text with only stop or lead words
+>   around it (`21.02 °C`); or a part of the option's text of 2+ characters (`21.02`). The text
+>   must match **exactly one** option, otherwise it isn't an answer. It is marked exactly like
+>   the choice. Outside a quiz, "b" is ordinary text (off-topic).
+> - Other typed text during a quiz is handled as normal (§5), and the response's choices are still
+>   the current question's options, so the quiz carries on.
 > - **Flood during a quiz:** the quiz pauses and resumes at the same question after repenting (§8.2,
 >   D18).
 
@@ -549,7 +616,8 @@ These follow the room's `CLAUDE.md`.
 
 > **Rule (cause claims, D15).** The guide's own words (openers, connecting lines, quiz feedback)
 > may say that climate change caused, drove or worsened an event **only when that event's Climate
-> link is filled**. When it is filled, the reply includes the Climate link text word for word.
+> link is filled**. When it is filled, the reply that shows layer 3 (a follow-up, an exhibit entry
+> or a wrong quiz answer) includes the Climate link text word for word.
 > When it is empty, the guide's words must not contain any **cause phrase**:
 > `caused by climate change`, `because of climate change`, `climate change caused`,
 > `climate change made`, `driven by climate change`, `due to climate change`,
@@ -579,7 +647,10 @@ reply.text = opener + " " + event + " (" + date + "): " + whatHappened
 
 - `opener`, `impactLead` and `causeLead` are guide lines from `templates.json` (several variants
   each; the seed picks one, §12.4). `causeLead` is used only when Climate link is filled.
-- Exhibit entries use the same build, with the entry node's own text as the opener.
+- This full build (layers 1–3) is used by **exhibit entries** (with the entry node's own text as
+  the opener) and a **wrong quiz answer**. A typed `answer`, a `hear.*` choice and `alreadyTold`
+  use only the first line plus the 2026 caveat (layer 1); follow-ups add the rest one layer at a
+  time (§6.7, D25).
 - Tests check that the text **contains** the fact fields and lacks cause phrases. They don't
   check the exact wording of guide lines, so content writers can change the voice freely.
 
@@ -640,6 +711,16 @@ happen happening tell about the in of a an and did does do is are was were any n
 why when where which who you your i us we there have has had with on for to from at this that
 these those please know more give some year years much many big biggest worst most latest
 recent thing things going me my it its s be been can could would should will last first new`.
+- **`followUp`** (D25): `tell me more`, `more`, `explain`, `expand`, `elaborate`, `why`,
+  `how come`, `go on`, `continue`, `and then`, `what happened next`, `what next`, `then what`,
+  `more details`, `say more`, `details`.
+- **`another`** (D25): `another one`, `another`, `something else`, `next one`, `one more`,
+  `another event`.
+- **`domain`** (D26): sea and climate words the records don't filter on, e.g. `shark(s)`,
+  `whale(s)`, `turtle(s)`, `plankton`, `plastic(s)`, `pollution`, `salt`, `salty`, `wave(s)`,
+  `tsunami(s)`, `current(s)`, `fishing`, `overfishing`, `beach(es)`, `ship(s)`, `seabed`,
+  `carbon`, `recycling`, `endangered`, `extinction`, `species`, `wildlife`. No domain word may
+  also be a topic word or synonym phrase (it would never be reached).
 - **`synonyms`** (phrase → categories):
 
 | Phrases                                                                                      | Category                                                                                          |
@@ -671,7 +752,7 @@ Plurals are listed as separate entries; there is no stemming.
 Every curated `eventId` exists; every quiz correct option text appears in that entry's What
 happened; no guide line in `templates.json` or `nodes.json` contains a cause phrase unless it is
 attached to an event with a Climate link; every lexicon entry is already normalised; no lexicon
-term is in two of `rude`, `repent`, `meta`, `count`; no `noMatch` line contains `don't know`,
+term is in two of `rude`, `repent`, `meta`, `count`, `followUp`, `another`, `domain`; no `noMatch` line contains `don't know`,
 `do not know` or `not sure`; every `noMatch` line names 2020, 2026 and the five exhibit titles;
 every question in `templates.suggestions` gets an `answer` or `list` reply when run through the
 matcher; every exhibit's `categories` are real category names; the 10 cause-mismatch rows and the
@@ -752,6 +833,7 @@ type ReplyKind =
   | 'exhibit'
   | 'answer'
   | 'alreadyTold'
+  | 'followUp' // one more layer of the last event told (§6.7)
   | 'noMatch'
   | 'clarify'
   | 'meta'

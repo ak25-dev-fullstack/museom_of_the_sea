@@ -196,6 +196,16 @@
     "Those who studied it wrote:",
     "On the climate's part in it, the record says:"
   ],
+  "notesLead": [
+    "One thing more is written beside it:",
+    "The record carries a note:",
+    "Mark this note in the margin:"
+  ],
+  "relatedLead": [
+    "If you would hear of a kindred event, ask me of {event}.",
+    "Its kin in my records is {event}. Shall I tell it?",
+    "The tide brings another of its kind to mind: {event}."
+  ],
   "farewell": {
     "warm": [
       "Go well, friend of the sea. You listened, and the waters will remember you kindly.",

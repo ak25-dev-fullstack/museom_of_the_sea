@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { loadContent } from '../../src/content/loader.js';
-import { classifyText, extractFilters } from '../../src/engine/classify.js';
+import { classifyText, extractFilters, matchQuestion } from '../../src/engine/classify.js';
 
 const content = loadContent();
 const kind = (text: string) => classifyText(content, text).kind;
@@ -67,5 +67,41 @@ describe('extractFilters', () => {
       'CL-2024-029',
     );
     expect(extractFilters(content, 'anything about pakistan').known).toEqual(['pakistan']);
+  });
+});
+
+describe('follow-ups, domain words and unknown words (§5, §6.2; D25, D26)', () => {
+  it.each([
+    ['Tell me more', 'followUp'],
+    ['why?', 'followUp'],
+    ['Why did that happen?', 'followUp'],
+    ['explain please', 'followUp'],
+    ['What happened next?', 'followUp'],
+    ['another one', 'another'],
+    ['Something else?', 'another'],
+    ['Tell me more about hurricanes', 'climate'],
+    ['Are sharks endangered?', 'domain'],
+    ['What about overfishing?', 'domain'],
+    ['hello, what about whales?', 'domain'], // a sea question wins over a greeting
+  ])('%j → %s', (text, expected) => {
+    expect(kind(text)).toBe(expected);
+  });
+
+  it('collects words it does not recognise', () => {
+    expect(extractFilters(content, 'why is the sea salty').unknown).toEqual(['salty']);
+    expect(extractFilters(content, 'tell me about the ocean').unknown).toEqual([]);
+  });
+
+  it('a topic word with only unrecognised words is noMatch, not the top-ranked event', () => {
+    const context = { told: [], exhibitId: null };
+    expect(matchQuestion(content, 'Why is the sea salty?', context).kind).toBe('noMatch');
+    expect(matchQuestion(content, 'How deep is the ocean?', context).kind).toBe('noMatch');
+    expect(matchQuestion(content, 'How many fish live in the sea?', context).kind).toBe('list');
+    expect(matchQuestion(content, 'Tell me about the ocean', context).kind).toBe('answer');
+  });
+
+  it('a sea or climate question with no keyword match is noMatch, not offTopic', () => {
+    const context = { told: [], exhibitId: null };
+    expect(matchQuestion(content, 'Are sharks endangered?', context).kind).toBe('noMatch');
   });
 });

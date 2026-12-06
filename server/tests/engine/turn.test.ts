@@ -257,7 +257,7 @@ describe('typed climate questions (§6.3, §6.4)', () => {
     expect(response.facts).toEqual([fact]);
     expect(response.facts[0]?.sources.length).toBeGreaterThan(0);
     expect(response.reply.text).toContain(fact.whatHappened);
-    expect(response.reply.text).toContain(fact.climateLink!);
+    expect(response.reply.text).not.toContain(fact.climateLink!); // layer 1 only (D25)
     expect(response.list).toBeNull();
     expect(ids({ response })).toEqual(INTRO_CHOICES);
     expect(state).toMatchObject({ currentNodeId: 'cs.intro', favour: 1, turn: 1 });

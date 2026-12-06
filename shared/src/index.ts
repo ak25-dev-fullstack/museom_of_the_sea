@@ -67,6 +67,8 @@ export type ReplyKind =
   | 'exhibit'
   | 'answer'
   | 'alreadyTold'
+  /** One more layer about the last event told: "tell me more", "why?" (D25). */
+  | 'followUp'
   | 'noMatch'
   | 'clarify'
   | 'meta'

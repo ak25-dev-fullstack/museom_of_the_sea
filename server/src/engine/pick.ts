@@ -8,7 +8,7 @@
  */
 import type { Fact } from '../content/schemas/fact.js';
 import type { Filters } from './filters.js';
-import { nameTextOf } from './filters.js';
+import { nameTextOf, onlyTopicAndUnknown } from './filters.js';
 import { containsTerm } from './normalise.js';
 import type { EngineContent } from './types.js';
 import { entryOf } from './view.js';
@@ -111,7 +111,8 @@ export function candidates(
 /**
  * Picks the event for an ordinary climate question (§6.3).
  *
- * 1. A year outside 2020–2026 → `noMatch`.
+ * 1. A year outside 2020–2026, or only topic words with words nothing recognises ("why is the
+ *    sea salty?", D26) → `noMatch`.
  * 2. An exact event name → that event (`alreadyTold` if told), whatever the exhibit context.
  * 3. Otherwise the first candidate not yet told → `answer`; all told → `alreadyTold` with the
  *    first candidate; no candidates → `noMatch`.
@@ -124,7 +125,7 @@ export function candidates(
  * @returns The decision.
  */
 export function pickEvent(content: EngineContent, filters: Filters, context: PickContext): Pick {
-  if (yearOutOfRange(filters)) return { kind: 'noMatch' };
+  if (yearOutOfRange(filters) || onlyTopicAndUnknown(filters)) return { kind: 'noMatch' };
   const told = (fact: Fact) => context.told.includes(fact.eventId);
   if (filters.exact) {
     return { kind: told(filters.exact) ? 'alreadyTold' : 'answer', fact: filters.exact };
@@ -145,15 +146,42 @@ export function pickEvent(content: EngineContent, filters: Filters, context: Pic
  * @param content - The room content.
  * @param filters - The question's filters (count phrase already removed).
  * @param exhibitId - The exhibit the visitor is inside, or `null`.
- * @returns The total and the first {@link LIST_LIMIT} candidates, or `noMatch`.
+ * @returns The total and the first {@link LIST_LIMIT} candidates, or `noMatch` (also for only
+ *   topic words with unknown words, D26).
  */
 export function listEvents(
   content: EngineContent,
   filters: Filters,
   exhibitId: string | null,
 ): ListPick {
-  if (yearOutOfRange(filters)) return { kind: 'noMatch' };
+  if (yearOutOfRange(filters) || onlyTopicAndUnknown(filters)) return { kind: 'noMatch' };
   const found = candidates(content, filters, exhibitId);
   if (found.length === 0) return { kind: 'noMatch' };
   return { kind: 'list', total: found.length, items: found.slice(0, LIST_LIMIT) };
+}
+
+/**
+ * The event related to one already told (§6.7, D25): the first event of the same Category and
+ * Year that isn't told, in the usual sort order (exhibit context first, §6.3 step 5); failing
+ * that, the first untold one of the same Category in any year. Offered in the fourth follow-up
+ * layer, and told by "another one".
+ *
+ * @example relatedEvent(content, CL-2020-058, { told: ['CL-2020-058'], exhibitId: null }) → CL-2020-015
+ * @param content - The room content.
+ * @param fact - The event the visitor is asking about.
+ * @param context - Told events and exhibit context.
+ * @returns The related event, or `null` if every event of that Category is told.
+ */
+export function relatedEvent(
+  content: EngineContent,
+  fact: Fact,
+  context: PickContext,
+): Fact | null {
+  const fresh = (e: Fact) => e.eventId !== fact.eventId && !context.told.includes(e.eventId);
+  const base = { categories: [fact.category], topic: [], known: [], exact: null, unknown: [] };
+  return (
+    candidates(content, { ...base, years: [fact.year] }, context.exhibitId).find(fresh) ??
+    candidates(content, { ...base, years: [] }, context.exhibitId).find(fresh) ??
+    null
+  );
 }

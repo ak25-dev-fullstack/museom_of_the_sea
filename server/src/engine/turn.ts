@@ -16,14 +16,24 @@
  */
 import type { Fact } from '../content/schemas/fact.js';
 import { classifyText, matchQuestion } from './classify.js';
-import { exhibitContext } from './pick.js';
-import { answerOf, PASS_MARK, QUESTIONS_PER_QUIZ, questionFor, quizChoices } from './quiz.js';
+import { exhibitContext, relatedEvent } from './pick.js';
+import {
+  answerOf,
+  PASS_MARK,
+  QUESTIONS_PER_QUIZ,
+  questionFor,
+  quizChoices,
+  typedAnswer,
+} from './quiz.js';
 import { createPicker, type Picker } from './random.js';
 import {
   alreadyToldReply,
   answerReply,
   eventIdOfHear,
+  followUpReply,
+  hearChoiceId,
   listReply,
+  nextLayer,
   noMatchReply,
   withoutHear,
 } from './replies.js';
@@ -84,7 +94,15 @@ export function startState(seed: number): Omit<VisitState, 'lastView'> {
     flags: { flooded: false },
     knowledge: [],
     visited: [INTRO_NODE],
-    changingSea: { status: 'active', told: [], review: [], quiz: null, endingId: null },
+    changingSea: {
+      status: 'active',
+      told: [],
+      review: [],
+      quiz: null,
+      endingId: null,
+      focus: null,
+      depth: {},
+    },
     seed,
     turn: 0,
   };
@@ -174,6 +192,27 @@ function floodedTurn(
     };
   }
   return { next, parts: { kind: 'repent', text: apology, effects: ['calm'] } };
+}
+
+/**
+ * Makes an event the follow-up focus (§6.7, D25) and records that at least `layers` of it have
+ * been shown. Depth never goes down, so coming back to an event never repeats a layer.
+ *
+ * @param state - The state (not mutated).
+ * @param eventId - The event just told.
+ * @param layers - The layers this turn showed (1 for an answer, 3 for an exhibit entry).
+ * @returns The new state.
+ */
+function focusOn(state: VisitState, eventId: string, layers: number): VisitState {
+  const { depth } = state.changingSea;
+  return {
+    ...state,
+    changingSea: {
+      ...state.changingSea,
+      focus: eventId,
+      depth: { ...depth, [eventId]: Math.max(depth[eventId] ?? 0, layers) },
+    },
+  };
 }
 
 /** Adds an item to a list unless it is already there (first-visit order, no duplicates). */
@@ -284,13 +323,16 @@ function goTo(content: EngineContent, state: VisitState, nodeId: string): VisitS
       told: addOnce(state.changingSea.told, eventId),
       review: state.changingSea.review.filter((id) => id !== at.exhibitId),
     };
+    // An entry shows layers 1–3 at once, so a follow-up goes on to the notes (D25).
+    return focusOn(next, eventId, 3);
   }
   return next;
 }
 
 /**
  * Tells one event (§6.4, rule "hear"): an `answer` with +1 favour and the event added to `told`
- * if it is new, or `alreadyTold` with no change if it was told before.
+ * if it is new, or `alreadyTold` with no favour change if it was told before. Either way the
+ * event becomes the follow-up focus (D25); an answer shows layer 1, so depth is at least 1.
  *
  * @param content - The room content.
  * @param state - The state after the turn counter has moved on.
@@ -305,16 +347,17 @@ function tell(
   picker: Picker,
 ): { next: VisitState; parts: ReplyParts } {
   if (state.changingSea.told.includes(fact.eventId)) {
-    return { next: state, parts: alreadyToldReply(content, fact, picker) };
+    return {
+      next: focusOn(state, fact.eventId, 1),
+      parts: alreadyToldReply(content, fact, picker),
+    };
   }
   const { next } = changeFavour(state, moodConfig.answer); // +1 can never start the flood
-  return {
-    next: {
-      ...next,
-      changingSea: { ...state.changingSea, told: [...state.changingSea.told, fact.eventId] },
-    },
-    parts: answerReply(content, fact, picker),
+  const told: VisitState = {
+    ...next,
+    changingSea: { ...state.changingSea, told: [...state.changingSea.told, fact.eventId] },
   };
+  return { next: focusOn(told, fact.eventId, 1), parts: answerReply(content, fact, picker) };
 }
 
 /**
@@ -378,6 +421,8 @@ function answerQuiz(
   const entryNode = exhibit?.entries[question.entry - 1];
   const fact = correct || !entryNode ? null : factOf(content, entryNode);
   const facts = fact ? [fact] : [];
+  // The fact is shown in full (layers 1–3), so it becomes the follow-up focus (D25).
+  if (fact) next = focusOn(next, fact.eventId, 3);
   const lead = fact ? factText(content, fact, feedback, picker) : feedback;
 
   if (answers.length < QUESTIONS_PER_QUIZ) {
@@ -556,10 +601,26 @@ export function takeTurn(content: EngineContent, state: VisitState, input: TurnI
   // (§5, §6.4), so hear.* choices from a list survive a later meta, clarify or other reply.
   const { templates } = content;
   const kept = state.lastView.choices;
-  const match = matchQuestion(content, input.text, {
+  const context = {
     told: state.changingSea.told,
     exhibitId: exhibitContext(content, state.currentNodeId),
-  });
+  };
+
+  // A typed quiz answer (D27): after rude and repent (§5 order), before everything else.
+  const { quiz } = state.changingSea;
+  if (quiz) {
+    const kind = classifyText(content, input.text).kind;
+    const letter =
+      kind === 'rude' || kind === 'repent'
+        ? null
+        : typedAnswer(content, questionFor(content, quiz), input.text);
+    if (letter) {
+      const { next, parts } = answerQuiz(content, after, quiz, letter, picker);
+      return done(next, parts);
+    }
+  }
+
+  const match = matchQuestion(content, input.text, context);
   switch (match.kind) {
     case 'answer':
     case 'alreadyTold': {
@@ -575,6 +636,33 @@ export function takeTurn(content: EngineContent, state: VisitState, input: TurnI
       break;
   }
   switch (match.textKind) {
+    case 'followUp': {
+      // One more layer about the last event told, or noMatch when there is none (§6.7, D25).
+      const focus = state.changingSea.focus;
+      const fact = focus ? content.eventsById.get(focus) : undefined;
+      const related = fact ? relatedEvent(content, fact, context) : null;
+      const layer = fact
+        ? nextLayer(fact, state.changingSea.depth[fact.eventId] ?? 1, related)
+        : null;
+      if (!fact || layer === null) {
+        return done(after, { ...noMatchReply(content, picker), choices: kept });
+      }
+      return done(
+        focusOn(after, fact.eventId, layer),
+        followUpReply(content, fact, layer, related, kept, picker),
+      );
+    }
+    case 'another': {
+      // The event related to the last one told, as an ordinary answer (§6.7, D25).
+      const focus = state.changingSea.focus;
+      const fact = focus ? content.eventsById.get(focus) : undefined;
+      const related = fact ? relatedEvent(content, fact, context) : null;
+      if (!related) return done(after, { ...noMatchReply(content, picker), choices: kept });
+      const { next, parts } = tell(content, after, related, picker);
+      // Typed text keeps the choices, except a hear.* choice for the event just told.
+      const heard = hearChoiceId(related.eventId);
+      return done(next, { ...parts, choices: kept.filter((c) => c.id !== heard) });
+    }
     case 'clarify':
       return done(after, {
         kind: 'clarify',

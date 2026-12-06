@@ -28,4 +28,5 @@ export const enabledExamples: readonly string[] = [
   '15-exhibit-context',
   '16-list-one-match',
   '17-list-during-quiz',
+  '19-follow-ups',
 ];

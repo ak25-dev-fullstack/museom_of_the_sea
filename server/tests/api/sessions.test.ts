@@ -235,6 +235,8 @@ describe('test harness', () => {
       review: [],
       quiz: null,
       endingId: null,
+      focus: null,
+      depth: {},
     });
     const view = await agent.get(`/api/sessions/${id}`);
     expect(view.body.reply.kind).toBe('hub');

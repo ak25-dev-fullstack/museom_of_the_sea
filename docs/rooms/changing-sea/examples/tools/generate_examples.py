@@ -52,6 +52,22 @@ def includes(i):
     return out
 
 
+def first_layer(i):
+    """Text a typed answer or hear.* reply must contain: the first layer only (spec §11.1, D25)."""
+    f = fact(i)
+    out = [f["whatHappened"]]
+    if f["year"] == 2026:
+        out.append("2026 figures may be revised.")
+    return out
+
+
+def answer_excludes(i):
+    """What a first-layer answer must not contain: the later layers, and cause phrases (D15, D25)."""
+    f = fact(i)
+    later = [x for x in (f["humanImpact"], f["climateLink"]) if x and x not in f["whatHappened"]]
+    return later + excludes(i)
+
+
 def excludes(i):
     """Cause phrases the guide must not add when Climate link is empty."""
     f = fact(i)
@@ -216,7 +232,7 @@ examples.append(dict(
             say="'hurricanes' maps to Tropical cyclone, plus the year 2020: 10 candidates. CL-2020-058 and CL-2020-015 both have Ocean link Yes and a Climate link; the higher ID wins.",
             request=text("What hurricanes happened in 2020?"),
             expect={"status": 200, "reply": {"kind": "answer", "factKind": "history",
-                                             "textIncludes": includes("CL-2020-058")},
+                                             "textIncludes": first_layer("CL-2020-058"), "textExcludes": answer_excludes("CL-2020-058")},
                     "facts": [fact("CL-2020-058")], "choices": HUB, "effects": [],
                     "progress": progress(band="neutral"),
                     "state": {"currentNodeId": "cs.intro", "favour": 1, "changingSea": {"told": ["CL-2020-058"]}}})])]))
@@ -232,8 +248,8 @@ examples.append(dict(
             say="'humans doing' maps to three categories (62 candidates). 'sea' is a topic word only. The top pick is CL-2026-059 (Ocean link Yes, 2026, highest ID). It is a 2026 event, so the caveat is included.",
             request=text("What are humans doing about the sea?"),
             expect={"status": 200, "reply": {"kind": "answer", "factKind": "history",
-                                             "textIncludes": includes("CL-2026-059"),
-                                             "textExcludes": excludes("CL-2026-059")},
+                                             "textIncludes": first_layer("CL-2026-059"),
+                                             "textExcludes": answer_excludes("CL-2026-059")},
                     "facts": [fact("CL-2026-059")], "choices": HUB,
                     "state": {"favour": 1, "changingSea": {"told": ["CL-2026-059"]}}})])]))
 
@@ -247,13 +263,13 @@ examples.append(dict(
         turns=[
             dict(say="Same hurricane question again: CL-2020-058 is told, so the next one, CL-2020-015, comes back.",
                  request=text("What hurricanes happened in 2020?"),
-                 expect={"status": 200, "reply": {"kind": "answer", "textIncludes": includes("CL-2020-015")},
+                 expect={"status": 200, "reply": {"kind": "answer", "textIncludes": first_layer("CL-2020-015"), "textExcludes": answer_excludes("CL-2020-015")},
                          "facts": [fact("CL-2020-015")],
                          "state": {"favour": 2, "changingSea": {"told": ["CL-2020-058", "CL-2020-015"]}}}),
             dict(say="Sea level in 2021 matches exactly one event.",
                  request=text("What happened with sea level in 2021?"),
-                 expect={"status": 200, "reply": {"kind": "answer", "textIncludes": includes("CL-2021-020"),
-                                                  "textExcludes": excludes("CL-2021-020")},
+                 expect={"status": 200, "reply": {"kind": "answer", "textIncludes": first_layer("CL-2021-020"),
+                                                  "textExcludes": answer_excludes("CL-2021-020")},
                          "facts": [fact("CL-2021-020")], "progress": {"favourBand": "warm"},
                          "state": {"favour": 3, "changingSea": {"told": ["CL-2020-058", "CL-2020-015", "CL-2021-020"]}}}),
             dict(say="Asked again: nothing new is left, so the guide says so and shows the fact again. No favour gain.",
@@ -555,7 +571,7 @@ examples.append(dict(
                       expect={"status": 200, "reply": {"kind": "meta"}, "state": {"favour": 0}}),
                  dict(say="Contains the meta phrase 'what can you tell me', but 'storms' makes it a climate question, which is checked first. Storms map to two categories; CL-2020-058 is the top pick.",
                       request=text("What can you tell me about storms?"),
-                      expect={"status": 200, "reply": {"kind": "answer", "textIncludes": includes("CL-2020-058")},
+                      expect={"status": 200, "reply": {"kind": "answer", "textIncludes": first_layer("CL-2020-058"), "textExcludes": answer_excludes("CL-2020-058")},
                               "facts": [fact("CL-2020-058")],
                               "state": {"favour": 1, "changingSea": {"told": ["CL-2020-058"]}}}),
              ]),
@@ -585,7 +601,7 @@ examples.append(dict(
             dict(say="The visitor clicks one of the names: it is told like an answer, +1.",
                  request=choice("hear.cl-2020-008"),
                  expect={"status": 200, "reply": {"kind": "answer", "factKind": "history",
-                                                  "textIncludes": includes("CL-2020-008")},
+                                                  "textIncludes": first_layer("CL-2020-008"), "textExcludes": answer_excludes("CL-2020-008")},
                          "facts": [fact("CL-2020-008")], "list": None, "choices": HUB,
                          "state": {"favour": 1, "changingSea": {"told": ["CL-2020-008"]}}}),
             dict(say="'list the' is a count phrase; floods in 2022 gives exactly 8, so all are named and there is no 'and N more'.",
@@ -614,7 +630,7 @@ examples.append(dict(
         dict(name="At the hub: no exhibit context", setup=FRESH,
              turns=[dict(say="Year only: 59 candidates. CL-2020-058 wins on Ocean link, Climate link, then ID.",
                          request=text(Q15),
-                         expect={"status": 200, "reply": {"kind": "answer", "textIncludes": includes("CL-2020-058")},
+                         expect={"status": 200, "reply": {"kind": "answer", "textIncludes": first_layer("CL-2020-058"), "textExcludes": answer_excludes("CL-2020-058")},
                                  "facts": [fact("CL-2020-058")],
                                  "state": {"favour": 1, "changingSea": {"told": ["CL-2020-058"]}}})]),
         dict(name="Inside Ice and the poles (entry 1 showing)",
@@ -624,8 +640,8 @@ examples.append(dict(
              turns=[
                  dict(say="Same question. The polar category comes first, so the top untold pick is CL-2020-043 (CL-2020-009 is the entry already shown, but it sorts below 043 anyway). Choices stay those of entry 1.",
                       request=text(Q15),
-                      expect={"status": 200, "reply": {"kind": "answer", "textIncludes": includes("CL-2020-043"),
-                                                       "textExcludes": excludes("CL-2020-043")},
+                      expect={"status": 200, "reply": {"kind": "answer", "textIncludes": first_layer("CL-2020-043"),
+                                                       "textExcludes": answer_excludes("CL-2020-043")},
                               "facts": [fact("CL-2020-043")], "choices": inside,
                               "state": {"favour": 1, "currentNodeId": "cs.ice-poles.1",
                                         "changingSea": {"told": ["CL-2020-009", "CL-2020-043"]}}}),
@@ -633,8 +649,8 @@ examples.append(dict(
                       request=text("list what happened in 2020"), expect=ctx_list),
                  dict(say="An exact event name still wins over exhibit context.",
                       request=text("Tell me about Hurricane Helene"),
-                      expect={"status": 200, "reply": {"kind": "answer", "textIncludes": includes("CL-2024-029"),
-                                                       "textExcludes": excludes("CL-2024-029")},
+                      expect={"status": 200, "reply": {"kind": "answer", "textIncludes": first_layer("CL-2024-029"),
+                                                       "textExcludes": answer_excludes("CL-2024-029")},
                               "facts": [fact("CL-2024-029")],
                               "state": {"favour": 2, "changingSea": {"told": ["CL-2020-009", "CL-2020-043", "CL-2024-029"]}}}),
              ]),
@@ -661,7 +677,7 @@ examples.append(dict(
             dict(say="Hearing it tells it like an answer: +1.",
                  request=choice("hear." + one.lower()),
                  expect={"status": 200, "reply": {"kind": "answer", "factKind": "history",
-                                                  "textIncludes": includes(one), "textExcludes": excludes(one)},
+                                                  "textIncludes": first_layer(one), "textExcludes": answer_excludes(one)},
                          "facts": [fact(one)], "list": None, "choices": HUB,
                          "state": {"favour": 1, "changingSea": {"told": [one]}}}),
         ])]))
@@ -687,7 +703,7 @@ examples.append(dict(
                  request=text(L1), expect=e17),
             dict(say="Hear one of them: +1. The choices go back to question 2's options, and the quiz is still untouched.",
                  request=choice("hear.cl-2020-008"),
-                 expect={"status": 200, "reply": {"kind": "answer", "textIncludes": includes("CL-2020-008")},
+                 expect={"status": 200, "reply": {"kind": "answer", "textIncludes": first_layer("CL-2020-008"), "textExcludes": answer_excludes("CL-2020-008")},
                          "facts": [fact("CL-2020-008")], "list": None,
                          "choices": qopts("warming-waters", 2), "quiz": QUIZ_VIEW,
                          "state": {"favour": 1, "changingSea": {"told": wwtold + ["CL-2020-008"], "quiz": QUIZ_STATE}}}),
@@ -698,6 +714,128 @@ examples.append(dict(
                          "quiz": {"exhibitId": "warming-waters", "questionNumber": 3, "of": 3, "paused": False},
                          "state": {"favour": 2, "changingSea": {"quiz": {"exhibitId": "warming-waters", "questionIndex": 2, "answers": [True, True]}}}}),
         ])]))
+
+# 19 -------------------------------------------------------------------------
+def related(i, told):
+    """The related event (§6.7, D25): same Category and Year first, then same Category, untold."""
+    f = fact(i)
+    key = lambda r: (r["Ocean link"] == "Yes", bool(r["Climate link (as stated by source)"]), int(r["Year"]), r["ID"])
+    same = [r for r in _m2.rows if r["Category"] == f["category"] and r["ID"] != i and r["ID"] not in told]
+    for pool in ([r for r in same if int(r["Year"]) == f["year"]], same):
+        if pool:
+            return sorted(pool, key=key, reverse=True)[0]["ID"]
+    return None
+
+
+H = "CL-2020-058"
+hf = fact(H)
+H_REL = related(H, [H])
+assert H_REL == "CL-2020-015" and hf["notes"] is None
+P = "CL-2022-025"
+pf = fact(P)
+assert pf["climateLink"] is None and pf["humanImpact"] and pf["notes"]
+P_REL = related(P, [P])
+nomatch19 = {"status": 200, "reply": {"kind": "noMatch", "factKind": None,
+                                      "textIncludes": NOMATCH_INC, "textExcludes": NOMATCH_EXC},
+             "facts": [], "suggestionsCount": 3, "state": {"favour": 0, "changingSea": {"told": []}}}
+WW_TOLD = [EX["warming-waters"][1][n] for n in range(3)]
+examples.append(dict(
+    id="19-follow-ups", title="Follow-ups, layers, unknown words and typed quiz answers",
+    covers="Follow-ups refer to the last event told and show one new layer each (impact, climate link, notes and a related event), never repeated, never costing favour, then noMatch; 'another one' tells the related event; a topic word with unknown words and a sea word with no match are noMatch; typed quiz answers count (D25–D27).",
+    scenarios=[
+        dict(name="Layers of one event, then the related event",
+             setup={"seed": 42, "state": {}},
+             turns=[
+                 dict(say="A typed answer shows only what happened.",
+                      request=text("What hurricanes happened in 2020?"),
+                      expect={"status": 200, "reply": {"kind": "answer", "textIncludes": first_layer(H),
+                                                       "textExcludes": answer_excludes(H)},
+                              "facts": [hf], "choices": HUB,
+                              "state": {"favour": 1, "changingSea": {"told": [H], "focus": H, "depth": {H: 1}}}}),
+                 dict(say="'Tell me more': the human impact, and nothing already said. No favour change.",
+                      request=text("Tell me more"),
+                      expect={"status": 200, "reply": {"kind": "followUp", "factKind": "history",
+                                                       "textIncludes": [hf["humanImpact"]],
+                                                       "textExcludes": [hf["whatHappened"], hf["climateLink"]]},
+                              "facts": [hf], "choices": HUB,
+                              "state": {"favour": 1, "changingSea": {"told": [H], "depth": {H: 2}}}}),
+                 dict(say="'Why?': the climate link, as the source states it.",
+                      request=text("Why?"),
+                      expect={"status": 200, "reply": {"kind": "followUp", "textIncludes": [hf["climateLink"]],
+                                                       "textExcludes": [hf["humanImpact"]]},
+                              "facts": [hf], "state": {"favour": 1, "changingSea": {"depth": {H: 3}}}}),
+                 dict(say="'What happened next?': no notes for this event, so the related event is offered as a hear choice.",
+                      request=text("What happened next?"),
+                      expect={"status": 200, "reply": {"kind": "followUp", "textIncludes": [fact(H_REL)["event"]],
+                                                       "textExcludes": [hf["climateLink"]]},
+                              "facts": [hf], "choices": ["hear." + H_REL.lower()] + HUB,
+                              "state": {"favour": 1, "changingSea": {"depth": {H: 4}}}}),
+                 dict(say="'Expand': the records have nothing more, so noMatch. Choices stay as they were.",
+                      request=text("expand"),
+                      expect={"status": 200, "reply": {"kind": "noMatch", "factKind": None,
+                                                       "textIncludes": NOMATCH_INC, "textExcludes": NOMATCH_EXC},
+                              "facts": [], "choices": ["hear." + H_REL.lower()] + HUB,
+                              "state": {"favour": 1, "changingSea": {"told": [H], "focus": H}}}),
+                 dict(say="'Another one' tells the related event as an answer (+1), and it becomes the new focus.",
+                      request=text("Another one"),
+                      expect={"status": 200, "reply": {"kind": "answer", "textIncludes": first_layer(H_REL),
+                                                       "textExcludes": answer_excludes(H_REL)},
+                              "facts": [fact(H_REL)], "choices": HUB,
+                              "state": {"favour": 2, "changingSea": {"told": [H, H_REL], "focus": H_REL}}}),
+             ]),
+        dict(name="An event without a climate link skips that layer",
+             setup={"seed": 7, "state": {}},
+             turns=[
+                 dict(say="An exact event name.",
+                      request=text("Tell me about the Pakistan floods"),
+                      expect={"status": 200, "reply": {"kind": "answer", "textIncludes": first_layer(P),
+                                                       "textExcludes": answer_excludes(P)},
+                              "facts": [pf], "state": {"favour": 1}}),
+                 dict(say="The human impact.",
+                      request=text("tell me more"),
+                      expect={"status": 200, "reply": {"kind": "followUp", "textIncludes": [pf["humanImpact"]]},
+                              "facts": [pf], "state": {"favour": 1}}),
+                 dict(say="'Why?' cannot be answered with a cause: there is no climate link, so the guide gives the notes and the related event, and claims no cause.",
+                      request=text("why?"),
+                      expect={"status": 200, "reply": {"kind": "followUp",
+                                                       "textIncludes": [pf["notes"]] + ([fact(P_REL)["event"]] if P_REL else []),
+                                                       "textExcludes": [pf["humanImpact"]] + excludes(P)},
+                              "facts": [pf], "state": {"favour": 1, "changingSea": {"depth": {P: 4}}}}),
+             ]),
+        dict(name="Questions the records cannot answer cost nothing",
+             setup={"seed": 42, "state": {}},
+             turns=[
+                 dict(say="A follow-up before anything is told: noMatch, not off-topic.",
+                      request=text("Tell me more"), expect=nomatch19),
+                 dict(say="A topic word ('sea') with a word nothing recognises ('salty'): noMatch, not the top-ranked event.",
+                      request=text("Why is the sea salty?"), expect=nomatch19),
+                 dict(say="A sea word the records don't cover: noMatch, not off-topic, so no favour lost.",
+                      request=text("Are sharks endangered?"), expect=nomatch19),
+             ]),
+        dict(name="Typed quiz answers",
+             setup={"seed": 42, "state": {"favour": 0, "currentNodeId": "cs.warming-waters.3", "turn": 5,
+                                          "visited": ["cs.intro"] + nodes("warming-waters"),
+                                          "changingSea": {"told": WW_TOLD,
+                                                          "quiz": {"exhibitId": "warming-waters", "questionIndex": 0, "answers": []}}}},
+             turns=[
+                 dict(say="Typing the letter 'b' (21.02 °C) answers question 1: correct, +1.",
+                      request=text("b"),
+                      expect={"status": 200, "reply": {"kind": "quiz", "textIncludes": [Q["warming-waters"][1]]},
+                              "choices": qopts("warming-waters", 2),
+                              "quiz": {"exhibitId": "warming-waters", "questionNumber": 2, "of": 3, "paused": False},
+                              "state": {"favour": 1}}),
+                 dict(say="Typing the option text '83.7%' answers question 2 (a): correct, +1.",
+                      request=text("83.7%"),
+                      expect={"status": 200, "reply": {"kind": "quiz", "textIncludes": [Q["warming-waters"][2]]},
+                              "choices": qopts("warming-waters", 3), "state": {"favour": 2}}),
+                 dict(say="'I think it's c' answers question 3: a pass and the token.",
+                      request=text("I think it's c"),
+                      expect={"status": 200, "reply": {"kind": "quizResult"}, "effects": ["token"],
+                              "choices": HUB,
+                              "state": {"favour": 3, "currentNodeId": "cs.hub", "knowledge": ["token:warming-waters"],
+                                        "changingSea": {"quiz": None}}}),
+             ]),
+    ]))
 
 # 18 -------------------------------------------------------------------------
 AI_REPLY = "Volcanoes shape the sea floor, but I cannot vouch for this answer."
@@ -733,7 +871,7 @@ examples.append(dict(
                  dict(say="A question the records answer never goes to the AI.",
                       request=text("What hurricanes happened in 2020?"),
                       expect={"status": 200, "reply": {"kind": "answer", "label": None,
-                                                       "textIncludes": includes("CL-2020-058")},
+                                                       "textIncludes": first_layer("CL-2020-058"), "textExcludes": answer_excludes("CL-2020-058")},
                               "facts": [fact("CL-2020-058")], "aiCalls": 0, "state": {"favour": 1}}),
                  dict(say="Rude twice: 1 − 3 = −2, then −5, so the flood starts.",
                       request=text("You are useless"), expect={"status": 200, "reply": {"kind": "rude"}, "aiCalls": 0, "state": {"favour": -2}}),

@@ -5,19 +5,47 @@
  * question into a decision about which events to tell (§6). Text only; choices are handled in
  * `engine/turn.ts`.
  *
- * Order (§5): rude → repent → list question → climate question → meta → off-topic, with
- * `clarify` for text that is empty after normalising. (Quiz answers and choices are never text.)
+ * Order (§5): rude → repent → follow-up → another → list question → climate question → domain →
+ * meta → off-topic, with `clarify` for text that is empty after normalising. A typed quiz answer
+ * (D27) is checked by `takeTurn` between repent and follow-up, because only it knows whether a
+ * quiz is in progress.
  */
 import type { Fact } from '../content/schemas/fact.js';
-import { extractFilters, isClimateQuestion, stripCountPhrases, type Filters } from './filters.js';
+import {
+  extractFilters,
+  isAnother,
+  isClimateQuestion,
+  isFollowUp,
+  stripCountPhrases,
+  type Filters,
+} from './filters.js';
 import { containsTerm, normalise } from './normalise.js';
 import { listEvents, pickEvent, type PickContext } from './pick.js';
 import type { EngineContent } from './types.js';
 
-export { extractFilters, isClimateQuestion, nameTextOf, type Filters } from './filters.js';
+export {
+  extractFilters,
+  isClimateQuestion,
+  nameTextOf,
+  onlyTopicAndUnknown,
+  type Filters,
+} from './filters.js';
 
 /** The kind of a typed input. */
-export type TextKind = 'clarify' | 'rude' | 'repent' | 'list' | 'climate' | 'meta' | 'offTopic';
+export type TextKind =
+  | 'clarify'
+  | 'rude'
+  | 'repent'
+  /** "tell me more", "why?"… about the last event told (§6.7). */
+  | 'followUp'
+  /** "another one": the event related to the last one told (§6.7). */
+  | 'another'
+  | 'list'
+  | 'climate'
+  /** A sea or climate word the records don't cover ("sharks"): `noMatch`, not off-topic (D26). */
+  | 'domain'
+  | 'meta'
+  | 'offTopic';
 
 /** What {@link classifyText} found. */
 export interface TextAnalysis {
@@ -45,6 +73,8 @@ export function classifyText(content: EngineContent, raw: string): TextAnalysis 
   const has = (terms: readonly string[]): boolean => terms.some((t) => containsTerm(text, t));
   if (has(lexicon.rude)) return { kind: 'rude', text, filters: null };
   if (has(lexicon.repent)) return { kind: 'repent', text, filters: null };
+  if (isFollowUp(content, text)) return { kind: 'followUp', text, filters: null };
+  if (isAnother(content, text)) return { kind: 'another', text, filters: null };
 
   // A list question: a count phrase, and a climate question once it is removed (§6.5 rule 1).
   const { counted, rest } = stripCountPhrases(content, text);
@@ -55,6 +85,7 @@ export function classifyText(content: EngineContent, raw: string): TextAnalysis 
 
   const filters = extractFilters(content, text);
   if (isClimateQuestion(filters)) return { kind: 'climate', text, filters };
+  if (has(lexicon.domain)) return { kind: 'domain', text, filters: null };
   if (has(lexicon.meta)) return { kind: 'meta', text, filters: null };
   return { kind: 'offTopic', text, filters: null };
 }
@@ -65,7 +96,7 @@ export type QuestionMatch =
   | { kind: 'list'; total: number; items: Fact[] }
   | { kind: 'noMatch' }
   /** Not a list or climate question: the text is one of the other kinds. */
-  | { kind: 'notQuestion'; textKind: Exclude<TextKind, 'list' | 'climate'> };
+  | { kind: 'notQuestion'; textKind: Exclude<TextKind, 'list' | 'climate' | 'domain'> };
 
 /**
  * Classifies typed text and, for a list or climate question, picks the events (§5, §6). This is
@@ -90,8 +121,10 @@ export function matchQuestion(
   if (analysis.kind === 'climate' && analysis.filters) {
     return pickEvent(content, analysis.filters, context);
   }
+  // A sea or climate word with nothing in the records to match it (D26).
+  if (analysis.kind === 'domain') return { kind: 'noMatch' };
   return {
     kind: 'notQuestion',
-    textKind: analysis.kind as Exclude<TextKind, 'list' | 'climate'>,
+    textKind: analysis.kind as Exclude<TextKind, 'list' | 'climate' | 'domain'>,
   };
 }

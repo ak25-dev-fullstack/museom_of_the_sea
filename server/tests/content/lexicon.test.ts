@@ -50,6 +50,9 @@ describe('lexicon.json', () => {
     count: lexicon.count,
     stop: lexicon.stop,
     topic: lexicon.topic,
+    followUp: lexicon.followUp,
+    another: lexicon.another,
+    domain: lexicon.domain,
     synonyms: lexicon.synonyms.flatMap((s) => s.phrases),
   };
 
@@ -57,12 +60,33 @@ describe('lexicon.json', () => {
     expect(terms.filter((t) => !isNormalised(t))).toEqual([]);
   });
 
-  it('no term is in two of rude, repent, meta and count', () => {
+  it('no term is in two of rude, repent, meta, count, followUp, another and domain', () => {
     const owners = new Map<string, string[]>();
-    for (const name of ['rude', 'repent', 'meta', 'count'] as const) {
+    for (const name of [
+      'rude',
+      'repent',
+      'meta',
+      'count',
+      'followUp',
+      'another',
+      'domain',
+    ] as const) {
       for (const term of lists[name]) owners.set(term, [...(owners.get(term) ?? []), name]);
     }
     expect([...owners].filter(([, names]) => names.length > 1)).toEqual([]);
+  });
+
+  it('no domain word is also a topic word or synonym phrase (it would never be reached, D26)', () => {
+    expect(
+      lists.domain.filter((t) => lists.topic.includes(t) || lists.synonyms.includes(t)),
+    ).toEqual([]);
+  });
+
+  it('follow-up and another phrases are made only of words the follow-up check can remove (D25)', () => {
+    expect(lexicon.followUp).toEqual(
+      expect.arrayContaining(['tell me more', 'explain', 'expand', 'why', 'what happened next']),
+    );
+    expect(lexicon.another).toEqual(expect.arrayContaining(['another one']));
   });
 
   it('no synonym phrase is listed twice', () => {

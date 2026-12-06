@@ -24,6 +24,12 @@ export interface Filters {
   known: string[];
   /** An event whose whole normalised name is in the text (longest wins). Not used for lists. */
   exact: Fact | null;
+  /**
+   * Words nothing recognises: not a stop, topic, known, follow-up or meta word, a year or part of
+   * a synonym phrase (§6.2 step 6). Only used to turn a topic-word-only question into `noMatch`
+   * (D26): "why is the sea salty" has `["salty"]`.
+   */
+  unknown: string[];
 }
 
 /** Lookups built once per content object. */
@@ -40,9 +46,20 @@ export interface MatchIndex {
   nameText: ReadonlyMap<string, string>;
   /** Events with their normalised name, longest name first. */
   exactNames: { fact: Fact; name: string }[];
+  /** Follow-up phrases, longest first (§6.7). */
+  followUp: string[];
+  /** "Another one" phrases, longest first (§6.7). */
+  another: string[];
+  /** Phrases that are never unknown words (meta, follow-up, another), longest first. */
+  familiar: string[];
 }
 
 const indexes = new WeakMap<EngineContent, MatchIndex>();
+
+/** A copy of `terms`, longest first, so a longer phrase is removed before a shorter one. */
+function longestFirst(terms: readonly string[]): string[] {
+  return [...terms].sort((a, b) => b.length - a.length);
+}
 
 /** Matches a 4-digit year from 1800 to 2099 as a whole word (§6.2 step 2). */
 const YEAR = /\b(1[89]\d\d|20\d\d)\b/g;
@@ -95,6 +112,9 @@ export function matchIndex(content: EngineContent): MatchIndex {
     exactNames: events
       .map((fact) => ({ fact, name: normalise(fact.event) }))
       .sort((a, b) => b.name.length - a.name.length),
+    followUp: longestFirst(lexicon.followUp),
+    another: longestFirst(lexicon.another),
+    familiar: longestFirst([...lexicon.meta, ...lexicon.followUp, ...lexicon.another]),
   };
   indexes.set(content, index);
   return index;
@@ -153,13 +173,95 @@ export function extractFilters(content: EngineContent, text: string, withExact =
   const exact = withExact
     ? (index.exactNames.find(({ name }) => containsTerm(text, name))?.fact ?? null)
     : null;
+  let plain = rest;
+  for (const phrase of index.familiar) plain = removeTerm(plain, phrase, '|');
+  const unknown = plain
+    .split(' ')
+    .filter(
+      (w) =>
+        w !== '' &&
+        w !== '|' &&
+        !index.stop.has(w) &&
+        !index.topic.has(w) &&
+        !index.names.has(w) &&
+        !years.includes(Number(w)),
+    );
   return {
     years,
     categories,
     topic: words.filter((w) => index.topic.has(w)),
     known: words.filter((w) => index.names.has(w)),
     exact,
+    unknown,
   };
+}
+
+/**
+ * Whether filters are only topic words plus words nothing recognises (D26), as in "why is the sea
+ * salty?". Such a question is about the sea, but not about anything in the records, so it gets
+ * `noMatch` instead of the top-ranked event of all of them.
+ *
+ * @param filters - Output of {@link extractFilters}.
+ * @returns `true` if the question has topic words, unknown words and no other filter.
+ */
+export function onlyTopicAndUnknown(filters: Filters): boolean {
+  return (
+    filters.topic.length > 0 &&
+    filters.unknown.length > 0 &&
+    filters.years.length === 0 &&
+    filters.categories.length === 0 &&
+    filters.known.length === 0 &&
+    filters.exact === null
+  );
+}
+
+/**
+ * Whether the text is only one of the given phrases plus stop words (§6.7): "why did that
+ * happen?" is a follow-up, "why is the sea salty?" is not ("sea" and "salty" are left).
+ *
+ * @param index - The cached lookups.
+ * @param text - Normalised text.
+ * @param phrases - Follow-up or "another" phrases, longest first.
+ * @returns `true` if a phrase is found and nothing but stop words is left once it is removed.
+ */
+function onlyPhrase(index: MatchIndex, text: string, phrases: readonly string[]): boolean {
+  let rest = text;
+  let found = false;
+  for (const phrase of phrases) {
+    if (containsTerm(rest, phrase)) {
+      found = true;
+      rest = removeTerm(rest, phrase);
+    }
+  }
+  return found && rest.split(' ').every((w) => w === '' || index.stop.has(w));
+}
+
+/**
+ * Whether typed text is a follow-up about the last event told (§6.7, D25): a `lexicon.followUp`
+ * phrase ("tell me more", "why", "explain"…) and nothing else but stop words.
+ *
+ * @example isFollowUp(content, 'why did that happen') === true
+ * @example isFollowUp(content, 'tell me more about hurricanes') === false
+ * @param content - The room content.
+ * @param text - Normalised text.
+ * @returns `true` for a follow-up.
+ */
+export function isFollowUp(content: EngineContent, text: string): boolean {
+  const index = matchIndex(content);
+  return onlyPhrase(index, text, index.followUp);
+}
+
+/**
+ * Whether typed text asks for another event like the last one told (§6.7, D25): a
+ * `lexicon.another` phrase ("another one", "something else"…) and nothing else but stop words.
+ *
+ * @param content - The room content.
+ * @param text - Normalised text.
+ * @returns `true` for an "another one" request.
+ */
+export function isAnother(content: EngineContent, text: string): boolean {
+  const index = matchIndex(content);
+  return onlyPhrase(index, text, index.another);
 }
 
 /**

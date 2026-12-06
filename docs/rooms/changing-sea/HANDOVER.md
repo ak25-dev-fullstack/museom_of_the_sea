@@ -1,9 +1,32 @@
-# Changing sea: handover after engine slice 4 (the quiz and tokens)
+# Changing sea: handover after the conversation fix (follow-ups, layers, typed quiz answers)
 
-Branch `feat/engine-slice-4-quiz`, cut from `finish-engine` (slice 3), which is **not on `main`
-yet**. Open and merge the slice 3 PR (`finish-engine` → `main`) first, then this PR (target
-`finish-engine`, or `main` once slice 3 has merged) shows only the quiz. Not pushed. See `PLAN.md`
-for the checklists.
+Branch `fix/conversation-follow-ups`, cut from `feat/engine-slice-4-quiz` (slices 3 and 4 are
+**not on `main` yet**). Merge slice 3 (`finish-engine` → `main`) and slice 4 first; then this PR
+(target `feat/engine-slice-4-quiz`, or `main` once both have merged) shows only the conversation
+fix. Not pushed. See `PLAN.md` for the checklists.
+
+### Conversation fix (D25–D27; spec §4, §5, §6.2, §6.3, §6.7, §9, §11.1)
+
+| Where                            | What it does                                                                                                                                                                        |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `engine/types.ts`, `turn.ts`     | New state `changingSea.focus` (last event told) and `depth` (layers shown per event). `focusOn` sets them on every answer, `alreadyTold`, `hear.*`, exhibit entry and wrong answer. |
+| `engine/filters.ts`              | `isFollowUp` / `isAnother` (phrase + only stop words left); `Filters.unknown`; `onlyTopicAndUnknown`.                                                                               |
+| `engine/classify.ts`             | New text kinds `followUp`, `another`, `domain`; order rude → repent → follow-up → another → list → climate → domain → meta → off-topic. `domain` → `noMatch`.                       |
+| `engine/pick.ts`                 | Topic words + unknown words → `noMatch` (D26); `relatedEvent` (same Category and Year, then same Category).                                                                         |
+| `engine/replies.ts`, `view.ts`   | `answerReply`/`alreadyToldReply` show layer 1 (`firstLayerText`); `nextLayer` and `followUpReply` (reply kind `followUp`). `factText` (full) stays for entries and wrong answers.   |
+| `engine/quiz.ts`                 | `typedAnswer`: the letter, the option text, or a unique part of it (D27). `takeTurn` checks it after rude and repent, while a quiz is on.                                           |
+| `shared`                         | `ReplyKind` gains `followUp`. **Frontend:** show it like an `answer` (text + the fact card).                                                                                        |
+| `lexicon.json`, `templates.json` | New lists `followUp`, `another`, `domain`; new lines `notesLead`, `relatedLead` (`{event}`). Schemas updated.                                                                       |
+| `examples/tools`, examples 03–19 | Answers expect layer 1 only (`first_layer`, `answer_excludes`); `matcher.py` has the unknown-word rule; new **example 19** (4 scenarios), enabled.                                  |
+
+Tests (written first; 48 failed before the code): `tests/engine/followUp.test.ts` (new, 22 tests),
+plus new cases in `classify`, `quiz`, `replies` and `lexicon` tests. Older tests that expected
+the full fact in a typed answer were changed to the D25 rule.
+
+**Seen in a 30-message run, not fixed (for review):** "thanks!" and "ok" are off-topic (−1);
+"is climate change real?" answers with the World Court opinion (the word "change" is in the
+name index); "How did that affect people?" is not taken as a follow-up (it picks an event through
+the known word "people"). Each is a lexicon or rule change for a later PR.
 
 ## What is done
 
@@ -41,11 +64,11 @@ Tests (written first; 33 failed before the code):
   and reaches every reply kind a choice can give.
 - `tests/api/sessions.test.ts`: the old 501 test is replaced by a quiz over HTTP to a token.
 - The purity test also starts from mid-quiz and flooded-mid-quiz states.
-- 525 server tests pass (1 skipped).
+- 525 server tests passed after slice 4; **588 pass (1 skipped)** after the conversation fix.
 
-### Examples: 24 of 27 scenarios pass under `npm run test:examples`
+### Examples: 28 of 31 scenarios pass under `npm run test:examples`
 
-Enabled in `npm test`: **01–17**. Only example 18's three AI scenarios fail (its fourth, "AI is on
+Enabled in `npm test`: **01–17 and 19**. Only example 18's three AI scenarios fail (its fourth, "AI is on
 but not needed", passes already). The slice 3 handover's "18 (4 scenarios) ✗" was off by one.
 
 ### Checked in the terminal client (`npm run chat` against a live server)
@@ -102,11 +125,12 @@ but not needed", passes already). The slice 3 handover's "18 (4 scenarios) ✗" 
 ## How to check the work
 
 ```sh
-npm test                 # 525 server (1 skipped)
+npm test                 # 588 server (1 skipped)
 npm run lint
 npm run typecheck
 npm run format:check
-npm run test:examples    # 24 of 27 pass (only 18's AI scenarios fail)
+npm run test:examples    # 28 of 31 pass (only 18's AI scenarios fail)
+python3 docs/rooms/changing-sea/examples/tools/check_examples.py
 npm start                # then, in another terminal:
 npm run chat -- --seed 42
 ```
@@ -117,3 +141,8 @@ type `sorry` (the same question 2 comes back), answer 1 then 3 (pass, "Token ear
 Ice and the poles, read all three entries, take the quiz and get two wrong (fail, the facts shown).
 Re-open the exhibit: Take the quiz is back. Leave the room to see the ending and everything
 learned. `npm run chat` needs typed input: it stops if you pipe lines into it.
+
+Follow-ups: ask `What hurricanes happened in 2020?`, then `tell me more` (human impact), `why?`
+(climate link), `what happened next?` (the related event, with a choice to hear it), `expand`
+(noMatch), `another one` (Super Cyclone Amphan). In a quiz, type `b` or `21.02` instead of
+clicking.

@@ -8,7 +8,7 @@
 import { z } from 'zod';
 
 /** Every placeholder the engine knows how to fill. */
-export const PLACEHOLDERS = ['guideName', 'total', 'items', 'more'] as const;
+export const PLACEHOLDERS = ['guideName', 'total', 'items', 'more', 'event'] as const;
 
 /** One placeholder name. */
 export type Placeholder = (typeof PLACEHOLDERS)[number];

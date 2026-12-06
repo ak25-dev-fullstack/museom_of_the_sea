@@ -11,7 +11,8 @@ dialogue engine, with no generative AI at the core.
 
 > **Status:** the changing sea room works end to end over HTTP: start a visit, walk the five
 > exhibits, ask typed climate questions (answered with sourced facts) and list questions ("How
-> many storms were there in 2020?"), anger the guide into a flood and apologise to end it, take
+> many storms were there in 2020?"), dig deeper with follow-ups ("tell me more", "why?",
+> "another one"), answer quizzes by clicking or typing ("b", or the option text), anger the guide into a flood and apologise to end it, take
 > each exhibit's three-question quiz to earn its token, and leave with one of three endings. The
 > optional AI fallback is the next engine slice (see `docs/rooms/changing-sea/HANDOVER.md`). The
 > chat screen in the client is still a demo and doesn't call the API yet; `npm run chat` is a
@@ -105,8 +106,8 @@ The changing sea room's data lives in `server/content/changing-sea/`:
 | `nodes.json`            | Intro, hub and the 15 exhibit entries (agreed node schema plus `eventId`)            |
 | `exhibits.json`         | The five exhibits, their entries and categories                                      |
 | `quiz.json`             | Three quiz questions per exhibit                                                     |
-| `templates.json`        | The guide's lines for every kind of reply, plus suggested questions                  |
-| `lexicon.json`          | Word lists used to classify typed input (rude, repent, synonyms…)                    |
+| `templates.json`        | The guide's lines for every kind of reply (incl. follow-up leads), plus suggestions  |
+| `lexicon.json`          | Word lists used to classify typed input (rude, repent, follow-up, domain, synonyms…) |
 | `guide.json`            | Who the guide is: the only file that names the figure                                |
 
 **Never edit `events.generated.json` by hand** (a Claude Code hook blocks it, and a test fails if it

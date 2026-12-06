@@ -498,3 +498,60 @@ describe('endings through real quizzes (§10)', () => {
     }
   });
 });
+
+describe('typed quiz answers (§9; D27)', () => {
+  // Warming waters question 1: a "25.19 °C", b "21.02 °C" (correct), c "18.3 °C".
+  it.each(['b', 'B', 'B)', 'option b', 'Answer B', "I think it's b", '21.02 °C', '21.02'])(
+    '%j answers question 1 with b',
+    (text) => {
+      const q = started('warming-waters');
+      const r = ask(q.state, text);
+      expect(r.response.reply.kind).toBe('quiz');
+      expect(r.state.changingSea.quiz?.answers).toEqual([true]);
+      expect(r.state.favour).toBe(q.state.favour + 1);
+      expect(ids(r)).toEqual(options('warming-waters', 2));
+    },
+  );
+
+  it('a typed wrong answer is marked wrong, like the choice', () => {
+    const q = started('warming-waters');
+    const typed = ask(q.state, 'a');
+    const clicked = choose(q.state, 'q.warming-waters.1.a');
+    expect(typed.state.changingSea.quiz).toEqual(clicked.state.changingSea.quiz);
+    expect(typed.response.facts).toEqual(clicked.response.facts);
+  });
+
+  it('text that matches more than one option is not an answer', () => {
+    // Warming waters question 2: a "83.7%", b "68.2%", c "21%".
+    const q = choose(started('warming-waters').state, 'q.warming-waters.1.b');
+    const r = ask(q.state, '83.7% or 68.2%');
+    expect(r.response.reply.kind).not.toBe('quiz');
+    expect(r.state.changingSea.quiz?.answers).toEqual([true]);
+  });
+
+  it('rude beats a typed answer', () => {
+    const q = started('warming-waters');
+    const r = ask(q.state, 'b, you idiot');
+    expect(r.response.reply.kind).toBe('rude');
+    expect(r.state.changingSea.quiz?.answers).toEqual([]);
+  });
+
+  it('outside a quiz, "b" is still off-topic', () => {
+    expect(ask(fresh(), 'b').response.reply.kind).toBe('offTopic');
+  });
+
+  it('typed answers can finish a quiz and earn the token', () => {
+    let s = started('warming-waters').state;
+    for (const letter of CORRECT['warming-waters']) s = ask(s, letter).state;
+    expect(s.knowledge).toContain('token:warming-waters');
+  });
+
+  it('while flooded, a typed answer gets the flood reply and the quiz stays paused', () => {
+    let s = started('warming-waters').state;
+    s = ask(s, 'You are useless').state;
+    s = ask(s, 'Shut up, you idiot').state;
+    const r = ask(s, 'b');
+    expect(r.response.reply.kind).toBe('flood');
+    expect(r.state.changingSea.quiz?.answers).toEqual([]);
+  });
+});

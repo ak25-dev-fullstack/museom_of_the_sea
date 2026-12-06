@@ -173,7 +173,9 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
             "reply": {
               "kind": "answer",
               "textIncludes": [
-                "Storm Ciara struck the UK, Ireland and other European countries in February; more windstorms followed in October.",
+                "Storm Ciara struck the UK, Ireland and other European countries in February; more windstorms followed in October."
+              ],
+              "textExcludes": [
                 "Storm Ciara: US$2.7bn, 14 deaths. All 2020 European windstorms: US$5.9bn, 30 deaths.",
                 "Listed by Christian Aid as influenced by climate change."
               ]

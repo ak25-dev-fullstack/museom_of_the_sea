@@ -52,7 +52,9 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
             "reply": {
               "kind": "answer",
               "textIncludes": [
-                "A record 30 named storms formed, including 14 hurricanes (2nd most), with record water levels at several sites.",
+                "A record 30 named storms formed, including 14 hurricanes (2nd most), with record water levels at several sites."
+              ],
+              "textExcludes": [
                 "400+ deaths; 200,000+ displaced; about US$41 billion losses (Christian Aid).",
                 "A 2022 study found climate change increased extreme 3-hour hurricane rainfall by about 11% in 2020."
               ]
@@ -278,10 +280,10 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
             "reply": {
               "kind": "answer",
               "textIncludes": [
-                "Helene hit Florida and caused catastrophic flooding far inland across the south-eastern US and the Appalachians.",
-                "252 deaths (deadliest mainland US hurricane since Katrina); about US$78.7 billion damage."
+                "Helene hit Florida and caused catastrophic flooding far inland across the south-eastern US and the Appalachians."
               ],
               "textExcludes": [
+                "252 deaths (deadliest mainland US hurricane since Katrina); about US$78.7 billion damage.",
                 "caused by climate change",
                 "because of climate change",
                 "climate change caused",

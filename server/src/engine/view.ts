@@ -189,8 +189,24 @@ export function nodeText(content: EngineContent, node: DialogueNode, state: Visi
 }
 
 /**
- * The text of a reply that tells one event (§11.1): the opener, then the fact word for word, the
- * human impact and the source's climate link when present, and the 2026 caveat.
+ * The first layer of an event (§11.1, D25): the opener, the Event name and Date, What happened
+ * word for word, and the 2026 caveat. A typed answer, a `hear.*` choice and `alreadyTold` show
+ * only this; the human impact and climate link come with follow-ups.
+ *
+ * @param fact - The event.
+ * @param opener - The guide's line before the fact.
+ * @returns The reply text.
+ */
+export function firstLayerText(fact: Fact, opener: string): string {
+  let text = `${opener} ${fact.event} (${fact.date}): ${fact.whatHappened}`;
+  if (fact.year === 2026) text += ` ${CAVEAT_2026}`;
+  return text;
+}
+
+/**
+ * The text of a reply that tells one event in full (§11.1): the opener, then the fact word for
+ * word, the human impact and the source's climate link when present, and the 2026 caveat. Used
+ * by exhibit entries and a wrong quiz answer (layers 1–3 at once, D25).
  *
  * @param content - The room content.
  * @param fact - The event.

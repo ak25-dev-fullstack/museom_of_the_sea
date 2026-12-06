@@ -16,6 +16,8 @@ import {
   listText,
   noMatchReply,
   withoutHear,
+  followUpReply,
+  nextLayer,
 } from '../../src/engine/replies.js';
 
 const content = loadContent();
@@ -44,17 +46,17 @@ const THEMES = [
 ];
 
 describe('answerReply (§6.4, §11.1)', () => {
-  it('contains every fact field word for word, with the Climate link when filled', () => {
+  it('shows the first layer only: the event and What happened word for word (D25)', () => {
     const fact = event('CL-2020-058');
     for (const seed of SEEDS) {
       const reply = answerReply(content, fact, createPicker(seed, 1));
       expect(reply).toMatchObject({ kind: 'answer', facts: [fact] });
       expect(reply.text).toContain(`${fact.event} (${fact.date}): ${fact.whatHappened}`);
-      expect(reply.text).toContain(fact.humanImpact!);
-      expect(reply.text).toContain(fact.climateLink!);
+      expect(reply.text).not.toContain(fact.humanImpact!);
+      expect(reply.text).not.toContain(fact.climateLink!);
       const opener = reply.text.slice(0, reply.text.indexOf(` ${fact.event} (`));
       expect(content.templates.openers[fact.category as never]).toContain(opener);
-      expect(content.templates.causeLead.some((l) => reply.text.includes(l))).toBe(true);
+      expect(content.templates.causeLead.some((l) => reply.text.includes(l))).toBe(false);
     }
   });
 
@@ -203,5 +205,48 @@ describe('hear.* choice ids', () => {
         { id: 'leave', label: 'c' },
       ]).map((c) => c.id),
     ).toEqual(['q.warming-waters.2.a', 'leave']);
+  });
+});
+
+describe('nextLayer and followUpReply (§6.7, D25)', () => {
+  const full = event('CL-2020-058'); // human impact and climate link, no notes
+  const related = event('CL-2020-015');
+
+  it('goes 2 → 3 → 4 → nothing, skipping empty layers', () => {
+    expect(nextLayer(full, 1, related)).toBe(2);
+    expect(nextLayer(full, 2, related)).toBe(3);
+    expect(nextLayer(full, 3, related)).toBe(4);
+    expect(nextLayer(full, 3, null)).toBeNull(); // no notes and no related event
+    expect(nextLayer(full, 4, related)).toBeNull();
+    const noLink = content.events.find((e) => e.humanImpact && !e.climateLink && !e.notes)!;
+    expect(nextLayer(noLink, 2, null)).toBeNull();
+    expect(nextLayer({ ...noLink, humanImpact: null }, 1, related)).toBe(4);
+  });
+
+  it('shows only the new layer, with the fact and its sources', () => {
+    const picker = createPicker(42, 1);
+    const two = followUpReply(content, full, 2, related, [], picker);
+    expect(two).toMatchObject({ kind: 'followUp', facts: [full], choices: [] });
+    expect(two.text).toContain(full.humanImpact!);
+    expect(two.text).not.toContain(full.whatHappened);
+    const three = followUpReply(content, full, 3, related, [], picker);
+    expect(three.text).toContain(full.climateLink!);
+    expect(three.text).not.toContain(full.humanImpact!);
+  });
+
+  it('layer 4 offers the related event as a hear.* choice in front of the kept ones', () => {
+    const kept = [
+      { id: 'hear.cl-2021-001', label: 'old' },
+      { id: 'leave', label: 'Leave' },
+    ];
+    const four = followUpReply(content, full, 4, related, kept, createPicker(42, 1));
+    expect(four.text).toContain(related.event);
+    expect(four.choices?.map((c) => c.id)).toEqual(['hear.cl-2020-015', 'leave']);
+  });
+
+  it('layer 4 gives the notes word for word', () => {
+    const noted = content.events.find((e) => e.notes)!;
+    const four = followUpReply(content, noted, 4, null, [], createPicker(1, 1));
+    expect(four.text).toContain(noted.notes!);
   });
 });

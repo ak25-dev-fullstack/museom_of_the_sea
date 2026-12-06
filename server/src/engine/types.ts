@@ -46,6 +46,17 @@ export interface VisitState {
     review: string[];
     quiz: QuizState | null;
     endingId: EndingId | null;
+    /**
+     * The event a follow-up ("tell me more", "why?") refers to: the last event told, or `null`
+     * before any (§6.7, D25).
+     */
+    focus: string | null;
+    /**
+     * How many layers of each event have been shown (1–4), so a follow-up never repeats text:
+     * 1 what happened, 2 human impact, 3 climate link, 4 notes and a related event. Exhibit
+     * entries and a wrong quiz answer's fact show layers 1–3 at once.
+     */
+    depth: Record<string, number>;
   };
 
   // Bookkeeping.

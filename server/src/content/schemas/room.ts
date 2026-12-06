@@ -106,6 +106,10 @@ export const templatesFileSchema = z.strictObject({
   impactLead: linesSchema(),
   /** Put before Climate link, used only when it is filled (§11.1). */
   causeLead: linesSchema(),
+  /** Put before an event's Notes, in the fourth follow-up layer (§6.7). */
+  notesLead: linesSchema(),
+  /** Offers the related event in the fourth follow-up layer; `{event}` is its name (§6.7). */
+  relatedLead: linesSchema(['event']),
   /** Farewell on leaving, by favour band (the visitor can't leave while stormy). */
   farewell: z.strictObject({ warm: linesSchema(), neutral: linesSchema(), cold: linesSchema() }),
   endings: z.strictObject({
@@ -137,6 +141,12 @@ export const lexiconFileSchema = z.strictObject({
   count: terms,
   stop: terms,
   topic: terms,
+  /** Follow-up phrases: "tell me more", "why"… (§6.7, D25). */
+  followUp: terms,
+  /** "Another one" phrases: tell the related event (§6.7, D25). */
+  another: terms,
+  /** Sea and climate words the records don't filter on: a hit is `noMatch`, not off-topic (D26). */
+  domain: terms,
   synonyms: z
     .array(
       z.strictObject({

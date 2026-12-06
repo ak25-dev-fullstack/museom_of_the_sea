@@ -49,6 +49,13 @@ SYN = {
 }
 TOPIC = set("climate sea seas ocean oceans weather warming waters water planet earth world environment nature tide tides".split())
 STOP = set("what whats happened happen happening tell about the in of a an and did does do is are was were any news show how why when where which who you your i us we there have has had with on for to from at this that these those please know more give some year years much many big biggest worst most latest recent thing things going me my it its s be been can could would should will last first new".split())
+# Follow-up, "another" and meta phrases are never unknown words (§6.2 step 6, D26).
+FAMILIAR = sorted(["tell me more", "more", "explain", "expand", "elaborate", "why", "how come", "go on",
+                   "continue", "and then", "what happened next", "what next", "then what", "more details",
+                   "say more", "details", "another one", "another", "something else", "next one", "one more",
+                   "another event", "hello", "hi", "hey", "greetings", "good morning", "good afternoon",
+                   "good evening", "help", "who are you", "what are you", "what can i ask",
+                   "what can you tell me", "what do you know", "how does this work"], key=lambda p: -len(p))
 def phrases(t):
     hits=[]; rest=" "+t+" "
     for p in sorted(SYN,key=lambda p:-len(p)):
@@ -71,6 +78,11 @@ def match(text, told=()):
     exact=[r for r in rows if norm(r["Event"]) and " "+norm(r["Event"])+" " in " "+t+" "]
     if not (years or cats or topic or known or exact): return "notClimate",info,[]
     if any(y<2020 or y>2026 for y in years): return "noMatch(year)",info,[]
+    plain=" "+rest+" "
+    for p in FAMILIAR: plain=plain.replace(" "+p+" "," | ")
+    unknown=[w for w in plain.split() if w!="|" and w not in STOP and w not in TOPIC and w not in index and not (w.isdigit() and int(w) in years)]
+    info["unknown"]=unknown
+    if topic and unknown and not (years or cats or known or exact): return "noMatch(unknown)",info,[]
     if exact:
         e=max(exact,key=lambda r:len(r["Event"]))
         return ("answer" if e["ID"] not in told else "alreadyTold"),info,[e["ID"]]

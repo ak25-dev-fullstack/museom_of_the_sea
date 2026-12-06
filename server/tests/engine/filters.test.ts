@@ -42,6 +42,7 @@ describe('extractFilters (§6.2)', () => {
       topic: [],
       known: [],
       exact: null,
+      unknown: [],
     });
   });
 
