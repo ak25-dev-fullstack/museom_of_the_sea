@@ -1,0 +1,36 @@
+.starter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.starter-chip {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  background-color: rgba(11, 29, 53, 0.75);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.starter-chip:hover,
+.starter-chip:focus-visible {
+  border-color: var(--focus-cyan);
+  background-color: var(--surface-dock);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starter-chip:hover,
+  .starter-chip:focus-visible {
+    transform: none;
+  }
+}
