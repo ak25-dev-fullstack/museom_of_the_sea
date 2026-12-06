@@ -367,3 +367,29 @@ and the examples.
 - **Why:** visitors type answers in a chat, and "b" used to be off-topic (−1) in the middle of a
   quiz. Requiring exactly one match keeps marking exact, and checking rude first means "b, you
   idiot" is still rude. (6 Dec 2026; §5, §9, example 19)
+
+### D28. Small talk: greetings, "how are you", thanks, goodbye, "ok"
+
+- **Decision:**
+  1. A new `lexicon.smallTalk` with five groups: `greeting`, `howAreYou`, `thanks`, `bye`, `ack`.
+     Greetings move out of `meta`, which keeps help and "who are you".
+  2. A text that is **only** small-talk phrases and stop words gets a short line from that
+     group's `replies.smallTalk` lines. When several groups match, the first in the order
+     howAreYou → thanks → bye → greeting → ack answers. The reply kind is `meta` (no new kind),
+     with suggestions, the choices kept, and **0 favour**.
+  3. Small talk is checked after follow-ups and before list and climate questions. Follow-up
+     and "another" phrases may have small talk around them ("thanks, tell me more"), and
+     small-talk phrases never count as unknown words.
+  4. The guide's name (from `guide.json`, never hard-coded) may appear too: "good evening, <name>"
+     and "thanks, <name>" are small talk. The name alone is not.
+  5. "bye" never ends the visit. Its lines point to Leave the room, which stays a choice.
+  6. "yes" and "no" are left out for now. After "Shall I tell it?" they mean something else,
+     which is a separate decision.
+- **Options:** a new `smallTalk` reply kind; give thanks +1 favour; let "bye" leave; keep
+  greetings as plain `meta`.
+- **Why:** "thanks!" and "ok" were off-topic (−1), and "great, thanks" told a random event,
+  because "great" is a word from an event name. That punished polite visitors and looked broken.
+  Requiring the text to be small talk alone means "hello, tell me about hurricanes" is still a
+  question, and checking it before climate questions stops name-index words like "great" from
+  matching. Reusing `meta` means the client needs no change. No favour for politeness avoids an
+  easy way to farm it. (6 Dec 2026; §5, §6.2 step 6, §6.7, §12.2, example 13)

@@ -696,6 +696,16 @@ export function takeTurn(content: EngineContent, state: VisitState, input: TurnI
         text: picker.pick(templates.replies.noNeed),
         choices: kept,
       });
+    case 'smallTalk':
+      // A short line for the group (D28), sent as `meta` so the client needs no new kind.
+      return done(after, {
+        kind: 'meta',
+        text: fill(picker.pick(templates.replies.smallTalk[match.smallTalk ?? 'ack']), {
+          guideName: content.guide.name,
+        }),
+        suggestions: suggestions(content, picker),
+        choices: kept,
+      });
     case 'meta':
       return done(after, {
         kind: 'meta',

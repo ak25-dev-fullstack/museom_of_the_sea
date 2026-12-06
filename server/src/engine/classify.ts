@@ -5,8 +5,8 @@
  * question into a decision about which events to tell (§6). Text only; choices are handled in
  * `engine/turn.ts`.
  *
- * Order (§5): rude → repent → follow-up → another → list question → climate question → domain →
- * meta → off-topic, with `clarify` for text that is empty after normalising. A typed quiz answer
+ * Order (§5): rude → repent → follow-up → another → small talk → list question → climate
+ * question → domain → meta → off-topic, with `clarify` for text that is empty after normalising. A typed quiz answer
  * (D27) is checked by `takeTurn` between repent and follow-up, because only it knows whether a
  * quiz is in progress.
  */
@@ -16,8 +16,10 @@ import {
   isAnother,
   isClimateQuestion,
   isFollowUp,
+  smallTalkGroup,
   stripCountPhrases,
   type Filters,
+  type SmallTalkGroup,
 } from './filters.js';
 import { containsTerm, normalise } from './normalise.js';
 import { listEvents, pickEvent, type PickContext } from './pick.js';
@@ -40,6 +42,8 @@ export type TextKind =
   | 'followUp'
   /** "another one": the event related to the last one told (§6.7). */
   | 'another'
+  /** Greetings, "how are you", thanks, goodbye, "ok" alone: a short `meta` reply (D28). */
+  | 'smallTalk'
   | 'list'
   | 'climate'
   /** A sea or climate word the records don't cover ("sharks"): `noMatch`, not off-topic (D26). */
@@ -54,6 +58,8 @@ export interface TextAnalysis {
   text: string;
   /** Filters, for `list` (count phrase removed, no exact name) and `climate` questions. */
   filters: Filters | null;
+  /** The small-talk group, for `smallTalk` only (D28). */
+  smallTalk?: SmallTalkGroup;
 }
 
 /**
@@ -75,6 +81,9 @@ export function classifyText(content: EngineContent, raw: string): TextAnalysis 
   if (has(lexicon.repent)) return { kind: 'repent', text, filters: null };
   if (isFollowUp(content, text)) return { kind: 'followUp', text, filters: null };
   if (isAnother(content, text)) return { kind: 'another', text, filters: null };
+  // Before list and climate questions, so a word like "great" is never taken for a known word.
+  const group = smallTalkGroup(content, text);
+  if (group) return { kind: 'smallTalk', text, filters: null, smallTalk: group };
 
   // A list question: a count phrase, and a climate question once it is removed (§6.5 rule 1).
   const { counted, rest } = stripCountPhrases(content, text);
@@ -96,7 +105,12 @@ export type QuestionMatch =
   | { kind: 'list'; total: number; items: Fact[] }
   | { kind: 'noMatch' }
   /** Not a list or climate question: the text is one of the other kinds. */
-  | { kind: 'notQuestion'; textKind: Exclude<TextKind, 'list' | 'climate' | 'domain'> };
+  | {
+      kind: 'notQuestion';
+      textKind: Exclude<TextKind, 'list' | 'climate' | 'domain'>;
+      /** The small-talk group, when `textKind` is `smallTalk`. */
+      smallTalk?: SmallTalkGroup;
+    };
 
 /**
  * Classifies typed text and, for a list or climate question, picks the events (§5, §6). This is
@@ -126,5 +140,6 @@ export function matchQuestion(
   return {
     kind: 'notQuestion',
     textKind: analysis.kind as Exclude<TextKind, 'list' | 'climate' | 'domain'>,
+    ...(analysis.smallTalk ? { smallTalk: analysis.smallTalk } : {}),
   };
 }

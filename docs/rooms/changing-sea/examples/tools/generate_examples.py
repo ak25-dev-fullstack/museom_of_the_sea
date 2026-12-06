@@ -554,7 +554,7 @@ examples.append(dict(
 # 13 -------------------------------------------------------------------------
 examples.append(dict(
     id="13-meta-and-no-need", title="Greetings, help and unneeded apologies",
-    covers="The meta kind, climate question winning over a meta phrase, noNeed at zero and at negative favour.",
+    covers="The meta kind, climate question winning over a meta phrase, noNeed at zero and at negative favour, and small talk (how are you, thanks, ok, bye) as meta at no favour cost.",
     scenarios=[
         dict(name="Fresh visit", setup=FRESH,
              turns=[
@@ -581,6 +581,18 @@ examples.append(dict(
                          expect={"status": 200, "reply": {"kind": "noNeed"}, "effects": [],
                                  "progress": {"favourBand": "cold"},
                                  "state": {"favour": -3, "flags": {"flooded": False}}})]),
+        dict(name="Small talk (D28)", setup=FRESH,
+             turns=[dict(say=say, request=text(t),
+                         expect={"status": 200, "reply": {"kind": "meta", "factKind": None}, "facts": [],
+                                 "suggestionsNonEmpty": True, "choices": HUB, "effects": [],
+                                 "state": {"favour": 0, "changingSea": {"told": []}}})
+                    for say, t in [
+                        ("'How are you?' gets a how-are-you line, not off-topic. No favour change.", "How are you?"),
+                        ("'thanks!' gets a thank-you line, not off-topic.", "thanks!"),
+                        ("'great, thanks': 'great' is a word from an event name, but small talk is checked first, so no event is told.", "great, thanks"),
+                        ("'ok' gets a short acknowledgement.", "ok"),
+                        ("'bye' points to Leave the room; the visit carries on.", "bye"),
+                    ]]),
     ]))
 
 

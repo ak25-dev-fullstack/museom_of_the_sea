@@ -53,6 +53,7 @@ describe('lexicon.json', () => {
     followUp: lexicon.followUp,
     another: lexicon.another,
     domain: lexicon.domain,
+    smallTalk: Object.values(lexicon.smallTalk).flat(),
     synonyms: lexicon.synonyms.flatMap((s) => s.phrases),
   };
 
@@ -60,7 +61,7 @@ describe('lexicon.json', () => {
     expect(terms.filter((t) => !isNormalised(t))).toEqual([]);
   });
 
-  it('no term is in two of rude, repent, meta, count, followUp, another and domain', () => {
+  it('no term is in two of rude, repent, meta, count, followUp, another, domain and smallTalk', () => {
     const owners = new Map<string, string[]>();
     for (const name of [
       'rude',
@@ -70,6 +71,7 @@ describe('lexicon.json', () => {
       'followUp',
       'another',
       'domain',
+      'smallTalk',
     ] as const) {
       for (const term of lists[name]) owners.set(term, [...(owners.get(term) ?? []), name]);
     }
@@ -116,7 +118,18 @@ describe('lexicon.json', () => {
       'name all',
       'name the',
     ]);
-    expect(lexicon.meta).toEqual(expect.arrayContaining(['hello', 'hi', 'help', 'who are you']));
+    expect(lexicon.meta).toEqual(expect.arrayContaining(['help', 'who are you', 'what can i ask']));
+    expect(lexicon.smallTalk.greeting).toEqual(
+      expect.arrayContaining(['hello', 'hi', 'hey', 'good morning']),
+    );
+  });
+
+  it('every small-talk group has its own guide lines, and no term sits in two groups (D28)', () => {
+    const groups = Object.keys(lexicon.smallTalk).sort();
+    expect(groups).toEqual(['ack', 'bye', 'greeting', 'howAreYou', 'thanks']);
+    expect(Object.keys(loadContent().templates.replies.smallTalk).sort()).toEqual(groups);
+    const all = Object.values(lexicon.smallTalk).flat();
+    expect(new Set(all).size).toBe(all.length);
   });
 
   describe('safe words never count as rude', () => {

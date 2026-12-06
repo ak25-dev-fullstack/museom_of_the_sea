@@ -50,9 +50,19 @@ export interface MatchIndex {
   followUp: string[];
   /** "Another one" phrases, longest first (§6.7). */
   another: string[];
-  /** Phrases that are never unknown words (meta, follow-up, another), longest first. */
+  /** Phrases that are never unknown words (meta, follow-up, another, small talk), longest first. */
   familiar: string[];
+  /** Every small-talk phrase with its group, longest first (D28). */
+  smallTalk: { phrase: string; group: SmallTalkGroup }[];
+  /** The guide's name, normalised: small talk may address the guide ("thanks, <name>"). */
+  guideName: string;
 }
+
+/** The small-talk groups, in the order that decides which one answers (D28). */
+export const SMALL_TALK_GROUPS = ['howAreYou', 'thanks', 'bye', 'greeting', 'ack'] as const;
+
+/** A small-talk group: which kind of line the guide answers with. */
+export type SmallTalkGroup = (typeof SMALL_TALK_GROUPS)[number];
 
 const indexes = new WeakMap<EngineContent, MatchIndex>();
 
@@ -114,7 +124,16 @@ export function matchIndex(content: EngineContent): MatchIndex {
       .sort((a, b) => b.name.length - a.name.length),
     followUp: longestFirst(lexicon.followUp),
     another: longestFirst(lexicon.another),
-    familiar: longestFirst([...lexicon.meta, ...lexicon.followUp, ...lexicon.another]),
+    familiar: longestFirst([
+      ...lexicon.meta,
+      ...lexicon.followUp,
+      ...lexicon.another,
+      ...Object.values(lexicon.smallTalk).flat(),
+    ]),
+    guideName: normalise(content.guide.name),
+    smallTalk: SMALL_TALK_GROUPS.flatMap((group) =>
+      lexicon.smallTalk[group].map((phrase) => ({ phrase, group })),
+    ).sort((a, b) => b.phrase.length - a.phrase.length),
   };
   indexes.set(content, index);
   return index;
@@ -215,14 +234,28 @@ export function onlyTopicAndUnknown(filters: Filters): boolean {
   );
 }
 
+/** Removes every small-talk phrase from normalised text (longest first). */
+function withoutSmallTalk(index: MatchIndex, text: string): string {
+  let rest = text;
+  for (const { phrase } of index.smallTalk) rest = removeTerm(rest, phrase);
+  return rest;
+}
+
+/** Whether normalised text holds nothing but stop words. */
+function onlyStopWords(index: MatchIndex, text: string): boolean {
+  return text.split(' ').every((w) => w === '' || index.stop.has(w));
+}
+
 /**
- * Whether the text is only one of the given phrases plus stop words (§6.7): "why did that
- * happen?" is a follow-up, "why is the sea salty?" is not ("sea" and "salty" are left).
+ * Whether the text is only one of the given phrases plus stop words and small talk (§6.7, D28):
+ * "why did that happen?" and "thanks, tell me more" are follow-ups, "why is the sea salty?" is
+ * not ("sea" and "salty" are left).
  *
  * @param index - The cached lookups.
  * @param text - Normalised text.
  * @param phrases - Follow-up or "another" phrases, longest first.
- * @returns `true` if a phrase is found and nothing but stop words is left once it is removed.
+ * @returns `true` if a phrase is found and nothing but stop words and small talk is left once it
+ *   is removed.
  */
 function onlyPhrase(index: MatchIndex, text: string, phrases: readonly string[]): boolean {
   let rest = text;
@@ -233,7 +266,35 @@ function onlyPhrase(index: MatchIndex, text: string, phrases: readonly string[])
       rest = removeTerm(rest, phrase);
     }
   }
-  return found && rest.split(' ').every((w) => w === '' || index.stop.has(w));
+  return found && onlyStopWords(index, withoutSmallTalk(index, rest));
+}
+
+/**
+ * The small-talk group of typed text (D28): the text must be only small-talk phrases and stop
+ * words ("hi, how are you?", "great, thanks"). When phrases from several groups are found, the
+ * first group in {@link SMALL_TALK_GROUPS} wins, so "hi, how are you" is answered as
+ * `howAreYou`. Anything else ("hello, tell me about hurricanes") returns `null` and goes on to
+ * the other checks.
+ *
+ * @example smallTalkGroup(content, 'great thanks') === 'thanks'
+ * @param content - The room content.
+ * @param text - Normalised text.
+ * @returns The group, or `null` if the text isn't small talk alone.
+ */
+export function smallTalkGroup(content: EngineContent, text: string): SmallTalkGroup | null {
+  const index = matchIndex(content);
+  let rest = text;
+  const found = new Set<SmallTalkGroup>();
+  for (const { phrase, group } of index.smallTalk) {
+    if (containsTerm(rest, phrase)) {
+      found.add(group);
+      rest = removeTerm(rest, phrase);
+    }
+  }
+  // The visitor may address the guide by name: "good evening, <name>".
+  rest = removeTerm(rest, index.guideName);
+  if (found.size === 0 || !onlyStopWords(index, rest)) return null;
+  return SMALL_TALK_GROUPS.find((g) => found.has(g)) ?? null;
 }
 
 /**

@@ -83,6 +83,14 @@ export const repliesSchema = z.strictObject({
   quizPass: linesSchema(),
   quizFail: linesSchema(),
   quizStop: linesSchema(),
+  /** Small talk (D28), one list per `lexicon.smallTalk` group. Sent as reply kind `meta`. */
+  smallTalk: z.strictObject({
+    greeting: linesSchema(['guideName']),
+    howAreYou: linesSchema(['guideName']),
+    thanks: linesSchema(['guideName']),
+    bye: linesSchema(['guideName']),
+    ack: linesSchema(['guideName']),
+  }),
 });
 
 /** An ending's title and its closing lines. */
@@ -147,6 +155,17 @@ export const lexiconFileSchema = z.strictObject({
   another: terms,
   /** Sea and climate words the records don't filter on: a hit is `noMatch`, not off-topic (D26). */
   domain: terms,
+  /**
+   * Small talk (D28): text made only of these phrases and stop words gets a short `meta` reply
+   * from the matching group's lines, at no favour cost.
+   */
+  smallTalk: z.strictObject({
+    greeting: terms,
+    howAreYou: terms,
+    thanks: terms,
+    bye: terms,
+    ack: terms,
+  }),
   synonyms: z
     .array(
       z.strictObject({

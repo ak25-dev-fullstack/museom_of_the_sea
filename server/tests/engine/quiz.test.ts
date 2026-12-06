@@ -343,6 +343,8 @@ describe('typed text during a quiz (§9)', () => {
 
   it.each([
     ['meta', 'hello'],
+    ['meta', 'ok'],
+    ['meta', 'thanks'],
     ['offTopic', "What's for lunch?"],
     ['rude', 'You are useless'],
     ['noNeed', 'sorry'],

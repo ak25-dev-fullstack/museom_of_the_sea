@@ -89,7 +89,34 @@
       "Very well, we leave the questions for now.",
       "As you wish. The questions can wait.",
       "We stop here. Come back when you are ready."
-    ]
+    ],
+    "smallTalk": {
+      "greeting": [
+        "Greetings, visitor. I am {guideName}, keeper of this hall. Walk among the exhibits, or ask me what the seas have seen from 2020 to 2026.",
+        "Well met, mortal. I am {guideName}. The tides have brought you here; ask, and I will tell you what my records hold.",
+        "Hail, visitor. {guideName} greets you. Ask me of storms, ice, warming waters, rising seas or what mortals have done."
+      ],
+      "howAreYou": [
+        "I am as restless as the tide, and as old. But you did not come to hear of my moods. Ask me of the sea.",
+        "A god of the sea is never still, visitor, but I am well enough. What would you know of the waters?",
+        "The waves are loud today, and so am I. Kind of you to ask. Now, what shall I tell you?"
+      ],
+      "thanks": [
+        "You are welcome, mortal. There is more in my records, if you would hear it.",
+        "Gratitude is rare among your kind. Keep asking, and I will keep telling.",
+        "It is my duty and my pleasure. Ask on, or walk to the next exhibit."
+      ],
+      "bye": [
+        "Leaving so soon? When you are ready, choose Leave the room, and I will tell you what you have earned.",
+        "A farewell is made with Leave the room, visitor. Until you choose it, the hall is still yours.",
+        "The way out is there when you want it: Leave the room. Until then, ask what you will."
+      ],
+      "ack": [
+        "Good. Ask on, or walk to the next exhibit.",
+        "Mark it well. The sea has more to show you.",
+        "So it is. What else would you know?"
+      ]
+    }
   },
   "labels": {
     "next": "Next",

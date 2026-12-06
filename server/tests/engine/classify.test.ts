@@ -22,7 +22,7 @@ describe('classifyText: kinds in the spec order', () => {
     ['What can you tell me about storms?', 'climate'], // climate wins over meta (§5)
     ['Tell me about Hurricane Helene', 'climate'],
     ['Tell me about volcanoes in 2019', 'climate'], // a year makes it a question (noMatch later)
-    ['hello', 'meta'],
+    ['hello', 'smallTalk'],
     ['Who are you?', 'meta'],
     ['how many?', 'offTopic'], // a count phrase alone is not a list question (§6.5)
     ["What's for lunch?", 'offTopic'],
@@ -103,5 +103,62 @@ describe('follow-ups, domain words and unknown words (§5, §6.2; D25, D26)', ()
   it('a sea or climate question with no keyword match is noMatch, not offTopic', () => {
     const context = { told: [], exhibitId: null };
     expect(matchQuestion(content, 'Are sharks endangered?', context).kind).toBe('noMatch');
+  });
+});
+
+describe('small talk (§5; D28)', () => {
+  it.each([
+    ['hello', 'greeting'],
+    ['Hi there!', 'greeting'],
+    ['Good morning', 'greeting'],
+    ["what's up?", 'greeting'],
+    ['How are you?', 'howAreYou'],
+    ['hi, how are you doing?', 'howAreYou'],
+    ['thanks!', 'thanks'],
+    ['Thank you so much', 'thanks'],
+    ['great, thanks', 'thanks'],
+    ['bye', 'bye'],
+    ['Goodbye!', 'bye'],
+    ['ok', 'ack'],
+    ['wow, interesting', 'ack'],
+    ['I see', 'ack'],
+    ['great', 'ack'], // "great" is in the name index, but small talk is checked first
+  ])('%j → smallTalk (%s)', (text, group) => {
+    const analysis = classifyText(content, text);
+    expect(analysis.kind).toBe('smallTalk');
+    expect(analysis.smallTalk).toBe(group);
+  });
+
+  it.each([
+    ['thanks, tell me more', 'followUp'],
+    ['ok, another one', 'another'],
+    ['hello, tell me about hurricanes', 'climate'],
+    ['hello, what about whales?', 'domain'],
+    ['Who are you?', 'meta'],
+    ['help', 'meta'],
+  ])('%j is not small talk → %s', (text, kind) => {
+    expect(classifyText(content, text).kind).toBe(kind);
+  });
+
+  it('small-talk words are never unknown words (D26)', () => {
+    const context = { told: [], exhibitId: null };
+    expect(matchQuestion(content, 'thanks, tell me about the ocean', context).kind).toBe('answer');
+  });
+});
+
+describe('small talk: names and common extras (D28)', () => {
+  it.each([
+    [`Good evening, ${content.guide.name}`, 'greeting'],
+    [`thanks ${content.guide.name}!`, 'thanks'],
+    ['see you later', 'bye'],
+    ['lol', 'ack'],
+    ['haha', 'ack'],
+    ['nice one', 'ack'],
+  ])('%j → smallTalk (%s)', (text, group) => {
+    expect(classifyText(content, text).smallTalk).toBe(group);
+  });
+
+  it(`the guide's name alone is not small talk`, () => {
+    expect(classifyText(content, content.guide.name).kind).not.toBe('smallTalk');
   });
 });

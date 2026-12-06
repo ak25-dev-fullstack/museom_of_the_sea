@@ -100,15 +100,15 @@ stays green while the room is being built. `npm run test:examples` runs all of t
 
 The changing sea room's data lives in `server/content/changing-sea/`:
 
-| File                    | What it holds                                                                        |
-| ----------------------- | ------------------------------------------------------------------------------------ |
-| `events.generated.json` | All 366 climate events, generated from `docs/rooms/changing-sea/research/events.csv` |
-| `nodes.json`            | Intro, hub and the 15 exhibit entries (agreed node schema plus `eventId`)            |
-| `exhibits.json`         | The five exhibits, their entries and categories                                      |
-| `quiz.json`             | Three quiz questions per exhibit                                                     |
-| `templates.json`        | The guide's lines for every kind of reply (incl. follow-up leads), plus suggestions  |
-| `lexicon.json`          | Word lists used to classify typed input (rude, repent, follow-up, domain, synonyms…) |
-| `guide.json`            | Who the guide is: the only file that names the figure                                |
+| File                    | What it holds                                                                            |
+| ----------------------- | ---------------------------------------------------------------------------------------- |
+| `events.generated.json` | All 366 climate events, generated from `docs/rooms/changing-sea/research/events.csv`     |
+| `nodes.json`            | Intro, hub and the 15 exhibit entries (agreed node schema plus `eventId`)                |
+| `exhibits.json`         | The five exhibits, their entries and categories                                          |
+| `quiz.json`             | Three quiz questions per exhibit                                                         |
+| `templates.json`        | The guide's lines for every kind of reply (incl. follow-up leads), plus suggestions      |
+| `lexicon.json`          | Word lists used to classify typed input (rude, repent, small talk, follow-up, synonyms…) |
+| `guide.json`            | Who the guide is: the only file that names the figure                                    |
 
 **Never edit `events.generated.json` by hand** (a Claude Code hook blocks it, and a test fails if it
 drifts). When the spreadsheet changes, export its "Events" sheet to `events.csv` and run

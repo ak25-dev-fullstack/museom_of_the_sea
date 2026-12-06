@@ -55,7 +55,17 @@ FAMILIAR = sorted(["tell me more", "more", "explain", "expand", "elaborate", "wh
                    "say more", "details", "another one", "another", "something else", "next one", "one more",
                    "another event", "hello", "hi", "hey", "greetings", "good morning", "good afternoon",
                    "good evening", "help", "who are you", "what are you", "what can i ask",
-                   "what can you tell me", "what do you know", "how does this work"], key=lambda p: -len(p))
+                   "what can you tell me", "what do you know", "how does this work",
+                   # small talk (D28)
+                   "hiya", "howdy", "good day", "ahoy", "what s up", "how are you", "how are u", "how r u",
+                   "how is it going", "how s it going", "how are things", "how do you do", "how have you been",
+                   "are you well", "are you ok", "you ok", "how are you doing", "thanks", "thank you", "thank u",
+                   "thx", "cheers", "ta", "much appreciated", "appreciate it", "many thanks", "thank you so much",
+                   "thanks so much", "thanks a lot", "thank you very much", "thanks very much", "bye", "goodbye",
+                   "good bye", "see you", "see ya", "farewell", "good night", "ok", "okay", "alright", "all right",
+                   "cool", "nice", "great", "good", "fine", "wow", "interesting", "fascinating", "i see", "got it",
+                   "understood", "noted", "awesome", "amazing", "brilliant", "lovely", "sounds good", "makes sense",
+                   "oh", "ah", "hmm"], key=lambda p: -len(p))
 def phrases(t):
     hits=[]; rest=" "+t+" "
     for p in sorted(SYN,key=lambda p:-len(p)):

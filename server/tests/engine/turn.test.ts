@@ -209,6 +209,37 @@ describe('typed text: kinds without a question', () => {
     expect(state.favour).toBe(0);
   });
 
+  it.each([
+    ['hello', 'greeting'],
+    ['How are you?', 'howAreYou'],
+    ['hi, how are you?', 'howAreYou'],
+    ['great, thanks', 'thanks'],
+    ['bye', 'bye'],
+    ['ok', 'ack'],
+  ] as const)(
+    'small talk %j: a meta reply from the %s lines, no favour change (D28)',
+    (text, group) => {
+      const s = fresh();
+      const { state, response } = turn(s, { type: 'text', text });
+      expect(response.reply.kind).toBe('meta');
+      const lines = content.templates.replies.smallTalk[group].map((l) =>
+        l.replaceAll('{guideName}', content.guide.name),
+      );
+      expect(lines).toContain(response.reply.text);
+      expect(response.facts).toEqual([]);
+      expect(response.suggestions).toHaveLength(3);
+      expect(ids({ response })).toEqual(ids({ response: s.lastView }));
+      expect(state.favour).toBe(0);
+      expect(state.changingSea.told).toEqual([]);
+    },
+  );
+
+  it('"bye" never ends the visit: leaving stays a choice', () => {
+    const { state, response } = turn(fresh(), { type: 'text', text: 'goodbye' });
+    expect(state.changingSea.status).toBe('active');
+    expect(ids({ response })).toContain('leave');
+  });
+
   it('rude costs 3 favour, keeps the choices and turns the band cold (example 08)', () => {
     const s = fresh();
     const { state, response } = turn(s, { type: 'text', text: 'You are useless' });
@@ -387,6 +418,7 @@ describe('list questions and hear.* choices (§6.5)', () => {
 describe('choices stay as they were after typed text (§5, §6.4)', () => {
   it.each([
     ['meta', 'hello'],
+    ['meta', 'thanks'],
     ['clarify', '???'],
     ['offTopic', "What's for lunch?"],
     ['rude', 'You are useless'],

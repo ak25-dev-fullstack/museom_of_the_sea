@@ -23,8 +23,12 @@ Tests (written first; 48 failed before the code): `tests/engine/followUp.test.ts
 plus new cases in `classify`, `quiz`, `replies` and `lexicon` tests. Older tests that expected
 the full fact in a typed answer were changed to the D25 rule.
 
-**Seen in a 30-message run, not fixed (for review):** "thanks!" and "ok" are off-topic (−1);
-"is climate change real?" answers with the World Court opinion (the word "change" is in the
+**Small talk (D28, second commit):** `lexicon.smallTalk` (greeting, howAreYou, thanks, bye, ack)
+and `replies.smallTalk` lines; `smallTalkGroup` in `filters.ts`; reply kind `meta`, 0 favour,
+choices kept; "bye" points to Leave the room. Example 13 gains a "Small talk" scenario (34 failing
+tests first).
+
+**Seen in a 30-message run, not fixed (for review):** "is climate change real?" answers with the World Court opinion (the word "change" is in the
 name index); "How did that affect people?" is not taken as a follow-up (it picks an event through
 the known word "people"). Each is a lexicon or rule change for a later PR.
 
@@ -64,9 +68,9 @@ Tests (written first; 33 failed before the code):
   and reaches every reply kind a choice can give.
 - `tests/api/sessions.test.ts`: the old 501 test is replaced by a quiz over HTTP to a token.
 - The purity test also starts from mid-quiz and flooded-mid-quiz states.
-- 525 server tests passed after slice 4; **588 pass (1 skipped)** after the conversation fix.
+- 525 server tests passed after slice 4; **630 pass (1 skipped)** after the conversation fix and small talk.
 
-### Examples: 28 of 31 scenarios pass under `npm run test:examples`
+### Examples: 29 of 32 scenarios pass under `npm run test:examples`
 
 Enabled in `npm test`: **01–17 and 19**. Only example 18's three AI scenarios fail (its fourth, "AI is on
 but not needed", passes already). The slice 3 handover's "18 (4 scenarios) ✗" was off by one.
@@ -125,11 +129,11 @@ but not needed", passes already). The slice 3 handover's "18 (4 scenarios) ✗" 
 ## How to check the work
 
 ```sh
-npm test                 # 588 server (1 skipped)
+npm test                 # 630 server (1 skipped)
 npm run lint
 npm run typecheck
 npm run format:check
-npm run test:examples    # 28 of 31 pass (only 18's AI scenarios fail)
+npm run test:examples    # 29 of 32 pass (only 18's AI scenarios fail)
 python3 docs/rooms/changing-sea/examples/tools/check_examples.py
 npm start                # then, in another terminal:
 npm run chat -- --seed 42

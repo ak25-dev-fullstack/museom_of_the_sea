@@ -1,7 +1,7 @@
 # The changing sea: conversation spec
 
 Status: **draft for sign-off** (Phase 1, 21 Nov 2026; follow-ups, layers and typed quiz answers
-added 6 Dec 2026, D25–D27). Decisions are numbered `D1`–`D27` in
+and small talk added 6 Dec 2026, D25–D28). Decisions are numbered `D1`–`D28` in
 [`DECISIONS.md`](DECISIONS.md). The worked examples in [`examples/`](examples/) become the
 Phase 2 tests, so when this spec and an example disagree, fix one of them before coding.
 
@@ -155,30 +155,31 @@ The input is either a **choice** (`{ type: 'choice', choiceId }`) or **text**
 D17, D19):
 
 > **Rule (classification order).** rude → repent → quiz answer → choice → follow-up → another →
-> list question → climate question → domain → meta → off-topic.
+> small talk → list question → climate question → domain → meta → off-topic.
 >
-> - Text inputs can only be **rude, repent, typed quiz answer, follow-up, another, list
->   question, climate question, domain, meta, off-topic** (or `clarify`, see below).
+> - Text inputs can only be **rude, repent, typed quiz answer, follow-up, another, small talk,
+>   list question, climate question, domain, meta, off-topic** (or `clarify`, see below).
 > - Choice inputs can only be **repent** (`apologise`), **quiz answer** (`q.…`) or **choice**
 >   (including `hear.…`).
 > - While **flooded**, only **repent** is acted on. A text input of any other kind gets a `flood`
 >   reply and changes nothing except `turn`. The only available choice is `apologise`, so any other
 >   `choiceId` is a `409` at step 3.
 
-| Kind                 | How it is recognised                                                                                                                                          | What happens                                                                                                                | Favour                |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| **rude**             | Normalised text contains a rude term from `lexicon.rude` as a whole word or phrase.                                                                           | Reply `rude`. Choices stay as they were. If this pushes favour to ≤ −5, reply is `flood` instead (§8).                      | −3                    |
-| **repent**           | Text contains a `lexicon.repent` phrase, or the `apologise` choice. Rude is checked first, so "sorry, idiot" is rude.                                         | **Flooded:** reply `repent`, flood ends, favour set to −2, effect `calm`. **Not flooded:** reply `noNeed`, nothing changes. | set to −2 / 0         |
-| **quiz answer**      | A choice whose id is one of the current quiz question's options (`q.<exhibit>.<n>.<a\|b\|c>`), or, during a quiz, typed text that names one option (§9, D27). | Mark it, give feedback, then the next question or the result (§9).                                                          | +1 if correct         |
-| **choice**           | Any other available choice (`exhibit.*`, `next`, `hub`, `quiz.start`, `quiz.stop`, `leave`, `hear.*`).                                                        | Move to the node it names (§7). `hear.<id>` tells that event, like an `answer` (§6.5).                                      | 0 (`hear`: +1 if new) |
-| **follow-up**        | A `lexicon.followUp` phrase ("tell me more", "why", "explain"…) and nothing else but stop words (§6.7).                                                       | Reply `followUp` with the next layer of the last event told, or `noMatch` when there is nothing more.                       | 0                     |
-| **another**          | A `lexicon.another` phrase ("another one", "something else"…) and nothing else but stop words (§6.7).                                                         | Tell the related event like an `answer`; `noMatch` if there is none.                                                        | +1 if new             |
-| **list question**    | A `lexicon.count` phrase ("how many", "list"…) **and** the rest of the text is a climate question (§6.5).                                                     | Reply `list`: the count and up to 8 event names, with a `hear.*` choice for each. Or `noMatch`.                             | 0                     |
-| **climate question** | The normalised text has a year, a category synonym, a topic word, a known place or name word, or an exact event name (§6.2).                                  | Pick an event (§6) and reply `answer`, `alreadyTold` or `noMatch`.                                                          | +1 on `answer` only   |
-| **domain**           | Not a climate question, but contains a `lexicon.domain` word: a sea or climate word the records don't cover ("sharks").                                       | Reply `noMatch` (D26). Never off-topic, so it never costs favour.                                                           | 0                     |
-| **meta**             | Text contains a `lexicon.meta` phrase (greetings, "help", "who are you", "what can I ask").                                                                   | Reply `meta`: who the guide is and what to ask, plus `suggestions`. Choices stay as they were.                              | 0                     |
-| **off-topic**        | None of the above (e.g. "What's for lunch?").                                                                                                                 | Reply `offTopic`, a gentle nudge plus `suggestions`. If this pushes favour to ≤ −5, reply is `flood` instead.               | −1                    |
-| _(clarify)_          | The text passed validation but is empty after normalising (e.g. `"???"`).                                                                                     | Reply `clarify`: "Speak plainly, visitor." Nothing changes.                                                                 | 0                     |
+| Kind                 | How it is recognised                                                                                                                                          | What happens                                                                                                                                                     | Favour                |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| **rude**             | Normalised text contains a rude term from `lexicon.rude` as a whole word or phrase.                                                                           | Reply `rude`. Choices stay as they were. If this pushes favour to ≤ −5, reply is `flood` instead (§8).                                                           | −3                    |
+| **repent**           | Text contains a `lexicon.repent` phrase, or the `apologise` choice. Rude is checked first, so "sorry, idiot" is rude.                                         | **Flooded:** reply `repent`, flood ends, favour set to −2, effect `calm`. **Not flooded:** reply `noNeed`, nothing changes.                                      | set to −2 / 0         |
+| **quiz answer**      | A choice whose id is one of the current quiz question's options (`q.<exhibit>.<n>.<a\|b\|c>`), or, during a quiz, typed text that names one option (§9, D27). | Mark it, give feedback, then the next question or the result (§9).                                                                                               | +1 if correct         |
+| **choice**           | Any other available choice (`exhibit.*`, `next`, `hub`, `quiz.start`, `quiz.stop`, `leave`, `hear.*`).                                                        | Move to the node it names (§7). `hear.<id>` tells that event, like an `answer` (§6.5).                                                                           | 0 (`hear`: +1 if new) |
+| **follow-up**        | A `lexicon.followUp` phrase ("tell me more", "why", "explain"…) and nothing else but stop words (§6.7).                                                       | Reply `followUp` with the next layer of the last event told, or `noMatch` when there is nothing more.                                                            | 0                     |
+| **another**          | A `lexicon.another` phrase ("another one", "something else"…) and nothing else but stop words (§6.7).                                                         | Tell the related event like an `answer`; `noMatch` if there is none.                                                                                             | +1 if new             |
+| **small talk**       | Only `lexicon.smallTalk` phrases and stop words: greetings, "how are you", thanks, goodbye, "ok" (D28).                                                       | Reply `meta` with a line from that group's `replies.smallTalk` lines, plus `suggestions`. Choices stay as they were. "bye" never leaves; leaving stays a choice. | 0                     |
+| **list question**    | A `lexicon.count` phrase ("how many", "list"…) **and** the rest of the text is a climate question (§6.5).                                                     | Reply `list`: the count and up to 8 event names, with a `hear.*` choice for each. Or `noMatch`.                                                                  | 0                     |
+| **climate question** | The normalised text has a year, a category synonym, a topic word, a known place or name word, or an exact event name (§6.2).                                  | Pick an event (§6) and reply `answer`, `alreadyTold` or `noMatch`.                                                                                               | +1 on `answer` only   |
+| **domain**           | Not a climate question, but contains a `lexicon.domain` word: a sea or climate word the records don't cover ("sharks").                                       | Reply `noMatch` (D26). Never off-topic, so it never costs favour.                                                                                                | 0                     |
+| **meta**             | Text contains a `lexicon.meta` phrase ("help", "who are you", "what can I ask"; greetings are small talk).                                                    | Reply `meta`: who the guide is and what to ask, plus `suggestions`. Choices stay as they were.                                                                   | 0                     |
+| **off-topic**        | None of the above (e.g. "What's for lunch?").                                                                                                                 | Reply `offTopic`, a gentle nudge plus `suggestions`. If this pushes favour to ≤ −5, reply is `flood` instead.                                                    | −1                    |
+| _(clarify)_          | The text passed validation but is empty after normalising (e.g. `"???"`).                                                                                     | Reply `clarify`: "Speak plainly, visitor." Nothing changes.                                                                                                      | 0                     |
 
 > **Rule (no need to apologise, D14).** An apology when not flooded gets reply `noNeed` and
 > changes nothing, **at any favour level**, including negative favour. Apologising only does
@@ -226,8 +227,8 @@ From the normalised text:
    are ignored.
 5. **Exact name:** an event whose whole normalised Event name appears in the text (e.g. "hurricane
    helene"). If several match, the longest name wins.
-6. **Unknown words** (D26): with synonym phrases and `lexicon.meta`, `followUp` and `another`
-   phrases removed, the words that are not stop words, topic words, known words or a year. They
+6. **Unknown words** (D26): with synonym phrases and `lexicon.meta`, `followUp`, `another` and
+   `smallTalk` phrases removed, the words that are not stop words, topic words, known words or a year. They
    filter nothing; they only matter for the rule in §6.3 step 1.
 
 > **Rule (is it a climate question?).** Yes if there is at least one year, category, topic word,
@@ -402,8 +403,8 @@ always refers to the **last event told** (`focus`, §4), and each one shows **on
 >   (an `answer`, +1 if new, and it becomes the focus). No focus or no related event → `noMatch`.
 >
 > **Rule (recognising a follow-up).** The text contains a `lexicon.followUp` phrase (or, for
-> another, a `lexicon.another` phrase) and, once every such phrase is removed, **only stop words
-> are left**. So "why?" and "why did that happen?" are follow-ups, but "why is the sea salty?"
+> another, a `lexicon.another` phrase) and, once every such phrase and any small-talk phrase is
+> removed, **only stop words are left** ("thanks, tell me more" is a follow-up, D28). So "why?" and "why did that happen?" are follow-ups, but "why is the sea salty?"
 > (leaves `sea salty`) and "tell me more about hurricanes" (leaves `hurricanes`) are not: they go on
 > to the normal checks. A follow-up is checked before list and climate questions so that phrases
 > like "what happened next" can never be taken for a known word.
@@ -699,8 +700,7 @@ All entries are stored normalised (§6.1).
   **not** match (e.g. `scunthorpe`, `assess`, `class`, `hello`).
 - **`repent`:** `sorry`, `apologise`, `apologize`, `apologies`, `my apologies`, `forgive me`,
   `pardon me`, `i apologise`, `i apologize`.
-- **`meta`:** `hello`, `hi`, `hey`, `greetings`, `good morning`, `good afternoon`, `good evening`,
-  `help`, `who are you`, `what are you`, `what can i ask`, `what can you tell me`,
+- **`meta`:** `help`, `who are you`, `what are you`, `what can i ask`, `what can you tell me`,
   `what do you know`, `how does this work`.
 - **`count`:** `how many`, `list`, `list the`, `count`, `name all`, `name the`. Removed from the
   text before the filters are pulled out (§6.2 step 0).
@@ -721,6 +721,13 @@ recent thing things going me my it its s be been can could would should will las
   `tsunami(s)`, `current(s)`, `fishing`, `overfishing`, `beach(es)`, `ship(s)`, `seabed`,
   `carbon`, `recycling`, `endangered`, `extinction`, `species`, `wildlife`. No domain word may
   also be a topic word or synonym phrase (it would never be reached).
+- **`smallTalk`** (D28), five groups. When a text has phrases from several groups, the first group
+  in this order answers: `howAreYou` (how are you, how is it going, are you well…), `thanks`
+  (thanks, thank you, cheers…), `bye` (bye, goodbye, see you, farewell…), `greeting` (hello, hi,
+  hey, greetings, good morning/afternoon/evening, what s up…), `ack` (ok, okay, cool, nice, great,
+  good, wow, interesting, i see, got it…). `templates.json` has `replies.smallTalk` lines for each
+  group. Small-talk phrases never count as unknown words (§6.2 step 6). The guide's name (from
+  `guide.json`) may stand next to small talk ("thanks, <name>"); the name alone is not small talk.
 - **`synonyms`** (phrase → categories):
 
 | Phrases                                                                                      | Category                                                                                          |
@@ -752,7 +759,8 @@ Plurals are listed as separate entries; there is no stemming.
 Every curated `eventId` exists; every quiz correct option text appears in that entry's What
 happened; no guide line in `templates.json` or `nodes.json` contains a cause phrase unless it is
 attached to an event with a Climate link; every lexicon entry is already normalised; no lexicon
-term is in two of `rude`, `repent`, `meta`, `count`, `followUp`, `another`, `domain`; no `noMatch` line contains `don't know`,
+term is in two of `rude`, `repent`, `meta`, `count`, `followUp`, `another`, `domain`,
+`smallTalk`; no `noMatch` line contains `don't know`,
 `do not know` or `not sure`; every `noMatch` line names 2020, 2026 and the five exhibit titles;
 every question in `templates.suggestions` gets an `answer` or `list` reply when run through the
 matcher; every exhibit's `categories` are real category names; the 10 cause-mismatch rows and the

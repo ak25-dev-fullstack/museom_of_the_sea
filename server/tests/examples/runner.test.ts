@@ -18,9 +18,9 @@ import { enabledExamples } from './enabled.js';
 const examples = loadExamples();
 
 describe('example files', () => {
-  it('loads all 19 examples with 31 scenarios', () => {
+  it('loads all 19 examples with 32 scenarios', () => {
     expect(examples).toHaveLength(19);
-    expect(examples.reduce((n, e) => n + e.scenarios.length, 0)).toBe(31);
+    expect(examples.reduce((n, e) => n + e.scenarios.length, 0)).toBe(32);
   });
 
   it('uses only expect keys the runner knows', () => {

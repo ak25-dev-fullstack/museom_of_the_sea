@@ -1,6 +1,6 @@
 # 13-meta-and-no-need: Greetings, help and unneeded apologies
 
-**Covers:** The meta kind, climate question winning over a meta phrase, noNeed at zero and at negative favour.
+**Covers:** The meta kind, climate question winning over a meta phrase, noNeed at zero and at negative favour, and small talk (how are you, thanks, ok, bye) as meta at no favour cost.
 
 ## Fresh visit
 
@@ -22,6 +22,21 @@ Setup: a fresh session (seed 42), then this state is applied over the start stat
 1. Favour −3 but not flooded: still noNeed, favour stays −3.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "I apologise"} → **200** noNeed
 
+## Small talk (D28)
+
+Setup: a fresh session (seed 42).
+
+1. 'How are you?' gets a how-are-you line, not off-topic. No favour change.  
+   `POST /api/sessions/:id/turns` {"type": "text", "text": "How are you?"} → **200** meta
+2. 'thanks!' gets a thank-you line, not off-topic.  
+   `POST /api/sessions/:id/turns` {"type": "text", "text": "thanks!"} → **200** meta
+3. 'great, thanks': 'great' is a word from an event name, but small talk is checked first, so no event is told.  
+   `POST /api/sessions/:id/turns` {"type": "text", "text": "great, thanks"} → **200** meta
+4. 'ok' gets a short acknowledgement.  
+   `POST /api/sessions/:id/turns` {"type": "text", "text": "ok"} → **200** meta
+5. 'bye' points to Leave the room; the visit carries on.  
+   `POST /api/sessions/:id/turns` {"type": "text", "text": "bye"} → **200** meta
+
 ## Machine-readable
 
 Phase 2's runner reads this block. Fact objects were copied from `research/events.csv` by script.
@@ -30,7 +45,7 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
 {
   "id": "13-meta-and-no-need",
   "title": "Greetings, help and unneeded apologies",
-  "covers": "The meta kind, climate question winning over a meta phrase, noNeed at zero and at negative favour.",
+  "covers": "The meta kind, climate question winning over a meta phrase, noNeed at zero and at negative favour, and small talk (how are you, thanks, ok, bye) as meta at no favour cost.",
   "scenarios": [
     {
       "name": "Fresh visit",
@@ -216,6 +231,190 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
               "favour": -3,
               "flags": {
                 "flooded": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Small talk (D28)",
+      "setup": {
+        "seed": 42,
+        "state": {}
+      },
+      "turns": [
+        {
+          "say": "'How are you?' gets a how-are-you line, not off-topic. No favour change.",
+          "request": {
+            "method": "POST",
+            "path": "/api/sessions/:id/turns",
+            "body": {
+              "type": "text",
+              "text": "How are you?"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "reply": {
+              "kind": "meta",
+              "factKind": null
+            },
+            "facts": [],
+            "suggestionsNonEmpty": true,
+            "choices": [
+              "exhibit.warming-waters",
+              "exhibit.ice-poles",
+              "exhibit.storms-floods",
+              "exhibit.rising-seas",
+              "exhibit.mortals",
+              "leave"
+            ],
+            "effects": [],
+            "state": {
+              "favour": 0,
+              "changingSea": {
+                "told": []
+              }
+            }
+          }
+        },
+        {
+          "say": "'thanks!' gets a thank-you line, not off-topic.",
+          "request": {
+            "method": "POST",
+            "path": "/api/sessions/:id/turns",
+            "body": {
+              "type": "text",
+              "text": "thanks!"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "reply": {
+              "kind": "meta",
+              "factKind": null
+            },
+            "facts": [],
+            "suggestionsNonEmpty": true,
+            "choices": [
+              "exhibit.warming-waters",
+              "exhibit.ice-poles",
+              "exhibit.storms-floods",
+              "exhibit.rising-seas",
+              "exhibit.mortals",
+              "leave"
+            ],
+            "effects": [],
+            "state": {
+              "favour": 0,
+              "changingSea": {
+                "told": []
+              }
+            }
+          }
+        },
+        {
+          "say": "'great, thanks': 'great' is a word from an event name, but small talk is checked first, so no event is told.",
+          "request": {
+            "method": "POST",
+            "path": "/api/sessions/:id/turns",
+            "body": {
+              "type": "text",
+              "text": "great, thanks"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "reply": {
+              "kind": "meta",
+              "factKind": null
+            },
+            "facts": [],
+            "suggestionsNonEmpty": true,
+            "choices": [
+              "exhibit.warming-waters",
+              "exhibit.ice-poles",
+              "exhibit.storms-floods",
+              "exhibit.rising-seas",
+              "exhibit.mortals",
+              "leave"
+            ],
+            "effects": [],
+            "state": {
+              "favour": 0,
+              "changingSea": {
+                "told": []
+              }
+            }
+          }
+        },
+        {
+          "say": "'ok' gets a short acknowledgement.",
+          "request": {
+            "method": "POST",
+            "path": "/api/sessions/:id/turns",
+            "body": {
+              "type": "text",
+              "text": "ok"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "reply": {
+              "kind": "meta",
+              "factKind": null
+            },
+            "facts": [],
+            "suggestionsNonEmpty": true,
+            "choices": [
+              "exhibit.warming-waters",
+              "exhibit.ice-poles",
+              "exhibit.storms-floods",
+              "exhibit.rising-seas",
+              "exhibit.mortals",
+              "leave"
+            ],
+            "effects": [],
+            "state": {
+              "favour": 0,
+              "changingSea": {
+                "told": []
+              }
+            }
+          }
+        },
+        {
+          "say": "'bye' points to Leave the room; the visit carries on.",
+          "request": {
+            "method": "POST",
+            "path": "/api/sessions/:id/turns",
+            "body": {
+              "type": "text",
+              "text": "bye"
+            }
+          },
+          "expect": {
+            "status": 200,
+            "reply": {
+              "kind": "meta",
+              "factKind": null
+            },
+            "facts": [],
+            "suggestionsNonEmpty": true,
+            "choices": [
+              "exhibit.warming-waters",
+              "exhibit.ice-poles",
+              "exhibit.storms-floods",
+              "exhibit.rising-seas",
+              "exhibit.mortals",
+              "leave"
+            ],
+            "effects": [],
+            "state": {
+              "favour": 0,
+              "changingSea": {
+                "told": []
               }
             }
           }
