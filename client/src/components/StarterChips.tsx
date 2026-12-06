@@ -4,6 +4,7 @@
  * Example questions the visitor can tap instead of typing. The server sends
  * suggestions that its matcher understands (`suggestions` in each view).
  */
+import './StarterChips.css';
 
 interface StarterChipsProps {
   /** The questions to offer. */

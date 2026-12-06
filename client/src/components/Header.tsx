@@ -6,6 +6,7 @@
  */
 import ResetArrow from './icons/ResetArrow';
 import Trident from './icons/Trident';
+import './Header.css';
 
 interface NavProps {
   /** Starts a new visit. The button is hidden when this is not given (e.g. on the intro). */

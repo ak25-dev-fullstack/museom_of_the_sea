@@ -8,6 +8,7 @@ import { useEffect, useRef } from 'react';
 import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/poseiden';
 import MessageBubble from './MessageBubble';
+import './ChatFeed.css';
 
 /** Whether the visitor has asked the OS to reduce motion. */
 const reducedMotion = () =>
