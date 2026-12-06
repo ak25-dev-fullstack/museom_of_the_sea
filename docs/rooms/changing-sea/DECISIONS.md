@@ -250,3 +250,29 @@ and the examples.
   whenever it is read or written, so a visitor who has the page open and resumes it is not
   dropped. The spec said "without a turn", which didn't match the code. This is a wording fix,
   not a behaviour change. (Stage 1 check, 5 Dec 2026; §13.5)
+
+### D23. The flood's choices, lines and repentance (engine slice 3)
+
+- **Decision:**
+  1. After repenting, the visitor gets the **current node's choices**, so `hear.*` choices from a
+     list asked before the flood are dropped (§8.2 read literally). A paused quiz (slice 4) will
+     resume its question instead (D18).
+  2. The turn that **starts** the flood uses the `flood` lines and `effects: ["flood"]`. Every
+     later turn while flooded uses the `stillFlooded` lines with no effect. Both are reply kind
+     `flood`.
+  3. Whether flooded text is a repent is decided by the normal classifier, so rude still beats
+     repent while flooded: "sorry, you idiot" keeps the room flooded.
+  4. While flooded, every view offers only `apologise`, whatever reply built it. That includes a
+     view rebuilt from a stored flooded state (the test harness).
+  5. The `apologise` choice is only handled while flooded. When not flooded it isn't on screen,
+     so it is refused with `409 CHOICE_NOT_AVAILABLE`. A typed apology when not flooded is still
+     `noNeed` (D14).
+- **Options:** keep the `hear.*` choices from before the flood; use the `flood` lines on every
+  flooded turn; let any apology word end the flood even next to an insult.
+- **Why:** the flood is a reset of the conversation. Coming back to a list the visitor may no
+  longer have on screen would be confusing, and the list can be asked for again for free. Two
+  sets of lines make the start of the flood feel like an event and the turns after it like a
+  wall, while the client still only needs to check the `flood` kind. Reusing the classifier keeps
+  one rule for what counts as rude, and an insulting "apology" shouldn't calm the sea. Enforcing
+  `apologise` in one place (`buildResponse`) means no other choice can leak into a flooded view.
+  (Engine slice 3, 6 Dec 2026; §5, §8.2, examples 07–09)

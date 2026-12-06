@@ -217,11 +217,16 @@ describe('typed text: kinds without a question', () => {
     expect(state.favour).toBe(0);
   });
 
-  it('rude gets its reply kind, with no mood effect yet (slice 3 adds −3 and the flood)', () => {
-    const { state, response } = turn(fresh(), { type: 'text', text: 'You are useless' });
+  it('rude costs 3 favour, keeps the choices and turns the band cold (example 08)', () => {
+    const s = fresh();
+    const { state, response } = turn(s, { type: 'text', text: 'You are useless' });
     expect(response.reply).toMatchObject({ kind: 'rude', factKind: null });
+    expect(response.status).toBe('active');
     expect(response.effects).toEqual([]);
-    expect(state.favour).toBe(0);
+    expect(response.progress.favourBand).toBe('cold');
+    expect(ids({ response })).toEqual(ids({ response: s.lastView }));
+    expect(state.favour).toBe(-3);
+    expect(state.flags.flooded).toBe(false);
   });
 
   it('an apology when not flooded is noNeed and changes nothing, at any favour (D14)', () => {
@@ -411,6 +416,172 @@ describe('choices stay as they were after typed text (§5, §6.4)', () => {
   });
 });
 
+describe('mood: the flood and repentance (§8)', () => {
+  const { replies } = content.templates;
+
+  /** Two rude messages from a fresh visit: −6, flooded. */
+  function flooded(seed = 42): VisitState {
+    const once = ask(fresh(seed), 'You are useless').state;
+    return ask(once, 'Shut up, you idiot').state;
+  }
+
+  it('the second rude message starts the flood (example 08)', () => {
+    const once = ask(fresh(), 'You are useless').state;
+    const { state, response } = ask(once, 'Shut up, you idiot');
+    expect(response.status).toBe('flooded');
+    expect(response.reply).toMatchObject({ kind: 'flood', factKind: null });
+    expect(ids({ response })).toEqual(['apologise']);
+    expect(response.effects).toEqual(['flood']);
+    expect(response.progress.favourBand).toBe('stormy');
+    expect(response.input).toEqual({ mode: 'both', maxLength: 300 });
+    expect(state.favour).toBe(-6);
+    expect(state.flags.flooded).toBe(true);
+  });
+
+  it('off-topic at −4 starts the flood at −5 (example 07)', () => {
+    const { state, response } = ask({ ...fresh(), favour: -4 }, "What's for lunch?");
+    expect(response.reply.kind).toBe('flood');
+    expect(response.effects).toEqual(['flood']);
+    expect(response.suggestions).toEqual([]);
+    expect(state.favour).toBe(-5);
+    expect(state.flags.flooded).toBe(true);
+  });
+
+  it('the turn that starts the flood uses the flood lines; later turns use stillFlooded', () => {
+    for (let seed = 0; seed < 20; seed++) {
+      const start = flooded(seed);
+      expect(start.lastView.reply.kind).toBe('flood');
+      expect(replies.flood).toContain(start.lastView.reply.text);
+      const later = ask(start, 'Tell me about coral').response;
+      expect(later.reply.kind).toBe('flood');
+      expect(replies.stillFlooded).toContain(later.reply.text);
+      expect(later.effects).toEqual([]);
+    }
+  });
+
+  it.each([
+    'Tell me about coral',
+    'You idiot',
+    'How many storms were there in 2020?',
+    'hello',
+    "What's for lunch?",
+    '???',
+  ])('while flooded, %j gets a flood reply and changes nothing but the turn', (text) => {
+    const s = flooded();
+    const { state, response } = ask(s, text);
+    expect(response.reply.kind).toBe('flood');
+    expect(response.status).toBe('flooded');
+    expect(response.effects).toEqual([]);
+    expect(response.facts).toEqual([]);
+    expect(response.list).toBeNull();
+    expect(ids({ response })).toEqual(['apologise']);
+    expect({ ...state, lastView: undefined }).toEqual({
+      ...s,
+      lastView: undefined,
+      turn: s.turn + 1,
+    });
+  });
+
+  it('rude beats repent while flooded: "sorry, you idiot" stays flooded', () => {
+    const s = flooded();
+    const { state, response } = ask(s, 'sorry, you idiot');
+    expect(response.reply.kind).toBe('flood');
+    expect(response.effects).toEqual([]);
+    expect(state.flags.flooded).toBe(true);
+    expect(state.favour).toBe(-6);
+  });
+
+  it('a typed apology ends the flood: favour −2, calm, the node choices again (example 09)', () => {
+    const { state, response } = ask(flooded(), "I'm sorry");
+    expect(response.status).toBe('active');
+    expect(response.reply).toMatchObject({ kind: 'repent', factKind: null });
+    expect(replies.repent).toContain(response.reply.text);
+    expect(response.effects).toEqual(['calm']);
+    expect(response.progress.favourBand).toBe('cold');
+    expect(ids({ response })).toEqual(INTRO_CHOICES);
+    expect(state.favour).toBe(-2);
+    expect(state.flags.flooded).toBe(false);
+  });
+
+  it('the apologise choice works like a typed apology (example 09)', () => {
+    const { state, response } = choose(flooded(), 'apologise');
+    expect(response.reply.kind).toBe('repent');
+    expect(response.effects).toEqual(['calm']);
+    expect(ids({ response })).toEqual(INTRO_CHOICES);
+    expect(state.favour).toBe(-2);
+    expect(state.flags.flooded).toBe(false);
+  });
+
+  it('repenting inside an exhibit gives back that entry’s choices', () => {
+    const inside = { ...choose(fresh(), 'exhibit.mortals').state, favour: -4 };
+    const drowned = ask(inside, "What's for lunch?").state;
+    expect(drowned.flags.flooded).toBe(true);
+    const { state, response } = choose(drowned, 'apologise');
+    expect(state.currentNodeId).toBe('cs.mortals.1');
+    expect(ids({ response })).toEqual(['next', 'hub', 'leave']);
+  });
+
+  it('hear.* choices from before the flood are dropped after repenting (D23)', () => {
+    let s = ask(fresh(), 'How many storms were there in 2020?').state;
+    s = ask({ ...s, favour: -4 }, "What's for lunch?").state;
+    expect(s.flags.flooded).toBe(true);
+    const repented = choose(s, 'apologise');
+    expect(ids(repented)).toEqual(INTRO_CHOICES);
+    expect(
+      takeTurn(content, repented.state, { type: 'choice', choiceId: 'hear.cl-2020-041' }),
+    ).toEqual({ ok: false, refusal: 'CHOICE_NOT_AVAILABLE' });
+  });
+
+  it('one rude message straight after repenting floods again (−2 − 3 = −5)', () => {
+    const repented = ask(flooded(), "I'm sorry").state;
+    const { state, response } = ask(repented, 'You are useless');
+    expect(response.reply.kind).toBe('flood');
+    expect(replies.flood).toContain(response.reply.text);
+    expect(response.effects).toEqual(['flood']);
+    expect(state.favour).toBe(-5);
+    expect(state.flags.flooded).toBe(true);
+  });
+
+  it('refuses every choice but apologise while flooded, without changing anything', () => {
+    const s = flooded();
+    for (const choiceId of ['leave', 'exhibit.mortals', 'hub', 'quiz.start']) {
+      expect(takeTurn(content, s, { type: 'choice', choiceId })).toEqual({
+        ok: false,
+        refusal: 'CHOICE_NOT_AVAILABLE',
+      });
+    }
+  });
+
+  it('apologise is not on screen when not flooded, so it is refused (409)', () => {
+    for (const s of [fresh(), { ...fresh(), favour: -4 }]) {
+      expect(takeTurn(content, s, { type: 'choice', choiceId: 'apologise' })).toEqual({
+        ok: false,
+        refusal: 'CHOICE_NOT_AVAILABLE',
+      });
+    }
+  });
+
+  it('restoring a flooded state shows the flood with only apologise', () => {
+    const base = fresh();
+    const { response } = restoreView(
+      content,
+      { ...base, favour: -6, flags: { flooded: true } },
+      SESSION,
+    );
+    expect(response.status).toBe('flooded');
+    expect(response.reply.kind).toBe('flood');
+    expect(replies.stillFlooded).toContain(response.reply.text);
+    expect(response.effects).toEqual([]);
+    expect(ids({ response })).toEqual(['apologise']);
+  });
+
+  it('favour changes that do not reach −5 never flood', () => {
+    const { state } = ask({ ...fresh(), favour: -3 }, "What's for lunch?");
+    expect(state.favour).toBe(-4);
+    expect(state.flags.flooded).toBe(false);
+  });
+});
+
 describe('purity', () => {
   /**
    * Deep-freezes a value so any write to it throws (test files are ES modules, so strict mode).
@@ -448,6 +619,8 @@ describe('purity', () => {
     "What's for lunch?",
     'You are useless',
     'sorry',
+    "I'm sorry",
+    'sorry, you idiot',
     'What hurricanes happened in 2020?',
     'Tell me about Hurricane Helene',
     'What happened with sea level in 2021?',
@@ -459,7 +632,7 @@ describe('purity', () => {
   ];
   const offScreen = ['next', 'exhibit.atlantis', 'quiz.start', 'apologise', 'hear.cl-2020-058'];
 
-  /** States to start from: the intro, inside an exhibit, the end of an exhibit, and later on. */
+  /** States to start from: intro, inside an exhibit, its end, later on, after a list, flooded. */
   function startingStates(): VisitState[] {
     const go = (s: VisitState, choiceId: string) => {
       const r = takeTurn(frozenContent, s, { type: 'choice', choiceId });
@@ -479,7 +652,20 @@ describe('purity', () => {
       text: 'How many storms were there in 2020?',
     });
     if (!listed.ok) throw new Error(listed.refusal);
-    return [intro, inside, end, restoreView(frozenContent, later, SESSION).state, listed.state];
+    const say = (s: VisitState, text: string) => {
+      const r = takeTurn(frozenContent, s, { type: 'text', text });
+      if (!r.ok) throw new Error(r.refusal);
+      return r.state;
+    };
+    const flooded = say(say(inside, 'You are useless'), 'Shut up, you idiot');
+    return [
+      intro,
+      inside,
+      end,
+      restoreView(frozenContent, later, SESSION).state,
+      listed.state,
+      flooded,
+    ];
   }
 
   it('never mutates content or state, and the same input always gives the same output', () => {

@@ -11,8 +11,10 @@ dialogue engine, with no generative AI at the core.
 
 > **Status:** the changing sea room works end to end over HTTP: start a visit, walk the five
 > exhibits, ask typed climate questions (answered with sourced facts) and list questions ("How
-> many storms were there in 2020?"), and leave with an ending. Mood (the flood) and the quiz
-> are the next engine slices (see `docs/rooms/changing-sea/HANDOVER.md`).
+> many storms were there in 2020?"), anger the guide into a flood and apologise to end it, and
+> leave with an ending. The quiz is the next engine slice (see
+> `docs/rooms/changing-sea/HANDOVER.md`). The chat screen in the client is still a demo and
+> doesn't call the API yet.
 
 ## Tech stack
 
@@ -137,7 +139,8 @@ dialogue graph or the favour number. Sessions live in memory (2 hours idle, at m
 
 Errors: `400 VALIDATION_ERROR` / `INVALID_JSON`, `404 SESSION_NOT_FOUND` / `NOT_FOUND`,
 `409 CHOICE_NOT_AVAILABLE` / `VISIT_ENDED`, `413 PAYLOAD_TOO_LARGE`, `429 RATE_LIMITED`, and
-`501 NOT_IMPLEMENTED` for a choice whose engine slice isn't built yet (temporary).
+`501 NOT_IMPLEMENTED` for the quiz choices (`quiz.start`, `quiz.stop`, `q.*`) until the quiz slice
+is built (temporary).
 
 Every error response has the same shape:
 

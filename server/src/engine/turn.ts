@@ -7,13 +7,12 @@
  *
  * Built so far: intro, hub, exhibit entries (`exhibit.*`, `next`, `hub`), `leave` and the
  * ending, choice availability, typed climate questions (`answer`, `alreadyTold`, `noMatch`), list
- * questions and their `hear.*` choices (slice 2), and `clarify`, `meta` and `offTopic` replies.
- * Rude and repent text get their reply kinds (`rude`, `noNeed`, `repent`) but no mood effects
- * yet; the flood and repentance are slice 3. Quiz and `apologise` choices are refused as
- * `NOT_IMPLEMENTED`.
+ * questions and their `hear.*` choices (slice 2), `clarify`, `meta` and `offTopic` replies, and
+ * mood (slice 3): rude and off-topic cost favour, the flood starts at −5, and only an apology
+ * (typed, or the `apologise` choice) ends it. Quiz choices are refused as `NOT_IMPLEMENTED`.
  */
 import type { Fact } from '../content/schemas/fact.js';
-import { matchQuestion } from './classify.js';
+import { classifyText, matchQuestion } from './classify.js';
 import { exhibitContext } from './pick.js';
 import { createPicker, type Picker } from './random.js';
 import {
@@ -37,13 +36,20 @@ import {
   type ReplyParts,
 } from './view.js';
 
-/** Favour changes (§8). All mood numbers will live here (`moodConfig`). */
+/** Favour changes and the flood limit (§8). Every mood number lives here, to tune and test. */
 export const moodConfig = {
   min: -10,
   max: 10,
+  /** Rude text (not flooded). */
+  rude: -3,
+  /** Off-topic text (not flooded). */
   offTopic: -1,
   /** An `answer` to a typed question or a `hear.*` choice, for an event not told before. */
   answer: 1,
+  /** The flood starts when favour is at or below this after a change. */
+  floodAt: -5,
+  /** Repenting while flooded **sets** favour to this (D9). */
+  repentTo: -2,
 } as const;
 
 /** The node every visit starts at. */
@@ -73,6 +79,78 @@ export function startState(seed: number): Omit<VisitState, 'lastView'> {
 /** Keeps favour a whole number within −10..+10 (§4 rule "state"). */
 function clampFavour(favour: number): number {
   return Math.max(moodConfig.min, Math.min(moodConfig.max, Math.round(favour)));
+}
+
+/**
+ * Applies one favour change (§8 rule "favour changes"): adds `delta`, clamps to −10..+10, then
+ * starts the flood if favour is at or below {@link moodConfig.floodAt} and the room isn't flooded.
+ * Every favour change goes through here, so the flood check can't be forgotten.
+ *
+ * @param state - The state before the change (not mutated).
+ * @param delta - The change, e.g. `moodConfig.rude`.
+ * @returns The new state, and whether the flood started on this change.
+ */
+function changeFavour(
+  state: VisitState,
+  delta: number,
+): { next: VisitState; floodStarted: boolean } {
+  const favour = clampFavour(state.favour + delta);
+  const floodStarted = !state.flags.flooded && favour <= moodConfig.floodAt;
+  const next: VisitState = { ...state, favour };
+  if (floodStarted) next.flags = { ...state.flags, flooded: true };
+  return { next, floodStarted };
+}
+
+/**
+ * A `flood` reply (§8.2). The turn the flood starts uses the `flood` lines and the `flood`
+ * effect; every later turn while flooded uses the `stillFlooded` lines and no effect. The only
+ * choice, `apologise`, is set by `buildResponse` for any flooded state.
+ *
+ * @param content - The room content.
+ * @param picker - The turn's seeded picker.
+ * @param started - Whether the flood started on this turn.
+ * @returns The reply parts.
+ */
+function floodReply(content: EngineContent, picker: Picker, started: boolean): ReplyParts {
+  const { replies } = content.templates;
+  return started
+    ? { kind: 'flood', text: picker.pick(replies.flood), effects: ['flood'] }
+    : { kind: 'flood', text: picker.pick(replies.stillFlooded) };
+}
+
+/**
+ * One turn while flooded (§5, §8.2): only a repent is acted on. A repent (the `apologise` choice,
+ * or text the classifier calls `repent`) ends the flood, sets favour to −2 and gives back the
+ * current node's choices, so `hear.*` choices from before the flood are dropped (D23). Any other
+ * text, rude included ("sorry, you idiot" is rude, which is checked first), gets a `flood` reply
+ * and changes nothing but the turn. Other choices never get here: they aren't on screen.
+ *
+ * @param content - The room content.
+ * @param after - The state with the turn counter moved on (flooded).
+ * @param input - The turn's input.
+ * @param picker - The turn's seeded picker.
+ * @returns The new state and the reply.
+ */
+function floodedTurn(
+  content: EngineContent,
+  after: VisitState,
+  input: TurnInput,
+  picker: Picker,
+): { next: VisitState; parts: ReplyParts } {
+  const repents =
+    input.type === 'choice'
+      ? input.choiceId === 'apologise'
+      : classifyText(content, input.text).kind === 'repent';
+  if (!repents) return { next: after, parts: floodReply(content, picker, false) };
+  // TODO(engine slice 4): a quiz paused by the flood resumes at the same question (D18).
+  return {
+    next: { ...after, favour: moodConfig.repentTo, flags: { ...after.flags, flooded: false } },
+    parts: {
+      kind: 'repent',
+      text: picker.pick(content.templates.replies.repent),
+      effects: ['calm'],
+    },
+  };
 }
 
 /** Adds an item to a list unless it is already there (first-visit order, no duplicates). */
@@ -111,6 +189,7 @@ function endingFor(content: EngineContent, state: VisitState): EndingId {
  */
 function nodeReply(content: EngineContent, state: VisitState, picker: Picker): ReplyParts {
   if (state.changingSea.status === 'ended') return endingReply(content, state, picker);
+  if (state.flags.flooded) return floodReply(content, picker, false);
   const node = content.nodesById.get(state.currentNodeId);
   if (!node) throw new Error(`Unknown node ${state.currentNodeId}`);
   if (state.currentNodeId === INTRO_NODE) {
@@ -199,10 +278,10 @@ function tell(
   if (state.changingSea.told.includes(fact.eventId)) {
     return { next: state, parts: alreadyToldReply(content, fact, picker) };
   }
+  const { next } = changeFavour(state, moodConfig.answer); // +1 can never start the flood
   return {
     next: {
-      ...state,
-      favour: clampFavour(state.favour + moodConfig.answer),
+      ...next,
       changingSea: { ...state.changingSea, told: [...state.changingSea.told, fact.eventId] },
     },
     parts: answerReply(content, fact, picker),
@@ -262,10 +341,16 @@ export function takeTurn(content: EngineContent, state: VisitState, input: TurnI
     return { ok: true, state: { ...next, lastView: response }, response };
   };
 
+  if (input.type === 'choice' && !state.lastView.choices.some((c) => c.id === input.choiceId)) {
+    return { ok: false, refusal: 'CHOICE_NOT_AVAILABLE' };
+  }
+  if (state.flags.flooded) {
+    // Only `apologise` is on screen while flooded, so the check above has refused other choices.
+    const { next, parts } = floodedTurn(content, after, input, picker);
+    return done(next, parts);
+  }
+
   if (input.type === 'choice') {
-    if (!state.lastView.choices.some((c) => c.id === input.choiceId)) {
-      return { ok: false, refusal: 'CHOICE_NOT_AVAILABLE' };
-    }
     const id = input.choiceId;
     const heard = eventIdOfHear(id);
     if (heard !== null) {
@@ -336,8 +421,8 @@ export function takeTurn(content: EngineContent, state: VisitState, input: TurnI
         choices: kept,
       });
     case 'offTopic': {
-      // TODO(engine slice 3): start the flood when favour reaches −5 (§8).
-      const next = { ...after, favour: clampFavour(after.favour + moodConfig.offTopic) };
+      const { next, floodStarted } = changeFavour(after, moodConfig.offTopic);
+      if (floodStarted) return done(next, floodReply(content, picker, true));
       return done(next, {
         kind: 'offTopic',
         text: picker.pick(templates.replies.offTopic),
@@ -345,22 +430,23 @@ export function takeTurn(content: EngineContent, state: VisitState, input: TurnI
         choices: kept,
       });
     }
-    case 'rude':
-      // TODO(engine slice 3): −3 favour and the flood (§8). The reply kind is final already.
-      return done(after, {
+    case 'rude': {
+      const { next, floodStarted } = changeFavour(after, moodConfig.rude);
+      if (floodStarted) return done(next, floodReply(content, picker, true));
+      return done(next, {
         kind: 'rude',
         text: picker.pick(templates.replies.rude),
         choices: kept,
       });
+    }
     case 'repent':
-      // TODO(engine slice 3): while flooded, end the flood and set favour to −2 (§8.2). Not
-      // flooded, an apology changes nothing at any favour level (D14), which is final.
-      return done(
-        after,
-        after.flags.flooded
-          ? { kind: 'repent', text: picker.pick(templates.replies.repent), choices: kept }
-          : { kind: 'noNeed', text: picker.pick(templates.replies.noNeed), choices: kept },
-      );
+      // Not flooded (flooded turns returned above): an apology changes nothing, at any favour
+      // level (D14).
+      return done(after, {
+        kind: 'noNeed',
+        text: picker.pick(templates.replies.noNeed),
+        choices: kept,
+      });
     case 'meta':
       return done(after, {
         kind: 'meta',

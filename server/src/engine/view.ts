@@ -216,7 +216,7 @@ export interface ReplyParts {
   kind: ReplyKind;
   text: string;
   facts?: Fact[];
-  /** Defaults to the current node's choices. */
+  /** Defaults to the current node's choices. Ignored when ended or flooded. */
   choices?: ChoiceView[];
   /** Defaults to none. */
   suggestions?: string[];
@@ -227,7 +227,9 @@ export interface ReplyParts {
 }
 
 /**
- * Builds the full view for a state and a reply.
+ * Builds the full view for a state and a reply. The choices follow the state first: none once
+ * the visit has ended, and only `apologise` while flooded (§8.2), whatever the reply asked for;
+ * otherwise the reply's choices, or the current node's.
  *
  * @param content - The room content.
  * @param state - The visit state *after* the turn.
@@ -257,7 +259,11 @@ export function buildResponse(
     },
     facts,
     list: parts.list ?? null,
-    choices: ended ? [] : (parts.choices ?? nodeChoices(content, state)),
+    choices: ended
+      ? []
+      : state.flags.flooded
+        ? [{ id: 'apologise', label: content.templates.labels.apologise }]
+        : (parts.choices ?? nodeChoices(content, state)),
     suggestions: parts.suggestions ?? [],
     input: { mode: ended ? 'none' : 'both', maxLength: MAX_TEXT_LENGTH },
     quiz: null,

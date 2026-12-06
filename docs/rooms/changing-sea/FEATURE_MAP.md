@@ -64,8 +64,8 @@ tests should cover it instead.
 | §6.3  | Exact name at the hub, and exact name of an already-told event (`alreadyTold`)                                 | Unit: `pick` (done)             |
 | §6.5  | A bare "how many?" is not a list question                                                                      | Unit: `filters`, `turn` (done)  |
 | §5    | Choices stay as they were after typed text, so `hear.*` choices survive a later reply                          | Unit: `turn` (done)             |
-| §5    | "sorry, you idiot" counts as rude                                                                              | Unit (slice 3)                  |
-| §8    | Favour clamped to −10..+10                                                                                     | Unit (slice 3)                  |
+| §5    | "sorry, you idiot" counts as rude, and stays flooded while flooded                                             | Unit: `turn` (done)             |
+| §8    | Favour clamped to −10..+10                                                                                     | Unit: `turn` (done)             |
 | §9    | `quiz.stop` (answers lost, back to the hub)                                                                    | Unit (slice 4) or new example   |
 | §9    | `leave` during a quiz ends the visit                                                                           | Unit (slice 4)                  |
 | §9    | Typed (non-list) question during a quiz keeps the question's options                                           | Unit (slice 4)                  |

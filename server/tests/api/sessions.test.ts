@@ -106,6 +106,35 @@ describe('POST /api/sessions/:id/turns', () => {
     expect(store.get(id)).toEqual(before);
   });
 
+  it('floods after two rude messages; leave is then 409 and the apologise choice works', async () => {
+    const { agent, store } = setup();
+    const id = await start(agent);
+    const turns = `/api/sessions/${id}/turns`;
+    await agent.post(turns).send({ type: 'text', text: 'You are useless' });
+    const flood = await agent.post(turns).send({ type: 'text', text: 'Shut up, you idiot' });
+    expect(flood.status).toBe(200);
+    expect(flood.body).toMatchObject({
+      status: 'flooded',
+      reply: { kind: 'flood' },
+      effects: ['flood'],
+      progress: { favourBand: 'stormy' },
+    });
+    expect(flood.body.choices).toEqual([{ id: 'apologise', label: 'Apologise' }]);
+    expect(flood.body).not.toHaveProperty('favour');
+
+    const before = structuredClone(store.get(id));
+    const leave = await agent.post(turns).send({ type: 'choice', choiceId: 'leave' });
+    expect(leave.status).toBe(409);
+    expect(leave.body.error.code).toBe('CHOICE_NOT_AVAILABLE');
+    expect(store.get(id)).toEqual(before);
+
+    const calm = await agent.post(turns).send({ type: 'choice', choiceId: 'apologise' });
+    expect(calm.status).toBe(200);
+    expect(calm.body).toMatchObject({ status: 'active', reply: { kind: 'repent' } });
+    expect(calm.body.effects).toEqual(['calm']);
+    expect((await agent.get(`/api/sessions/${id}`)).body.status).toBe('active');
+  });
+
   it('409 VISIT_ENDED after leaving, while GET still shows the ending', async () => {
     const { agent } = setup();
     const id = await start(agent);

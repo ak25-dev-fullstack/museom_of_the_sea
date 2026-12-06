@@ -120,7 +120,7 @@ engine slice. The remaining Phase 4 slices add behaviour behind the same routes.
       the test-only reference matcher is gone (5 Dec 2026)
 - [x] Stage 1 check: ESLint bans `node:*` and I/O built-ins, `Date()`, `performance.now()`;
       deep-frozen purity test; §13.5 wording (D22)
-- [ ] Slice 3: mood, the flood and repentance, rude and noNeed (examples 07–09, 13)
+- [x] Slice 3: mood, the flood and repentance, rude and noNeed (examples 07–09, 13)
 - [ ] Slice 4: the quiz and tokens (examples 10, 17)
 - [ ] Slice 5: replay by seed; AI fallback (example 18)
 
