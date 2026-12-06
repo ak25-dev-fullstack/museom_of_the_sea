@@ -2,11 +2,11 @@
  * @module App
  *
  * Root component. Shows the storm intro first, then the conversation with the
- * guide. The visit screen is a demo for now (see VisitPage).
+ * guide. The chat screen is a demo for now (see ChatPage).
  */
 import { useState } from 'react';
 import { IntroPage } from './pages/IntroPage';
-import { VisitPage } from './pages/VisitPage';
+import { ChatPage } from './pages/ChatPage';
 
 type Screen = { name: 'intro' } | { name: 'visit' };
 
@@ -15,7 +15,7 @@ export default function App() {
 
   switch (screen.name) {
     case 'visit':
-      return <VisitPage />;
+      return <ChatPage />;
     case 'intro':
       return <IntroPage onBegin={() => setScreen({ name: 'visit' })} />;
   }
