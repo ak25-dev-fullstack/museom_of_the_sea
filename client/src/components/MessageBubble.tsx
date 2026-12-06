@@ -7,6 +7,7 @@
 import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/poseiden';
 import Trident from './icons/Trident';
+import './MessageBubble.css';
 
 interface MessageBubbleProps {
   /** The chat message to display. */

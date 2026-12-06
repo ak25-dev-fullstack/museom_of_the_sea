@@ -5,6 +5,7 @@
  */
 import { VISIT_COPY } from '../content/guide';
 import Trident from './icons/Trident';
+import './ThinkingIndicator.css';
 
 /** The guide's avatar with three bouncing dots. */
 export default function ThinkingIndicator() {

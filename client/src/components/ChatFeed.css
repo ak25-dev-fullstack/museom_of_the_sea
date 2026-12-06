@@ -1,0 +1,14 @@
+.chat-feed-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 5.5rem 1rem 8.5rem;
+}
+
+.chat-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}

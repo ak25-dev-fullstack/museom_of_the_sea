@@ -1,9 +1,34 @@
-/*
- * Visit screen. Builds on the team's tokens in styles/index.css (abyss navy,
- * cyan focus, gold for the guide) and the chat feed styles already there.
- */
+.ocean-bg {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 100dvh;
+  background-color: var(--bg-abyss);
+  overflow: hidden;
+}
 
-/* ---------- Layout: a scrolling chat with a docked composer ---------- */
+.ocean-glow {
+  position: absolute;
+  inset: -20%;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(56, 189, 248, 0.14), transparent 45%),
+    radial-gradient(circle at 75% 20%, rgba(3, 105, 161, 0.18), transparent 50%);
+  animation: drift 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-2%, -1%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ocean-glow {
+    animation: none;
+  }
+}
+
 .visit {
   display: flex;
   flex-direction: column;
@@ -37,7 +62,6 @@
 }
 
 .visit-dock::before {
-  /* Fades the chat out behind the dock. */
   content: '';
   position: absolute;
   inset: -2.5rem -50vw 0;
@@ -55,7 +79,6 @@
   white-space: nowrap;
 }
 
-/* ---------- Badges: myth vs history vs AI ---------- */
 .message-badges {
   display: flex;
   flex-wrap: wrap;
@@ -89,7 +112,6 @@
   background: rgba(255, 138, 128, 0.08);
 }
 
-/* ---------- Fact cards ---------- */
 .fact-card {
   margin-top: 0.85rem;
   padding: 0.9rem 1rem;
@@ -175,7 +197,6 @@
   color: var(--color-muted);
 }
 
-/* ---------- List replies ---------- */
 .event-list {
   margin: 0.6rem 0 0;
   padding-left: 1.4rem;
@@ -196,7 +217,6 @@
   color: var(--color-muted);
 }
 
-/* ---------- Choices ---------- */
 .choice-list {
   margin: 1.25rem 0 0 calc(36px + 0.85rem);
   animation: visit-rise 0.45s ease-out both;
@@ -255,7 +275,6 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Quiz */
 .quiz-options {
   display: grid;
   gap: 0.55rem;
@@ -314,7 +333,6 @@ button:disabled {
   font-size: 0.85rem;
 }
 
-/* ---------- Status bar ---------- */
 .visit-status {
   display: flex;
   flex-wrap: wrap;
@@ -425,7 +443,6 @@ button:disabled {
   text-align: center;
 }
 
-/* ---------- Composer ---------- */
 .composer {
   position: relative;
   display: flex;
@@ -503,7 +520,6 @@ button:disabled {
   color: var(--color-muted);
 }
 
-/* ---------- Errors and toasts ---------- */
 .visit-error {
   margin: 1.25rem 0 0 calc(36px + 0.85rem);
   padding: 0.85rem 1rem;
@@ -539,7 +555,6 @@ button:disabled {
   animation: visit-toast 3.5s ease both;
 }
 
-/* ---------- Flood: the intro's storm returns ---------- */
 .visit__storm {
   position: fixed;
   inset: 0;
@@ -580,7 +595,6 @@ button:disabled {
   font-size: 0.9rem;
 }
 
-/* ---------- Journal ---------- */
 .journal-backdrop {
   position: fixed;
   inset: 0;
@@ -656,7 +670,6 @@ button:disabled {
   color: var(--color-muted);
 }
 
-/* ---------- Ending ---------- */
 .ending-card {
   margin: 2rem auto 0;
   padding: 2rem 1.25rem;
@@ -712,7 +725,6 @@ button:disabled {
   margin-top: 1.75rem;
 }
 
-/* ---------- Small screens ---------- */
 @media (max-width: 640px) {
   .choice-list,
   .visit-error {
@@ -724,7 +736,6 @@ button:disabled {
   }
 }
 
-/* ---------- Keyframes ---------- */
 @keyframes visit-arrive {
   from {
     opacity: 0;
