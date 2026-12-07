@@ -118,7 +118,19 @@ export function spokenDate(date: string): string {
   return `(${date})`;
 }
 
-/** The fact field each layer speaks (D25); layer 4 also offers a related event, in `replies.ts`. */
+const CITATION = /Wikipedia entr(?:y|ies) cites? [^.]*\.|Primary source:.*$/g;
+
+export function spokenNotes(fact: Fact): string | null {
+  if (fact.notes === null) return null;
+  const rest = fact.notes
+    .replace(CAVEAT_2026, '')
+    .replace(CITATION, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return rest === '' ? null : rest;
+}
+
+/** The fact field each layer speaks (D25). */
 const LAYER_FIELD = {
   1: 'whatHappened',
   2: 'humanImpact',
@@ -148,7 +160,7 @@ export function spokenLayer(
   picker: Picker,
 ): string | null {
   const field = LAYER_FIELD[layer];
-  const source = fact[field];
+  const source = layer === 4 ? spokenNotes(fact) : fact[field];
   if (source === null) return null;
   const retold = content.retellings[fact.eventId]?.[field];
   const { templates } = content;
@@ -177,17 +189,18 @@ export function spokenLayer(
  *
  * @param content - The room content.
  * @param fact - The event.
- * @param opener - The guide's line before the event.
+ * @param opener - The guide's line before the event, or `null` for none.
  * @param picker - The turn's seeded picker.
  * @returns The reply text.
  */
 export function firstLayerText(
   content: EngineContent,
   fact: Fact,
-  opener: string,
+  opener: string | null,
   picker: Picker,
 ): string {
-  return `${opener} ${spokenLayer(content, fact, 1, picker)}`;
+  const layer = spokenLayer(content, fact, 1, picker);
+  return opener === null ? (layer ?? '') : `${opener} ${layer}`;
 }
 
 /**

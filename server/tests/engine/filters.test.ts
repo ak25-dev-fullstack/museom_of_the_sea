@@ -39,6 +39,7 @@ describe('extractFilters (§6.2)', () => {
     expect(filters('What hurricanes happened in 2020?')).toEqual({
       years: [2020],
       categories: [TROPICAL],
+      phrases: ['hurricanes'],
       topic: [],
       known: [],
       exact: null,

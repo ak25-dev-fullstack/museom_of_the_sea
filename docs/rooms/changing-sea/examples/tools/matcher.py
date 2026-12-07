@@ -100,7 +100,8 @@ def match(text, told=()):
     if known:
         c=[r for r in c if any(re.search(r"\b"+w+r"\b",norm(r["Event"]+" "+r["Location"]+" "+r["Region"])) for w in known)]
     if not c: return "noMatch",info,[]
-    c.sort(key=lambda r:(r["Ocean link"]=="Yes",bool(r["Climate link (as stated by source)"]),int(r["Year"]),r["ID"]),reverse=True)
+    named=lambda r:any(re.search(r"\b"+p+r"\b",norm(r["Event"]+" "+r["Location"]+" "+r["Region"])) for p in hits)
+    c.sort(key=lambda r:(r["Ocean link"]=="Yes",named(r),bool(r["Climate link (as stated by source)"]),int(r["Year"]),r["ID"]),reverse=True)
     order=[r["ID"] for r in c]
     untold=[i for i in order if i not in told]
     if untold: return "answer",info,order[:6]+["... untold first:",untold[0], "n=%d"%len(order)]
@@ -133,7 +134,8 @@ def cands(text, exhibit=None):
     if known:
         c = [r for r in c if any(re.search(r"\b" + w + r"\b", norm(r["Event"] + " " + r["Location"] + " " + r["Region"])) for w in known)]
     ec = EXCATS.get(exhibit, [])
-    c.sort(key=lambda r: (r["Category"] in ec, r["Ocean link"] == "Yes", bool(r["Climate link (as stated by source)"]), int(r["Year"]), r["ID"]), reverse=True)
+    named = lambda r: any(re.search(r"\b" + p + r"\b", norm(r["Event"] + " " + r["Location"] + " " + r["Region"])) for p in hits)
+    c.sort(key=lambda r: (r["Category"] in ec, r["Ocean link"] == "Yes", named(r), bool(r["Climate link (as stated by source)"]), int(r["Year"]), r["ID"]), reverse=True)
     return dict(years=years, cats=sorted(cats), known=known), c
 
 

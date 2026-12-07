@@ -157,6 +157,20 @@ describe('pickEvent (§6.3, §6.4)', () => {
   ])('%j → noMatch', (text) => {
     expect(pick(text)).toEqual({ kind: 'noMatch' });
   });
+  it('ranks events whose name has the typed topic word first (D30)', () => {
+    expect(pick('what about coral?', [], 'warming-waters')).toEqual({
+      kind: 'answer',
+      eventId: 'CL-2025-001',
+    });
+    expect(pick('what about coral?', ['CL-2025-001'], 'warming-waters')).toEqual({
+      kind: 'answer',
+      eventId: 'CL-2025-043',
+    });
+    expect(pick('What can you tell me about storms?')).toEqual({
+      kind: 'answer',
+      eventId: 'CL-2020-058',
+    });
+  });
 });
 
 describe('listEvents (§6.5)', () => {

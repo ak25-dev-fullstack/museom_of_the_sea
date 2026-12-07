@@ -56,7 +56,7 @@ describe('a typed answer shows only the first layer (§11.1)', () => {
 });
 
 describe('follow-ups go through the layers (§6.7)', () => {
-  it('human impact, then climate link, then the related event, then noMatch; never repeated', () => {
+  it('human impact, then climate link with the related event, then nothing more; never repeated', () => {
     const fact = event('CL-2020-058');
     let r = ask(fresh(), 'What hurricanes happened in 2020?');
     const seen = [r.response.reply.text];
@@ -77,18 +77,30 @@ describe('follow-ups go through the layers (§6.7)', () => {
     expect(r.response.reply.text).not.toContain(retold.humanImpact!);
     seen.push(r.response.reply.text);
 
-    // CL-2020-058 has no notes, so layer 4 is the related event only.
+    expect(ids(r)[0]).toBe('hear.cl-2020-015');
+    expect(r.response.reply.text).not.toContain(event('CL-2020-015').event);
+
     r = ask(r.state, 'explain');
     expect(r.response.reply.kind).toBe('followUp');
-    const related = ids(r).find((id) => id.startsWith('hear.'));
-    expect(related).toBe('hear.cl-2020-015');
-    expect(r.response.reply.text).toContain(event('CL-2020-015').event);
-    seen.push(r.response.reply.text);
-
-    r = ask(r.state, 'expand');
-    expect(r.response.reply.kind).toBe('noMatch');
+    expect(content.templates.replies.nothingMore).toContain(r.response.reply.text);
+    expect(ids(r)[0]).toBe('hear.cl-2020-015');
     expect(r.response.facts).toEqual([]);
+    seen.push(r.response.reply.text);
     expect(new Set(seen).size).toBe(seen.length);
+  });
+
+  it('says an opener only when the topic is new (D30)', () => {
+    let r = ask(fresh(), 'What hurricanes happened in 2020?');
+    const hurricane = content.retellings['CL-2020-058']!.whatHappened;
+    expect(r.response.reply.text).not.toBe(hurricane);
+    expect(r.response.reply.text.endsWith(hurricane)).toBe(true);
+    r = ask(r.state, 'another one');
+    expect(r.response.reply.kind).toBe('answer');
+    expect(r.response.reply.text).toBe(content.retellings['CL-2020-015']!.whatHappened);
+    r = ask(r.state, 'What happened with sea level in 2021?');
+    const fact = r.response.facts[0]!;
+    const openers = content.templates.openers[fact.category as never] as string[];
+    expect(openers.some((o) => r.response.reply.text.startsWith(o))).toBe(true);
   });
 
   it('never changes favour or told', () => {

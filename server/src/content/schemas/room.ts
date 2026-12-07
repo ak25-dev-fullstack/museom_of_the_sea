@@ -63,6 +63,7 @@ export const quizFileSchema = z.strictObject({ questions: z.array(quizQuestionSc
 export const repliesSchema = z.strictObject({
   alreadyTold: linesSchema(),
   noMatch: linesSchema(),
+  nothingMore: linesSchema(),
   clarify: linesSchema(),
   meta: linesSchema(['guideName']),
   offTopic: linesSchema(),
@@ -125,8 +126,6 @@ export const templatesFileSchema = z.strictObject({
   causeLead: linesSchema(),
   /** Put before an event's Notes, in the fourth follow-up layer (§6.7). */
   notesLead: linesSchema(),
-  /** Offers the related event in the fourth follow-up layer; `{event}` is its name (§6.7). */
-  relatedLead: linesSchema(['event']),
   /** Farewell on leaving, by favour band (the visitor can't leave while stormy). */
   farewell: z.strictObject({ warm: linesSchema(), neutral: linesSchema(), cold: linesSchema() }),
   endings: z.strictObject({

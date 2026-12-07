@@ -259,9 +259,11 @@ transition & finance** and **Courts & legal action**.
 >       `categories` (§6.6). When the visitor is not inside an exhibit, this key is the same for
 >       every event, so it changes nothing.
 >    2. Ocean link = `Yes`
->    3. Climate link filled
->    4. Year
->    5. ID (as a string; IDs are numbered in order within a year)
+>    3. **Named** (D30): the event's Event, Location or Region contains one of the synonym
+>       phrases the visitor typed ("coral" ranks coral events above the rest of their category)
+>    4. Climate link filled
+>    5. Year
+>    6. ID (as a string; IDs are numbered in order within a year)
 >
 >    "Most recent" therefore means **Year, then ID, descending**. The Date column is free text and
 >    is **never parsed** (D7).
@@ -377,12 +379,12 @@ always refers to the **last event told** (`focus`, §4), and each one shows **on
 
 > **Rule (layers).** An event has up to four layers:
 >
-> | Layer | Text                                                                     | Skipped when                         |
-> | ----- | ------------------------------------------------------------------------ | ------------------------------------ |
-> | 1     | opener + Event + " (" + Date + "): " + What happened (+ the 2026 caveat) | never                                |
-> | 2     | `impactLead` + Human impact                                              | Human impact is empty                |
-> | 3     | `causeLead` + Climate link                                               | Climate link is empty                |
-> | 4     | `notesLead` + Notes, then `relatedLead` naming the related event         | Notes are empty and no related event |
+> | Layer | Text                                                                     | Skipped when          |
+> | ----- | ------------------------------------------------------------------------ | --------------------- |
+> | 1     | opener + Event + " (" + Date + "): " + What happened (+ the 2026 caveat) | never                 |
+> | 2     | `impactLead` + Human impact                                              | Human impact is empty |
+> | 3     | `causeLead` + Climate link                                               | Climate link is empty |
+> | 4     | `notesLead` + spoken Notes (D30)                                         | No spoken Notes       |
 >
 > - An `answer`, a `hear.*` choice and `alreadyTold` show layer 1. An exhibit entry and a wrong
 >   quiz answer's fact show layers 1–3 at once (§11.1).
@@ -393,9 +395,14 @@ always refers to the **last event told** (`focus`, §4), and each one shows **on
 > - **Only claim a cause when the data does:** layer 3 is the only one with a `causeLead`, and it
 >   is skipped when the Climate link is empty. "Why?" about such an event gets the next layer that
 >   exists, never a cause.
-> - Layer 4's related event comes with a `hear.<id>` choice in front of the kept choices (and in
->   place of any older `hear.*` ones).
-> - **No focus, or no layer left → `noMatch`** (§6.4 rule): the records have nothing more.
+> - **Spoken Notes** (D30) are the Notes without the 2026 caveat (layer 1 already says it) and
+>   without sentences that only name a source ("Wikipedia entry cites CNN.", "Primary source:
+>   …"), which the fact card shows. Nothing left → no layer 4.
+> - The related event is never read out. On the event's **last** layer, its `hear.<id>` choice
+>   goes in front of the kept choices (in place of any older `hear.*` ones).
+> - **No focus → `noMatch`.** **No layer left →** reply `followUp` with a `nothingMore` line
+>   ("That is all my records hold of it."), no facts, and the related event's `hear.<id>` choice
+>   (D30).
 > - **Related event:** the first event in the §6.3 step 5 order (exhibit context included) with
 >   the same Category **and Year** as the focus, not told and not the focus; failing that, the
 >   same Category in any year. None → no related event.
@@ -410,8 +417,9 @@ always refers to the **last event told** (`focus`, §4), and each one shows **on
 > like "what happened next" can never be taken for a known word.
 
 Worked example (example 19): "What hurricanes happened in 2020?" → CL-2020-058, layer 1. "Tell me
-more" → its human impact. "Why?" → its climate link. "What happened next?" → no notes, so the
-related event CL-2020-015 is offered. "Expand" → `noMatch`. "Another one" → CL-2020-015, +1.
+more" → its human impact. "Why?" → its climate link, the last layer, so the related event
+CL-2020-015 is offered as a choice. "What happened next?" → `nothingMore`. "Another one" →
+CL-2020-015, +1.
 
 ## 7. The visit: hub, exhibits and leaving
 
@@ -653,6 +661,10 @@ layer(2) = humanImpact ? (retold.humanImpact ?? impactLead + " " + humanImpact) 
 layer(3) = climateLink ? (retold.climateLink ?? causeLead + " " + climateLink) : skipped
 reply.text = opener + " " + layer(1) + " " + layer(2) + " " + layer(3)
 ```
+
+- **Openers on a new topic only** (D30): a typed `answer` or `hear.*` choice starts with an
+  opener only when the event's Category differs from the focus event's, or there is no focus.
+  "Another one" therefore never repeats an opener.
 
 - `retold` is the event's entry in `retellings.json`, if any (D29). `opener`, `layer1`,
   `impactLead` and `causeLead` are guide lines from `templates.json` (several variants each; the

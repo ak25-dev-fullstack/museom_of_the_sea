@@ -73,7 +73,8 @@ function compareDesc(a: readonly (number | string)[], b: readonly (number | stri
  * An event is a candidate when its Year is one of the years (if any), its Category is one of the
  * categories (if any), and, if there are known words, its Event, Location or Region contains one
  * of them as a whole word. Candidates are sorted, highest first, by: exhibit context (§6.6),
- * Ocean link, Climate link filled, Year, then ID as a string. The Date column is never parsed.
+ * Ocean link, a typed synonym phrase in the name (D30), Climate link filled, Year, then ID as a
+ * string. The Date column is never parsed.
  *
  * @param content - The room content.
  * @param filters - The question's filters (the exact name is not used here).
@@ -91,6 +92,7 @@ export function candidates(
   const key = (e: Fact): (number | string)[] => [
     context.has(e.category) ? 1 : 0,
     e.oceanLink ? 1 : 0,
+    filters.phrases.some((p) => containsTerm(nameTextOf(content, e.eventId), p)) ? 1 : 0,
     e.climateLink ? 1 : 0,
     e.year,
     e.eventId,
@@ -178,7 +180,14 @@ export function relatedEvent(
   context: PickContext,
 ): Fact | null {
   const fresh = (e: Fact) => e.eventId !== fact.eventId && !context.told.includes(e.eventId);
-  const base = { categories: [fact.category], topic: [], known: [], exact: null, unknown: [] };
+  const base = {
+    categories: [fact.category],
+    phrases: [],
+    topic: [],
+    known: [],
+    exact: null,
+    unknown: [],
+  };
   return (
     candidates(content, { ...base, years: [fact.year] }, context.exhibitId).find(fresh) ??
     candidates(content, { ...base, years: [] }, context.exhibitId).find(fresh) ??

@@ -10,13 +10,11 @@ Setup: a fresh session (seed 42).
    `POST /api/sessions/:id/turns` {"type": "text", "text": "What hurricanes happened in 2020?"} → **200** answer
 2. 'Tell me more': the human impact, and nothing already said. No favour change.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "Tell me more"} → **200** followUp
-3. 'Why?': the climate link, as the source states it.  
+3. 'Why?': the climate link, as the source states it. It is the last layer (no notes), so the related event is offered as a hear choice, not read out.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "Why?"} → **200** followUp
-4. 'What happened next?': no notes for this event, so the related event is offered as a hear choice.  
+4. 'What happened next?': the records have nothing more, so the guide says so (D30) and still offers the related event.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "What happened next?"} → **200** followUp
-5. 'Expand': the records have nothing more, so noMatch. Choices stay as they were.  
-   `POST /api/sessions/:id/turns` {"type": "text", "text": "expand"} → **200** noMatch
-6. 'Another one' tells the related event as an answer (+1), and it becomes the new focus.  
+5. 'Another one' tells the related event as an answer (+1), and it becomes the new focus.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "Another one"} → **200** answer
 
 ## An event without a climate link skips that layer
@@ -27,7 +25,7 @@ Setup: a fresh session (seed 7).
    `POST /api/sessions/:id/turns` {"type": "text", "text": "Tell me about the Pakistan floods"} → **200** answer
 2. The human impact.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "tell me more"} → **200** followUp
-3. 'Why?' cannot be answered with a cause: there is no climate link, so the guide gives the notes and the related event, and claims no cause.  
+3. 'Why?' cannot be answered with a cause: there is no climate link, so the guide gives the notes, offers the related event as a hear choice, and claims no cause.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "why?"} → **200** followUp
 
 ## Questions the records cannot answer cost nothing
@@ -210,7 +208,7 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
           }
         },
         {
-          "say": "'Why?': the climate link, as the source states it.",
+          "say": "'Why?': the climate link, as the source states it. It is the last layer (no notes), so the related event is offered as a hear choice, not read out.",
           "request": {
             "method": "POST",
             "path": "/api/sessions/:id/turns",
@@ -227,64 +225,8 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
                 "A study in 2022 found that climate change made the most extreme 3-hour bursts of hurricane rain about 11 per cent heavier in 2020."
               ],
               "textExcludes": [
-                "More than 400 people died. More than 200,000 were forced from their homes. Christian Aid put the losses at about 41 billion US dollars."
-              ]
-            },
-            "facts": [
-              {
-                "eventId": "CL-2020-058",
-                "event": "Record-breaking 2020 Atlantic hurricane season",
-                "year": 2020,
-                "date": "Season ended 30 Nov 2020",
-                "category": "Tropical cyclone (hurricane/typhoon/cyclone)",
-                "region": "Atlantic Ocean",
-                "location": "Atlantic basin, USA, Central America, Caribbean",
-                "oceanLink": true,
-                "whatHappened": "A record 30 named storms formed, including 14 hurricanes (2nd most), with record water levels at several sites.",
-                "humanImpact": "400+ deaths; 200,000+ displaced; about US$41 billion losses (Christian Aid).",
-                "climateLink": "A 2022 study found climate change increased extreme 3-hour hurricane rainfall by about 11% in 2020.",
-                "notes": null,
-                "sources": [
-                  {
-                    "publisher": "NOAA",
-                    "url": "https://www.noaa.gov/media-release/record-breaking-atlantic-hurricane-season-draws-to-end",
-                    "type": "Government / scientific agency"
-                  },
-                  {
-                    "publisher": "Nature Communications – 2020 storm rainfall attribution",
-                    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9005694",
-                    "type": "Scientific journal / study"
-                  }
-                ]
-              }
-            ],
-            "state": {
-              "favour": 1,
-              "changingSea": {
-                "depth": {
-                  "CL-2020-058": 3
-                }
-              }
-            }
-          }
-        },
-        {
-          "say": "'What happened next?': no notes for this event, so the related event is offered as a hear choice.",
-          "request": {
-            "method": "POST",
-            "path": "/api/sessions/:id/turns",
-            "body": {
-              "type": "text",
-              "text": "What happened next?"
-            }
-          },
-          "expect": {
-            "status": 200,
-            "reply": {
-              "kind": "followUp",
-              "textIncludes": ["Super Cyclone Amphan"],
-              "textExcludes": [
-                "A study in 2022 found that climate change made the most extreme 3-hour bursts of hurricane rain about 11 per cent heavier in 2020."
+                "More than 400 people died. More than 200,000 were forced from their homes. Christian Aid put the losses at about 41 billion US dollars.",
+                "Super Cyclone Amphan"
               ]
             },
             "facts": [
@@ -328,37 +270,31 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
               "favour": 1,
               "changingSea": {
                 "depth": {
-                  "CL-2020-058": 4
+                  "CL-2020-058": 3
                 }
               }
             }
           }
         },
         {
-          "say": "'Expand': the records have nothing more, so noMatch. Choices stay as they were.",
+          "say": "'What happened next?': the records have nothing more, so the guide says so (D30) and still offers the related event.",
           "request": {
             "method": "POST",
             "path": "/api/sessions/:id/turns",
             "body": {
               "type": "text",
-              "text": "expand"
+              "text": "What happened next?"
             }
           },
           "expect": {
             "status": 200,
             "reply": {
-              "kind": "noMatch",
+              "kind": "followUp",
               "factKind": null,
-              "textIncludes": [
-                "2020",
-                "2026",
-                "Warming waters",
-                "Ice and the poles",
-                "Storms and floods",
-                "Rising seas",
-                "What mortals have done"
-              ],
-              "textExcludes": ["i don't know", "i do not know", "don't know", "not sure"]
+              "textExcludes": [
+                "A study in 2022 found that climate change made the most extreme 3-hour bursts of hurricane rain about 11 per cent heavier in 2020.",
+                "Super Cyclone Amphan"
+              ]
             },
             "facts": [],
             "choices": [
@@ -374,7 +310,10 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
               "favour": 1,
               "changingSea": {
                 "told": ["CL-2020-058"],
-                "focus": "CL-2020-058"
+                "focus": "CL-2020-058",
+                "depth": {
+                  "CL-2020-058": 3
+                }
               }
             }
           }
@@ -568,7 +507,7 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
           }
         },
         {
-          "say": "'Why?' cannot be answered with a cause: there is no climate link, so the guide gives the notes and the related event, and claims no cause.",
+          "say": "'Why?' cannot be answered with a cause: there is no climate link, so the guide gives the notes, offers the related event as a hear choice, and claims no cause.",
           "request": {
             "method": "POST",
             "path": "/api/sessions/:id/turns",
@@ -581,10 +520,7 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
             "status": 200,
             "reply": {
               "kind": "followUp",
-              "textIncludes": [
-                "Damage estimates differ between sources.",
-                "KwaZulu-Natal floods (Durban)"
-              ],
+              "textIncludes": ["Damage estimates differ between sources."],
               "textExcludes": [
                 "1,739 deaths; damage estimates range from about US$15bn to US$40bn (Pakistani officials, Oct 2022).",
                 "caused by climate change",
@@ -593,7 +529,8 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
                 "climate change made",
                 "driven by climate change",
                 "due to climate change",
-                "climate change worsened"
+                "climate change worsened",
+                "KwaZulu-Natal floods (Durban)"
               ]
             },
             "facts": [

@@ -18,6 +18,7 @@ export interface Filters {
   years: number[];
   /** Categories from synonym phrases, in the order first found, without repeats. */
   categories: string[];
+  phrases: string[];
   /** Topic words (they mark a climate question but filter nothing). */
   topic: string[];
   /** Remaining words found in the name index. */
@@ -176,8 +177,10 @@ export function extractFilters(content: EngineContent, text: string, withExact =
   const index = matchIndex(content);
   let rest = text;
   const categories: string[] = [];
+  const phrases: string[] = [];
   for (const { phrase, categories: cats } of index.synonyms) {
     if (containsTerm(rest, phrase)) {
+      phrases.push(phrase);
       for (const c of cats) if (!categories.includes(c)) categories.push(c);
       // "|" keeps the words either side from joining into a new phrase once this one is gone.
       rest = removeTerm(rest, phrase, '|');
@@ -208,6 +211,7 @@ export function extractFilters(content: EngineContent, text: string, withExact =
   return {
     years,
     categories,
+    phrases,
     topic: words.filter((w) => index.topic.has(w)),
     known: words.filter((w) => index.names.has(w)),
     exact,

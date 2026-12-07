@@ -15,10 +15,12 @@ import {
   listReply,
   listText,
   noMatchReply,
+  nothingMoreReply,
   withoutHear,
   followUpReply,
   nextLayer,
 } from '../../src/engine/replies.js';
+import { spokenNotes } from '../../src/engine/tell.js';
 
 const content = loadContent();
 const event = (id: string) => {
@@ -223,15 +225,23 @@ describe('nextLayer and followUpReply (§6.7, D25)', () => {
   const full = event('CL-2020-058'); // human impact and climate link, no notes
   const related = event('CL-2020-015');
 
-  it('goes 2 → 3 → 4 → nothing, skipping empty layers', () => {
-    expect(nextLayer(full, 1, related)).toBe(2);
-    expect(nextLayer(full, 2, related)).toBe(3);
-    expect(nextLayer(full, 3, related)).toBe(4);
-    expect(nextLayer(full, 3, null)).toBeNull(); // no notes and no related event
-    expect(nextLayer(full, 4, related)).toBeNull();
+  it('goes 2 → 3 → nothing, skipping empty layers', () => {
+    expect(nextLayer(full, 1)).toBe(2);
+    expect(nextLayer(full, 2)).toBe(3);
+    expect(nextLayer(full, 3)).toBeNull();
     const noLink = content.events.find((e) => e.humanImpact && !e.climateLink && !e.notes)!;
-    expect(nextLayer(noLink, 2, null)).toBeNull();
-    expect(nextLayer({ ...noLink, humanImpact: null }, 1, related)).toBe(4);
+    expect(nextLayer(noLink, 2)).toBeNull();
+    const noted = event('CL-2022-025');
+    expect(nextLayer({ ...noted, humanImpact: null }, 1)).toBe(4);
+  });
+
+  it('has no notes layer when the notes only repeat the 2026 caveat or name a source (D30)', () => {
+    const caveatOnly = event('CL-2026-044');
+    expect(caveatOnly.notes).toBe('2026 figures may be revised.');
+    expect(nextLayer(caveatOnly, 1)).toBeNull();
+    const citation = content.events.find((e) => e.notes === 'Wikipedia entry cites CNN.')!;
+    expect(spokenNotes(citation)).toBeNull();
+    expect(spokenNotes(event('CL-2022-025'))).toBe('Damage estimates differ between sources.');
   });
 
   it('shows only the new layer, with the fact and its sources', () => {
@@ -242,21 +252,32 @@ describe('nextLayer and followUpReply (§6.7, D25)', () => {
     expect(two.text).toBe(retold.humanImpact);
     const three = followUpReply(content, full, 3, related, [], picker);
     expect(three.text).toBe(retold.climateLink);
+    expect(three.choices).toEqual([{ id: 'hear.cl-2020-015', label: related.event }]);
+    expect(three.text).not.toContain(related.event);
   });
 
-  it('layer 4 offers the related event as a hear.* choice in front of the kept ones', () => {
+  it('the last layer offers the related event as a hear.* choice in front of the kept ones', () => {
     const kept = [
       { id: 'hear.cl-2021-001', label: 'old' },
       { id: 'leave', label: 'Leave' },
     ];
-    const four = followUpReply(content, full, 4, related, kept, createPicker(42, 1));
-    expect(four.text).toContain(related.event);
-    expect(four.choices?.map((c) => c.id)).toEqual(['hear.cl-2020-015', 'leave']);
+    const three = followUpReply(content, full, 3, related, kept, createPicker(42, 1));
+    expect(three.choices?.map((c) => c.id)).toEqual(['hear.cl-2020-015', 'leave']);
+    const two = followUpReply(content, full, 2, related, kept, createPicker(42, 1));
+    expect(two.choices).toEqual(kept);
   });
 
-  it('layer 4 gives the notes word for word', () => {
-    const noted = content.events.find((e) => e.notes)!;
+  it('layer 4 gives the spoken notes word for word', () => {
+    const noted = event('CL-2022-025');
     const four = followUpReply(content, noted, 4, null, [], createPicker(1, 1));
     expect(four.text).toContain(noted.notes!);
+  });
+
+  it('with no layer left, the guide says so and offers the related event (D30)', () => {
+    const reply = nothingMoreReply(content, related, [], createPicker(1, 1));
+    expect(reply.kind).toBe('followUp');
+    expect(content.templates.replies.nothingMore).toContain(reply.text);
+    expect(reply.facts).toBeUndefined();
+    expect(reply.choices).toEqual([{ id: 'hear.cl-2020-015', label: related.event }]);
   });
 });

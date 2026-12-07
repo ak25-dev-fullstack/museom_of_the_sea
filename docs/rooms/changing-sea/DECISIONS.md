@@ -421,3 +421,26 @@ and the examples.
   events (the ones every visitor sees) give the best voice where it matters most, and the
   number test makes "no changed numbers" checkable rather than a promise. Templates keep the
   other events exact. (6 Dec 2026; §11, §11.1, §12)
+
+### D30. Follow-ups that end cleanly, fewer openers, and typed topic words in the pick
+
+- **Decision:**
+  1. Layer 4 speaks only **spoken Notes**: the Notes without the 2026 caveat and without
+     sentences that only name a source. 42 events had only the caveat as notes, so "why?" repeated
+     it.
+  2. The related event is never read out (`relatedLead` is removed). It is offered as a `hear.*`
+     choice on the event's last layer.
+  3. With no layer left, a follow-up gets a `nothingMore` line (reply `followUp`, no facts) and the
+     related event's choice, instead of `noMatch`.
+  4. A typed `answer` or `hear.*` choice starts with an opener only on a new topic (a Category
+     different from the focus event's).
+  5. A new sort key after Ocean link: events whose Event, Location or Region contains a synonym
+     phrase the visitor typed come first.
+- **Options:** strip notes in the import script; keep `noMatch` at the end; filter (not rank) by
+  the typed word, which made "storms" pick a minor 2026 land storm over the 2020 hurricane season.
+- **Why:** a test conversation (`CONVERSATION_REWORK.md`, change 1) showed "why?" giving "2026
+  figures may be revised. If you would hear of a kindred event, ask me of US moves to dismantle
+  ocean observatory network.", every answer opening with a stock line, and "what about coral?"
+  picking the hottest-day record. Keeping the notes untouched in the data keeps the fact card
+  exact (D29); only the spoken layer changes. Ranking, not filtering, keeps the flagship events on
+  top for broad words. (7 Dec 2026; §6.3, §6.7, §11.1, example 19)

@@ -10,6 +10,11 @@
       "The tides have carried no such record to me. What I keep covers 2020 to 2026: Warming waters, Ice and the poles, Storms and floods, Rising seas and What mortals have done. Try one of these.",
       "That lies outside the records I keep, which run from 2020 to 2026 and tell of Warming waters, Ice and the poles, Storms and floods, Rising seas and What mortals have done. Ask me something within them."
     ],
+    "nothingMore": [
+      "That is all my records hold of it.",
+      "You have heard all I know of that one.",
+      "There is no more to that tale in my records."
+    ],
     "clarify": [
       "Speak plainly, visitor. Ask me about the climate or the seas.",
       "Speak plainly, visitor. Those marks mean nothing to the sea.",
@@ -226,11 +231,6 @@
     "As for the climate's hand in it:"
   ],
   "notesLead": ["One thing more.", "Mark this, too.", "And remember this."],
-  "relatedLead": [
-    "If you would hear of a kindred event, ask me of {event}.",
-    "Its kin in my records is {event}. Shall I tell it?",
-    "The tide brings another of its kind to mind: {event}."
-  ],
   "farewell": {
     "warm": [
       "Go well, friend of the sea. You listened, and the waters will remember you kindly.",

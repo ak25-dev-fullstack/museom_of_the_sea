@@ -35,6 +35,7 @@ import {
   listReply,
   nextLayer,
   noMatchReply,
+  nothingMoreReply,
   withoutHear,
 } from './replies.js';
 import type {
@@ -352,12 +353,17 @@ function tell(
       parts: alreadyToldReply(content, fact, picker),
     };
   }
+  const focus = state.changingSea.focus;
+  const newTopic = !focus || content.eventsById.get(focus)?.category !== fact.category;
   const { next } = changeFavour(state, moodConfig.answer); // +1 can never start the flood
   const told: VisitState = {
     ...next,
     changingSea: { ...state.changingSea, told: [...state.changingSea.told, fact.eventId] },
   };
-  return { next: focusOn(told, fact.eventId, 1), parts: answerReply(content, fact, picker) };
+  return {
+    next: focusOn(told, fact.eventId, 1),
+    parts: answerReply(content, fact, picker, newTopic),
+  };
 }
 
 /**
@@ -641,12 +647,9 @@ export function takeTurn(content: EngineContent, state: VisitState, input: TurnI
       const focus = state.changingSea.focus;
       const fact = focus ? content.eventsById.get(focus) : undefined;
       const related = fact ? relatedEvent(content, fact, context) : null;
-      const layer = fact
-        ? nextLayer(fact, state.changingSea.depth[fact.eventId] ?? 1, related)
-        : null;
-      if (!fact || layer === null) {
-        return done(after, { ...noMatchReply(content, picker), choices: kept });
-      }
+      if (!fact) return done(after, { ...noMatchReply(content, picker), choices: kept });
+      const layer = nextLayer(fact, state.changingSea.depth[fact.eventId] ?? 1);
+      if (layer === null) return done(after, nothingMoreReply(content, related, kept, picker));
       return done(
         focusOn(after, fact.eventId, layer),
         followUpReply(content, fact, layer, related, kept, picker),
