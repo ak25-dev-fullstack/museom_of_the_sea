@@ -54,7 +54,7 @@
           "title": "Table Talk 9.6 (Moralia 741A-B)"
         }
       ],
-      "related": ["creature_elder-cyclopes", "god_leucothea"]
+      "related": ["creature_elder_cyclopes", "god_leucothea"]
     },
     {
       "id": "god_kronos",
@@ -98,7 +98,7 @@
           "title": "Description of Greece 8.8.2"
         }
       ],
-      "related": ["god_oceanus", "god_briareus", "creature_elder-cyclopes"]
+      "related": ["god_oceanus", "god_briareus", "creature_elder_cyclopes"]
     },
     {
       "id": "god_rhea",
@@ -191,7 +191,7 @@
           "title": "Geography 10.5.16"
         }
       ],
-      "related": ["god_themis", "god_briareus", "creature_elder-cyclopes"]
+      "related": ["god_themis", "god_briareus", "creature_elder_cyclopes"]
     },
     {
       "id": "god_briareus",
@@ -234,7 +234,7 @@
           "title": "Description of Greece 2.1.6"
         }
       ],
-      "related": ["god_helios", "creature_elder-cyclopes", "god_gaia"]
+      "related": ["god_helios", "creature_elder_cyclopes", "god_gaia"]
     },
     {
       "id": "god_oceanus",
@@ -276,7 +276,7 @@
           "title": "Library of History 5.55.1"
         }
       ],
-      "related": ["god_kronos", "god_briareus", "creature_elder-cyclopes"]
+      "related": ["god_kronos", "god_briareus", "creature_elder_cyclopes"]
     },
     {
       "id": "god_nereus",
@@ -1187,7 +1187,7 @@
           "title": "Olympian Ode 7.14; 54-76"
         }
       ],
-      "related": ["god_briareus", "god_rhea", "creature_elder-cyclopes"]
+      "related": ["god_briareus", "god_rhea", "creature_elder_cyclopes"]
     },
     {
       "id": "god_leto",
@@ -1231,7 +1231,7 @@
           "title": "Hymn 4 (To Delos) 30-54"
         }
       ],
-      "related": ["god_rhea", "god_briareus", "creature_elder-cyclopes"]
+      "related": ["god_rhea", "god_briareus", "creature_elder_cyclopes"]
     },
     {
       "id": "god_iris",
@@ -1308,7 +1308,7 @@
           "title": "Iliad 20.4-18"
         }
       ],
-      "related": ["god_gaia", "god_briareus", "creature_elder-cyclopes"]
+      "related": ["god_gaia", "god_briareus", "creature_elder_cyclopes"]
     },
     {
       "id": "god_aeolus",
