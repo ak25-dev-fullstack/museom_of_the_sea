@@ -8,10 +8,10 @@
  * - no `sessionId` on `/chat` or `/reset`: the server creates a session and returns its id;
  * - a `sessionId` the server does not hold (never created, or expired): 404 `SESSION_NOT_FOUND`.
  *
- * `/chat` answers with the best BM25 match from the lore: its spoken line, its myth/history
- * `kind` in both modes, and its citations in learning mode only. When nothing scores high enough,
- * it gives {@link OUT_OF_SCOPE_REPLY}. The insult check and patience rules are later steps and
- * plug in here, before the search.
+ * `/chat` asks the conversation layer (`services/conversationService.ts`) for a reply: small
+ * talk, a follow-up, another entry, or a BM25 search. A reply about an entry carries its
+ * myth/history `kind` in both modes and its citations in learning mode only. The lockout and
+ * insult checks are later steps and plug in before the conversation layer (see `chat`).
  */
 import { randomUUID } from 'node:crypto';
 import type { RequestHandler } from 'express';
@@ -21,39 +21,26 @@ import type {
   ChatMode,
   ChatRequest,
   ConversationResponse,
-  MoodLevel,
-  PatienceLevel,
   ResetRequest,
   SessionStateView,
   TributeRequest,
 } from '@museum/shared';
 import type { LoreEntry } from '../models/loreSchema.js';
 import { newSessionState, type SessionState, type SessionStore } from '../models/storage.js';
-import { search, type Bm25Index } from '../services/bm25Service.js';
+import type { Bm25Index } from '../services/bm25Service.js';
+import { moodOf, respond, type ConversationReply } from '../services/conversationService.js';
 import { notLocked, sessionNotFound, HttpError } from '../errors.js';
 
 /** Poseidon's opening line for a new audience. */
 export const GREETING = 'Speak, mortal. The ocean listens.';
 
-/**
- * Reply when no lore entry scores above the BM25 threshold. It stays in character and invents
- * nothing.
- */
-export const OUT_OF_SCOPE_REPLY =
-  'The tide carries your words to me, but the deep holds no answer to them yet.';
-
-const MOOD_BY_PATIENCE: Record<PatienceLevel, MoodLevel> = {
-  3: 'calm',
-  2: 'agitated',
-  1: 'furious',
-  0: 'refusal',
-};
+export { OUT_OF_SCOPE_REPLY } from '../services/conversationService.js';
 
 /** The part of the session the client may see. */
 export function toStateView(state: SessionState): SessionStateView {
   return {
     patience: state.patience,
-    mood: MOOD_BY_PATIENCE[state.patience],
+    mood: moodOf(state.patience),
     isLocked: state.isLocked,
     lockoutCount: state.lockoutCount,
     wrathMode: state.wrathMode,
@@ -79,12 +66,14 @@ export function toCitations(entry: LoreEntry): ChatCitation[] {
 }
 
 /**
- * Poseidon's reply telling an entry: its spoken line and its myth/history `kind`, with citations
- * in learning mode only.
+ * Turns the conversation layer's reply into a message. A reply about an entry keeps the entry's
+ * myth/history `kind`, and its citations in learning mode.
  */
-export function loreReply(entry: LoreEntry, mode: ChatMode): ChatMessage {
+export function conversationReply(planned: ConversationReply, mode: ChatMode): ChatMessage {
+  const { entry } = planned;
+  if (!entry) return reply(planned.text, mode);
   return {
-    ...reply(entry.poseidonDialogue, mode),
+    ...reply(planned.text, mode),
     kind: entry.kind,
     ...(mode === 'learning' ? { citations: toCitations(entry) } : {}),
   };
@@ -110,13 +99,18 @@ export function createConversationController({ sessions, lore }: ConversationDep
     const body = req.body as ChatRequest;
     const session = openSession(body.sessionId);
     session.state.mode = body.mode;
-    sessions.save(session.id, session.state);
 
-    const [best] = search(lore, body.text);
+    // Later steps go here, before the conversation layer: a locked session gets the lockout
+    // reply, then the insult check (and patience) answers an insult. Only a polite message from
+    // a visitor who isn't locked reaches `respond`.
+
+    const { reply: planned, state } = respond(lore, session.state, body.text);
+    sessions.save(session.id, state);
+
     const response: ConversationResponse = {
       sessionId: session.id,
-      message: best ? loreReply(best.entry, body.mode) : reply(OUT_OF_SCOPE_REPLY, body.mode),
-      state: toStateView(session.state),
+      message: conversationReply(planned, body.mode),
+      state: toStateView(state),
     };
     res.json(response);
   };

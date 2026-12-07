@@ -27,6 +27,16 @@ export interface SessionState {
   wrathMode: boolean;
   offerings: TributeOffering[];
   hasUsedAnchovy: boolean;
+  // The conversation so far (change R2). Server-only: `toStateView` never sends these, and the
+  // client can't set them.
+  /** The entry Poseidon told last, for "tell me more" and "another one". */
+  lastEntryId: string | null;
+  /** Every entry whose full text Poseidon has told, in order. He never tells one twice. */
+  seenEntryIds: string[];
+  /** How many `followUps` lines of each entry have been told, by entry id. */
+  followUpsTold: Record<string, number>;
+  /** How many small-talk lines of each group have been said, so they are used in turn. */
+  smallTalkTold: Record<string, number>;
 }
 
 /** A newly created session. */
@@ -69,6 +79,10 @@ export function newSessionState(mode: ChatMode = 'learning'): SessionState {
     wrathMode: false,
     offerings: [],
     hasUsedAnchovy: false,
+    lastEntryId: null,
+    seenEntryIds: [],
+    followUpsTold: {},
+    smallTalkTold: {},
   };
 }
 

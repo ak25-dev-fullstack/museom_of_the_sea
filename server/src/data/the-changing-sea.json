@@ -1138,7 +1138,10 @@
         "coastal flooding",
         "islands",
         "storm surge",
-        "4 mm"
+        "4 mm",
+        "getting worse",
+        "worse",
+        "accelerating"
       ],
       "historicalContext": "Global mean sea level has risen roughly 20 to 24 centimetres since 1880, driven by two forces: warming seawater physically expanding and accelerating ice loss from mountain glaciers, Greenland, and Antarctica. Satellite altimetry launched in 1993 reveals that the pace of rise has more than doubled, climbing from under 2 millimetres per year in the 20th century to over 4 millimetres per year in the 2020s. Even modest baseline increases amplify king tides and storm surges, salinising freshwater aquifers and threatening low-lying Pacific island nations and major coastal cities worldwide.",
       "poseidonDialogue": "Warm water swells, ancient ice sheets slide into the cold, and the tide rises twice as fast as it did in your grandparents' youth. Every extra centimetre pushes storm surges deeper into your harbours, salting coastal wells and swallowing low islands whole. You ignored the warnings of the Earth-Shaker, and now the sea itself is redrawing your maps.",
@@ -1278,6 +1281,55 @@
         }
       ],
       "related": ["humpback_whale_conservation_recovery", "marpol_international_shipping_law"]
+    },
+    {
+      "id": "the_changing_sea_overview",
+      "title": "What is happening to the sea: an overview",
+      "topic": "Climate & Warming Ocean",
+      "kind": "history",
+      "mood": "calm",
+      "keywords": [
+        "what is happening",
+        "happening",
+        "changing sea",
+        "overview",
+        "state of the ocean",
+        "ocean change"
+      ],
+      "historicalContext": "An overview drawn from records already in this room. On 23–24 August 2023, global daily sea surface temperature reached a record 21.02 °C, and sea surface temperatures were record-high for the time of year from April to December 2023 (Copernicus). From January 2023 to April 2025, bleaching-level heat stress reached 83.7% of the world's coral reef area; the source says it was driven by record ocean temperatures, and not every reef in that area fully bleached. In late 2024, sea ice hit record lows at both poles: Antarctic sea ice for November and Arctic sea ice for December (Copernicus).",
+      "poseidonDialogue": "You ask what is happening to my seas. Listen. In August 2023 their surface grew hotter than ever measured, 21.02 degrees Celsius for a day, and from April to December they stayed the warmest on record for the time of year. Heat strong enough to bleach coral then struck 83.7 per cent of the world's reef area. At the end of 2024, the ice shrank to record lows at both poles. Ask me of any one of these, and I will say more.",
+      "followUps": [
+        "The records say the reefs were driven to bleach by record ocean temperatures. But mark this: not every reef in that heat fully bleached."
+      ],
+      "semanticConcepts": [
+        "state of the ocean",
+        "ocean warming overview",
+        "record sea surface temperature",
+        "coral bleaching",
+        "polar sea ice loss"
+      ],
+      "citations": [
+        {
+          "publisher": "Copernicus C3S – Global Climate Highlights 2023",
+          "title": "Government / scientific agency",
+          "url": "https://climate.copernicus.eu/global-climate-highlights-2023"
+        },
+        {
+          "publisher": "The Maritime Executive",
+          "title": "News media",
+          "url": "https://maritime-executive.com/article/unprecedented-bleaching-event-affects-84-percent-of-world-s-corals"
+        },
+        {
+          "publisher": "Copernicus C3S – Global Climate Highlights 2024",
+          "title": "Government / scientific agency",
+          "url": "https://climate.copernicus.eu/global-climate-highlights-2024"
+        }
+      ],
+      "related": [
+        "cl_2023_027_sea_surface_record",
+        "cl_2025_001_biggest_coral_bleaching",
+        "cl_2024_034_sea_ice_both_poles"
+      ]
     }
   ]
 }
