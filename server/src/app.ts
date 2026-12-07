@@ -13,7 +13,13 @@ import cors from 'cors';
 import { env } from './config/env.js';
 import { healthRouter } from './routes/health.js';
 import { createConversationRouter } from './routes/conversation.js';
-import { MemorySessionStore, type SessionStore } from './models/storage.js';
+import {
+  loadLore,
+  MemorySessionStore,
+  type LoreStore,
+  type SessionStore,
+} from './models/storage.js';
+import { buildIndex } from './services/bm25Service.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -21,6 +27,8 @@ import { errorHandler } from './middleware/errorHandler.js';
 export interface AppOptions {
   /** Where sessions are kept. Default: a new in-memory store. */
   sessions?: SessionStore;
+  /** The checked lore to search. Default: {@link loadLore} on the files in `src/data/`. */
+  lore?: LoreStore;
 }
 
 /**
@@ -31,6 +39,8 @@ export interface AppOptions {
  */
 export function createApp(options: AppOptions = {}): Express {
   const sessions = options.sessions ?? new MemorySessionStore();
+  // Counted once here, not on every message.
+  const lore = buildIndex((options.lore ?? loadLore()).entries);
   const app = express();
 
   app.disable('x-powered-by');
@@ -39,7 +49,7 @@ export function createApp(options: AppOptions = {}): Express {
   app.use(express.json({ limit: '10kb' }));
 
   app.use('/api/health', healthRouter);
-  app.use('/api', createConversationRouter(sessions));
+  app.use('/api', createConversationRouter({ sessions, lore }));
 
   app.use(notFound);
   app.use(errorHandler);

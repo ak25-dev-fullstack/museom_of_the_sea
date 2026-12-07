@@ -5,17 +5,19 @@
  * schema before the controller runs.
  */
 import { Router } from 'express';
-import type { SessionStore } from '../models/storage.js';
 import { validateBody } from '../middleware/validate.js';
 import {
   chatRequestSchema,
   resetRequestSchema,
   tributeRequestSchema,
 } from '../validation/requestSchemas.js';
-import { createConversationController } from '../controllers/conversationController.js';
+import {
+  createConversationController,
+  type ConversationDeps,
+} from '../controllers/conversationController.js';
 
-export function createConversationRouter(sessions: SessionStore): Router {
-  const controller = createConversationController(sessions);
+export function createConversationRouter(deps: ConversationDeps): Router {
+  const controller = createConversationController(deps);
   const router = Router();
 
   router.post('/chat', validateBody(chatRequestSchema), controller.chat);

@@ -1,12 +1,16 @@
 import { describe, it, expect } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../../src/app.js';
-import { MemorySessionStore } from '../../src/models/storage.js';
+import { loadLore, MemorySessionStore } from '../../src/models/storage.js';
+import { OUT_OF_SCOPE_REPLY } from '../../src/controllers/conversationController.js';
+
+/** Loaded once: lore never changes between tests. */
+const lore = loadLore();
 
 /** A fresh app with its own store, so tests never share sessions. */
 function freshApp() {
   const sessions = new MemorySessionStore();
-  return { app: createApp({ sessions }), sessions };
+  return { app: createApp({ sessions, lore }), sessions };
 }
 
 /** A well-formed UUID the server never created. */
@@ -102,6 +106,62 @@ describe('POST /api/chat', () => {
     expect(res.status).toBe(200);
     expect(res.body.state).toMatchObject({ patience: 3, isLocked: false, lockoutCount: 0 });
     expect(sessions.get(id)).toMatchObject({ patience: 3, isLocked: false, lockoutCount: 0 });
+  });
+});
+
+describe('POST /api/chat: answers from the lore', () => {
+  const polyphemus = lore.byId.get('creature_polyphemus')!;
+
+  it('answers with the best entry, its kind and its citations in learning mode', async () => {
+    const { app } = freshApp();
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'Who is Polyphemus?', mode: 'learning' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.message).toMatchObject({
+      text: polyphemus.poseidonDialogue,
+      kind: 'myth',
+      mode: 'learning',
+    });
+    expect(res.body.message.citations).toHaveLength(polyphemus.citations.length);
+    expect(res.body.message.citations[0]).toMatchObject({
+      id: 'creature_polyphemus-1',
+      source: polyphemus.citations[0]!.publisher,
+      title: polyphemus.citations[0]!.title,
+      snippet: polyphemus.historicalContext,
+    });
+  });
+
+  it('labels a history entry as history', async () => {
+    const { app } = freshApp();
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'Tell me about the Mariana Trench', mode: 'learning' });
+
+    expect(res.body.message.kind).toBe('history');
+  });
+
+  it('keeps the kind but drops citations in immersion mode', async () => {
+    const { app } = freshApp();
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'Who is Polyphemus?', mode: 'immersion' });
+
+    expect(res.body.message).toMatchObject({ text: polyphemus.poseidonDialogue, kind: 'myth' });
+    expect(res.body.message).not.toHaveProperty('citations');
+  });
+
+  it('gives the out-of-scope reply, with no kind, when nothing matches', async () => {
+    const { app } = freshApp();
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'how to bake a cake', mode: 'learning' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.message.text).toBe(OUT_OF_SCOPE_REPLY);
+    expect(res.body.message).not.toHaveProperty('kind');
+    expect(res.body.message).not.toHaveProperty('citations');
   });
 });
 

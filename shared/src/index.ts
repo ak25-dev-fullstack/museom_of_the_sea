@@ -53,12 +53,20 @@ export interface TributeOffering {
   isCursed?: boolean;
 }
 
+/** Whether a reply is myth or historical fact. Every lore reply carries one; the brief requires it. */
+export type LoreKind = 'myth' | 'history';
+
 /** A source shown under a reply in learning mode. */
 export interface ChatCitation {
   id: string;
+  /** Work and passage, e.g. "Iliad 15.187-193". */
   title: string;
+  /** Author or organisation, e.g. "Homer" or "NOAA". */
   source: string;
+  /** The fact the reply is based on. */
   snippet: string;
+  /** A link to the source, when the lore has a checked one. */
+  url?: string;
 }
 
 /** One reply from Poseidon. */
@@ -69,6 +77,11 @@ export interface ChatMessage {
   /** Milliseconds since the Unix epoch. */
   timestamp: number;
   mode: ChatMode;
+  /**
+   * Myth or history, on every reply that comes from a lore entry, in both modes. Absent on
+   * replies that tell no lore, such as the greeting or the out-of-scope reply.
+   */
+  kind?: LoreKind;
   /** Learning mode only. */
   citations?: ChatCitation[];
   /** True when the reply steps outside the story, e.g. a learning-mode notice. */
