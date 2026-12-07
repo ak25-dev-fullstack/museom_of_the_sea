@@ -24,3 +24,17 @@ export class HttpError extends Error {
     this.name = 'HttpError';
   }
 }
+
+/** 404 for a session id the server did not create, or one that has expired. */
+export function sessionNotFound(): HttpError {
+  return new HttpError(
+    404,
+    'SESSION_NOT_FOUND',
+    'This audience has ended. Start a new one to speak with Poseidon again.',
+  );
+}
+
+/** 409 for a tribute offered while the visitor is not locked out. */
+export function notLocked(): HttpError {
+  return new HttpError(409, 'NOT_LOCKED', 'Poseidon is not waiting for a tribute.');
+}

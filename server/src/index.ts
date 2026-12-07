@@ -1,6 +1,6 @@
 import { createApp } from './app.js';
 import { env } from './config/env.js';
-import { loadLore, LoreDataError } from './models/storage.js';
+import { loadLore, LoreDataError, MemorySessionStore } from './models/storage.js';
 
 // Check the lore data before accepting any visitor: bad content stops the server here.
 try {
@@ -13,4 +13,7 @@ try {
   throw error;
 }
 
-createApp().listen(env.PORT);
+const sessions = new MemorySessionStore();
+sessions.startSweeper();
+
+createApp({ sessions }).listen(env.PORT);

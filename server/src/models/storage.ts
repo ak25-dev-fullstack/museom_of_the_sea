@@ -7,11 +7,16 @@
  *
  * Checks: each file is valid JSON and matches `loreFileSchema`; ids are unique across files;
  * every `related` id exists and isn't the entry itself.
+ *
+ * Sessions live in `./sessionStore.ts` and are re-exported here, so the rest of the server
+ * imports all storage from this one module.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loreFileSchema, type LoreEntry } from './loreSchema.js';
+
+export * from './sessionStore.js';
 
 /** The lore files the server loads, in `src/data/`. */
 export const LORE_FILES = [
