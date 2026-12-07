@@ -9,6 +9,7 @@
       "id": "ancient_mediterranean_baseline",
       "title": "The Ancient Mediterranean Baseline",
       "topic": "Ancient Sea",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "ancient mediterranean",
@@ -23,6 +24,7 @@
       ],
       "historicalContext": "In classical antiquity, the Mediterranean supported dense populations of Atlantic bluefin tuna, monk seals, and sea turtles, documented by naturalists such as Aristotle in Historia Animalium and Oppian in Halieutica. Coastal sanctuaries like the Temple of Poseidon at Cape Sounion (built 444-440 BCE) and Isthmia anchored maritime trade, where sailors offered first-catch tributes and poured wine libations before crossing open water. Fishing remained largely coastal and seasonal, leaving deep pelagic ecosystems intact.",
       "poseidonDialogue": "For millennia, wooden hulls hugged the headlands and fishermen laid their first silver tuna upon my marble altars at Sounion. The shallow coves teamed with monk seals and the deep water remained untouched by mortal iron. Remember what my ocean once looked like before you measure what your century has done to it.",
+      "followUps": [],
       "semanticConcepts": [
         "historical marine baseline",
         "classical maritime culture",
@@ -30,15 +32,26 @@
         "mediterranean biodiversity"
       ],
       "citations": [
-        "Aristotle, Historia Animalium (4th century BCE)",
-        "Oppian, Halieutica (2nd century CE)",
-        "Greek Ministry of Culture, Temple of Poseidon at Cape Sounion"
-      ]
+        {
+          "publisher": "Aristotle",
+          "title": "Historia Animalium (4th century BCE)"
+        },
+        {
+          "publisher": "Oppian",
+          "title": "Halieutica (2nd century CE)"
+        },
+        {
+          "publisher": "Greek Ministry of Culture",
+          "title": "Temple of Poseidon at Cape Sounion"
+        }
+      ],
+      "related": ["doggerland_storegga_submersion", "thera_eruption_minoan_tsunami"]
     },
     {
       "id": "thera_eruption_minoan_tsunami",
       "title": "The Thera Eruption and Minoan Tsunami (c. 1600 BCE)",
       "topic": "Ancient Sea",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "thera",
@@ -53,6 +66,7 @@
       ],
       "historicalContext": "Around 1600 BCE, the volcanic island of Thera (modern Santorini) underwent one of the largest eruptions of the last 10,000 years, collapsing its centre into the Aegean Sea to form a flooded caldera. Geological layers along northern Crete and western Anatolia preserve marine sediment, pumice, and rubble deposited by massive tsunami waves triggered by the collapse. The event severely disrupted Bronze Age Minoan ports and maritime trade networks across the eastern Mediterranean.",
       "poseidonDialogue": "When the mountain at Thera tore open and collapsed into the Aegean, I sent waves taller than palace walls rolling onto the shores of Crete. Mortal harbours vanished in a single afternoon, buried in ash and saltwater. Even the proudest sea empire lasts only as long as the seabed stays still.",
+      "followUps": [],
       "semanticConcepts": [
         "volcanic caldera collapse",
         "bronze age tsunami",
@@ -60,14 +74,22 @@
         "ancient coastal disruption"
       ],
       "citations": [
-        "Bruins et al., Geoarchaeology of the Thera Tsunami Deposits on Crete (2008)",
-        "NOAA National Centers for Environmental Information, Global Historical Tsunami Database"
-      ]
+        {
+          "publisher": "Bruins et al.",
+          "title": "Geoarchaeology of the Thera Tsunami Deposits on Crete (2008)"
+        },
+        {
+          "publisher": "NOAA National Centers for Environmental Information",
+          "title": "Global Historical Tsunami Database"
+        }
+      ],
+      "related": ["ancient_mediterranean_baseline", "doggerland_storegga_submersion"]
     },
     {
       "id": "doggerland_storegga_submersion",
       "title": "The Submersion of Doggerland and the Storegga Slide (c. 8200-6200 BCE)",
       "topic": "Ancient Sea",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "doggerland",
@@ -82,6 +104,7 @@
       ],
       "historicalContext": "Following the last Ice Age, rising meltwater gradually flooded Doggerland, a low-lying landscape of rivers and marshes that once connected Britain to mainland Europe across what is now the southern North Sea. Around 6200 BCE, the Storegga Slide, a colossal submarine landslide off the coast of Norway, sent a megatsunami surging across the shrinking islands. Fishing trawlers still dredge Mesolithic flint tools, mammoth bones, and submerged peat beds from the North Sea floor today.",
       "poseidonDialogue": "Where your trawlers now cross the North Sea, mortal hunters once walked dry-shod from Britain to the continent. Ice melted, my tides crept inland century by century, and one underwater landslide off Norway finished what the warming began. The coastline is never permanent; it is merely borrowed.",
+      "followUps": [],
       "semanticConcepts": [
         "post-glacial sea-level rise",
         "submarine landslide",
@@ -89,14 +112,22 @@
         "north sea geology"
       ],
       "citations": [
-        "Gaffney, Fitch, and Smith, Europe's Lost World: The Rediscovery of Doggerland (2009)",
-        "Bondevik et al., The Storegga Slide Tsunami (2005)"
-      ]
+        {
+          "publisher": "Gaffney, Fitch, and Smith",
+          "title": "Europe's Lost World: The Rediscovery of Doggerland (2009)"
+        },
+        {
+          "publisher": "Bondevik et al.",
+          "title": "The Storegga Slide Tsunami (2005)"
+        }
+      ],
+      "related": ["ancient_mediterranean_baseline", "thera_eruption_minoan_tsunami"]
     },
     {
       "id": "rms_titanic_solas_1912",
       "title": "The Sinking of RMS Titanic and the SOLAS Treaty (1912-1914)",
       "topic": "Catastrophic Sea Events",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "titanic",
@@ -111,6 +142,7 @@
       ],
       "historicalContext": "On the night of 14-15 April 1912, the passenger liner RMS Titanic struck a North Atlantic iceberg on her maiden voyage, sinking in under three hours with the loss of roughly 1,500 lives. Because the ship carried lifeboats for only about half those aboard and wireless watches were not continuous, the disaster forced a global overhaul of maritime rules. In 1914, maritime nations adopted the first International Convention for the Safety of Life at Sea (SOLAS) and created the International Ice Patrol to monitor drifting bergs.",
       "poseidonDialogue": "Mortals riveted forty-six thousand tonnes of steel and dared to call it unsinkable on my North Atlantic lanes. One drifting shard of glacial ice reminded them how thin iron truly is against cold water. At least the tragedy taught your captains to keep a watch and carry enough boats for their passengers.",
+      "followUps": [],
       "semanticConcepts": [
         "maritime safety reform",
         "north atlantic ice hazards",
@@ -118,14 +150,26 @@
         "solas convention"
       ],
       "citations": [
-        "International Maritime Organization (IMO), History of SOLAS (1914)",
-        "US Coast Guard, International Ice Patrol Historical Archive"
+        {
+          "publisher": "International Maritime Organization (IMO)",
+          "title": "History of SOLAS (1914)"
+        },
+        {
+          "publisher": "US Coast Guard",
+          "title": "International Ice Patrol Historical Archive"
+        }
+      ],
+      "related": [
+        "indian_ocean_tsunami_2004",
+        "lisbon_earthquake_tsunami_1755",
+        "tohoku_tsunami_2011"
       ]
     },
     {
       "id": "lisbon_earthquake_tsunami_1755",
       "title": "The 1755 Lisbon Earthquake and Atlantic Tsunami",
       "topic": "Catastrophic Sea Events",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "lisbon",
@@ -140,6 +184,7 @@
       ],
       "historicalContext": "On 1 November 1755, an estimated magnitude 8.5 to 9.0 submarine earthquake struck southwest of Portugal, shaking western Europe and triggering a basin-wide Atlantic tsunami. As Lisbon's harbour water receded and returned in waves exceeding six metres, tens of thousands perished from the combined quake, waves, and fires, while surges were recorded as far away as Cornwall and the Caribbean. The Marquis of Pombal's systematic survey of shaking and wave arrival times laid the groundwork for modern seismology.",
       "poseidonDialogue": "Your scholars call it a submarine fault rupture; the ancients named me Enosichthon, the Earth-Shaker. First I pulled the Tagus River back until Lisbon's riverbed lay bare, and then I returned the Atlantic over the quays. That single tremor crossed an entire ocean before the day was done.",
+      "followUps": [],
       "semanticConcepts": [
         "transoceanic tsunami",
         "birth of seismology",
@@ -147,14 +192,22 @@
         "atlantic coastal hazard"
       ],
       "citations": [
-        "Baptista and Miranda, Revision of the Portuguese Catalog of Tsunamis (2009)",
-        "USGS Historic Earthquakes Archive, Great Lisbon Earthquake of 1755"
-      ]
+        {
+          "publisher": "Baptista and Miranda",
+          "title": "Revision of the Portuguese Catalog of Tsunamis (2009)"
+        },
+        {
+          "publisher": "USGS Historic Earthquakes Archive",
+          "title": "Great Lisbon Earthquake of 1755"
+        }
+      ],
+      "related": ["indian_ocean_tsunami_2004", "tohoku_tsunami_2011", "rms_titanic_solas_1912"]
     },
     {
       "id": "indian_ocean_tsunami_2004",
       "title": "The 2004 Indian Ocean Tsunami",
       "topic": "Catastrophic Sea Events",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "2004",
@@ -169,6 +222,7 @@
       ],
       "historicalContext": "On 26 December 2004, a magnitude 9.1 to 9.3 megathrust earthquake ruptured over 1,200 kilometres of the Sunda subduction zone off Sumatra, displacing the seafloor upward by several metres. The resulting tsunami travelled at jetliner speeds across the Indian Ocean, killing approximately 230,000 people across 14 countries because no regional basin warning system existed. Post-disaster studies showed that intact coastal mangrove forests and coral reefs noticeably reduced wave energy in several hard-hit areas, accelerating the rollout of the UNESCO Indian Ocean Tsunami Warning System.",
       "poseidonDialogue": "Twelve hundred kilometres of ocean floor snapped upward off Sumatra, lifting a column of water that raced from Indonesia to eastern Africa. Where mortals had kept their mangrove roots and living reefs intact, the shoreline held better against the surge. The sea moves without malice, yet it punishes anyone who strips away its natural shields.",
+      "followUps": [],
       "semanticConcepts": [
         "subduction zone megathrust",
         "tsunami warning networks",
@@ -176,14 +230,22 @@
         "indian ocean disaster"
       ],
       "citations": [
-        "UNESCO Intergovernmental Oceanographic Commission, Indian Ocean Tsunami Warning System",
-        "Lay et al., The Great Sumatra-Andaman Earthquake of 26 December 2004, Science (2005)"
-      ]
+        {
+          "publisher": "UNESCO Intergovernmental Oceanographic Commission",
+          "title": "Indian Ocean Tsunami Warning System"
+        },
+        {
+          "publisher": "Lay et al.",
+          "title": "The Great Sumatra-Andaman Earthquake of 26 December 2004, Science (2005)"
+        }
+      ],
+      "related": ["lisbon_earthquake_tsunami_1755", "tohoku_tsunami_2011", "rms_titanic_solas_1912"]
     },
     {
       "id": "tohoku_tsunami_2011",
       "title": "The 2011 Tohoku Earthquake and Pacific Tsunami",
       "topic": "Catastrophic Sea Events",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "tohoku",
@@ -198,6 +260,7 @@
       ],
       "historicalContext": "On 11 March 2011, a magnitude 9.0 to 9.1 earthquake off northeastern Japan generated tsunami waves reaching up to 40 metres in narrow coastal valleys of Iwate Prefecture, overtopping concrete seawalls and claiming more than 18,000 lives. The inundation knocked out backup cooling at the Fukushima Daiichi nuclear plant and swept roughly five million tonnes of debris into the Pacific. Over the following years, currents carried floating docks and nearly 300 living Japanese coastal species all the way to North America and Hawaii.",
       "poseidonDialogue": "Concrete seawalls are impressive until the Pacific trench shifts beneath them and lifts forty metres of water over the crest. My currents carried fragments of those towns clear across the basin for years, carrying living crabs and mussels on rafts of timber and fibreglass. No wall on Earth outlasts a restless trench.",
+      "followUps": [],
       "semanticConcepts": [
         "pacific subduction earthquake",
         "transoceanic debris rafting",
@@ -205,14 +268,26 @@
         "marine species dispersal"
       ],
       "citations": [
-        "Carlton et al., Tsunami-driven rafting: Transoceanic species dispersal, Science (2017)",
-        "NOAA Marine Debris Program, Japan Tsunami Marine Debris Report"
+        {
+          "publisher": "Carlton et al.",
+          "title": "Tsunami-driven rafting: Transoceanic species dispersal, Science (2017)"
+        },
+        {
+          "publisher": "NOAA Marine Debris Program",
+          "title": "Japan Tsunami Marine Debris Report"
+        }
+      ],
+      "related": [
+        "indian_ocean_tsunami_2004",
+        "lisbon_earthquake_tsunami_1755",
+        "rms_titanic_solas_1912"
       ]
     },
     {
       "id": "hms_challenger_expedition_1872",
       "title": "The HMS Challenger Expedition (1872-1876)",
       "topic": "Deep-Sea Exploration",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "hms challenger",
@@ -227,6 +302,7 @@
       ],
       "historicalContext": "Between 1872 and 1876, the converted Royal Navy corvette HMS Challenger sailed nearly 127,500 kilometres across every major ocean basin except the Arctic on the first dedicated global oceanographic survey. Scientists completed 492 deep-sea soundings, discovered the deepest region of the Mariana Trench, and catalogued roughly 4,700 previously unknown marine species. Their 50-volume report decisively overturned the 19th-century Azoic Hypothesis, proving that life thrives miles beneath the sunlit surface.",
       "poseidonDialogue": "For ages your scholars insisted nothing could survive in the cold dark below three hundred fathoms. Then a wooden ship lowered hemp lines and dredges across every ocean and hauled up thousands of my hidden subjects. It took them nearly four years at sea just to realise my kingdom goes all the way to the floor.",
+      "followUps": [],
       "semanticConcepts": [
         "founding of oceanography",
         "disproving the azoic theory",
@@ -234,14 +310,26 @@
         "global bathymetry"
       ],
       "citations": [
-        "Thomson and Murray, Report on the Scientific Results of the Voyage of HMS Challenger (1880-1895)",
-        "Natural History Museum London, The Challenger Expedition Archive"
+        {
+          "publisher": "Thomson and Murray",
+          "title": "Report on the Scientific Results of the Voyage of HMS Challenger (1880-1895)"
+        },
+        {
+          "publisher": "Natural History Museum London",
+          "title": "The Challenger Expedition Archive"
+        }
+      ],
+      "related": [
+        "galapagos_hydrothermal_vents_1977",
+        "trieste_mariana_trench_1960",
+        "unmapped_seafloor_seabed_2030"
       ]
     },
     {
       "id": "trieste_mariana_trench_1960",
       "title": "The Bathyscaphe Trieste Descent to Challenger Deep (1960)",
       "topic": "Deep-Sea Exploration",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "trieste",
@@ -256,6 +344,7 @@
       ],
       "historicalContext": "On 23 January 1960, Swiss oceanographer Jacques Piccard and US Navy Lieutenant Don Walsh descended nearly 10,916 metres in the bathyscaphe Trieste to reach the floor of Challenger Deep in the Mariana Trench. At pressures exceeding 1,000 times surface atmospheric pressure, their steel sphere endured a cracked outer plexiglass window during the five-hour dive. Peering through the porthole onto the diatomaceous ooze, they spotted living benthic organisms, confirming complex animal life exists even at the deepest point in Earth's oceans.",
       "poseidonDialogue": "Two mortals sealed themselves inside a hollow sphere of steel and sank nearly eleven kilometres until a thousand atmospheres pressed against their glass. They stayed twenty minutes on the pale silt of my deepest trench and saw life already waiting there in the pitch black. I respect nerve like that, even if they were only brief guests.",
+      "followUps": [],
       "semanticConcepts": [
         "hadal zone exploration",
         "extreme hydrostatic pressure",
@@ -263,14 +352,26 @@
         "deep-sea manned submersibles"
       ],
       "citations": [
-        "Piccard and Dietz, Seven Miles Down: The Story of the Bathyscaph Trieste (1961)",
-        "NOAA Ocean Exploration, Mariana Trench and Challenger Deep"
+        {
+          "publisher": "Piccard and Dietz",
+          "title": "Seven Miles Down: The Story of the Bathyscaph Trieste (1961)"
+        },
+        {
+          "publisher": "NOAA Ocean Exploration",
+          "title": "Mariana Trench and Challenger Deep"
+        }
+      ],
+      "related": [
+        "hms_challenger_expedition_1872",
+        "galapagos_hydrothermal_vents_1977",
+        "unmapped_seafloor_seabed_2030"
       ]
     },
     {
       "id": "galapagos_hydrothermal_vents_1977",
       "title": "Discovery of Hydrothermal Vents and Chemosynthesis (1977)",
       "topic": "Deep-Sea Exploration",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "hydrothermal vents",
@@ -285,6 +386,7 @@
       ],
       "historicalContext": "In February 1977, geologists diving 2,500 metres down along the Galapagos Rift in the submersible Alvin discovered warm, mineral-rich seafloor springs surrounded by dense colonies of giant red-plumed tube worms, clams, and shrimp. Previously, biologists assumed virtually all complex ecosystems depended on sunlight and photosynthesis. The vents revealed chemosynthesis, where specialised microbes convert toxic hydrogen sulphide and methane from Earth's crust into food, transforming both marine biology and the search for life on icy ocean moons.",
       "poseidonDialogue": "Where Hephaestus's subterranean fires crack my seabed, whole gardens of crimson tube worms flourish without ever borrowing a single ray from the sun. Your scientists tumbled down to the Galapagos Rift expecting barren basalt and found a second engine of life running on brimstone and pressure. My depths never needed the sky to survive.",
+      "followUps": [],
       "semanticConcepts": [
         "sunlight-independent ecosystems",
         "chemosynthetic food webs",
@@ -292,14 +394,26 @@
         "astrobiology ocean analogues"
       ],
       "citations": [
-        "Corliss et al., Submarine Thermal Springs on the Galapagos Rift, Science (1979)",
-        "Woods Hole Oceanographic Institution, Hydrothermal Vents Discovery Archive"
+        {
+          "publisher": "Corliss et al.",
+          "title": "Submarine Thermal Springs on the Galapagos Rift, Science (1979)"
+        },
+        {
+          "publisher": "Woods Hole Oceanographic Institution",
+          "title": "Hydrothermal Vents Discovery Archive"
+        }
+      ],
+      "related": [
+        "hms_challenger_expedition_1872",
+        "trieste_mariana_trench_1960",
+        "unmapped_seafloor_seabed_2030"
       ]
     },
     {
       "id": "unmapped_seafloor_seabed_2030",
       "title": "Mapping the Uncharted Seafloor (Seabed 2030)",
       "topic": "Deep-Sea Exploration",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "unmapped seafloor",
@@ -314,6 +428,7 @@
       ],
       "historicalContext": "Despite covering more than 70% of Earth's surface, the ocean floor remains less mapped at high resolution than the surfaces of Mars and the Moon. Launched in 2017 by the Nippon Foundation and GEBCO, the Seabed 2030 initiative coordinates multibeam sonar data from research vessels and commercial ships, raising global high-resolution coverage from 6% to roughly 26% by the mid-2020s. Nearly three-quarters of the bathypelagic, abyssal, and hadal seafloor remains uncharted, hiding tens of thousands of unmapped seamounts that steer deep currents and nurture biodiversity.",
       "poseidonDialogue": "You launch telescopes to peer across galaxies, yet nearly three-quarters of the floor beneath your own ships remains a blank blur to mortal eyes. Submerged mountain ranges taller than Olympus still wait in the dark, steering my deep currents without a name on your charts. Humility begins when you realise how little of my realm you actually know.",
+      "followUps": [],
       "semanticConcepts": [
         "global bathymetry gap",
         "multibeam sonar mapping",
@@ -321,14 +436,26 @@
         "deep-ocean circulation"
       ],
       "citations": [
-        "The Nippon Foundation-GEBCO Seabed 2030 Project, Annual Progress Reports",
-        "UN Third World Ocean Assessment (WOA III)"
+        {
+          "publisher": "The Nippon Foundation-GEBCO Seabed 2030 Project",
+          "title": "Annual Progress Reports"
+        },
+        {
+          "publisher": "United Nations",
+          "title": "Third World Ocean Assessment (WOA III)"
+        }
+      ],
+      "related": [
+        "galapagos_hydrothermal_vents_1977",
+        "hms_challenger_expedition_1872",
+        "trieste_mariana_trench_1960"
       ]
     },
     {
       "id": "bikini_atoll_nuclear_tests_1946",
       "title": "Nuclear Testing at Bikini Atoll (1946-1958)",
       "topic": "Marine Pollution & Disasters",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "bikini atoll",
@@ -343,6 +470,7 @@
       ],
       "historicalContext": "Between 1946 and 1958, the United States detonated 23 nuclear weapons across Bikini Atoll in the Marshall Islands, starting with Operation Crossroads and peaking with the 15-megaton Castle Bravo hydrogen bomb in March 1954. The blasts vaporised entire reef islands, carved a two-kilometre crater into the lagoon floor, and showered radioactive fallout over neighbouring atolls and the Japanese fishing vessel Daigo Fukuryu Maru. Although corals eventually recolonised the blast craters, persistent radionuclides like caesium-137 remain in lagoon sediments and local crops decades later.",
       "poseidonDialogue": "You tore open the heart of the atom and dropped artificial suns straight into a living coral lagoon. Twenty-three blasts turned reef islands into radioactive vapour, poisoned fishermen miles downwind, and left scars in the silt that still glow with mortal arrogance. No ancient king ever dared desecrate my waters on that scale.",
+      "followUps": [],
       "semanticConcepts": [
         "cold war marine fallout",
         "coral reef cratering",
@@ -350,14 +478,26 @@
         "marshall islands displacement"
       ],
       "citations": [
-        "International Atomic Energy Agency (IAEA), Radiological Conditions at Bikini Atoll",
-        "Palumbi et al., Coral Reef Recovery at Bikini Atoll, Stanford Marine Biology Studies"
+        {
+          "publisher": "International Atomic Energy Agency (IAEA)",
+          "title": "Radiological Conditions at Bikini Atoll"
+        },
+        {
+          "publisher": "Palumbi et al.",
+          "title": "Coral Reef Recovery at Bikini Atoll, Stanford Marine Biology Studies"
+        }
+      ],
+      "related": [
+        "coastal_dead_zones_hypoxia",
+        "deepwater_horizon_disaster_2010",
+        "exxon_valdez_oil_spill_1989"
       ]
     },
     {
       "id": "torrey_canyon_oil_spill_1967",
       "title": "The Torrey Canyon Oil Spill (1967)",
       "topic": "Marine Pollution & Disasters",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "torrey canyon",
@@ -372,6 +512,7 @@
       ],
       "historicalContext": "On 18 March 1967, the Liberian-registered supertanker SS Torrey Canyon struck Pollard's Rock between Land's End and the Isles of Scilly, spilling roughly 119,000 tonnes of crude oil into the Celtic Sea and English Channel. As black slicks coated 190 kilometres of Cornish coastline and Brittany's beaches, authorities bombed the wreck and sprayed over 10,000 tonnes of toxic solvent dispersants. Scientists later found the harsh chemicals killed far more intertidal limpets, barnacles, and seaweed than the oil alone, reshaping global spill response and liability law.",
       "poseidonDialogue": "Your first giant tanker split its hull off Cornwall and bled a hundred thousand tonnes of black sludge onto the Channel tides. Then, in panic, mortals poured chemical poisons over the slick and scrubbed the rocky shore dead down to the limpets. You cannot cure one wound in my sea by pouring venom into the next.",
+      "followUps": [],
       "semanticConcepts": [
         "first supertanker disaster",
         "toxic dispersant damage",
@@ -379,14 +520,26 @@
         "uk coastal pollution history"
       ],
       "citations": [
-        "Marine Biological Association of the UK, Torrey Canyon Pollution and Marine Life (1968)",
-        "Hawkins et al., Long-term recovery of rocky shores after Torrey Canyon, Marine Pollution Bulletin (2017)"
+        {
+          "publisher": "Marine Biological Association of the UK",
+          "title": "Torrey Canyon Pollution and Marine Life (1968)"
+        },
+        {
+          "publisher": "Hawkins et al.",
+          "title": "Long-term recovery of rocky shores after Torrey Canyon, Marine Pollution Bulletin (2017)"
+        }
+      ],
+      "related": [
+        "deepwater_horizon_disaster_2010",
+        "exxon_valdez_oil_spill_1989",
+        "great_pacific_garbage_patch"
       ]
     },
     {
       "id": "exxon_valdez_oil_spill_1989",
       "title": "The Exxon Valdez Oil Spill (1989)",
       "topic": "Marine Pollution & Disasters",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "exxon valdez",
@@ -401,6 +554,7 @@
       ],
       "historicalContext": "On 24 March 1989, the oil tanker Exxon Valdez ran aground on Bligh Reef in Alaska's Prince William Sound, releasing roughly 37,000 tonnes (11 million US gallons) of crude oil across 2,100 kilometres of subarctic coastline. The spill killed an estimated 250,000 seabirds, nearly 3,000 sea otters, hundreds of harbour seals, and devastated local Pacific herring fisheries and an indigenous pod of killer whales. Pockets of unweathered oil persisted under cold cobble beaches for decades, prompting the US Oil Pollution Act of 1990 and the global phase-in of double-hulled tankers.",
       "poseidonDialogue": "One careless helm in Prince William Sound blackened two thousand kilometres of cold Alaskan shore and choked hundreds of thousands of seabirds and otters. Even decades later, lift the stones on those beaches and the stench of crude still rises from the gravel. Your double hulls came only after an entire sound paid the blood price.",
+      "followUps": [],
       "semanticConcepts": [
         "subarctic oil persistence",
         "double-hull tanker mandate",
@@ -408,14 +562,26 @@
         "long-term fishery collapse"
       ],
       "citations": [
-        "Exxon Valdez Oil Spill Trustee Council, Status of Injured Resources and Services",
-        "Peterson et al., Long-Term Ecosystem Response to the Exxon Valdez Oil Spill, Science (2003)"
+        {
+          "publisher": "Exxon Valdez Oil Spill Trustee Council",
+          "title": "Status of Injured Resources and Services"
+        },
+        {
+          "publisher": "Peterson et al.",
+          "title": "Long-Term Ecosystem Response to the Exxon Valdez Oil Spill, Science (2003)"
+        }
+      ],
+      "related": [
+        "deepwater_horizon_disaster_2010",
+        "torrey_canyon_oil_spill_1967",
+        "bikini_atoll_nuclear_tests_1946"
       ]
     },
     {
       "id": "deepwater_horizon_disaster_2010",
       "title": "The Deepwater Horizon Blowout (2010)",
       "topic": "Marine Pollution & Disasters",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "deepwater horizon",
@@ -430,6 +596,7 @@
       ],
       "historicalContext": "On 20 April 2010, a methane blowout destroyed the Deepwater Horizon drilling rig in the Gulf of Mexico, killing 11 crew members and rupturing the Macondo well 1,500 metres beneath the surface. Oil and gas gushed unchecked for 87 days, releasing an estimated 4.9 million barrels (around 780,000 cubic metres) in the largest accidental marine oil spill in history. Subsurface plumes and oil-laden marine snow coated deep-sea coral communities, severely damaged coastal salt marshes, and caused chronic lung disease and reproductive failure in Bottlenose dolphins.",
       "poseidonDialogue": "Not satisfied with spilling oil on the surface, you drilled a mile into my seabed and left an open artery bleeding for eighty-seven days. Toxic clouds drifted through the deep dark, smothering ancient corals and sickening my sacred dolphins in the Gulf. Drive iron into the floor of my realm, and you invite ruin on every creature above it.",
+      "followUps": [],
       "semanticConcepts": [
         "ultra-deepwater drilling blowout",
         "marine oil snow sedimentation",
@@ -437,14 +604,26 @@
         "cetacean chronic toxicity"
       ],
       "citations": [
-        "NOAA Deepwater Horizon Natural Resource Damage Assessment (2016)",
-        "National Commission on the BP Deepwater Horizon Oil Spill, Final Report (2011)"
+        {
+          "publisher": "NOAA",
+          "title": "Deepwater Horizon Natural Resource Damage Assessment (2016)"
+        },
+        {
+          "publisher": "National Commission on the BP Deepwater Horizon Oil Spill",
+          "title": "Final Report (2011)"
+        }
+      ],
+      "related": [
+        "coastal_dead_zones_hypoxia",
+        "exxon_valdez_oil_spill_1989",
+        "torrey_canyon_oil_spill_1967"
       ]
     },
     {
       "id": "great_pacific_garbage_patch",
       "title": "The Great Pacific Garbage Patch and Ocean Microplastics",
       "topic": "Marine Pollution & Disasters",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "plastic",
@@ -459,6 +638,7 @@
       ],
       "historicalContext": "First brought to wide attention by Captain Charles Moore in 1997, the Great Pacific Garbage Patch spans roughly 1.6 million square kilometres inside the North Pacific Subtropical Gyre, holding an estimated 1.8 trillion plastic fragments weighing around 80,000 to 100,000 tonnes. Nearly half of that mass consists of discarded fishing nets and gear, while sunlight breaks other plastics into microscopic particles now found from Arctic sea ice to the Mariana Trench. Across global oceans, millions of tonnes of plastic enter annually, entangling marine mammals and filling the stomachs of seabirds and sea turtles.",
       "poseidonDialogue": "Ancient sailors cast clay amphorae and bronze into my waves, things the sea could turn to reef and sand. You flood my gyres with trillions of undying plastic shards and drifting ghost nets that strangle turtles and starve seabirds with full bellies. Even the creatures of my deepest trenches now carry your synthetic dust inside them.",
+      "followUps": [],
       "semanticConcepts": [
         "ocean gyre plastic accumulation",
         "abandoned ghost fishing gear",
@@ -466,14 +646,26 @@
         "persistent marine debris"
       ],
       "citations": [
-        "Lebreton et al., Evidence that the Great Pacific Garbage Patch is rapidly accumulating plastic, Scientific Reports (2018)",
-        "UNEP, From Pollution to Solution: A Global Assessment of Marine Litter and Plastic Pollution (2021)"
+        {
+          "publisher": "Lebreton et al.",
+          "title": "Evidence that the Great Pacific Garbage Patch is rapidly accumulating plastic, Scientific Reports (2018)"
+        },
+        {
+          "publisher": "UNEP",
+          "title": "From Pollution to Solution: A Global Assessment of Marine Litter and Plastic Pollution (2021)"
+        }
+      ],
+      "related": [
+        "torrey_canyon_oil_spill_1967",
+        "bikini_atoll_nuclear_tests_1946",
+        "coastal_dead_zones_hypoxia"
       ]
     },
     {
       "id": "coastal_dead_zones_hypoxia",
       "title": "Agricultural Runoff and Marine Dead Zones",
       "topic": "Marine Pollution & Disasters",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "dead zones",
@@ -488,6 +680,7 @@
       ],
       "historicalContext": "Since the mid-20th century, nitrogen and phosphorus fertilisers washed off farmland and urban sewage have triggered explosive coastal algal blooms worldwide. When those algae die and sink, decomposing bacteria consume dissolved oxygen faster than it can be replenished, creating hypoxic dead zones where fish, crabs, and bottom-dwelling life suffocate or flee. More than 400 coastal dead zones have been documented globally, including the Baltic Sea and a recurring Gulf of Mexico zone fed by the Mississippi River that regularly exceeds 10,000 square kilometres each summer.",
       "poseidonDialogue": "Every spring your rivers pour chemical fertiliser from inland fields straight into my estuaries, turning clear water into a suffocating green soup. Beneath the rotting bloom, the oxygen vanishes and everything that cannot swim fast enough dies on the mud. You are choking the very nurseries where your own food fish are born.",
+      "followUps": [],
       "semanticConcepts": [
         "coastal eutrophication",
         "dissolved oxygen depletion",
@@ -495,14 +688,26 @@
         "benthic habitat suffocation"
       ],
       "citations": [
-        "Diaz and Rosenberg, Spreading Dead Zones and Consequences for Marine Ecosystems, Science (2008)",
-        "NOAA Gulf of Mexico Hypoxia Watch Annual Surveys"
+        {
+          "publisher": "Diaz and Rosenberg",
+          "title": "Spreading Dead Zones and Consequences for Marine Ecosystems, Science (2008)"
+        },
+        {
+          "publisher": "NOAA",
+          "title": "Gulf of Mexico Hypoxia Watch Annual Surveys"
+        }
+      ],
+      "related": [
+        "deepwater_horizon_disaster_2010",
+        "bikini_atoll_nuclear_tests_1946",
+        "exxon_valdez_oil_spill_1989"
       ]
     },
     {
       "id": "industrial_whaling_and_1986_moratorium",
       "title": "Industrial Whaling and the 1986 Commercial Moratorium",
       "topic": "Overfishing & Ecosystem Shifts",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "whaling",
@@ -517,6 +722,7 @@
       ],
       "historicalContext": "The invention of steam catcher boats, exploding harpoons, and floating factory ships turned 20th-century whaling into an industrial slaughter that killed nearly 2.9 million great whales worldwide. Antarctic blue whales collapsed from an estimated 240,000 individuals to fewer than 1,000, stripping the Southern Ocean of crucial nutrient cycling known as the whale pump. Facing imminent extinction of multiple species, the International Whaling Commission voted in 1982 for a global pause on commercial whaling, which took effect in 1986.",
       "poseidonDialogue": "For a century your steel factory ships hunted my greatest leviathans across the Southern Ocean until nearly three million lay flensed on bloodied decks. My blue whales were driven to less than one percent of their ancient numbers before mortal councils finally called a halt in 1986. Do not expect me to forget a slaughter that silenced the deep.",
+      "followUps": [],
       "semanticConcepts": [
         "industrial cetacean depletion",
         "southern ocean whale pump",
@@ -524,14 +730,26 @@
         "marine megafauna collapse"
       ],
       "citations": [
-        "Rocha, Clapham, and Ivashchenko, Emptying the Oceans: A Summary of Industrial Whaling Catches in the 20th Century, Marine Fisheries Review (2014)",
-        "International Whaling Commission (IWC), Commercial Whaling Moratorium"
+        {
+          "publisher": "Rocha, Clapham, and Ivashchenko",
+          "title": "Emptying the Oceans: A Summary of Industrial Whaling Catches in the 20th Century, Marine Fisheries Review (2014)"
+        },
+        {
+          "publisher": "International Whaling Commission (IWC)",
+          "title": "Commercial Whaling Moratorium"
+        }
+      ],
+      "related": [
+        "atlantic_cod_collapse_1992",
+        "deep_sea_mining_clarion_clipperton",
+        "shark_ray_population_crash"
       ]
     },
     {
       "id": "atlantic_cod_collapse_1992",
       "title": "The 1992 Northwest Atlantic Cod Collapse",
       "topic": "Overfishing & Ecosystem Shifts",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "atlantic cod",
@@ -546,6 +764,7 @@
       ],
       "historicalContext": "For nearly 500 years, Newfoundland's Grand Banks sustained one of the richest cod fisheries on Earth, until foreign and domestic factory freezer trawlers mechanised bottom fishing in the 1960s and 1970s. Despite warnings from inshore fishers, catches stayed unsustainably high until northern cod spawning biomass plunged to roughly 1% of historical levels. In July 1992, Canada declared an emergency moratorium that ended around 30,000 jobs overnight, and over three decades later the altered ecosystem still has not returned to its former abundance.",
       "poseidonDialogue": "Early mariners claimed the cod off Newfoundland were so thick they slowed wooden keels. Then your factory trawlers dragged weighted steel across the spawning grounds until ninety-nine percent of the fish were gone. You stripped the pantry bare, shattered the coastal towns that depended on it, and still wonder why the shoals will not return.",
+      "followUps": [],
       "semanticConcepts": [
         "industrial overfishing collapse",
         "trophic ecosystem regime shift",
@@ -553,14 +772,26 @@
         "fisheries management failure"
       ],
       "citations": [
-        "Myers, Hutchings, and Barrowman, Why Do Fish Stocks Collapse? The Example of Cod in Atlantic Canada, Ecological Applications (1997)",
-        "Fisheries and Oceans Canada, Northern Cod Stock Assessments"
+        {
+          "publisher": "Myers, Hutchings, and Barrowman",
+          "title": "Why Do Fish Stocks Collapse? The Example of Cod in Atlantic Canada, Ecological Applications (1997)"
+        },
+        {
+          "publisher": "Fisheries and Oceans Canada",
+          "title": "Northern Cod Stock Assessments"
+        }
+      ],
+      "related": [
+        "industrial_whaling_and_1986_moratorium",
+        "shark_ray_population_crash",
+        "deep_sea_mining_clarion_clipperton"
       ]
     },
     {
       "id": "suez_canal_lessepsian_migration",
       "title": "The Suez Canal and Lessepsian Migration (1869-Present)",
       "topic": "Overfishing & Ecosystem Shifts",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "suez canal",
@@ -575,6 +806,7 @@
       ],
       "historicalContext": "When the Suez Canal opened in 1869 and was later widened and deepened in 2015, it created a direct sea-level corridor between the tropical Red Sea and the temperate Mediterranean. Hundreds of Indo-Pacific marine species, known as Lessepsian migrants, have since streamed northward into a rapidly warming eastern Mediterranean. Predators and toxic newcomers such as the common lionfish and silver-cheeked toadfish now outcompete native reef fish, shred fishing nets, and permanently alter Mediterranean food webs.",
       "poseidonDialogue": "You carved a ditch through desert sand to shave days off your cargo schedules and stitched two separate seas together without asking leave. Now venomous lionfish and toxic puffers pour out of the Red Sea into my warming Mediterranean, pushing native shoals off their own reefs. Every shortcut mortals cut through nature opens a door they cannot close.",
+      "followUps": [],
       "semanticConcepts": [
         "marine biological invasions",
         "mediterranean tropicalisation",
@@ -582,14 +814,26 @@
         "native species displacement"
       ],
       "citations": [
-        "Galil et al., Double Trouble: The Expansion of the Suez Canal and Marine Bioinvasions, Biological Invasions (2015)",
-        "CIESM Atlas of Exotic Species in the Mediterranean"
+        {
+          "publisher": "Galil et al.",
+          "title": "Double Trouble: The Expansion of the Suez Canal and Marine Bioinvasions, Biological Invasions (2015)"
+        },
+        {
+          "publisher": "CIESM",
+          "title": "Atlas of Exotic Species in the Mediterranean"
+        }
+      ],
+      "related": [
+        "atlantic_cod_collapse_1992",
+        "deep_sea_mining_clarion_clipperton",
+        "industrial_whaling_and_1986_moratorium"
       ]
     },
     {
       "id": "shark_ray_population_crash",
       "title": "Global Decline of Sharks and Rays (1970-Present)",
       "topic": "Overfishing & Ecosystem Shifts",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "sharks",
@@ -604,6 +848,7 @@
       ],
       "historicalContext": "A landmark 2021 study in Nature revealed that global abundance of oceanic sharks and rays plummeted by 71% between 1970 and 2018 as industrial longline and purse-seine fishing pressure grew 18-fold. Targeted for fins and meat or killed indiscriminately as bycatch, slow-growing species like oceanic whitetip and scalloped hammerhead sharks cannot reproduce fast enough to replace losses. According to the IUCN Red List, more than one-third of all known sharks, rays, and chimaeras now face extinction, destabilising reef and open-ocean food webs.",
       "poseidonDialogue": "Sharks patrolled my currents before trees ever took root on your land, keeping every reef and shoal in balance. In less than a single mortal lifetime, your longlines and fin trades wiped out seven in ten open-ocean sharks and rays. Tear the apex hunters out of the sea, and the whole web beneath them starts to unravel.",
+      "followUps": [],
       "semanticConcepts": [
         "apex predator depletion",
         "industrial longline bycatch",
@@ -611,14 +856,26 @@
         "trophic cascade risk"
       ],
       "citations": [
-        "Pacoureau et al., Half a century of global decline in oceanic sharks and rays, Nature (2021)",
-        "Dulvy et al., Overfishing drives over one-third of all sharks and rays toward a global extinction crisis, Current Biology (2021)"
+        {
+          "publisher": "Pacoureau et al.",
+          "title": "Half a century of global decline in oceanic sharks and rays, Nature (2021)"
+        },
+        {
+          "publisher": "Dulvy et al.",
+          "title": "Overfishing drives over one-third of all sharks and rays toward a global extinction crisis, Current Biology (2021)"
+        }
+      ],
+      "related": [
+        "atlantic_cod_collapse_1992",
+        "deep_sea_mining_clarion_clipperton",
+        "industrial_whaling_and_1986_moratorium"
       ]
     },
     {
       "id": "shipping_noise_whale_strikes",
       "title": "Commercial Shipping Noise and Whale Ship Strikes",
       "topic": "Overfishing & Ecosystem Shifts",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "underwater noise",
@@ -633,6 +890,7 @@
       ],
       "historicalContext": "Because sound travels more than four times faster in water than in air, marine mammals rely on acoustics to navigate, hunt, and find mates across entire ocean basins. Since the mid-20th century, container ships, seismic airguns, and naval sonar have doubled low-frequency ambient ocean noise roughly every decade along major trade corridors, shrinking whale communication range dramatically. At the same time, collisions with high-speed vessels have become a leading cause of death for critically endangered North Atlantic right whales and Mediterranean fin whales, even where voluntary slow-down zones exist.",
       "poseidonDialogue": "My whales sing across hundreds of kilometres of dark water to find their calves and mates, yet your roaring iron hulls have turned the sea lanes into a deafening foundry. Worse still, twenty-knot ferries and container ships cleave straight through their feeding grounds and refuse to slow down. You blind my kin with noise and strike them down in their own waters.",
+      "followUps": [],
       "semanticConcepts": [
         "anthropogenic underwater noise",
         "whale acoustic masking",
@@ -640,14 +898,26 @@
         "maritime speed restrictions"
       ],
       "citations": [
-        "Duarte et al., The soundscape of the Anthropocene ocean, Science (2021)",
-        "International Maritime Organization (IMO), Revised Guidelines for the Reduction of Underwater Radiated Noise (MEPC 80)"
+        {
+          "publisher": "Duarte et al.",
+          "title": "The soundscape of the Anthropocene ocean, Science (2021)"
+        },
+        {
+          "publisher": "International Maritime Organization (IMO)",
+          "title": "Revised Guidelines for the Reduction of Underwater Radiated Noise (MEPC 80)"
+        }
+      ],
+      "related": [
+        "atlantic_cod_collapse_1992",
+        "deep_sea_mining_clarion_clipperton",
+        "industrial_whaling_and_1986_moratorium"
       ]
     },
     {
       "id": "deep_sea_mining_clarion_clipperton",
       "title": "Deep-Sea Mining Threats in the Clarion-Clipperton Zone",
       "topic": "Overfishing & Ecosystem Shifts",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "deep sea mining",
@@ -662,6 +932,7 @@
       ],
       "historicalContext": "Across the Pacific's Clarion-Clipperton Zone, four to five kilometres below the surface, abyssal plains are carpeted with potato-sized polymetallic nodules rich in nickel, cobalt, copper, and manganese. These nodules grow only millimetres per million years and serve as the sole hard habitat for thousands of newly documented sponges, corals, worms, and microbes, over 90% of which are still unnamed by science. Proposed robotic harvesters would strip the seafloor and raise smothering sediment plumes across vast areas, prompting dozens of countries and hundreds of marine scientists to call for a precautionary moratorium at the International Seabed Authority.",
       "poseidonDialogue": "Now you look four thousand metres down at stones that took millions of years to crystallise on my abyssal plains and see nothing but battery ore. Entire communities of fragile deep-sea life cling to those nodules, yet your machines would vacuum them bare and choke the dark currents in silt. Leave one corner of my floor unplundered, mortals.",
+      "followUps": [],
       "semanticConcepts": [
         "abyssal polymetallic nodules",
         "irreversible benthic habitat loss",
@@ -669,14 +940,26 @@
         "international seabed governance"
       ],
       "citations": [
-        "Rabone et al., How many metazoan species live in the world's largest mineral exploration region?, Current Biology (2023)",
-        "International Seabed Authority (ISA), Clarion-Clipperton Zone Environmental Management Plan"
+        {
+          "publisher": "Rabone et al.",
+          "title": "How many metazoan species live in the world's largest mineral exploration region?, Current Biology (2023)"
+        },
+        {
+          "publisher": "International Seabed Authority (ISA)",
+          "title": "Clarion-Clipperton Zone Environmental Management Plan"
+        }
+      ],
+      "related": [
+        "atlantic_cod_collapse_1992",
+        "industrial_whaling_and_1986_moratorium",
+        "shark_ray_population_crash"
       ]
     },
     {
       "id": "global_coral_bleaching_events",
       "title": "Mass Coral Bleaching Events (1998, 2016, and 2023-2024)",
       "topic": "Climate & Warming Ocean",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "coral bleaching",
@@ -691,6 +974,7 @@
       ],
       "historicalContext": "Warm-water coral reefs support roughly a quarter of all marine species while covering less than 1% of the seafloor, yet they sit dangerously close to their upper thermal limit. When prolonged ocean heat forces corals to expel their symbiotic algae (zooxanthellae), reefs turn stark white and starve unless temperatures drop quickly. Four global mass bleaching events have struck since 1998, with the fourth crisis beginning in 2023-2024 exposing over 70% of the world's coral reef areas, including repeated hits to Australia's Great Barrier Reef, to bleaching-level heat stress.",
       "poseidonDialogue": "A quarter of my sea's living creatures shelter inside coral reefs that took millennia to build, and you are turning them into bone-white graveyards in a single summer. Four times since 1998 the heat has swept across the tropics, leaving less time between blows for the reefs to heal. Keep stoking the fever, and the brightest gardens of my kingdom will crumble to rubble.",
+      "followUps": [],
       "semanticConcepts": [
         "mass coral mortality",
         "thermal reef stress",
@@ -698,14 +982,26 @@
         "tropical biodiversity loss"
       ],
       "citations": [
-        "NOAA Coral Reef Watch, Fourth Global Coral Bleaching Event Updates (2024)",
-        "Hughes et al., Spatial and temporal patterns of mass bleaching of corals in the Anthropocene, Science (2018)"
+        {
+          "publisher": "NOAA Coral Reef Watch",
+          "title": "Fourth Global Coral Bleaching Event Updates (2024)"
+        },
+        {
+          "publisher": "Hughes et al.",
+          "title": "Spatial and temporal patterns of mass bleaching of corals in the Anthropocene, Science (2018)"
+        }
+      ],
+      "related": [
+        "record_ocean_heatwaves_2023",
+        "accelerated_sea_level_rise",
+        "arctic_sea_ice_retreat"
       ]
     },
     {
       "id": "ocean_acidification_carbon_sink",
       "title": "Ocean Acidification and Shell-Forming Marine Life",
       "topic": "Climate & Warming Ocean",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "ocean acidification",
@@ -720,6 +1016,7 @@
       ],
       "historicalContext": "The ocean acts as Earth's largest active carbon buffer, absorbing roughly 25% to 30% of human carbon dioxide emissions each year. When that CO2 dissolves in seawater, it forms carbonic acid, lowering average surface ocean pH by about 0.1 units since the Industrial Revolution, which equals roughly a 30% increase in acidity. That chemical shift strips away carbonate ions needed by pteropods (sea butterflies), oysters, mussels, and reef-building corals to grow and maintain their shells, threatening the base of polar and coastal food chains.",
       "poseidonDialogue": "My sea swallowed nearly a third of the smoke from your furnaces to spare your sky, and you repaid that mercy by souring the chemistry of the water itself. Thirty percent more acid in two centuries, eating away the delicate shells of sea butterflies, oysters, and young corals before they can even mature. Poison the smallest link in the chain, and the whales above them feel the hunger.",
+      "followUps": [],
       "semanticConcepts": [
         "seawater carbonate chemistry",
         "anthropogenic co2 absorption",
@@ -727,14 +1024,26 @@
         "marine food-web base threat"
       ],
       "citations": [
-        "IPCC Sixth Assessment Report (AR6), Working Group I, Chapter 5: Global Carbon and Other Biogeochemical Cycles (2021)",
-        "NOAA Ocean Acidification Program, Scientific Overview"
+        {
+          "publisher": "IPCC Sixth Assessment Report (AR6)",
+          "title": "Working Group I, Chapter 5: Global Carbon and Other Biogeochemical Cycles (2021)"
+        },
+        {
+          "publisher": "NOAA Ocean Acidification Program",
+          "title": "Scientific Overview"
+        }
+      ],
+      "related": [
+        "accelerated_sea_level_rise",
+        "arctic_sea_ice_retreat",
+        "global_coral_bleaching_events"
       ]
     },
     {
       "id": "record_ocean_heatwaves_2023",
       "title": "Marine Heatwaves and Record Ocean Temperatures",
       "topic": "Climate & Warming Ocean",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "marine heatwave",
@@ -749,6 +1058,7 @@
       ],
       "historicalContext": "Oceans have absorbed more than 90% of the excess heat trapped by greenhouse gases since the 1970s, pushing global ocean heat content to consecutive annual records and doubling the frequency of severe marine heatwaves. Events like the 2013-2016 Northeast Pacific 'Blob' collapsed cold-water kelp forests and caused mass starvation among seabirds and salmon, while 2023-2024 shattered global sea surface temperature records across the North Atlantic and tropics. Warmer surface layers also stratify the water column, blocking nutrient-rich deep water from rising and reducing dissolved oxygen.",
       "poseidonDialogue": "The ocean has a long memory, and it holds ninety percent of the fever your chimneys have poured into the air. Patches of water now boil degrees above normal for months on end, withering kelp forests and driving fish poleward out of their ancestral waters. A heated sea breeds stronger storms, and your shores stand squarely in their path.",
+      "followUps": [],
       "semanticConcepts": [
         "global ocean heat content",
         "extreme marine heatwaves",
@@ -756,14 +1066,26 @@
         "upper-ocean stratification"
       ],
       "citations": [
-        "Cheng et al., New Record Ocean Temperatures and Related Climate Indicators, Advances in Atmospheric Sciences (2024)",
-        "Oliver et al., Longer and more frequent marine heatwaves over the past century, Nature Communications (2018)"
+        {
+          "publisher": "Cheng et al.",
+          "title": "New Record Ocean Temperatures and Related Climate Indicators, Advances in Atmospheric Sciences (2024)"
+        },
+        {
+          "publisher": "Oliver et al.",
+          "title": "Longer and more frequent marine heatwaves over the past century, Nature Communications (2018)"
+        }
+      ],
+      "related": [
+        "global_coral_bleaching_events",
+        "accelerated_sea_level_rise",
+        "arctic_sea_ice_retreat"
       ]
     },
     {
       "id": "arctic_sea_ice_retreat",
       "title": "Arctic Sea Ice Decline and Polar Ecosystem Shifts",
       "topic": "Climate & Warming Ocean",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "arctic",
@@ -778,6 +1100,7 @@
       ],
       "historicalContext": "Continuous satellite measurements beginning in 1979 show September Arctic sea ice extent shrinking by roughly 12% to 13% per decade, with multi-year thick ice declining even faster and hitting a record minimum in September 2012. As reflective white ice melts away, dark open ocean absorbs far more solar radiation, accelerating Arctic warming at nearly four times the global average. The loss disrupts ice-edge algae blooms, seals, walruses, and polar bears while opening previously frozen passages to commercial shipping and resource extraction.",
       "poseidonDialogue": "Every summer the white crown of the north shrinks further back, trading bright ice for dark water that drinks in even more heat. Seals and bears lose the frozen platforms they depend on, while your shipping companies rub their hands together at newly opened Arctic lanes. You watch a polar world melt and see only another shortcut for cargo.",
+      "followUps": [],
       "semanticConcepts": [
         "ice-albedo warming feedback",
         "arctic amplification",
@@ -785,14 +1108,26 @@
         "northern shipping expansion"
       ],
       "citations": [
-        "National Snow and Ice Data Center (NSIDC), Arctic Sea Ice News and Analysis",
-        "Rantanen et al., The Arctic has warmed nearly four times faster than the globe since 1979, Communications Earth & Environment (2022)"
+        {
+          "publisher": "National Snow and Ice Data Center (NSIDC)",
+          "title": "Arctic Sea Ice News and Analysis"
+        },
+        {
+          "publisher": "Rantanen et al.",
+          "title": "The Arctic has warmed nearly four times faster than the globe since 1979, Communications Earth & Environment (2022)"
+        }
+      ],
+      "related": [
+        "accelerated_sea_level_rise",
+        "global_coral_bleaching_events",
+        "ocean_acidification_carbon_sink"
       ]
     },
     {
       "id": "accelerated_sea_level_rise",
       "title": "Accelerated Global Sea-Level Rise and Coastal Loss",
       "topic": "Climate & Warming Ocean",
+      "kind": "history",
       "mood": "wrathful",
       "keywords": [
         "sea level rise",
@@ -803,10 +1138,14 @@
         "coastal flooding",
         "islands",
         "storm surge",
-        "4 mm"
+        "4 mm",
+        "getting worse",
+        "worse",
+        "accelerating"
       ],
       "historicalContext": "Global mean sea level has risen roughly 20 to 24 centimetres since 1880, driven by two forces: warming seawater physically expanding and accelerating ice loss from mountain glaciers, Greenland, and Antarctica. Satellite altimetry launched in 1993 reveals that the pace of rise has more than doubled, climbing from under 2 millimetres per year in the 20th century to over 4 millimetres per year in the 2020s. Even modest baseline increases amplify king tides and storm surges, salinising freshwater aquifers and threatening low-lying Pacific island nations and major coastal cities worldwide.",
       "poseidonDialogue": "Warm water swells, ancient ice sheets slide into the cold, and the tide rises twice as fast as it did in your grandparents' youth. Every extra centimetre pushes storm surges deeper into your harbours, salting coastal wells and swallowing low islands whole. You ignored the warnings of the Earth-Shaker, and now the sea itself is redrawing your maps.",
+      "followUps": [],
       "semanticConcepts": [
         "ocean thermal expansion",
         "ice sheet mass loss",
@@ -814,14 +1153,26 @@
         "coastal displacement risk"
       ],
       "citations": [
-        "NASA Sea Level Change Portal, Satellite Altimetry Global Mean Sea Level Data",
-        "World Meteorological Organization (WMO), State of the Global Climate Reports"
+        {
+          "publisher": "NASA Sea Level Change Portal",
+          "title": "Satellite Altimetry Global Mean Sea Level Data"
+        },
+        {
+          "publisher": "World Meteorological Organization (WMO)",
+          "title": "State of the Global Climate Reports"
+        }
+      ],
+      "related": [
+        "arctic_sea_ice_retreat",
+        "global_coral_bleaching_events",
+        "ocean_acidification_carbon_sink"
       ]
     },
     {
       "id": "marpol_international_shipping_law",
       "title": "The MARPOL Convention (1973/1978) and Marine Law",
       "topic": "Ocean Governance & Recovery",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "marpol",
@@ -836,6 +1187,7 @@
       ],
       "historicalContext": "Adopted by the International Maritime Organization in 1973 and strengthened by the 1978 Protocol following disasters like Torrey Canyon, MARPOL is the foundational global treaty governing pollution from ships. Across six technical annexes, it bans plastic dumping at sea, restricts oil and chemical discharges, regulates ship sewage, and caps sulphur in marine fuels. Alongside double-hull tanker mandates, MARPOL helped cut large accidental tanker oil spills by more than 90% between the 1970s and the 2020s, even as global maritime trade expanded massively.",
       "poseidonDialogue": "At times mortals do learn from the wrecks they leave behind. After the oil slicks of the seventies, your seafaring nations finally bound their fleets to rules against dumping oil and waste overboard, cutting major tanker spills by nine-tenths. Laws only hold value when captains obey them, yet MARPOL proved restraint at sea is possible.",
+      "followUps": [],
       "semanticConcepts": [
         "international maritime pollution law",
         "operational discharge bans",
@@ -843,14 +1195,22 @@
         "imo regulatory framework"
       ],
       "citations": [
-        "International Maritime Organization (IMO), International Convention for the Prevention of Pollution from Ships (MARPOL)",
-        "ITOPF, Oil Tanker Spill Statistics Annual Report"
-      ]
+        {
+          "publisher": "International Maritime Organization (IMO)",
+          "title": "International Convention for the Prevention of Pollution from Ships (MARPOL)"
+        },
+        {
+          "publisher": "ITOPF",
+          "title": "Oil Tanker Spill Statistics Annual Report"
+        }
+      ],
+      "related": ["humpback_whale_conservation_recovery", "un_high_seas_treaty_bbnj"]
     },
     {
       "id": "humpback_whale_conservation_recovery",
       "title": "The Recovery of Humpback Whale Populations",
       "topic": "Ocean Governance & Recovery",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "humpback whale",
@@ -865,6 +1225,7 @@
       ],
       "historicalContext": "Driven to the brink by 20th-century industrial whaling, humpback whales stand as one of modern marine conservation's strongest recovery stories following the 1986 commercial whaling moratorium. In the Southwest Atlantic, humpback numbers rebounded from fewer than 500 individuals in the mid-1950s to more than 25,000, nearing pre-whaling estimates, with strong recoveries also recorded off eastern and western Australia. Though entanglement in fishing gear and shifting prey from warming waters remain threats, their comeback demonstrates the ocean's resilience when industrial slaughter stops.",
       "poseidonDialogue": "When mortals finally laid down their harpoons in the South Atlantic, my humpbacks returned from fewer than five hundred survivors to tens of thousands breaching once more beneath the southern stars. Their songs carry across the basins again, proof that my realm still knows how to heal when you step back. Give the sea breathing room, and life rushes to fill it.",
+      "followUps": [],
       "semanticConcepts": [
         "marine megafauna rebound",
         "post-moratorium conservation success",
@@ -872,14 +1233,22 @@
         "southwest atlantic humpbacks"
       ],
       "citations": [
-        "Zerbini et al., Assessing the recovery of an Antarctic predator from historical exploitation, Royal Society Open Science (2019)",
-        "IUCN Red List, Megaptera novaeangliae (Humpback Whale) Assessment"
-      ]
+        {
+          "publisher": "Zerbini et al.",
+          "title": "Assessing the recovery of an Antarctic predator from historical exploitation, Royal Society Open Science (2019)"
+        },
+        {
+          "publisher": "IUCN Red List",
+          "title": "Megaptera novaeangliae (Humpback Whale) Assessment"
+        }
+      ],
+      "related": ["marpol_international_shipping_law", "un_high_seas_treaty_bbnj"]
     },
     {
       "id": "un_high_seas_treaty_bbnj",
       "title": "The UN High Seas Treaty (BBNJ Agreement) and 30x30",
       "topic": "Ocean Governance & Recovery",
+      "kind": "history",
       "mood": "calm",
       "keywords": [
         "high seas treaty",
@@ -894,6 +1263,7 @@
       ],
       "historicalContext": "Nearly two-thirds of the ocean lies beyond any nation's exclusive economic zone, long governed by a fragmented patchwork of fishing and shipping rules with almost no mechanism to protect entire ecosystems. Adopted at the United Nations in June 2023 and entering into force in January 2026 after surpassing its 60-ratification threshold, the BBNJ Agreement (High Seas Treaty) creates legally binding tools for high-seas Marine Protected Areas, environmental impact assessments, and fair sharing of marine genetic resources. It provides the legal backbone needed to pursue the global 30x30 goal of protecting 30% of the ocean by 2030.",
       "poseidonDialogue": "For centuries the open ocean beyond your borders was treated as a lawless commons where any fleet could take without answering to anyone. Now your nations have signed a binding pact to shield international waters and judge the cost of your schemes before you strike the seabed. Keep your oath on the waves, not just on parchment, and my trident stays calm.",
+      "followUps": [],
       "semanticConcepts": [
         "high seas biodiversity treaty",
         "areas beyond national jurisdiction",
@@ -901,8 +1271,64 @@
         "binding environmental assessments"
       ],
       "citations": [
-        "United Nations DOALOS, Agreement under UNCLOS on Marine Biological Diversity of Areas beyond National Jurisdiction (BBNJ)",
-        "Kunming-Montreal Global Biodiversity Framework, Target 3 (30x30)"
+        {
+          "publisher": "United Nations DOALOS",
+          "title": "Agreement under UNCLOS on Marine Biological Diversity of Areas beyond National Jurisdiction (BBNJ)"
+        },
+        {
+          "publisher": "Kunming-Montreal Global Biodiversity Framework",
+          "title": "Target 3 (30x30)"
+        }
+      ],
+      "related": ["humpback_whale_conservation_recovery", "marpol_international_shipping_law"]
+    },
+    {
+      "id": "the_changing_sea_overview",
+      "title": "What is happening to the sea: an overview",
+      "topic": "Climate & Warming Ocean",
+      "kind": "history",
+      "mood": "calm",
+      "keywords": [
+        "what is happening",
+        "happening",
+        "changing sea",
+        "overview",
+        "state of the ocean",
+        "ocean change"
+      ],
+      "historicalContext": "An overview drawn from records already in this room. On 23–24 August 2023, global daily sea surface temperature reached a record 21.02 °C, and sea surface temperatures were record-high for the time of year from April to December 2023 (Copernicus). From January 2023 to April 2025, bleaching-level heat stress reached 83.7% of the world's coral reef area; the source says it was driven by record ocean temperatures, and not every reef in that area fully bleached. In late 2024, sea ice hit record lows at both poles: Antarctic sea ice for November and Arctic sea ice for December (Copernicus).",
+      "poseidonDialogue": "You ask what is happening to my seas. Listen. In August 2023 their surface grew hotter than ever measured, 21.02 degrees Celsius for a day, and from April to December they stayed the warmest on record for the time of year. Heat strong enough to bleach coral then struck 83.7 per cent of the world's reef area. At the end of 2024, the ice shrank to record lows at both poles. Ask me of any one of these, and I will say more.",
+      "followUps": [
+        "The records say the reefs were driven to bleach by record ocean temperatures. But mark this: not every reef in that heat fully bleached."
+      ],
+      "semanticConcepts": [
+        "state of the ocean",
+        "ocean warming overview",
+        "record sea surface temperature",
+        "coral bleaching",
+        "polar sea ice loss"
+      ],
+      "citations": [
+        {
+          "publisher": "Copernicus C3S – Global Climate Highlights 2023",
+          "title": "Government / scientific agency",
+          "url": "https://climate.copernicus.eu/global-climate-highlights-2023"
+        },
+        {
+          "publisher": "The Maritime Executive",
+          "title": "News media",
+          "url": "https://maritime-executive.com/article/unprecedented-bleaching-event-affects-84-percent-of-world-s-corals"
+        },
+        {
+          "publisher": "Copernicus C3S – Global Climate Highlights 2024",
+          "title": "Government / scientific agency",
+          "url": "https://climate.copernicus.eu/global-climate-highlights-2024"
+        }
+      ],
+      "related": [
+        "cl_2023_027_sea_surface_record",
+        "cl_2025_001_biggest_coral_bleaching",
+        "cl_2024_034_sea_ice_both_poles"
       ]
     }
   ]

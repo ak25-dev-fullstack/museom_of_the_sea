@@ -12,15 +12,35 @@ import helmet from 'helmet';
 import cors from 'cors';
 import { env } from './config/env.js';
 import { healthRouter } from './routes/health.js';
+import { createConversationRouter } from './routes/conversation.js';
+import {
+  loadLore,
+  MemorySessionStore,
+  type LoreStore,
+  type SessionStore,
+} from './models/storage.js';
+import { buildIndex } from './services/bm25Service.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
+
+/** What the app is built around. Tests pass their own store (e.g. with a fake clock). */
+export interface AppOptions {
+  /** Where sessions are kept. Default: a new in-memory store. */
+  sessions?: SessionStore;
+  /** The checked lore to search. Default: {@link loadLore} on the files in `src/data/`. */
+  lore?: LoreStore;
+}
 
 /**
  * Creates a fully configured Express app.
  *
+ * @param options - See {@link AppOptions}.
  * @returns The Express app, ready to `listen` or to pass to Supertest.
  */
-export function createApp(): Express {
+export function createApp(options: AppOptions = {}): Express {
+  const sessions = options.sessions ?? new MemorySessionStore();
+  // Counted once here, not on every message.
+  const lore = buildIndex((options.lore ?? loadLore()).entries);
   const app = express();
 
   app.disable('x-powered-by');
@@ -29,6 +49,7 @@ export function createApp(): Express {
   app.use(express.json({ limit: '10kb' }));
 
   app.use('/api/health', healthRouter);
+  app.use('/api', createConversationRouter({ sessions, lore }));
 
   app.use(notFound);
   app.use(errorHandler);

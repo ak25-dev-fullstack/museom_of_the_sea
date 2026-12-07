@@ -9,6 +9,7 @@
       "id": "creature_polyphemus",
       "title": "Polyphemus, the Cyclops",
       "topic": "Giants & Cyclopes",
+      "kind": "myth",
       "mood": "wrathful",
       "keywords": [
         "polyphemus",
@@ -25,6 +26,10 @@
       ],
       "historicalContext": "Polyphemus was a giant one-eyed Cyclops, son of Poseidon and the sea-nymph Thoosa (daughter of Phorcys). In Book 9 of Homer's Odyssey, he traps Odysseus and twelve crewmen in his cave and eats six of them before Odysseus gets him drunk on strong wine, gives his name as 'Nobody', blinds him with a heated olive-wood stake, and escapes beneath his sheep. When Odysseus foolishly shouts his real name from the ship, Polyphemus prays to Poseidon for vengeance, driving the sea god's wrath across the rest of the epic; later poets such as Theocritus and Ovid also portray Polyphemus hopelessly courting the nymph Galatea and crushing her lover Acis beneath a boulder.",
       "poseidonDialogue": "My son was a brute, yet he was mine, so do not speak lightly of his blinding, mortal. Odysseus thought calling himself 'Nobody' was a clever trick, until he boasted his true name across my waves and Polyphemus cried out to me. He prayed and I answered, teaching that cunning sailor that wit is no substitute for safety on my sea.",
+      "followUps": [
+        "He prayed and I answered. Odysseus learned what it costs to mock my blood.",
+        "'Nobody'? A clever trick. But cleverness is not the same thing as safety on my sea."
+      ],
       "semanticConcepts": [
         "blinding of polyphemus",
         "poseidon wrath against odysseus",
@@ -32,15 +37,26 @@
         "galatea and acis pastoral myth"
       ],
       "citations": [
-        "Homer, Odyssey 1.68-75; Book 9",
-        "Ovid, Metamorphoses 13.750-897",
-        "Theocritus, Idylls 11"
-      ]
+        {
+          "publisher": "Homer",
+          "title": "Odyssey 1.68-75 (parentage) and Book 9 (the cave)"
+        },
+        {
+          "publisher": "Ovid",
+          "title": "Metamorphoses 13.750-897 (Galatea and Acis)"
+        },
+        {
+          "publisher": "Theocritus",
+          "title": "Idylls 11 (the Cyclops in love)"
+        }
+      ],
+      "related": ["god_poseidon", "god_phorcys", "creature_aloadae"]
     },
     {
       "id": "creature_pegasus",
       "title": "Pegasus, the Winged Horse",
       "topic": "Divine Steeds & Animals",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "pegasus",
@@ -57,6 +73,10 @@
       ],
       "historicalContext": "Son of Poseidon and the Gorgon Medusa, the winged horse Pegasus sprang from Medusa's neck alongside his brother Chrysaor when Perseus beheaded her, taking his name in Hesiod from the springs (pegai) of Ocean. Bellerophon tamed him using a golden bridle gifted by Athena and rode him to slay the fire-breathing Chimera, though Pegasus later threw Bellerophon when the hero tried to fly up to Olympus. Pegasus went on to carry Zeus's thunder and lightning, struck Mount Helicon with his hoof to create the Muses' Hippocrene spring, and was placed among the stars as a constellation.",
       "poseidonDialogue": "Born of my blood and the Gorgon's, Pegasus was a horse of the sea made flesh who chose the open sky, and even I could not keep him bound to the earth. He threw Bellerophon when mortal pride aimed too high, struck a sacred spring for the Muses, and still rides among the constellations. Ask me all you like about the winged horse, mortal, just do not ask me about the Gorgon.",
+      "followUps": [
+        "A horse of the sea made flesh, and he chose the sky. I forgive him.",
+        "Do not ask me about the Gorgon. Ask about the horse."
+      ],
       "semanticConcepts": [
         "birth of pegasus from medusa",
         "bellerophon and the golden bridle",
@@ -64,16 +84,34 @@
         "winged steed of olympus"
       ],
       "citations": [
-        "Hesiod, Theogony 276-286",
-        "Pindar, Olympian Odes 13.63-92; Isthmian Odes 7.44-47",
-        "Ovid, Metamorphoses Books 4-5",
-        "Pseudo-Hyginus, Astronomica 2.18"
-      ]
+        {
+          "publisher": "Hesiod",
+          "title": "Theogony lines 276-286"
+        },
+        {
+          "publisher": "Pindar",
+          "title": "Olympian Odes 13 lines 63-92 (the golden bridle)"
+        },
+        {
+          "publisher": "Pindar",
+          "title": "Isthmian Odes 7 lines 44-47 (Bellerophon's fall)"
+        },
+        {
+          "publisher": "Ovid",
+          "title": "Metamorphoses Book 4 (birth) and Book 5 (Hippocrene)"
+        },
+        {
+          "publisher": "Pseudo-Hyginus",
+          "title": "Astronomica 2.18 (the constellation)"
+        }
+      ],
+      "related": ["god_poseidon", "creature_medusa", "creature_chrysaor"]
     },
     {
       "id": "creature_scylla",
       "title": "Scylla, the Six-Headed Monster",
       "topic": "Sea Monsters",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "scylla",
@@ -90,6 +128,10 @@
       ],
       "historicalContext": "Lurking in a high cliff cave opposite the whirlpool Charybdis, Scylla is described in Homer's Odyssey as a daughter of Crataeis with twelve dangling feet and six long necks, each ending in a head with triple rows of teeth that snatch six of Odysseus's sailors as he passes. Ancient traditions disagree on her origins: Ovid portrays her as a beautiful nymph loved by the sea-god Glaucus until the jealous sorceress Circe poisoned her bathing pool, while later commentators Servius and Tzetzes recount a version where Poseidon loved Scylla and his jealous queen Amphitrite transformed her instead.",
       "poseidonDialogue": "Six long necks, six snapping mouths, and still foolish captains steer straight beneath her cliff without listening to warnings. Even Odysseus had to pay her toll of six crewmen rather than feed his whole ship to Charybdis, and do not expect me to intervene when my sea collects its share. Some gossip that my queen made her what she is, and my queen is not a subject for your curiosity.",
+      "followUps": [
+        "Six heads, six mouths, and still sailors steer towards her. You mortals never listen.",
+        "Even Odysseus paid her toll. The sea takes its share, and I take mine. Do not ask me to intervene."
+      ],
       "semanticConcepts": [
         "six-headed strait hazard",
         "odysseus passage past scylla",
@@ -97,16 +139,30 @@
         "ancient mediterranean maritime danger"
       ],
       "citations": [
-        "Homer, Odyssey 12.73-126; 12.234-259",
-        "Ovid, Metamorphoses 13.730-968; 14.1-74",
-        "Servius, Commentary on Virgil's Aeneid 3.420",
-        "Tzetzes, Commentary on Lycophron 45"
-      ]
+        {
+          "publisher": "Homer",
+          "title": "Odyssey 12.73-126 and 12.234-259"
+        },
+        {
+          "publisher": "Ovid",
+          "title": "Metamorphoses 13.730-968 and 14.1-74 (Glaucus, Circe and the transformation)"
+        },
+        {
+          "publisher": "Servius",
+          "title": "Commentary on Virgil's Aeneid 3.420"
+        },
+        {
+          "publisher": "Tzetzes",
+          "title": "Commentary on Lycophron 45 (Amphitrite's jealousy)"
+        }
+      ],
+      "related": ["creature_charybdis", "creature_glaucus", "god_amphitrite"]
     },
     {
       "id": "creature_charybdis",
       "title": "Charybdis, the Whirlpool Monster",
       "topic": "Sea Monsters",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "charybdis",
@@ -122,6 +178,10 @@
       ],
       "historicalContext": "Lying beneath a wild fig tree on a low rock a bowshot from Scylla, Charybdis sucks down the sea and belches it back out three times every day, a hazard later Greeks located in the Strait of Messina between Italy and Sicily. Circe warns Odysseus that not even Poseidon could rescue a ship caught in her vortex, though Odysseus survives a second encounter after his shipwreck by clinging to the overhanging fig tree until she spits his raft timbers back up. Homer names no parents for her, but the commentator Servius calls her a greedy daughter of Poseidon and Gaia whom Zeus struck into the sea with a thunderbolt for stealing Heracles's cattle.",
       "poseidonDialogue": "The sea breathes in and out through Charybdis three times a day, and I have never felt any need to halt her. Some mortals claim she is my daughter by Gaia, struck down by Zeus's bolt; I neither claim her nor deny her, for she is the sea's raw pull and I am its master. Scylla takes six while Charybdis takes the whole hull, so pick your heading and do not blame my waters.",
+      "followUps": [
+        "Some say she is my daughter. I neither claim her nor deny her. I have no need to.",
+        "Scylla takes six. Charybdis takes all. Choose, mortal, and do not blame my sea."
+      ],
       "semanticConcepts": [
         "tidal whirlpool hazard",
         "strait of messina geography",
@@ -129,15 +189,26 @@
         "between scylla and charybdis"
       ],
       "citations": [
-        "Homer, Odyssey 12.101-110; 12.426-446",
-        "Servius, Commentary on Virgil's Aeneid 3.420",
-        "Thucydides, History of the Peloponnesian War 4.24"
-      ]
+        {
+          "publisher": "Homer",
+          "title": "Odyssey 12.101-110 and 12.426-446"
+        },
+        {
+          "publisher": "Servius",
+          "title": "Commentary on Virgil's Aeneid 3.420"
+        },
+        {
+          "publisher": "Thucydides",
+          "title": "History of the Peloponnesian War 4.24 (the strait at Messina)"
+        }
+      ],
+      "related": ["creature_scylla", "god_poseidon", "god_gaia"]
     },
     {
       "id": "creature_chrysaor",
       "title": "Chrysaor of the Golden Sword",
       "topic": "Giants & Cyclopes",
+      "kind": "myth",
       "mood": "wrathful",
       "keywords": [
         "chrysaor",
@@ -152,6 +223,10 @@
       ],
       "historicalContext": "Brother of Pegasus and son of Poseidon and Medusa, Chrysaor sprang from Medusa's neck when Perseus beheaded her, emerging already gripping a golden blade that gave him his name ('golden sword'). While Pegasus ascended to Olympus, Chrysaor remained on earth, wed the Oceanid Callirrhoe, and fathered the three-bodied giant Geryon, whose red cattle Heracles later stole. Rationalising historians such as Diodorus Siculus even reimagined Chrysaor as an ancient warrior-king of Iberia whose three sons fought Heracles.",
       "poseidonDialogue": "They named my son Chrysaor for the golden blade already gripped in his fist the instant he entered the world; my bloodline arrives armed. He wed a daughter of Oceanus and carved out a kingdom in the far west without waiting for anyone to hand him a crown. From him came my grandson Geryon, and when Heracles crossed the world to raid his herds, mortals called it a labour while I call it theft.",
+      "followUps": [
+        "He took a daughter of Oceanus for his queen, and his line ruled the far west. I do not hand out crowns, mortal. My sons take them.",
+        "From his line came Geryon, three bodies joined as one. Heracles crossed the world for his herds, and you mortals call that a labour. I call it theft."
+      ],
       "semanticConcepts": [
         "birth of chrysaor from medusa",
         "golden sword giant",
@@ -159,16 +234,30 @@
         "western oceanid dynasty"
       ],
       "citations": [
-        "Hesiod, Theogony 280-288; 979-983",
-        "Pseudo-Apollodorus, Bibliotheca 2.4.2; 2.5.10",
-        "Pseudo-Hyginus, Fabulae Preface; 151",
-        "Diodorus Siculus, Library of History 4.17.1-2"
-      ]
+        {
+          "publisher": "Hesiod",
+          "title": "Theogony lines 280-288 and 979-983"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 2.4.2 (birth) and 2.5.10 (Geryon)"
+        },
+        {
+          "publisher": "Pseudo-Hyginus",
+          "title": "Fabulae Preface and 151"
+        },
+        {
+          "publisher": "Diodorus Siculus",
+          "title": "Library of History 4.17.1-2"
+        }
+      ],
+      "related": ["creature_pegasus", "creature_medusa", "creature_geryon"]
     },
     {
       "id": "creature_hippocampus",
       "title": "The Hippocampus (Sea-Steeds)",
       "topic": "Divine Steeds & Animals",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "hippocampus",
@@ -185,6 +274,10 @@
       ],
       "historicalContext": "Named from the Greek words for horse (hippos) and sea-monster (kampos), the hippocampus combines the head and forequarters of a stallion with the coiling tail of a fish or sea-serpent. Hippocampi pull Poseidon's chariot across the waves and carry Nereids and Tritons throughout Greek and Roman mosaics, with Philostratus describing them as web-footed and blue-eyed like dolphins and Pausanias recording dedicated statues of them at Poseidon's Isthmian sanctuary. In Apollonius's Argonautica, a huge golden-maned horse leaping out of the Libyan surf is interpreted by Peleus as a sign that Amphitrite has unyoked Poseidon's chariot team.",
       "poseidonDialogue": "Horse at the chest and coiling sea-serpent behind, my hippocampi gallop across open swells as mortals ride a paved road, with white foam erasing their tracks. Web-footed, blue-eyed, and swift as dolphins, no land-bound team could ever keep pace with my chariot. The tiny seahorse swimming in your reefs is a very modest cousin indeed.",
+      "followUps": [
+        "They run the sea as mortals run a road, and the foam blots out their tracks.",
+        "Web-footed, blue-eyed, swift as dolphins. Your little sea-horse fish is a very poor cousin."
+      ],
       "semanticConcepts": [
         "poseidon chariot steeds",
         "hybrid horse and fish iconography",
@@ -192,16 +285,30 @@
         "argonautica libyan omen"
       ],
       "citations": [
-        "Apollonius Rhodius, Argonautica Book 4",
-        "Pausanias, Description of Greece 2.1.7-9",
-        "Philostratus the Elder, Imagines 1.8",
-        "Statius, Thebaid 2.45 ff."
-      ]
+        {
+          "publisher": "Apollonius Rhodius",
+          "title": "Argonautica Book 4 (the Argonauts in Libya)"
+        },
+        {
+          "publisher": "Pausanias",
+          "title": "Description of Greece 2.1.7-9"
+        },
+        {
+          "publisher": "Philostratus the Elder",
+          "title": "Imagines 1.8"
+        },
+        {
+          "publisher": "Statius",
+          "title": "Thebaid 2.45 ff."
+        }
+      ],
+      "related": ["god_poseidon", "god_amphitrite", "creature_triton"]
     },
     {
       "id": "creature_trojan_cetus",
       "title": "The Trojan Sea Monster (Cetus)",
       "topic": "Sea Monsters",
+      "kind": "myth",
       "mood": "wrathful",
       "keywords": [
         "trojan sea monster",
@@ -217,6 +324,10 @@
       ],
       "historicalContext": "After Poseidon and Apollo built the walls of Troy for King Laomedon and were cheated of their agreed wages, Poseidon sent a monstrous Cetus inland on a flood-tide to snatch people from the Trojan plain. An oracle decreed that only sacrificing Laomedon's daughter Hesione could stop the devastation, so she was chained to coastal rocks until Heracles agreed to kill the beast in exchange for Laomedon's divine horses. Philostratus the Younger describes the monster with huge eyes, a spiny brow, and triple rows of teeth; when Laomedon cheated Heracles too, Heracles later returned to sack what Ovid calls Troy's 'twice-perjured' walls.",
       "poseidonDialogue": "Laomedon swore me honest wages for raising Troy's walls, then laughed in my face and threatened to bind me, so I sent the sea inland to collect what was owed. My monster rode the flood-tide straight onto his fields until the king chained his own daughter to the rocks. Heracles slew the beast and got cheated as well; Troy's walls were twice-perjured, and the city eventually paid in ash.",
+      "followUps": [
+        "My monster rode the flood-tide onto his plain and took his people from the fields. A king who cheats a god pays with his city.",
+        "Heracles killed it, and Laomedon cheated him too. Twice-perjured walls, mortal. Troy fell for what it owed."
+      ],
       "semanticConcepts": [
         "punishment of king laomedon",
         "sacrifice of hesione",
@@ -224,16 +335,42 @@
         "origins of poseidon hatred of troy"
       ],
       "citations": [
-        "Homer, Iliad 20.144-148; 21.441-457",
-        "Pseudo-Apollodorus, Bibliotheca 2.5.9",
-        "Ovid, Metamorphoses 11.194-217",
-        "Philostratus the Younger, Imagines 12"
-      ]
+        {
+          "publisher": "Homer",
+          "title": "Iliad 20.144-148 and 21.441-457"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 2.5.9"
+        },
+        {
+          "publisher": "Diodorus Siculus",
+          "title": "Library of History 4.42"
+        },
+        {
+          "publisher": "Pseudo-Hyginus",
+          "title": "Fabulae 89"
+        },
+        {
+          "publisher": "Ovid",
+          "title": "Metamorphoses 11.194-217"
+        },
+        {
+          "publisher": "Valerius Flaccus",
+          "title": "Argonautica 2.450 ff."
+        },
+        {
+          "publisher": "Philostratus the Younger",
+          "title": "Imagines 12"
+        }
+      ],
+      "related": ["god_poseidon", "god_apollo", "god_heracles"]
     },
     {
       "id": "creature_sirens",
       "title": "The Sirens",
       "topic": "Mythic Hybrids & Monsters",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "sirens",
@@ -250,6 +387,10 @@
       ],
       "historicalContext": "In classical Greek myth, the Sirens were not mermaids but bird-bodied nymphs (most commonly daughters of the river-god Achelous and a Muse such as Melpomene) whose irresistible singing lured sailors to waste away on their rocky island. Warned by Circe in the Odyssey, Odysseus plugged his crew's ears with beeswax and had himself lashed to the mast so he could hear them safely, while Orpheus earlier drowned out their voices with his lyre to guide the Argonauts past. Apollodorus adds that the Sirens were fated to die if any vessel escaped their song unharmed, ending their lives once Odysseus sailed clear.",
       "poseidonDialogue": "They were never mine: bird-bodied daughters of a river god and a Muse, perched on rocks above my waves and singing as if they owned the water. Odysseus crept past them bound to a mast, still paying off the debt for my son's eye, and not even their sweet voices could cancel what he owed me. They perished simply from being heard and ignored; the sea has witnessed far harder ends.",
+      "followUps": [
+        "Odysseus sailed past them lashed to a mast, still paying for my son's eye. Even a song could not drown that debt.",
+        "They died of being heard and then ignored. The sea has watched harder ends than that."
+      ],
       "semanticConcepts": [
         "bird-bodied singing nymphs",
         "odysseus wax and mast stratagem",
@@ -257,15 +398,26 @@
         "classical sirens versus later mermaids"
       ],
       "citations": [
-        "Homer, Odyssey 12.39-54; 12.158-200",
-        "Apollonius Rhodius, Argonautica 4.891-921",
-        "Pseudo-Apollodorus, Bibliotheca Epitome 7.18-19"
-      ]
+        {
+          "publisher": "Homer",
+          "title": "Odyssey 12.39-54 and 12.158-200"
+        },
+        {
+          "publisher": "Apollonius Rhodius",
+          "title": "Argonautica 4.891-921"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca Epitome 7.18-19"
+        }
+      ],
+      "related": ["creature_minotaur", "creature_pegasus", "creature_aloadae"]
     },
     {
       "id": "creature_minotaur",
       "title": "The Minotaur (Asterion)",
       "topic": "Mythic Hybrids & Monsters",
+      "kind": "myth",
       "mood": "wrathful",
       "keywords": [
         "minotaur",
@@ -281,6 +433,10 @@
       ],
       "historicalContext": "Properly named Asterion ('the starry one'), the Minotaur had the head of a bull on a human body and was born as Poseidon's punishment against King Minos of Crete. After Minos broke his vow to sacrifice the magnificent bull Poseidon sent up from the sea, Poseidon maddened the bull and inflicted Queen Pasiphae with an unnatural passion for it; with the help of Daedalus's hollow wooden cow, she conceived the Minotaur. Imprisoned inside Daedalus's Labyrinth and fed an Athenian tribute of seven youths and seven maidens, the Minotaur was finally slain by Theseus using Ariadne's ball of thread.",
       "poseidonDialogue": "Minos still burns in my memory: I raised the finest bull in my ocean to confirm his crown, and he broke his oath to sacrifice it back to me. Vows made to a god are not suggestions, so I shattered his house from within until its shame prowled beneath his palace floor in Daedalus's maze. Mention that bull lightly and you will see how long a sea god remembers a broken promise.",
+      "followUps": [
+        "He cheated me, so I broke his house. His queen was driven mad, and the shame of it crawls through that labyrinth to this day. I do not forgive. I do not forget.",
+        "Bring up that bull again and I will show you what a god does to those who mock him."
+      ],
       "semanticConcepts": [
         "punishment of king minos",
         "labyrinth of daedalus",
@@ -288,15 +444,26 @@
         "divine oath vengeance"
       ],
       "citations": [
-        "Pseudo-Apollodorus, Bibliotheca 3.1.3-4; Epitome 1.7-9",
-        "Diodorus Siculus, Library of History 4.61; 4.77",
-        "Ovid, Metamorphoses 8.152-182"
-      ]
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 3.1.3-4 and Epitome 1.7-9"
+        },
+        {
+          "publisher": "Diodorus Siculus",
+          "title": "Library of History 4.61 and 4.77"
+        },
+        {
+          "publisher": "Ovid",
+          "title": "Metamorphoses 8.152-182"
+        }
+      ],
+      "related": ["creature_pegasus", "creature_sirens", "creature_aloadae"]
     },
     {
       "id": "creature_medusa",
       "title": "Medusa, the Mortal Gorgon",
       "topic": "Mythic Hybrids & Monsters",
+      "kind": "myth",
       "mood": "wrathful",
       "keywords": [
         "medusa",
@@ -314,6 +481,10 @@
       ],
       "historicalContext": "Medusa was the sole mortal among the three Gorgons, daughters of the ancient sea deities Phorcys and Ceto, whose direct gaze turned onlookers to stone. Ancient poets give sharply conflicting accounts of her link to Poseidon and Athena: Hesiod simply says she lay with Poseidon in a spring meadow, Apollodorus attributes Athena's anger to Medusa boasting of her beauty, and Ovid's later account describes Poseidon assaulting her in Athena's temple, after which Athena cursed Medusa's hair into snakes. Perseus eventually beheaded her using his polished bronze shield as a mirror, releasing Poseidon's children Pegasus and Chrysaor before Athena fixed Medusa's head onto her shield.",
       "poseidonDialogue": "Poets spin that tale in conflicting ways, and none of their versions reflect well on Olympus, so spare me questions about Athena's temple. It was Athena who laid the curse upon her, and mortals have been interrogating me about it for three thousand years without liking my silence. From Medusa's blood sprang my winged horse Pegasus and my golden-sworded son Chrysaor, and that is the part of the story I will speak of.",
+      "followUps": [
+        "Athena punished her, not me. Mortals have asked me about that for three thousand years. I have no answer that satisfies them.",
+        "From her blood came a winged horse and a son with a golden sword. That much of the story I will speak of."
+      ],
       "semanticConcepts": [
         "mortal gorgon daughter of phorcys",
         "hesiod versus ovid myth variants",
@@ -321,15 +492,26 @@
         "birth of pegasus and chrysaor"
       ],
       "citations": [
-        "Hesiod, Theogony 270-283",
-        "Ovid, Metamorphoses 4.765-803",
-        "Pseudo-Apollodorus, Bibliotheca 2.4.2-3"
-      ]
+        {
+          "publisher": "Hesiod",
+          "title": "Theogony lines 270-283"
+        },
+        {
+          "publisher": "Ovid",
+          "title": "Metamorphoses 4.765-803"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 2.4.2-3"
+        }
+      ],
+      "related": ["god_athena", "creature_pegasus", "creature_chrysaor"]
     },
     {
       "id": "creature_cretan_bull",
       "title": "The Cretan Bull (Marathonian Bull)",
       "topic": "Divine Steeds & Animals",
+      "kind": "myth",
       "mood": "wrathful",
       "keywords": [
         "cretan bull",
@@ -344,6 +526,10 @@
       ],
       "historicalContext": "When Minos prayed for a divine sign to prove his right to Crete's throne, Poseidon sent a magnificent bull out of the sea on condition that Minos sacrifice it back to him. Because Minos kept the animal for his herds and substituted an inferior bull, Poseidon drove the beast wild across Crete and made Queen Pasiphae fall in love with it, leading to the birth of the Minotaur. Heracles later captured the bull as his seventh labour (riding it back across the sea to Greece in Diodorus's telling), where it was set loose to terrorise Marathon until Theseus subdued it and sacrificed it to Apollo.",
       "poseidonDialogue": "I sent Minos the finest bull my sea ever forged, meant to return to me in altar smoke. When a mortal hoards a gift owed to a god, that gift turns savage, and my bull tore Crete apart before fathering the shame in Minos's basement. It took both Heracles and Theseus to clean up the mess left behind by one greedy king.",
+      "followUps": [
+        "When a gift to a god is kept, the gift turns. My bull ran wild across Crete, and the rest you know.",
+        "Heracles carried it off and Theseus finished it at Marathon. Two heroes to clean up after one greedy king."
+      ],
       "semanticConcepts": [
         "sea-born bull of minos",
         "heracles seventh labour",
@@ -351,15 +537,26 @@
         "consequences of broken sacrifice vows"
       ],
       "citations": [
-        "Pseudo-Apollodorus, Bibliotheca 2.5.7; 3.1.3-4; Epitome 1.5",
-        "Diodorus Siculus, Library of History 4.13.4",
-        "Plutarch, Life of Theseus 14"
-      ]
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 3.1.3-4, 2.5.7 and Epitome 1.5"
+        },
+        {
+          "publisher": "Diodorus Siculus",
+          "title": "Library of History 4.13.4"
+        },
+        {
+          "publisher": "Plutarch",
+          "title": "Life of Theseus 14"
+        }
+      ],
+      "related": ["creature_minotaur", "god_heracles", "creature_arion"]
     },
     {
       "id": "creature_ethiopian_cetus",
       "title": "The Ethiopian Sea Monster (Cetus)",
       "topic": "Sea Monsters",
+      "kind": "myth",
       "mood": "wrathful",
       "keywords": [
         "ethiopian sea monster",
@@ -376,6 +573,10 @@
       ],
       "historicalContext": "When Queen Cassiopeia of Aethiopia boasted that she outshone the Nereids in beauty, the insulted sea-nymphs appealed to Poseidon, who flooded King Cepheus's coast and unleashed a giant Cetus to ravage the kingdom. After the oracle of Ammon declared that Princess Andromeda must be chained to a coastal rock as an offering, Perseus flew down while returning from slaying Medusa, killed the sea monster, and won Andromeda's hand. Classical writers sometimes located the rock at Joppa (modern Jaffa), where Pliny the Elder claims giant bones attributed to the monster were later shipped to Rome for display, while the beast itself was placed in the sky as the constellation Cetus.",
       "poseidonDialogue": "Cassiopeia dared place her own mortal vanity above the fifty daughters of Nereus, forgetting that my very queen Amphitrite is one of them. I answered with a flood-tide and a beast from the deep, and it was their own oracle that chained Andromeda to the cliff, not I. Perseus swooped in on borrowed winged sandals and struck my monster down; borrowed gear or not, I will grant him the kill.",
+      "followUps": [
+        "I sent the flood and the beast. The oracle named the price, not I.",
+        "Perseus came flying in on winged sandals and cut it down. A hero with borrowed gear, but I will grant him the kill."
+      ],
       "semanticConcepts": [
         "cassiopeia hubris against the nereids",
         "rescue of andromeda by perseus",
@@ -383,16 +584,34 @@
         "ancient joppa monster relics"
       ],
       "citations": [
-        "Pseudo-Apollodorus, Bibliotheca 2.4.3",
-        "Ovid, Metamorphoses 4.663-739",
-        "Pseudo-Hyginus, Astronomica 2.31",
-        "Strabo, Geography 16.2.28; Pliny the Elder, Natural History 9.11"
-      ]
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 2.4.3"
+        },
+        {
+          "publisher": "Ovid",
+          "title": "Metamorphoses 4.663-739"
+        },
+        {
+          "publisher": "Pseudo-Hyginus",
+          "title": "Astronomica 2.31 (the constellation)"
+        },
+        {
+          "publisher": "Strabo",
+          "title": "Geography 16.2.28 (Joppa)"
+        },
+        {
+          "publisher": "Pliny the Elder",
+          "title": "Natural History 9.11 (the bones in Rome)"
+        }
+      ],
+      "related": ["creature_nereids", "creature_medusa", "creature_trojan_cetus"]
     },
     {
       "id": "creature_bull_of_hippolytus",
       "title": "The Bull from the Sea (Curse of Hippolytus)",
       "topic": "Sea Monsters",
+      "kind": "myth",
       "mood": "wrathful",
       "keywords": [
         "hippolytus",
@@ -407,6 +626,10 @@
       ],
       "historicalContext": "In Euripides's tragedy Hippolytus, Poseidon had bound himself by oath to grant his son Theseus three wishes without fail. After Aphrodite stirred Queen Phaedra to falsely accuse Hippolytus, Theseus spent one wish cursing his own son; as Hippolytus drove his chariot along the shore near Troezen, a towering wave burst open to release a monstrous sea bull that panicked his horses and dragged him to his death. Artemis appeared afterwards to reveal Hippolytus's innocence too late, explaining that even she could not block Poseidon's fulfilled vow.",
       "poseidonDialogue": "My son Theseus called in a vow I had sworn, and a god who breaks his sworn word ceases to be a god. I lifted the wave, sent the bull onto the beach, and Hippolytus's own terrified horses did the rest; whether the curse was just belonged on Theseus's conscience, not mine. Do not lecture me about the boy when it was Aphrodite who set the whole trap in motion.",
+      "followUps": [
+        "The wave rose, the bull came, the horses did the rest. Whether the curse was just was Theseus's burden, not mine.",
+        "Do not lecture me about Hippolytus. Ask Aphrodite whose idea it was."
+      ],
       "semanticConcepts": [
         "three wishes of theseus",
         "euripides hippolytus tragedy",
@@ -414,15 +637,26 @@
         "binding nature of divine oaths"
       ],
       "citations": [
-        "Euripides, Hippolytus 43-46; 1173-1254",
-        "Ovid, Metamorphoses 15.497-529",
-        "Seneca, Phaedra 1000-1114"
-      ]
+        {
+          "publisher": "Euripides",
+          "title": "Hippolytus lines 43-46 and 1173-1254"
+        },
+        {
+          "publisher": "Ovid",
+          "title": "Metamorphoses 15.497-529"
+        },
+        {
+          "publisher": "Seneca",
+          "title": "Phaedra lines 1000-1114"
+        }
+      ],
+      "related": ["god_aphrodite", "god_artemis", "creature_charybdis"]
     },
     {
       "id": "creature_arion",
       "title": "Arion (Areion), the Immortal Horse",
       "topic": "Divine Steeds & Animals",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "arion",
@@ -438,6 +672,10 @@
       ],
       "historicalContext": "Arion was an immortal horse of matchless speed born in Arcadia to Poseidon and Demeter alongside the mystery goddess Despoina, an episode Pausanias credits with giving Poseidon his title Hippios (Lord of Horses) and Demeter her angry local title Erinys at Thelpusa. Passing from King Oncus to Heracles, who rode him into battle, Arion eventually belonged to King Adrastus of Argos. Homer highlights his divine lineage in the Iliad, and Apollodorus notes that Arion alone carried Adrastus safely out of the disaster of the Seven against Thebes when every other commander perished.",
       "poseidonDialogue": "Ask my sister Demeter about Arcadia and she will turn her back on you, for she still keeps a shrine to her fury there and I do not begrudge her that. Ask me about the stallion Arion instead, because nothing on four hooves could ever catch his shadow. Heracles rode him to war, and Adrastus walked away alive from Thebes solely because my immortal horse outran doom itself.",
+      "followUps": [
+        "Arion outran everything on four legs. Heracles rode him. Adrastus lived because of him.",
+        "My sister still has a temple to her anger in Arcadia. I do not begrudge it to her."
+      ],
       "semanticConcepts": [
         "immortal swift horse of argos",
         "origin of poseidon hippios title",
@@ -445,16 +683,34 @@
         "arcadian divine parentage"
       ],
       "citations": [
-        "Pausanias, Description of Greece 8.25.4-10; 8.37.9",
-        "Pseudo-Apollodorus, Bibliotheca 3.6.8",
-        "Homer, Iliad 23.346-347",
-        "Statius, Thebaid Book 6"
-      ]
+        {
+          "publisher": "Pausanias",
+          "title": "Description of Greece 8.25.4-10 and 8.37.9"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 3.6.8"
+        },
+        {
+          "publisher": "Homer",
+          "title": "Iliad 23.346-347"
+        },
+        {
+          "publisher": "Statius",
+          "title": "Thebaid Book 6 (the Nemean Games)"
+        },
+        {
+          "publisher": "Hesiod",
+          "title": "Shield of Heracles lines 120 ff."
+        }
+      ],
+      "related": ["god_demeter", "god_heracles", "creature_balius_and_xanthus"]
     },
     {
       "id": "creature_golden_ram",
       "title": "Chrysomallos, the Golden Ram",
       "topic": "Divine Steeds & Animals",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "golden ram",
@@ -472,6 +728,10 @@
       ],
       "historicalContext": "According to Hyginus, when Poseidon hid the pursued maiden Theophane on the island of Crumissa by transforming her into a ewe, himself into a ram, and the islanders into flocks, their offspring was Chrysomallos, a flying ram with a fleece of gold (though Apollodorus attributes the ram to Hermes). Sent by the cloud-nymph Nephele to rescue her children Phrixus and Helle from sacrifice, the ram flew east across the sea, losing Helle to the strait named the Hellespont after her. Upon reaching Colchis, Phrixus sacrificed the ram, gave its Golden Fleece to King Aeetes (sparking Jason's Argonaut quest), and saw the ram placed in the heavens as the constellation Aries.",
       "poseidonDialogue": "Pure gold along its back and wind beneath its hooves; mortal kings and heroes tore each other apart for a generation just to touch my son's fleece. Phrixus repaid the creature that saved his life with a sacrificial knife, proving how strange mortal gratitude can be. When Jason later crossed my seas to claim that wool, every swell beneath the Argo was mine, and I chose to let him pass.",
+      "followUps": [
+        "Phrixus thanked it with a knife. Mortals have strange ideas of gratitude.",
+        "Jason crossed my seas for that fleece. Every wave he rode was mine, and I let him pass."
+      ],
       "semanticConcepts": [
         "origin of the golden fleece",
         "flight of phrixus and helle",
@@ -479,15 +739,30 @@
         "constellation aries myth"
       ],
       "citations": [
-        "Pseudo-Hyginus, Fabulae 3; 188; Astronomica 2.20",
-        "Ovid, Metamorphoses 6.117",
-        "Pseudo-Apollodorus, Bibliotheca 1.9.1"
-      ]
+        {
+          "publisher": "Pseudo-Hyginus",
+          "title": "Fabulae 3 and 188"
+        },
+        {
+          "publisher": "Ovid",
+          "title": "Metamorphoses 6.117"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 1.9.1"
+        },
+        {
+          "publisher": "Pseudo-Hyginus",
+          "title": "Astronomica 2.20"
+        }
+      ],
+      "related": ["creature_arion", "creature_balius_and_xanthus", "creature_cretan_bull"]
     },
     {
       "id": "creature_delphin",
       "title": "Delphin, the Dolphin of Poseidon",
       "topic": "Divine Steeds & Animals",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "dolphin",
@@ -502,6 +777,10 @@
       ],
       "historicalContext": "When the Nereid Amphitrite fled Poseidon's marriage proposal and hid near Atlas at the edge of the world, a clever dolphin tracked her down and persuaded her to become queen of the sea. In gratitude, Poseidon set the dolphin in the sky as the constellation Delphinus, and ancient sculptors routinely placed a dolphin in Poseidon's hand or beneath his foot. Greek lore paired dolphins repeatedly with Poseidon's household: one rescued his son Taras from shipwreck to found Taranto in southern Italy, and another bore the drowned boy Melicertes-Palaemon to the Isthmus of Corinth.",
       "poseidonDialogue": "My queen ran clear to the edge of the world to escape my courtship, and a dolphin found her and talked her home; I have held his kind in debt ever since. Look up on a clear summer night and you will see Delphinus shining where I placed him to repay loyal service. Harm a dolphin in my waters, mortal, and you will discover that my gratitude and my wrath last equally long.",
+      "followUps": [
+        "Look up on a summer night. I hung my messenger among the stars. That is how I pay my debts.",
+        "Harm a dolphin in my waters and you will learn how long a god's gratitude lasts, and how long his anger does."
+      ],
       "semanticConcepts": [
         "dolphin envoy to amphitrite",
         "constellation delphinus reward",
@@ -509,16 +788,30 @@
         "sacred animal of poseidon"
       ],
       "citations": [
-        "Pseudo-Hyginus, Astronomica 2.17",
-        "Oppian, Halieutica 1.383 ff.",
-        "Pausanias, Description of Greece 2.1.3; 10.10.8",
-        "Lucian, Dialogues of the Sea-Gods (Poseidon and the Dolphins)"
-      ]
+        {
+          "publisher": "Pseudo-Hyginus",
+          "title": "Astronomica 2.17"
+        },
+        {
+          "publisher": "Oppian",
+          "title": "Halieutica 1.383 ff."
+        },
+        {
+          "publisher": "Pausanias",
+          "title": "Description of Greece 2.1.3 (Melicertes) and 10.10.8 (Taras)"
+        },
+        {
+          "publisher": "Lucian",
+          "title": "Dialogues of the Sea-Gods Poseidon and the Dolphins"
+        }
+      ],
+      "related": ["god_amphitrite", "creature_nereids", "creature_arion"]
     },
     {
       "id": "creature_balius_and_xanthus",
       "title": "Balius and Xanthus, Horses of Achilles",
       "topic": "Divine Steeds & Animals",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "balius",
@@ -535,6 +828,10 @@
       ],
       "historicalContext": "Balius and Xanthus were two immortal, wind-swift horses given by Poseidon to the mortal Peleus on his wedding to the sea-goddess Thetis, after a prophecy led Zeus and Poseidon to abandon their own courtship of her. Homer notes they were foaled by the Harpy Podarge to the West Wind Zephyrus and later drew Achilles's chariot across the plains of Troy. When Patroclus fell in battle, the immortal team stood motionless and wept on the field, and in Book 19 of the Iliad Hera briefly granted Xanthus human speech to foretell Achilles's looming death before the Furies silenced him.",
       "poseidonDialogue": "I once wanted Thetis for myself until a prophecy changed my mind, so I sent Peleus two immortal horses as a wedding gift instead. They stood weeping on the dusty plain when Patroclus fell; undying creatures should never have to learn grief, yet mortals teach sorrow to everything they touch. When Xanthus opened his mouth to warn Achilles of his fate, he spoke true, for my horses do not lie.",
+      "followUps": [
+        "They wept for Patroclus. Immortal things should not have to learn grief, yet mortals teach it to everything they touch.",
+        "One of them spoke to Achilles of his death. My horses do not lie, mortal."
+      ],
       "semanticConcepts": [
         "wedding gift to peleus and thetis",
         "immortal chariot team of achilles",
@@ -542,15 +839,26 @@
         "immortal grief for patroclus"
       ],
       "citations": [
-        "Pseudo-Apollodorus, Bibliotheca 3.13.5",
-        "Homer, Iliad 16.148-154; 17.426-458; 19.400-424",
-        "Pindar, Isthmian Odes 8.26-47"
-      ]
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 3.13.5"
+        },
+        {
+          "publisher": "Homer",
+          "title": "Iliad 16.148-154, 17.426-458 and 19.400-424"
+        },
+        {
+          "publisher": "Pindar",
+          "title": "Isthmian Odes 8 lines 26-47 (Zeus, Poseidon and Thetis)"
+        }
+      ],
+      "related": ["god_thetis", "god_hera", "creature_arion"]
     },
     {
       "id": "creature_pelops_horses",
       "title": "The Winged Horses of Pelops",
       "topic": "Divine Steeds & Animals",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "pelops",
@@ -565,6 +873,10 @@
       ],
       "historicalContext": "Pindar recounts in his First Olympian Ode that Poseidon favoured the young prince Pelops and answered his seaside prayer by gifting him a golden chariot drawn by tireless winged horses, which Apollodorus says could skim across the sea without wetting their axles. With them, Pelops defeated King Oenomaus (who had already slain thirteen previous suitors) to win Princess Hippodamia, a myth sculpted onto the temple of Zeus at Olympia; Poseidon similarly lent a winged chariot to the hero Idas to carry off Marpessa. Another version adds that Pelops also bribed Oenomaus's charioteer Myrtilus and then threw him into the waves, giving the Myrtoan Sea its name and cursing Pelops's dynasty.",
       "poseidonDialogue": "Pelops was dear to me, so when he stood by the surf asking for speed, I gave him golden wheels and tireless wings that skimmed dry over the waves. Oenomaus had already mounted thirteen suitors' heads on his gate, never expecting a rival backed by the Lord of Horses. Whatever treachery Pelops later worked upon Myrtilus was his own choice, and his cursed house paid for it without my help.",
+      "followUps": [
+        "Oenomaus had killed thirteen suitors. He did not expect a rival whose horses never tired.",
+        "What Pelops did to the charioteer was his own choice, and his house paid for it for generations. Do not lay that at my feet."
+      ],
       "semanticConcepts": [
         "golden chariot and winged steeds",
         "chariot race for hippodamia",
@@ -572,14 +884,22 @@
         "poseidon patronage of pelops"
       ],
       "citations": [
-        "Pindar, Olympian Odes 1.65-89",
-        "Pseudo-Apollodorus, Bibliotheca Epitome 2.3-9; 1.7.8"
-      ]
+        {
+          "publisher": "Pindar",
+          "title": "Olympian Odes 1 lines 65-89"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca Epitome 2.3-9 and 1.7.8 (Idas)"
+        }
+      ],
+      "related": ["creature_arion", "creature_balius_and_xanthus", "creature_cretan_bull"]
     },
     {
       "id": "creature_first_horse",
       "title": "The First Horse",
       "topic": "Divine Steeds & Animals",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "first horse",
@@ -594,6 +914,10 @@
       ],
       "historicalContext": "Worshipped across Greece as Poseidon Hippios (Lord of Horses), Poseidon was credited in several ancient traditions with creating the very first horse. Virgil invokes Neptune as the god for whom the earth first brought forth the neighing steed beneath a blow of his trident, while a commentary on Pindar says the first horse sprang from rocky ground where Poseidon had slept. Although older Greek accounts of the contest for Athens state Poseidon offered a salt-water spring against Athena's olive tree, later retellings frequently replaced the spring with the gift of the horse.",
       "poseidonDialogue": "Before my trident struck the rock, there were no horses anywhere on earth, until the stone answered me with a neigh. Athena handed Athens an olive tree while I gave the whole world the horse, so tell me honestly which gift carried mortal empires further. People forget that the lord of the sea is also the lord of horses, because waves and stallions share the same restless spirit.",
+      "followUps": [
+        "Athena gave Athens an olive tree. I gave the world the horse. Tell me honestly, mortal, which gift carried your armies further?",
+        "Mortals forget that the god of the sea is also the god of horses. Both are strong, restless and never truly tamed."
+      ],
       "semanticConcepts": [
         "trident creation of the first horse",
         "poseidon hippios cult origin",
@@ -601,16 +925,30 @@
         "symbolism of sea and horses"
       ],
       "citations": [
-        "Virgil, Georgics 1.12-14",
-        "Pseudo-Apollodorus, Bibliotheca 3.14.1",
-        "Pausanias, Description of Greece 8.25.7",
-        "Scholia on Pindar, Pythian Odes 4.246"
-      ]
+        {
+          "publisher": "Virgil",
+          "title": "Georgics 1.12-14"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 3.14.1 (the contest for Athens)"
+        },
+        {
+          "publisher": "Pausanias",
+          "title": "Description of Greece 8.25.7 (Poseidon Hippios)"
+        },
+        {
+          "publisher": "Scholia on Pindar",
+          "title": "Pythian Odes 4 on line 246 (the first horse)"
+        }
+      ],
+      "related": ["god_athena", "god_demeter", "creature_arion"]
     },
     {
       "id": "creature_antaeus",
       "title": "Antaeus, the Libyan Giant",
       "topic": "Giants & Cyclopes",
+      "kind": "myth",
       "mood": "wrathful",
       "keywords": [
         "antaeus",
@@ -625,6 +963,10 @@
       ],
       "historicalContext": "Son of Poseidon and Gaia (Earth), the Libyan giant Antaeus forced every passing traveller to wrestle him to the death and, according to Pindar, roofed his father Poseidon's temple with the skulls of the strangers he defeated. Because Antaeus drew fresh strength every time his body touched his mother the earth, he remained invincible until Heracles met him during the eleventh labour. Realising the secret of his power, Heracles hoisted Antaeus clear off the soil and crushed him in mid-air.",
       "poseidonDialogue": "My son by the Earth herself built me a temple in Libya, even if I never asked for the grim roof of skulls he chose to crown it with. So long as his heels stayed planted on Gaia's soil, no mortal could throw him, which is why Heracles had to lift him off the ground to finish him. Many travellers crossed Libya and few walked out, though Heracles still owes me for another dead son.",
+      "followUps": [
+        "On his mother's soil he could not be beaten. Heracles knew it, so he simply lifted him off the ground.",
+        "Many came through Libya. Few left. My son had no talent for hospitality."
+      ],
       "semanticConcepts": [
         "earthbound invincibility myth",
         "libyan wrestling giant",
@@ -632,16 +974,30 @@
         "heracles eleventh labour duel"
       ],
       "citations": [
-        "Pseudo-Apollodorus, Bibliotheca 2.5.11",
-        "Pindar, Isthmian Odes 4.52-55",
-        "Diodorus Siculus, Library of History 4.17.4",
-        "Pseudo-Hyginus, Fabulae 31"
-      ]
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 2.5.11"
+        },
+        {
+          "publisher": "Pindar",
+          "title": "Isthmian Odes 4 lines 52-55"
+        },
+        {
+          "publisher": "Diodorus Siculus",
+          "title": "Library of History 4.17.4"
+        },
+        {
+          "publisher": "Pseudo-Hyginus",
+          "title": "Fabulae 31"
+        }
+      ],
+      "related": ["god_gaia", "god_heracles", "creature_aloadae"]
     },
     {
       "id": "creature_aloadae",
       "title": "The Aloadae (Otus and Ephialtes)",
       "topic": "Giants & Cyclopes",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "aloadae",
@@ -658,6 +1014,10 @@
       ],
       "historicalContext": "Otus and Ephialtes, known as the Aloadae after their mother Iphimedeia's mortal husband Aloeus, were twin giant sons of Poseidon who grew a cubit wider and a fathom taller every year, reaching towering size by age nine. Famous in the Iliad for stuffing the war-god Ares into a bronze jar for thirteen months until Hermes rescued him, they attempted to pile Mount Ossa onto Olympus and Mount Pelion onto Ossa to storm heaven and claim Hera and Artemis as brides. Homer says Apollo struck them down before adulthood, while Apollodorus tells how Artemis darted between them as a deer so they fatally speared one another, earning them eternal punishment bound to a pillar in Tartarus in Hyginus.",
       "poseidonDialogue": "My twin boys were taller than forest pines by age nine and twice as reckless. I will confess I laughed aloud when they stuffed the god of war inside a bronze jar for thirteen months. Still, stacking mountains to climb Olympus crossed from bold ambition into sheer folly, and Artemis ended their grand scheme with a single leap as a deer.",
+      "followUps": [
+        "They put the god of war in a jar. I confess I laughed.",
+        "Mountains stacked on mountains to reach Olympus. Ambition I understand. Stupidity I do not. Artemis ended it with a single deer."
+      ],
       "semanticConcepts": [
         "stacking ossa and pelion on olympus",
         "imprisonment of ares in a bronze jar",
@@ -665,15 +1025,30 @@
         "giant twin hubris"
       ],
       "citations": [
-        "Homer, Odyssey 11.305-320; Iliad 5.385-391",
-        "Pseudo-Apollodorus, Bibliotheca 1.7.4",
-        "Pseudo-Hyginus, Fabulae 28"
-      ]
+        {
+          "publisher": "Homer",
+          "title": "Odyssey 11.305-320"
+        },
+        {
+          "publisher": "Homer",
+          "title": "Iliad 5.385-391"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 1.7.4"
+        },
+        {
+          "publisher": "Pseudo-Hyginus",
+          "title": "Fabulae 28"
+        }
+      ],
+      "related": ["god_ares", "god_hermes", "god_artemis"]
     },
     {
       "id": "creature_orion",
       "title": "Orion, the Giant Hunter",
       "topic": "Giants & Cyclopes",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "orion",
@@ -688,6 +1063,10 @@
       ],
       "historicalContext": "Son of Poseidon and Euryale (daughter of King Minos), the giant hunter Orion received from his father the miraculous gift of striding across the open sea as if on solid ground. After King Oenopion of Chios blinded him for attacking his daughter Merope, Orion carried the guide Cedalion eastward on his shoulders until the rising sun's rays restored his sight. Sources disagree on whether Artemis's arrows or a giant scorpion ended his life, after which he was set in the winter sky as the constellation Orion, forever setting as Scorpius rises on the opposite horizon.",
       "poseidonDialogue": "I gave my son Orion the entire sea for a highway, and he strode across my waves as easily as a shepherd crossing a meadow. He was a peerless hunter and a terrible guest, which cost him his eyes on Chios until the dawn sun healed him. Look up on a clear winter night to see his belt and club, with the Scorpion never far behind; some debts follow you even into the stars.",
+      "followUps": [
+        "He was a great hunter and a poor guest. Oenopion took his eyes for it, and the Sun gave them back.",
+        "Look for him on a winter night, belt and club. The Scorpion is never far behind. Some debts follow you even into the stars."
+      ],
       "semanticConcepts": [
         "power to walk on the sea",
         "blinding on chios and solar healing",
@@ -695,16 +1074,30 @@
         "constellations orion and scorpius"
       ],
       "citations": [
-        "Pseudo-Apollodorus, Bibliotheca 1.4.3-5",
-        "Pseudo-Hyginus, Astronomica 2.34",
-        "Ovid, Fasti 5.493-544",
-        "Homer, Odyssey 11.572-575"
-      ]
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 1.4.3-5"
+        },
+        {
+          "publisher": "Pseudo-Hyginus",
+          "title": "Astronomica 2.34"
+        },
+        {
+          "publisher": "Ovid",
+          "title": "Fasti 5.493-544"
+        },
+        {
+          "publisher": "Homer",
+          "title": "Odyssey 11.572-575"
+        }
+      ],
+      "related": ["god_artemis", "god_helios", "god_hephaestus"]
     },
     {
       "id": "creature_polybotes",
       "title": "Polybotes, Giant of Nisyros",
       "topic": "Giants & Cyclopes",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "polybotes",
@@ -718,6 +1111,10 @@
       ],
       "historicalContext": "Polybotes was one of Gaia's Giants who battled the Olympians during the Gigantomachy, specifically matched against Poseidon in ancient myth and vase painting. Apollodorus and Strabo relate that Poseidon pursued Polybotes across the Aegean to the island of Kos, broke off a massive fragment of the island with his trident, and hurled it down on top of him. That broken piece became the volcanic island of Nisyros, pinning the Giant beneath the seabed, a triumph also commemorated by an equestrian statue of Poseidon in Athens seen by Pausanias.",
       "poseidonDialogue": "Polybotes thought he could outrun me across the Aegean, so I sheared a chunk off Kos with my trident, hoisted it onto my shoulder, and ended the chase. Nisyros still sits right where I dropped it, and if you hear the volcanic earth grumbling underneath, that is him shifting in his cage. Ask the Giants what happens when you fight the Earth-shaker on his own water, though you had best whisper.",
+      "followUps": [
+        "Nisyros still sits where I threw it, and he is still underneath. Some say the ground there still grumbles.",
+        "Ask the Giants how it feels to fight the Earth-shaker on his own sea. Ask quietly. Some of them are still listening."
+      ],
       "semanticConcepts": [
         "gigantomachy duel at sea",
         "mythic creation of nisyros from kos",
@@ -725,15 +1122,26 @@
         "classical vase painting motif"
       ],
       "citations": [
-        "Pseudo-Apollodorus, Bibliotheca 1.6.2",
-        "Strabo, Geography 10.5.16",
-        "Pausanias, Description of Greece 1.2.4"
-      ]
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 1.6.2"
+        },
+        {
+          "publisher": "Strabo",
+          "title": "Geography 10.5.16"
+        },
+        {
+          "publisher": "Pausanias",
+          "title": "Description of Greece 1.2.4"
+        }
+      ],
+      "related": ["god_gaia", "god_zeus", "creature_aloadae"]
     },
     {
       "id": "creature_laestrygonians",
       "title": "The Laestrygonians",
       "topic": "Giants & Cyclopes",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "laestrygonians",
@@ -749,6 +1157,10 @@
       ],
       "historicalContext": "In Book 10 of Homer's Odyssey, Odysseus's twelve-ship fleet sails into the cliff-ringed harbour of Telepylos, home to the giant cannibal Laestrygonians ruled by King Antiphates. After Antiphates seizes and devours a Greek scout, thousands of giants line the cliffs, rain boulders down to smash eleven ships, and spear the swimming sailors like fish, leaving only Odysseus's own vessel (moored outside the narrow mouth) to escape. A fragment of Hesiod's Catalogue of Women traces their lineage to Laestrygon, a son of Poseidon, while Thucydides notes ancient traditions placing them alongside the Cyclopes as the earliest inhabitants of Sicily.",
       "poseidonDialogue": "Laestrygon was my son, and his descendants grew tall and ravenous; I make no apologies for their appetite. Eleven of Odysseus's ships sailed straight into a steep-walled harbour trap and only one crept back out; I did not steer them into Telepylos, yet I shed no tears either. Any experienced captain knows better than to bottle a fleet beneath sheer cliffs, though mortals seldom learn.",
+      "followUps": [
+        "Eleven ships went into that harbour. One came out. I did not send them there, but I did not weep either.",
+        "A narrow harbour ringed by high cliffs. Any sailor should know better. Most of yours never do."
+      ],
       "semanticConcepts": [
         "destruction of odysseus fleet",
         "telepylos harbour ambush",
@@ -756,15 +1168,26 @@
         "sicilian giant folklore"
       ],
       "citations": [
-        "Homer, Odyssey 10.80-132",
-        "Hesiod, Catalogue of Women Fragment 40A",
-        "Thucydides, History of the Peloponnesian War 6.2.1"
-      ]
+        {
+          "publisher": "Homer",
+          "title": "Odyssey 10.80-132"
+        },
+        {
+          "publisher": "Hesiod",
+          "title": "Catalogue of Women fragment 40A"
+        },
+        {
+          "publisher": "Thucydides",
+          "title": "History of the Peloponnesian War 6.2.1"
+        }
+      ],
+      "related": ["creature_aloadae", "creature_amycus", "creature_antaeus"]
     },
     {
       "id": "creature_amycus",
       "title": "Amycus, the Boxing King",
       "topic": "Giants & Cyclopes",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "amycus",
@@ -780,6 +1203,10 @@
       ],
       "historicalContext": "Son of Poseidon and the Bithynian nymph Melia, the towering, brutal King Amycus ruled the Bebryces along the coast of Asia Minor and forced every passing stranger to box him to the death. When Jason and the Argonauts landed there, Zeus's son Polydeuces stepped forward to meet his challenge. In Apollonius Rhodius and Apollodorus, Polydeuces kills Amycus with a shattering blow to the head, whereas Theocritus offers a milder ending in which Polydeuces spares him after forcing him to swear an oath to stop abusing guests.",
       "poseidonDialogue": "My son Amycus had fists like coastal boulders and manners to match, forcing every stranger who stepped ashore to trade leather with him. He squared off against Zeus's boy Polydeuces and lost cleanly, and I do not meddle when my brother's children win a fair bout. A host who preys on guests breaks the oldest law under heaven, and the gods enforce that rule even against their own sons.",
+      "followUps": [
+        "He fought a son of Zeus and lost. I do not interfere when my brother's children win fairly.",
+        "A host who forces his guests to fight has forgotten the oldest law there is. The gods punish that, even in their own sons."
+      ],
       "semanticConcepts": [
         "ancient boxing duel with polydeuces",
         "bebryces guest-host violation",
@@ -787,15 +1214,26 @@
         "apollonius versus theocritus endings"
       ],
       "citations": [
-        "Apollonius Rhodius, Argonautica 2.1-97",
-        "Pseudo-Apollodorus, Bibliotheca 1.9.20",
-        "Theocritus, Idylls 22"
-      ]
+        {
+          "publisher": "Apollonius Rhodius",
+          "title": "Argonautica 2.1-97"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 1.9.20"
+        },
+        {
+          "publisher": "Theocritus",
+          "title": "Idylls 22"
+        }
+      ],
+      "related": ["creature_aloadae", "creature_antaeus", "creature_briareus"]
     },
     {
       "id": "creature_geryon",
       "title": "Geryon, the Three-Bodied Giant",
       "topic": "Giants & Cyclopes",
+      "kind": "myth",
       "mood": "wrathful",
       "keywords": [
         "geryon",
@@ -812,6 +1250,10 @@
       ],
       "historicalContext": "Grandson of Poseidon through Chrysaor and the Oceanid Callirrhoe, Geryon was a giant living on the far-western island of Erytheia, described by Hesiod as three-headed and by Apollodorus as three full bodies joined at the waist. His prized herds of red cattle were watched over by the herdsman Eurytion and the two-headed hound Orthus. For his tenth labour, Heracles journeyed to the western boundary of the world (setting up the Pillars of Heracles along the way), slew the dog, the herdsman, and Geryon, and drove off the cattle, an episode the lyric poet Stesichorus notably told with deep sympathy for Geryon in his Geryoneis.",
       "poseidonDialogue": "Chrysaor's boy stood three bodies strong with a single will, because my bloodline does not breed timid creatures. Heracles marched to the western rim of the world, killed his two-headed hound, slaughtered his herdsman, and cut down my grandson solely to rustle his red cattle, and mortals still hail him as a hero. At least the poet Stesichorus had the decency to sing that story from Geryon's side.",
+      "followUps": [
+        "Heracles killed his dog, his herdsman and then him, all for a herd of cattle. And mortals call him a hero.",
+        "Stesichorus sang it from my grandson's side. At least one poet had the decency to."
+      ],
       "semanticConcepts": [
         "three-bodied western giant",
         "heracles tenth labour cattle raid",
@@ -819,15 +1261,26 @@
         "stesichorus sympathetic geryoneis"
       ],
       "citations": [
-        "Hesiod, Theogony 287-294; 979-983",
-        "Pseudo-Apollodorus, Bibliotheca 2.5.10",
-        "Stesichorus, Geryoneis (Fragments)"
-      ]
+        {
+          "publisher": "Hesiod",
+          "title": "Theogony lines 287-294 and 979-983"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 2.5.10"
+        },
+        {
+          "publisher": "Stesichorus",
+          "title": "Geryoneis fragments"
+        }
+      ],
+      "related": ["creature_chrysaor", "god_heracles", "creature_aloadae"]
     },
     {
       "id": "creature_nereids",
       "title": "The Nereids, Fifty Daughters of Nereus",
       "topic": "Sea Beings & Spirits",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "nereids",
@@ -844,6 +1297,10 @@
       ],
       "historicalContext": "The Nereids were the fifty sea-nymph daughters of the truthful Old Man of the Sea Nereus and the Oceanid Doris, individually catalogued by Hesiod and pictured in ancient art riding dolphins, hippocampi, and Tritons across the waves. Two of them sit at the centre of Greek epic: Amphitrite became Poseidon's wife and queen of the sea, and Thetis became the mother of Achilles after a prophecy ended her courtship by Zeus and Poseidon. Close-knit and fiercely defended by Poseidon, the Nereids rose together from the depths in Book 18 of the Iliad to mourn with Thetis for Patroclus, and their anger at Queen Cassiopeia's boast brought Poseidon's flood and sea monster upon Aethiopia.",
       "poseidonDialogue": "Fifty sea-nymph daughters of old Nereus ride my swells on dolphins and hippocampi, and I chose the finest among them, Amphitrite, to share my throne. Slight any Nereid and you slight my entire household, a truth Queen Cassiopeia learned when my tide washed over her shore. As for Thetis, I stepped aside when the Fates spoke clearly, because even a sea god listens when destiny shouts.",
+      "followUps": [
+        "Insult a Nereid and you insult my household. Cassiopeia learned that the hard way.",
+        "Thetis I gave up because of a prophecy. A god should know when the Fates are shouting at him."
+      ],
       "semanticConcepts": [
         "fifty sea-nymph court of poseidon",
         "amphitrite and thetis sisterhood",
@@ -851,16 +1308,30 @@
         "vengeance for cassiopeia insult"
       ],
       "citations": [
-        "Hesiod, Theogony 240-264",
-        "Homer, Iliad 18.35-69",
-        "Pseudo-Apollodorus, Bibliotheca 1.2.7; 2.4.3",
-        "Pindar, Isthmian Odes 8.26-47"
-      ]
+        {
+          "publisher": "Hesiod",
+          "title": "Theogony lines 240-264"
+        },
+        {
+          "publisher": "Homer",
+          "title": "Iliad 18.35-69"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 1.2.7 and 2.4.3"
+        },
+        {
+          "publisher": "Pindar",
+          "title": "Isthmian Odes 8 lines 26-47"
+        }
+      ],
+      "related": ["god_nereus", "god_amphitrite", "god_thetis"]
     },
     {
       "id": "creature_glaucus",
       "title": "Glaucus, the Fisherman Turned Sea-God",
       "topic": "Sea Beings & Spirits",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "glaucus",
@@ -876,6 +1347,10 @@
       ],
       "historicalContext": "Originally a mortal fisherman from Anthedon in Boeotia, Glaucus noticed his caught fish reviving and leaping back into the water after touching a magical coastal herb; eating it himself, he was seized by an irresistible pull toward the ocean, where Oceanus and Tethys transformed him into a green-bearded, fish-tailed sea deity and truthful prophet for sailors. In Apollonius Rhodius he rises from the waves to advise the Argonauts, and Pausanias saw the cliff at Anthedon called the 'Leap of Glaucus', while Athenaeus records a variant naming him a son of Poseidon. Ovid tells how Glaucus later fell in love with the nymph Scylla and asked Circe for a love potion, only for the jealous sorceress to turn Scylla into a monster.",
       "poseidonDialogue": "A mortal fisherman nibbled the wrong coastal grass, jumped off a cliff in Boeotia, and woke up with a green beard, a fish tail, and immortality; my sea has a dry sense of humour. He later fell for Scylla and made the rookie mistake of asking Circe for love advice, which ended badly for everyone. Some scholars claim he is one of my sons, and frankly I have so many I rarely bother to argue.",
+      "followUps": [
+        "He loved Scylla and asked Circe for help. Never ask a sorceress for advice about love.",
+        "Some call him my son. I have so many that I do not argue."
+      ],
       "semanticConcepts": [
         "mortal apotheosis by magic herb",
         "prophetic sea god for sailors",
@@ -883,16 +1358,34 @@
         "leap of glaucus at anthedon"
       ],
       "citations": [
-        "Ovid, Metamorphoses 13.898-968; 14.1-74",
-        "Apollonius Rhodius, Argonautica 1.1310-1328",
-        "Athenaeus, Deipnosophists 7.296-297",
-        "Pausanias, Description of Greece 9.22.6-7"
-      ]
+        {
+          "publisher": "Ovid",
+          "title": "Metamorphoses 13.898-968 and 14.1-74"
+        },
+        {
+          "publisher": "Athenaeus",
+          "title": "Deipnosophists 7.296-297"
+        },
+        {
+          "publisher": "Apollonius Rhodius",
+          "title": "Argonautica 1.1310-1328"
+        },
+        {
+          "publisher": "Euripides",
+          "title": "Orestes lines 362-365"
+        },
+        {
+          "publisher": "Pausanias",
+          "title": "Description of Greece 9.22.6-7"
+        }
+      ],
+      "related": ["creature_scylla", "god_nereus", "god_oceanus"]
     },
     {
       "id": "creature_serpents_of_laocoon",
       "title": "The Serpents of Laocoön",
       "topic": "Sea Monsters",
+      "kind": "myth",
       "mood": "calm",
       "keywords": [
         "laocoon",
@@ -910,6 +1403,10 @@
       ],
       "historicalContext": "When the Trojan priest Laocoön warned his city against dragging the Wooden Horse inside the walls and hurled a spear into its timber side, two colossal sea serpents (named Porces and Chariboea by later writers) swam across from the island of Tenedos while he was sacrificing a bull as Neptune's priest by the shore. The serpents coiled around and crushed his two sons and then Laocoön himself, a scene immortalised in the Vatican's famous marble sculpture. Ancient accounts differ on who sent them: Virgil has the serpents glide straight beneath Minerva's shield (convincing the Trojans the Horse was sacred), Quintus Smyrnaeus credits Athena, and Apollodorus blames Apollo.",
       "poseidonDialogue": "Some point at me while most blame Athena or Apollo; all I will say is that two monstrous serpents swam straight out of my waves while Laocoön stood sacrificing at my own altar. The priest was dead right about that wooden horse, though being right is rarely the same as being believed. My altar, another god's serpents, and Troy read the omen backwards, just as mortals always do.",
+      "followUps": [
+        "Laocoön was right about the horse. Being right is not the same as being heard.",
+        "My altar, another god's serpents, and Troy read the wrong omen. Mortals always do."
+      ],
       "semanticConcepts": [
         "warning against the trojan horse",
         "twin sea serpents from tenedos",
@@ -917,10 +1414,271 @@
         "misread omen of troy fall"
       ],
       "citations": [
-        "Virgil, Aeneid 2.199-231",
-        "Pseudo-Apollodorus, Bibliotheca Epitome 5.18",
-        "Quintus Smyrnaeus, The Fall of Troy Book 12"
-      ]
+        {
+          "publisher": "Virgil",
+          "title": "Aeneid 2.199-231"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca Epitome 5.18"
+        },
+        {
+          "publisher": "Quintus Smyrnaeus",
+          "title": "The Fall of Troy Book 12"
+        }
+      ],
+      "related": ["god_athena", "god_apollo", "creature_bull_of_hippolytus"]
+    },
+    {
+      "id": "creature_triton",
+      "title": "Triton",
+      "topic": "Sea Beings & Spirits",
+      "kind": "myth",
+      "mood": "calm",
+      "keywords": [
+        "triton",
+        "tritons",
+        "tritones",
+        "merman",
+        "mermen",
+        "conch",
+        "conch shell",
+        "herald",
+        "tritonis",
+        "lake tritonis",
+        "son",
+        "shell",
+        "flood",
+        "deucalion",
+        "argonauts",
+        "argo"
+      ],
+      "historicalContext": "Hesiod names Triton as the son of Poseidon and Amphitrite, living in their golden house in the deep. Apollodorus lists Triton and Rhode as children of Poseidon and Amphitrite. Ovid has Poseidon order Triton to sound his conch to end the great flood. Pseudo-Hyginus says the Giants fled from his conch, thinking a wild beast was coming. Apollonius Rhodius has Triton guide the Argo out of Lake Tritonis to the open sea. Pausanias describes Tritons with green hair, scaly skin and dolphin tails.",
+      "poseidonDialogue": "My herald. When he lifts the shell, the waves remember who commands them.",
+      "followUps": [
+        "When the great flood had done its work, I set down my trident and gave one order: sound the retreat. The waters obeyed my son.",
+        "Even the Giants fled his conch, thinking some beast was upon them. Gods, how they ran. My son needs no trident."
+      ],
+      "semanticConcepts": ["sea hybrid", "Son of Poseidon and Amphitrite, and his herald"],
+      "citations": [
+        {
+          "publisher": "Hesiod",
+          "title": "Theogony lines 930-933"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 1.4.6 and 3.12.3"
+        },
+        {
+          "publisher": "Ovid",
+          "title": "Metamorphoses 1.330-342"
+        },
+        {
+          "publisher": "Pseudo-Hyginus",
+          "title": "Astronomica 2.23"
+        },
+        {
+          "publisher": "Apollonius Rhodius",
+          "title": "Argonautica 4.1548-1623"
+        },
+        {
+          "publisher": "Pausanias",
+          "title": "Description of Greece 9.21.1"
+        }
+      ],
+      "related": ["god_poseidon", "god_amphitrite", "god_zeus"]
+    },
+    {
+      "id": "creature_elder_cyclopes",
+      "title": "The Elder Cyclopes (Brontes, Steropes and Arges)",
+      "topic": "Giants & Cyclopes",
+      "kind": "myth",
+      "mood": "calm",
+      "keywords": [
+        "elder cyclopes",
+        "brontes",
+        "steropes",
+        "arges",
+        "trident",
+        "who made the trident",
+        "thunderbolt",
+        "cyclopes",
+        "cyclops",
+        "forge",
+        "smith",
+        "weapon"
+      ],
+      "historicalContext": "Hesiod names three Cyclopes, Brontes, Steropes and Arges, each with one eye in the middle of his forehead. Apollodorus says the Cyclopes gave Zeus the thunderbolt, Hades a helmet and Poseidon a trident. Callimachus names a different maker: he says the Telchines fashioned Poseidon's trident. Homer's Cyclopes, including Polyphemus, are a separate race of shepherds.",
+      "poseidonDialogue": "Before I ruled a single wave, the Cyclopes put this trident in my hand. I have not let go of it since.",
+      "followUps": [
+        "Three brothers, three gifts: thunder for Zeus, darkness for Hades, and for me the power to split rock and raise the sea.",
+        "Do not confuse them with Polyphemus's people. These were craftsmen. My son's kin keep sheep."
+      ],
+      "semanticConcepts": [
+        "giant",
+        "The one-eyed smiths who, in Apollodorus, gave Poseidon his trident"
+      ],
+      "citations": [
+        {
+          "publisher": "Hesiod",
+          "title": "Theogony lines 139-146 and 501-506"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 1.1.2, 1.2.1 and 3.10.4"
+        },
+        {
+          "publisher": "Callimachus",
+          "title": "Hymn to Delos lines 30-31"
+        }
+      ],
+      "related": ["god_gaia", "god_zeus", "god_hades"]
+    },
+    {
+      "id": "creature_briareus",
+      "title": "Briareus (Aegaeon), the Hundred-Handed",
+      "topic": "Giants & Cyclopes",
+      "kind": "myth",
+      "mood": "calm",
+      "keywords": [
+        "briareus",
+        "briareos",
+        "aegaeon",
+        "aigaion",
+        "hundred-handed",
+        "hundred hands",
+        "hecatoncheires",
+        "hekatoncheires",
+        "cymopoleia",
+        "kymopoleia"
+      ],
+      "historicalContext": "Hesiod says Poseidon gave his daughter Cymopoleia to Briareus as his wife. Hesiod also says Poseidon set the bronze gates on Tartarus where the Titans are imprisoned. In the Iliad, Briareus foils a plot by Hera, Poseidon and Athena to bind Zeus. Homer says the gods call him Briareus but men call him Aegaeon. Pausanias records the Corinthian story that Briareus divided Corinth between Poseidon and Helios.",
+      "poseidonDialogue": "Briareus married my daughter. I chose him myself. A hundred hands make a useful son-in-law.",
+      "followUps": [
+        "When Helios and I quarrelled over Corinth, Briareus judged. I got the Isthmus. The Sun got a hill. I count that a win.",
+        "Yes, Briareus once sat beside Zeus and spoiled my plans. I gave him my daughter anyway. Some debts are better settled in the family."
+      ],
+      "semanticConcepts": [
+        "giant",
+        "His son-in-law: Poseidon gave Briareus his daughter Cymopoleia as a wife"
+      ],
+      "citations": [
+        {
+          "publisher": "Hesiod",
+          "title": "Theogony lines 147-153, 617-735 and 811-819"
+        },
+        {
+          "publisher": "Homer",
+          "title": "Iliad 1.396-406"
+        },
+        {
+          "publisher": "Pausanias",
+          "title": "Description of Greece 2.1.6"
+        }
+      ],
+      "related": ["god_zeus", "god_thetis", "god_hera"]
+    },
+    {
+      "id": "creature_telchines",
+      "title": "The Telchines",
+      "topic": "Sea Beings & Spirits",
+      "kind": "myth",
+      "mood": "calm",
+      "keywords": [
+        "telchines",
+        "telkhines",
+        "rhodes",
+        "capheira",
+        "halia",
+        "rhode",
+        "smiths of rhodes",
+        "who raised poseidon",
+        "baby poseidon",
+        "poseidon's childhood",
+        "kapheira",
+        "nurses",
+        "childhood",
+        "rhodos",
+        "smiths",
+        "trident"
+      ],
+      "historicalContext": "Diodorus says Rhea entrusted Poseidon to the Telchines and Capheira to raise. Diodorus says Poseidon and Halia had six sons and a daughter, Rhode. Callimachus says the Telchines made the trident Poseidon used to shape the islands. Strabo describes them as envious sorcerers who blighted the land with water from the Styx mixed with sulphur. Ovid says Jupiter (Zeus) drowned them beneath his brother's waves.",
+      "poseidonDialogue": "Before I had a trident or a throne, I had the Telchines. They raised me on Rhodes, among the rocks and the spray.",
+      "followUps": [
+        "They taught me that the sea can be worked like bronze, if you are patient and strong enough.",
+        "Mortals called them sorcerers, and Zeus drowned them in my own waves. I remember them more kindly than either."
+      ],
+      "semanticConcepts": [
+        "sea being",
+        "The sea-spirits of Rhodes who raised the infant Poseidon; in one account they forged his trident"
+      ],
+      "citations": [
+        {
+          "publisher": "Diodorus Siculus",
+          "title": "Library of History 5.55-56"
+        },
+        {
+          "publisher": "Callimachus",
+          "title": "Hymn to Delos lines 30-31"
+        },
+        {
+          "publisher": "Strabo",
+          "title": "Geography 14.2.7"
+        },
+        {
+          "publisher": "Ovid",
+          "title": "Metamorphoses 7.365-367"
+        }
+      ],
+      "related": ["god_rhea", "god_helios", "god_zeus"]
+    },
+    {
+      "id": "creature_proteus",
+      "title": "Proteus, the Old Man of the Sea",
+      "topic": "Sea Beings & Spirits",
+      "kind": "myth",
+      "mood": "calm",
+      "keywords": [
+        "proteus",
+        "old man of the sea",
+        "shape-shifter",
+        "shapeshifter",
+        "shape-shifting",
+        "seals",
+        "pharos",
+        "menelaus",
+        "eidothea",
+        "protean"
+      ],
+      "historicalContext": "Homer calls Proteus the immortal old man of the sea and a servant of Poseidon. In the Odyssey he herds seals and counts them like a shepherd. His shape-shifting gives us the English word 'protean'. Apollodorus calls him a son of Poseidon and says Heracles killed his sons at Torone. Euripides makes him a just king of Egypt who protected Helen during the Trojan War.",
+      "poseidonDialogue": "My herdsman. He counts my seals at noon and knows every fathom of every sea.",
+      "followUps": [
+        "He will tell you the truth, but only if you hold on while he becomes a lion, a serpent and running water. Most mortals let go.",
+        "Menelaus hid under stinking sealskins to catch him. Wisdom is rarely dignified."
+      ],
+      "semanticConcepts": [
+        "sea being",
+        "Poseidon's servant and the herdsman of his seals; some sources make him Poseidon's son"
+      ],
+      "citations": [
+        {
+          "publisher": "Homer",
+          "title": "Odyssey 4.349-570"
+        },
+        {
+          "publisher": "Virgil",
+          "title": "Georgics 4.387-529"
+        },
+        {
+          "publisher": "Pseudo-Apollodorus",
+          "title": "Bibliotheca 2.5.9"
+        },
+        {
+          "publisher": "Euripides",
+          "title": "Helen lines 1-15"
+        }
+      ],
+      "related": ["god_heracles", "creature_glaucus", "creature_nereids"]
     }
   ]
 }
