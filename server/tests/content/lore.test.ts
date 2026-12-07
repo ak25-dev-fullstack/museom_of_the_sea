@@ -87,7 +87,12 @@ describe('lore for suggestions (R3) and the out-of-scope reply (R4)', () => {
         entry,
         reply: respond(index, newSessionState(), tellMeAbout(entry)).reply,
       }))
-      .filter(({ entry, reply }) => reply.step !== 'search' || reply.entry?.id !== entry.id)
+      // A title with Poseidon's name in it ("Delphin, the Dolphin of Poseidon") is answered by
+      // the about-Poseidon step, which still has to find the entry.
+      .filter(
+        ({ entry, reply }) =>
+          !['search', 'aboutPoseidon'].includes(reply.step) || reply.entry?.id !== entry.id,
+      )
       .map(({ entry, reply }) => `${entry.id} → ${reply.entry?.id ?? reply.step}`);
 
     expect(misses).toEqual([]);

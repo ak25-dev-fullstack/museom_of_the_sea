@@ -6,10 +6,16 @@ import { describe, expect, it } from 'vitest';
 import { loadLore, newSessionState, type SessionState } from '../../src/models/storage.js';
 import { buildIndex } from '../../src/services/bm25Service.js';
 import {
+  ABOUT_SELF_PHRASES,
+  ABOUT_SELF_STORY,
+  ABOUT_SELF_TOPICS,
+  ABOUT_SELF_WORDS,
   ACTION,
   ADDRESS,
   ANOTHER,
+  asToken,
   FOLLOW_UP,
+  SELF_WORDS,
   SMALL_TALK,
   TOPIC_NAMES,
 } from '../../src/services/conversationPhrases.js';
@@ -48,6 +54,7 @@ describe('conversation phrases', () => {
       ...ANOTHER,
       ...ACTION,
       ...ADDRESS,
+      ...ABOUT_SELF_PHRASES,
     ];
     const notNormalised = all.filter((phrase) => normalise(phrase) !== phrase);
 
@@ -69,6 +76,7 @@ describe('intentOf', () => {
     ['I meant no offence, great Poseidon', 'smallTalk'],
     ['sorry, what about coral?', 'search'],
     ['what about coral?', 'search'],
+    ['hi, who are you?', 'search'],
   ])('reads %j as %s', (text, kind) => {
     expect(intentOf(text).kind).toBe(kind);
   });
@@ -219,6 +227,104 @@ describe('respond: search', () => {
 
     expect(replies[0]?.entry?.id).toBe('the_changing_sea_overview');
     expect(replies[1]?.entry?.id).toBe('accelerated_sea_level_rise');
+  });
+});
+
+describe('respond: about Poseidon himself', () => {
+  const entryIds = new Set(lore.entries.map((entry) => entry.id));
+
+  it('points every topic word and story step at an entry in the lore', () => {
+    const ids = [...Object.values(ABOUT_SELF_TOPICS).flat(), ...ABOUT_SELF_STORY];
+    expect(ids.filter((id) => !entryIds.has(id))).toEqual([]);
+  });
+
+  it('stores every word as tokenize leaves it', () => {
+    const words = [...SELF_WORDS, ...ABOUT_SELF_WORDS, ...Object.keys(ABOUT_SELF_TOPICS)];
+    expect(words.filter((word) => asToken(word) !== word)).toEqual([]);
+  });
+
+  it.each([
+    // the three questions that failed in the browser
+    ['who is poseidon', 'god_poseidon'],
+    ['tell me about your story', 'god_poseidon'],
+    ['what is the name of your father', 'god_kronos'],
+    // who he is
+    ['who are you?', 'god_poseidon'],
+    ['hi, who are you', 'god_poseidon'],
+    ['who r u', 'god_poseidon'],
+    ['Poseidon', 'god_poseidon'],
+    ['Tell me about Poseidon (Neptune)', 'god_poseidon'],
+    ['tell me about yourself', 'god_poseidon'],
+    ['what are you the god of?', 'god_poseidon'],
+    ['where do you live?', 'god_poseidon'],
+    ['how old are you?', 'god_poseidon'],
+    ['do you cause earthquakes?', 'god_poseidon'],
+    // his family
+    ['who is your father?', 'god_kronos'],
+    ['how were you born?', 'god_kronos'],
+    ['who is your mother?', 'god_rhea'],
+    ['who is your grandmother?', 'god_gaia'],
+    ['who are your brothers?', 'god_zeus'],
+    ['who is your brother Hades?', 'god_hades'],
+    ['tell me about your sisters', 'god_hera'],
+    ['who is your wife?', 'god_amphitrite'],
+    ["Neptune's wife", 'god_amphitrite'],
+    ['do you have children?', 'creature_triton'],
+    ['tell me about your son Polyphemus', 'creature_polyphemus'],
+    // his trident, horses and creatures
+    ['where did you get your trident?', 'creature_elder_cyclopes'],
+    ['did you make the horse?', 'creature_first_horse'],
+    ['what is your favourite animal?', 'creature_delphin'],
+    ['Tell me about Delphin, the Dolphin of Poseidon', 'creature_delphin'],
+    ['what monsters do you command?', 'creature_trojan_cetus'],
+    // his enemies
+    ['who are your enemies?', 'creature_polyphemus'],
+    ['why do you hate Odysseus?', 'creature_polyphemus'],
+    ['why did you lose Athens to Athena?', 'god_athena'],
+    // his realm and mortals
+    ['why are you angry?', 'the_changing_sea_overview'],
+    ['what do you think of humans?', 'the_changing_sea_overview'],
+    // anything else he is asked about goes to search
+    ['what do you think of coral?', 'cl_2025_001_biggest_coral_bleaching'],
+    ['do you know about the Titanic?', 'rms_titanic_solas_1912'],
+  ])('answers %j with %s', (text, id) => {
+    const reply = converse([text]).replies[0];
+
+    expect(reply?.step).toBe('aboutPoseidon');
+    expect(reply?.entry?.id).toBe(id);
+  });
+
+  it('tells his story in order when asked about him again, then reminds', () => {
+    const asks = ABOUT_SELF_STORY.map(() => 'tell me more about yourself');
+    const { replies } = converse(['who are you?', ...asks]);
+
+    expect(replies.slice(0, -1).map((reply) => reply?.entry?.id)).toEqual(ABOUT_SELF_STORY);
+    expect(replies.at(-1)?.step).toBe('reminder');
+  });
+
+  it('goes on with his story on "tell me more" once an entry has no follow-ups left', () => {
+    const { replies } = converse(['who are you?', 'tell me more']);
+
+    expect(replies[1]?.step).toBe('aboutPoseidon');
+    expect(replies[1]?.entry?.id).toBe(ABOUT_SELF_STORY[1]);
+  });
+
+  it('tells the next family member when asked again', () => {
+    const { replies } = converse(['who are your brothers?', 'and your other brother?']);
+
+    expect(replies.map((reply) => reply?.entry?.id)).toEqual(['god_zeus', 'god_hades']);
+  });
+
+  it('keeps thanks and apologies to Poseidon as small talk', () => {
+    expect(converse(['thanks, Poseidon']).replies[0]?.step).toBe('smallTalk');
+    expect(converse(['I meant no offence, great Poseidon']).replies[0]?.step).toBe('smallTalk');
+  });
+
+  it('leaves questions that are not about him to search', () => {
+    const reply = converse(['tell me about Medusa']).replies[0];
+
+    expect(reply?.step).toBe('search');
+    expect(reply?.entry?.id).toBe('creature_medusa');
   });
 });
 

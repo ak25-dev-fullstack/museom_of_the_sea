@@ -10,7 +10,11 @@
  *    unseen entry with the same topic.
  * 4. **"What can I do?"**: the first unseen entry from {@link ACTION_TOPIC}. Every word of that
  *    question is a filler word, so search alone finds nothing.
- * 5. **Search**: the best BM25 hit not seen yet. If every hit has been seen, a short reminder,
+ * 5. **About Poseidon**: a question that says "you", "your" or his name goes by
+ *    {@link aboutPoseidon}: family, trident, horses, enemies and his realm to the entries that
+ *    answer them, anything else it names to search, and "who are you?" to his own story. BM25
+ *    alone can't: "you" is a filler word and "poseidon" is in most entries, so it scores nothing.
+ * 6. **Search**: the best BM25 hit not seen yet. If every hit has been seen, a short reminder,
  *    never the same full text again. If nothing matches, {@link outOfScopeReply} (change R4):
  *    Poseidon says, by mood, that his records don't hold it and names two or three topics, the
  *    ones the suggestions offer (`services/suggestionService.ts`).
@@ -28,17 +32,23 @@ import type { LoreEntry } from '../models/loreSchema.js';
 import type { SessionState } from '../models/sessionStore.js';
 import { search, type Bm25Index } from './bm25Service.js';
 import {
+  ABOUT_SELF_PHRASES,
+  ABOUT_SELF_STORY,
+  ABOUT_SELF_TOPICS,
+  ABOUT_SELF_WORDS,
   ACTION,
   ADDRESS,
   ANOTHER,
+  asToken,
   FOLLOW_UP,
   SMALL_TALK,
   SMALL_TALK_GROUPS,
   TOPIC_NAMES,
+  SELF_WORDS,
   type SmallTalkGroup,
 } from './conversationPhrases.js';
 import { suggestedEntries, topicOrder } from './suggestionService.js';
-import { normalise, STOP_WORDS } from './text.js';
+import { normalise, STOP_WORDS, tokenize } from './text.js';
 
 /** The topic that answers "what can I do?". */
 export const ACTION_TOPIC = 'Ocean Governance & Recovery';
@@ -180,6 +190,7 @@ export type ReplyStep =
   | 'noMoreFollowUps'
   | 'another'
   | 'action'
+  | 'aboutPoseidon'
   | 'search'
   | 'reminder'
   | 'nothingToFollow'
@@ -214,6 +225,7 @@ const PHRASES: readonly { words: string; means: string }[] = [
   ...ANOTHER.map((words) => ({ words, means: 'another' })),
   ...ACTION.map((words) => ({ words, means: 'action' })),
   ...ADDRESS.map((words) => ({ words, means: 'address' })),
+  ...ABOUT_SELF_PHRASES.map((words) => ({ words, means: 'self' })),
 ].sort((a, b) => b.words.length - a.words.length);
 
 /**
@@ -230,6 +242,8 @@ export function intentOf(text: string): Intent {
     }
   }
   found.delete('address');
+  // "Who are you?" is made of filler words, but it is a question: never small talk.
+  if (found.has('self')) return { kind: 'search' };
   const leftOver = rest.split(' ').filter((word) => word !== '' && !STOP_WORDS.has(word));
   if (found.size === 0 || leftOver.length > 0) return { kind: 'search' };
 
@@ -277,6 +291,11 @@ function followUp(index: Bm25Index, state: SessionState): ConversationResult {
   const used = state.followUpsTold[entry.id] ?? 0;
   const line = entry.followUps[used];
   if (line === undefined) {
+    // Out of lines on a part of his own story: go on with the next part.
+    const next = ABOUT_SELF_STORY.includes(entry.id)
+      ? firstUnseen(index, state, ABOUT_SELF_STORY)
+      : undefined;
+    if (next?.unseen) return tell('aboutPoseidon', state, next.entry);
     return {
       reply: { step: 'noMoreFollowUps', text: `That is all I will say of ${entry.title}.`, entry },
       state,
@@ -343,6 +362,62 @@ function searchLore(index: Bm25Index, state: SessionState, text: string): Conver
   return unseen ? tell('search', state, unseen.entry) : reminder(state, best.entry);
 }
 
+/** The first entry of these ids not seen yet, else the first that exists. */
+function firstUnseen(
+  index: Bm25Index,
+  state: SessionState,
+  ids: readonly string[],
+): { entry: LoreEntry; unseen: boolean } | undefined {
+  const entries = ids.map((id) => entryById(index, id)).filter((e): e is LoreEntry => !!e);
+  const unseen = entries.find((e) => !state.seenEntryIds.includes(e.id));
+  if (unseen) return { entry: unseen, unseen: true };
+  const first = entries[0];
+  return first ? { entry: first, unseen: false } : undefined;
+}
+
+/**
+ * Answers a question about Poseidon himself, or returns `undefined` when the message doesn't
+ * say "you", "your" or his name (search handles it then).
+ *
+ * The words left once his names and filler words are gone decide:
+ * - a word naming something in the lore ("hades", "medusa", "coral") goes to search, so "your
+ *   brother Hades" is Hades and "what do you think of coral" is coral. A topic word in the same
+ *   question ("brother") picks, among the hits, an entry it points to;
+ * - else a topic word ("father", "trident", "wife") tells the first unseen entry for it;
+ * - else, when only general words are left ("who are you", "your story", "where do you live"),
+ *   the next part of his own story ({@link ABOUT_SELF_STORY}), starting with his own entry;
+ * - else (a word nothing in the lore holds, "what is your favourite football team") the
+ *   out-of-scope reply.
+ */
+export function aboutPoseidon(
+  index: Bm25Index,
+  state: SessionState,
+  text: string,
+): ConversationResult | undefined {
+  // Checked before filler words are dropped: "you" and "your" are filler words.
+  const words = normalise(text).split(' ');
+  if (!words.some((word) => SELF_WORDS.has(asToken(word)))) return undefined;
+
+  const content = tokenize(text).filter((token) => !SELF_WORDS.has(token));
+  const topicIds = [...new Set(content.flatMap((token) => ABOUT_SELF_TOPICS[token] ?? []))];
+  const named = content.filter(
+    (token) => ABOUT_SELF_TOPICS[token] === undefined && !ABOUT_SELF_WORDS.has(token),
+  );
+
+  if (named.length > 0) {
+    const hits = search(index, content.join(' '));
+    const unseenHits = hits.filter((hit) => !state.seenEntryIds.includes(hit.entry.id));
+    const best = unseenHits.find((hit) => topicIds.includes(hit.entry.id)) ?? unseenHits[0];
+    if (best) return tell('aboutPoseidon', state, best.entry);
+    if (hits[0]) return reminder(state, hits[0].entry);
+    if (topicIds.length === 0) return outOfScope(index, state);
+  }
+
+  const pick = firstUnseen(index, state, topicIds.length > 0 ? topicIds : ABOUT_SELF_STORY);
+  if (!pick) return outOfScope(index, state);
+  return pick.unseen ? tell('aboutPoseidon', state, pick.entry) : reminder(state, pick.entry);
+}
+
 /**
  * Chooses Poseidon's reply to a polite message from a visitor who isn't locked out.
  *
@@ -363,6 +438,6 @@ export function respond(index: Bm25Index, state: SessionState, text: string): Co
     case 'action':
       return action(index, state);
     case 'search':
-      return searchLore(index, state, text);
+      return aboutPoseidon(index, state, text) ?? searchLore(index, state, text);
   }
 }
