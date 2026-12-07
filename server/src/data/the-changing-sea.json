@@ -1,796 +1,909 @@
 {
   "metadata": {
-    "domain": "poseidon_marine_knowledge",
-    "version": "1.0.0",
-    "timeWindow": "2020-2026",
-    "bitmaskDefinitions": {
-      "1": "CLASSICAL_LORE",
-      "2": "SPECIES_DISCOVERY",
-      "4": "DEEP_SEA_HABITAT",
-      "8": "OCEAN_THREAT_GOVERNANCE"
-    },
-    "transitionPrefixes": {
-      "CALM_TO_WRATHFUL": [
-        "You dare sour my mood with talk of mortal filth after speaking of my favored kin?!",
-        "My patience evaporates as swiftly as the tide! Listen well, mortal:"
-      ],
-      "WRATHFUL_TO_CALM": [
-        "Hmph. You choose your next words wisely. Speaking of such creatures steadies the storm within me.",
-        "The tempest subsides... for now. You ask of something worthy of my domain:"
-      ],
-      "STAY_WRATHFUL": [
-        "Do not test the edges of my trident while my temper still boils!",
-        "Another provocation? Speak quickly before I summon a squall!"
-      ]
-    }
+    "domain": "museum_of_the_sea_knowledge",
+    "version": "2.0.0",
+    "timeWindow": "Antiquity to 2026"
   },
   "entries": [
     {
-      "id": "poseidon_epithets_pelagios_asphalios",
-      "name": "Pelagios & Asphalios (Sea and Harbor Domains)",
-      "categoryBitmask": 1,
-      "affinity": 1,
-      "searchTokens": [
-        "pelagios",
-        "asphalios",
-        "epithets",
-        "harbors",
-        "navigation",
-        "sea lanes",
-        "storms",
-        "gales"
-      ],
-      "scholarView": {
-        "summary": "In classical Greek religion, Poseidon was invoked as Pelagios (Lord of the Open Sea) for deep-water navigation and Asphalios (Stabilizer/Securer) at harbor entrances and fault lines to calm swells and protect port foundations.",
-        "habitat": "Mediterranean Sea, coastal harbors, and open shipping lanes",
-        "citations": ["Classical Greek Cult Epigraphy", "Strabo, Geographica"]
-      },
-      "divineView": {
-        "favoredTone": "Before your steel hulls existed, mortals knew to whisper Pelagios before leaving sight of shore and Asphalios at the harbor mouth. When they honored the tides, I held the gales back from their wooden keels.",
-        "wrathfulTone": "You build concrete ports and ignore the Stabilizer of Harbors, yet when a storm surge breaches your seawalls, you remember who commands the swell!"
-      }
-    },
-    {
-      "id": "poseidon_epithet_enosichthon",
-      "name": "Enosichthon (Earth-Shaker & Tsunamis)",
-      "categoryBitmask": 1,
-      "affinity": 0,
-      "searchTokens": [
-        "enosichthon",
-        "gaieochos",
-        "earth shaker",
-        "earthquakes",
-        "tsunamis",
-        "trident",
-        "seismic",
-        "tectonic"
-      ],
-      "scholarView": {
-        "summary": "Under the titles Enosichthon (Earth-Shaker) and Gaieochos (Earth-Holder), ancient Greeks attributed earthquakes, tsunamis, and coastal landslides to strikes of Poseidon's trident against the seabed.",
-        "habitat": "Submarine fault lines and Mediterranean coastal basins",
-        "citations": ["Homer, Iliad", "Pausanias, Description of Greece"]
-      },
-      "divineView": {
-        "favoredTone": "Your scholars speak of tectonic plates grinding in the dark. In my age, mortals knew the truth: I am Gaieochos who holds the bedrock steady, and Enosichthon when my trident strikes the floor.",
-        "wrathfulTone": "One strike of my trident split mountains and swallowed coastal cities in antiquity! Do not mistake my silence for weakness, mortal."
-      }
-    },
-    {
-      "id": "poseidon_epithet_hippios_aegae",
-      "name": "Hippios & The Underwater Palace at Aegae",
-      "categoryBitmask": 1,
-      "affinity": 2,
-      "searchTokens": [
-        "hippios",
-        "aegae",
-        "palace",
-        "euboea",
-        "horses",
-        "chariot",
-        "skyphios",
-        "arion"
-      ],
-      "scholarView": {
-        "summary": "As Hippios (Lord of Horses), Poseidon was credited with creating the first horse (Skyphios or Arion) by striking rock with his trident. Homer's Iliad locates his golden underwater palace at Aegae off Euboea, where he stabled bronze-hoofed chariot horses.",
-        "habitat": "Submerged depths off Euboea, Aegean Sea",
-        "citations": ["Homer, Iliad Book 13", "Pausanias"]
-      },
-      "divineView": {
-        "favoredTone": "My golden halls at Aegae have stood beneath the Aegean swells since long before your cities were stone. There my bronze-hoofed steeds rest between rides across the whitecaps.",
-        "wrathfulTone": "You pave over pastures and choke the Aegean with iron barges, forgetting the Lord of Horses who first struck life from coastal stone!"
-      }
-    },
-    {
-      "id": "sacred_dolphins_delphinus",
-      "name": "Dolphins (Delphinus)",
-      "categoryBitmask": 1,
-      "affinity": 2,
-      "searchTokens": [
-        "dolphin",
-        "dolphins",
-        "delphinus",
-        "amphitrite",
-        "constellation",
-        "messenger",
-        "cetacean"
-      ],
-      "scholarView": {
-        "summary": "Dolphins were revered as Poseidon's sacred messengers. In Greek myth, the dolphin Delphinus found Amphitrite near the Atlas Mountains and persuaded her to marry Poseidon, earning a place among the stars as a constellation.",
-        "habitat": "Pelagic and coastal waters worldwide, including the Mediterranean",
-        "citations": ["Hyginus, Astronomica", "Classical Mediterranean Coinage"]
-      },
-      "divineView": {
-        "favoredTone": "Delphinus brought Queen Amphitrite to my throne when no god could find her, and I set his likeness in the stars. Even today, when dolphins race beside a hull, they carry my favor.",
-        "wrathfulTone": "My messengers still leap through the surf, yet your nets tangle them and your engines deafen their calls. Tread carefully when speaking of my kin."
-      }
-    },
-    {
-      "id": "sacred_horses_hippocampi",
-      "name": "Horses & Hippocampi",
-      "categoryBitmask": 1,
-      "affinity": 2,
-      "searchTokens": [
-        "hippocampus",
-        "hippocampi",
-        "horse",
-        "horses",
-        "sea steed",
-        "dine",
-        "argolis",
-        "chariot"
-      ],
-      "scholarView": {
-        "summary": "In classical marine iconography, Hippocampi were mythical sea-steeds with equine forequarters and fish tails that pulled Poseidon's chariot. Historically, Pausanias recorded live horses sacrificed to Poseidon by drowning at Dine in Argolis.",
-        "habitat": "Mythological marine domain; Argolis coastal springs (historical ritual)",
-        "citations": ["Pausanias, Description of Greece 8.7.2", "Classical Red-Figure Pottery"]
-      },
-      "divineView": {
-        "favoredTone": "At Dine in Argolis, kings once offered their finest stallions to the waves in my name. In the deep currents, my hippocampi outrun any gale your vessels have ever faced.",
-        "wrathfulTone": "Mortals no longer know the price of safe passage! In ancient days they offered noble steeds to the foam rather than pouring poison into my waters."
-      }
-    },
-    {
-      "id": "sacred_bulls_cretan_bull",
-      "name": "Sacrificial Bulls & The Cretan Bull",
-      "categoryBitmask": 1,
-      "affinity": 1,
-      "searchTokens": [
-        "bull",
-        "bulls",
-        "cretan bull",
-        "minos",
-        "sacrifice",
-        "tauros",
-        "coastal altar"
-      ],
-      "scholarView": {
-        "summary": "Black or heavy bulls were the primary sacrificial offering cast into the surf or slaughtered at coastal altars to appease storms, reflecting the roaring force of waves. In myth, Poseidon sent the white Cretan Bull from the sea to King Minos.",
-        "habitat": "Coastal sanctuaries (Sounion, Isthmia) and Bronze Age Crete",
-        "citations": ["Homer, Odyssey Book 3", "Apollodorus, Bibliotheca"]
-      },
-      "divineView": {
-        "favoredTone": "The bellow of a bull echoes the thunder of surf breaking against cliff rock. When Minos broke his oath over the white bull I sent from the foam, I taught Crete what happens to oath-breakers.",
-        "wrathfulTone": "King Minos thought he could cheat the sea god of a single bull and suffered for it. What do you think awaits mortals who plunder my entire ocean?"
-      }
-    },
-    {
-      "id": "sacred_atlantic_bluefin_tuna",
-      "name": "Atlantic Bluefin Tuna (Tunny Fish)",
-      "categoryBitmask": 1,
-      "affinity": 1,
-      "searchTokens": [
-        "tuna",
-        "bluefin tuna",
-        "tunny",
-        "oppian",
-        "halieutica",
-        "migration",
-        "hellespont",
-        "cyzicus"
-      ],
-      "scholarView": {
-        "summary": "Seasonal migrations of Atlantic bluefin tuna through the Aegean and Hellespont were vital to ancient Greek food security. As recorded in Oppian's Halieutica (2nd century CE), fishermen offered the first catch of the season at coastal shrines to Poseidon.",
-        "habitat": "North Atlantic Ocean and Mediterranean Sea pelagic waters",
-        "citations": ["Oppian, Halieutica Book 3", "Cyzicus Numismatic Records"]
-      },
-      "divineView": {
-        "favoredTone": "In Oppian's day, fishermen watched the headlands for the silver flash of the tunny migration and laid their first catch upon my altar. Respect the harvest, and the shoals return.",
-        "wrathfulTone": "Ancient mariners took what they needed and gave thanks at the shore! Now your industrial fleets strip entire shoals bare before they can even spawn."
-      }
-    },
-    {
-      "id": "sacred_monk_seals_proteus",
-      "name": "Mediterranean Monk Seals & Proteus",
-      "categoryBitmask": 1,
-      "affinity": 1,
-      "searchTokens": [
-        "seal",
-        "seals",
-        "monk seal",
-        "proteus",
-        "old man of the sea",
-        "odyssey",
-        "flocks"
-      ],
-      "scholarView": {
-        "summary": "Mediterranean monk seals were regarded in Greek epic as the managed marine flocks of Poseidon, herded on coastal rocks and inside sea caves by Proteus, the prophetic Old Man of the Sea (Homer's Odyssey, Book 4).",
-        "habitat": "Mediterranean coastal rocks, sea caves, and eastern Atlantic islands",
-        "citations": ["Homer, Odyssey Book 4", "IUCN Mediterranean Marine Mammal Records"]
-      },
-      "divineView": {
-        "favoredTone": "Old Proteus still counts my seal flocks along the rocky coves just as he did when Menelaus ambushed him on the sands. Keep clear of their sea caves, mortal.",
-        "wrathfulTone": "My own herdsman Proteus guarded those seals for millennia, yet mortal coastal sprawl has driven them to the brink in the very sea they once ruled!"
-      }
-    },
-    {
-      "id": "classical_cetus_photic_limits",
-      "name": "Cetus (Sea Monsters) & Classical Depth Limits",
-      "categoryBitmask": 5,
-      "affinity": 0,
-      "searchTokens": [
-        "cetus",
-        "ketos",
-        "monster",
-        "sea monster",
-        "aristotle",
-        "photic zone",
-        "troy",
-        "andromeda"
-      ],
-      "scholarView": {
-        "summary": "Ancient naturalists like Aristotle (Historia Animalium) and Oppian accurately cataloged sunlit coastal species, but lacked technology to explore below the photic zone. Unknown deep-water whales, giant squid, and monsters sent to punish Troy and Aethiopia were categorized as Cetus (Ketos).",
-        "habitat": "Sub-photic deep pelagic waters (mythological and classical concept)",
-        "citations": ["Aristotle, Historia Animalium", "Oppian, Halieutica"]
-      },
-      "divineView": {
-        "favoredTone": "Your Aristotle peered into tide pools and thought he knew my kingdom. Everything below the sunlit surface belonged to my Cetus, unseen by sponge divers and feared by kings.",
-        "wrathfulTone": "When Laomedon of Troy cheated me, I sent a Cetus from the depths to devour his coast! Beware what still stirs beneath the sunlit layer."
-      }
-    },
-    {
-      "id": "sanctuary_cape_sounion",
-      "name": "Temple of Poseidon at Cape Sounion",
-      "categoryBitmask": 1,
-      "affinity": 2,
-      "searchTokens": [
-        "sounion",
+      "id": "ancient_mediterranean_baseline",
+      "title": "The Ancient Mediterranean Baseline",
+      "topic": "Ancient Sea",
+      "mood": "calm",
+      "keywords": [
+        "ancient mediterranean",
+        "classical sea",
         "cape sounion",
-        "attica",
-        "temple",
-        "salamis",
-        "trireme",
-        "columns",
-        "pericles"
-      ],
-      "scholarView": {
-        "summary": "Built 444-440 BCE in Agrileza marble on a 60-to-70-meter cliff at the southern tip of Attica, replacing an Archaic temple burned by Persia in 480 BCE. Fifteen of its 34 Doric columns still stand; excavations revealed a bull-sacrifice ramp and a captured Persian trireme trophy from Salamis.",
-        "habitat": "Cape Sounion, southern Attica, Greece (Aegean Sea)",
-        "citations": ["Greek Ministry of Culture Archaeological Records", "Herodotus, Histories"]
-      },
-      "divineView": {
-        "favoredTone": "Fifteen white marble columns still crown the cliff at Sounion, watching every ship enter the Saronic Gulf. After Salamis, the Athenians hauled an entire Persian warship up those rocks in my honor.",
-        "wrathfulTone": "Men carved their petty names into my marble pillars at Sounion, forgetting the blood of bulls and captured triremes that once sanctified that headland!"
-      }
-    },
-    {
-      "id": "sanctuary_isthmia_samikon",
-      "name": "Sanctuaries at Isthmia & Samikon (2025 Excavations)",
-      "categoryBitmask": 1,
-      "affinity": 1,
-      "searchTokens": [
         "isthmia",
-        "samikon",
-        "isthmian games",
-        "diolkos",
-        "corinth",
-        "elis",
-        "excavation",
-        "2025"
+        "aristotle",
+        "oppian",
+        "bluefin tuna",
+        "monk seal",
+        "poseidon"
       ],
-      "scholarView": {
-        "summary": "Isthmia sat on the Corinthian Isthmus beside the Diolkos overland ship trackway and hosted the biennial Isthmian Games. At Samikon in Elis, 2025 excavations by the Austrian Archaeological Institute mapped a 6th-century BCE temple with two columns in antis and a double-faced lagoon protection wall.",
-        "habitat": "Isthmus of Corinth and coastal Elis, Peloponnese, Greece",
-        "citations": [
-          "Strabo, Geographica",
-          "Austrian Archaeological Institute (OeAW-OeAI) 2025 Field Report"
-        ]
-      },
-      "divineView": {
-        "favoredTone": "At Isthmia, sailors dragged whole galleys across stone rather than brave my gales, and athletes competed for my pine wreath. Even at Samikon, your diggers still uncover the walls built to hold back my lagoons.",
-        "wrathfulTone": "Fire and lagoon waters buried my temple at Samikon centuries ago, yet mortals still dig through the mud without offering so much as a libation!"
-      }
+      "historicalContext": "In classical antiquity, the Mediterranean supported dense populations of Atlantic bluefin tuna, monk seals, and sea turtles, documented by naturalists such as Aristotle in Historia Animalium and Oppian in Halieutica. Coastal sanctuaries like the Temple of Poseidon at Cape Sounion (built 444-440 BCE) and Isthmia anchored maritime trade, where sailors offered first-catch tributes and poured wine libations before crossing open water. Fishing remained largely coastal and seasonal, leaving deep pelagic ecosystems intact.",
+      "poseidonDialogue": "For millennia, wooden hulls hugged the headlands and fishermen laid their first silver tuna upon my marble altars at Sounion. The shallow coves teamed with monk seals and the deep water remained untouched by mortal iron. Remember what my ocean once looked like before you measure what your century has done to it.",
+      "semanticConcepts": [
+        "historical marine baseline",
+        "classical maritime culture",
+        "ancient fisheries",
+        "mediterranean biodiversity"
+      ],
+      "citations": [
+        "Aristotle, Historia Animalium (4th century BCE)",
+        "Oppian, Halieutica (2nd century CE)",
+        "Greek Ministry of Culture, Temple of Poseidon at Cape Sounion"
+      ]
     },
     {
-      "id": "sanctuary_tinos_southern_capes",
-      "name": "Tinos Healing Sanctuary & Southern Capes (Malea & Taenarum)",
-      "categoryBitmask": 1,
-      "affinity": 0,
-      "searchTokens": [
-        "tinos",
-        "malea",
-        "cape malea",
-        "taenarum",
-        "cape taenarum",
-        "libations",
-        "ophthalmoi",
-        "healing"
+      "id": "thera_eruption_minoan_tsunami",
+      "title": "The Thera Eruption and Minoan Tsunami (c. 1600 BCE)",
+      "topic": "Ancient Sea",
+      "mood": "calm",
+      "keywords": [
+        "thera",
+        "santorini",
+        "minoan",
+        "crete",
+        "volcano",
+        "caldera",
+        "aegean",
+        "bronze age",
+        "tsunami"
       ],
-      "scholarView": {
-        "summary": "Tinos housed the only Cycladic sanctuary jointly dedicated to Poseidon and Amphitrite as healing deities during the Posidonia festival. Conversely, Capes Malea and Taenarum were feared navigational hazards where captains poured wine libations and painted apotropaic eyes (ophthalmoi) on ship prows.",
-        "habitat": "Tinos (Cyclades) and southern Peloponnese headlands, Greece",
-        "citations": ["Strabo, Geographica 8.6.20", "Cycladic Epigraphic Corpus"]
-      },
-      "divineView": {
-        "favoredTone": "At Tinos, my queen Amphitrite and I washed away mortal ailments in sacred fountains. Yet off Cape Malea, even seasoned captains poured wine into the wake and prayed they would see home again.",
-        "wrathfulTone": "Round Cape Malea without pouring wine to the wake, and you will learn why the ancients said to forget your home!"
-      }
+      "historicalContext": "Around 1600 BCE, the volcanic island of Thera (modern Santorini) underwent one of the largest eruptions of the last 10,000 years, collapsing its centre into the Aegean Sea to form a flooded caldera. Geological layers along northern Crete and western Anatolia preserve marine sediment, pumice, and rubble deposited by massive tsunami waves triggered by the collapse. The event severely disrupted Bronze Age Minoan ports and maritime trade networks across the eastern Mediterranean.",
+      "poseidonDialogue": "When the mountain at Thera tore open and collapsed into the Aegean, I sent waves taller than palace walls rolling onto the shores of Crete. Mortal harbours vanished in a single afternoon, buried in ash and saltwater. Even the proudest sea empire lasts only as long as the seabed stays still.",
+      "semanticConcepts": [
+        "volcanic caldera collapse",
+        "bronze age tsunami",
+        "aegean geology",
+        "ancient coastal disruption"
+      ],
+      "citations": [
+        "Bruins et al., Geoarchaeology of the Thera Tsunami Deposits on Crete (2008)",
+        "NOAA National Centers for Environmental Information, Global Historical Tsunami Database"
+      ]
     },
     {
-      "id": "species_mobydickia_poseidonii",
-      "name": "Poseidon's Squid (Mobydickia poseidonii)",
-      "categoryBitmask": 6,
-      "affinity": 2,
-      "searchTokens": [
-        "mobydickia",
-        "poseidonii",
-        "poseidon squid",
-        "squid",
-        "oegopsida",
-        "sperm whale",
-        "worms 2025",
-        "trident hooks"
+      "id": "doggerland_storegga_submersion",
+      "title": "The Submersion of Doggerland and the Storegga Slide (c. 8200-6200 BCE)",
+      "topic": "Ancient Sea",
+      "mood": "calm",
+      "keywords": [
+        "doggerland",
+        "north sea",
+        "storegga slide",
+        "ice age",
+        "sea level",
+        "britain",
+        "land bridge",
+        "megatsunami",
+        "mesolithic"
       ],
-      "scholarView": {
-        "summary": "Named in the WoRMS Top Ten Marine Species of 2025 (published March 2026), Mobydickia poseidonii represents a new deep-sea squid family (Mobydickidae). Identified from a 1955-1956 Antarctic sperm whale stomach specimen, it lacks bioluminescent photophores and features trident-shaped tentacular hooks.",
-        "habitat": "Deep bathypelagic waters, Southern Ocean",
-        "citations": [
-          "WoRMS Top Ten Marine Species of 2025 (March 2026)",
-          "Arnold & Fernandez-Alvarez (2025)"
-        ]
-      },
-      "divineView": {
-        "favoredTone": "A pale hunter of the lightless deep, armed with hooks shaped like my own trident! It took your scientists until 2025 to name what my sperm whales have hunted in the dark for ages.",
-        "wrathfulTone": "You name a leviathan of the abyss after my trident from a pickled specimen in a jar, yet you still know almost nothing of the waters it swims!"
-      }
+      "historicalContext": "Following the last Ice Age, rising meltwater gradually flooded Doggerland, a low-lying landscape of rivers and marshes that once connected Britain to mainland Europe across what is now the southern North Sea. Around 6200 BCE, the Storegga Slide, a colossal submarine landslide off the coast of Norway, sent a megatsunami surging across the shrinking islands. Fishing trawlers still dredge Mesolithic flint tools, mammoth bones, and submerged peat beds from the North Sea floor today.",
+      "poseidonDialogue": "Where your trawlers now cross the North Sea, mortal hunters once walked dry-shod from Britain to the continent. Ice melted, my tides crept inland century by century, and one underwater landslide off Norway finished what the warming began. The coastline is never permanent; it is merely borrowed.",
+      "semanticConcepts": [
+        "post-glacial sea-level rise",
+        "submarine landslide",
+        "submerged prehistoric landscape",
+        "north sea geology"
+      ],
+      "citations": [
+        "Gaffney, Fitch, and Smith, Europe's Lost World: The Rediscovery of Doggerland (2009)",
+        "Bondevik et al., The Storegga Slide Tsunami (2005)"
+      ]
     },
     {
-      "id": "species_ghost_shark_chimaera",
-      "name": "Ghost Shark Chimaera (Chimaera sp. 1)",
-      "categoryBitmask": 6,
-      "affinity": 1,
-      "searchTokens": [
-        "ghost shark",
-        "chimaera",
-        "coral sea",
-        "cartilaginous",
-        "ocean census",
-        "australia",
-        "ancient lineage"
+      "id": "rms_titanic_solas_1912",
+      "title": "The Sinking of RMS Titanic and the SOLAS Treaty (1912-1914)",
+      "topic": "Catastrophic Sea Events",
+      "mood": "calm",
+      "keywords": [
+        "titanic",
+        "iceberg",
+        "1912",
+        "north atlantic",
+        "solas",
+        "ice patrol",
+        "maritime safety",
+        "shipwreck",
+        "lifeboats"
       ],
-      "scholarView": {
-        "summary": "Discovered by CSIRO ichthyologist Dr. William White at 802 to 838 meters depth in Australia's Coral Sea Marine Park during the 2025-2026 Ocean Census. Chimaeras belong to a cartilaginous lineage that split from sharks and rays nearly 400 million years ago, predating dinosaurs.",
-        "habitat": "Deep continental slopes (802-838 m), Coral Sea Marine Park, Australia",
-        "citations": ["Nippon Foundation-Nekton Ocean Census Report (May 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "That pale ghost of the Coral Sea belongs to a bloodline older than the Titans themselves. My abyss preserves creatures from the dawn of the world, untouched by surface storms.",
-        "wrathfulTone": "Four hundred million years those ancient kin survived in my deep trenches, only for modern deep-water trawls to threaten their kind!"
-      }
+      "historicalContext": "On the night of 14-15 April 1912, the passenger liner RMS Titanic struck a North Atlantic iceberg on her maiden voyage, sinking in under three hours with the loss of roughly 1,500 lives. Because the ship carried lifeboats for only about half those aboard and wireless watches were not continuous, the disaster forced a global overhaul of maritime rules. In 1914, maritime nations adopted the first International Convention for the Safety of Life at Sea (SOLAS) and created the International Ice Patrol to monitor drifting bergs.",
+      "poseidonDialogue": "Mortals riveted forty-six thousand tonnes of steel and dared to call it unsinkable on my North Atlantic lanes. One drifting shard of glacial ice reminded them how thin iron truly is against cold water. At least the tragedy taught your captains to keep a watch and carry enough boats for their passengers.",
+      "semanticConcepts": [
+        "maritime safety reform",
+        "north atlantic ice hazards",
+        "international shipping treaties",
+        "solas convention"
+      ],
+      "citations": [
+        "International Maritime Organization (IMO), History of SOLAS (1914)",
+        "US Coast Guard, International Ice Patrol Historical Archive"
+      ]
     },
     {
-      "id": "species_glass_castle_worm",
-      "name": "Glass Castle Symbiotic Worm (Dalhousiella yabukii)",
-      "categoryBitmask": 6,
-      "affinity": 1,
-      "searchTokens": [
-        "glass castle worm",
-        "dalhousiella yabukii",
-        "glass sponge",
-        "hexactinellida",
-        "shichiyo seamount",
+      "id": "lisbon_earthquake_tsunami_1755",
+      "title": "The 1755 Lisbon Earthquake and Atlantic Tsunami",
+      "topic": "Catastrophic Sea Events",
+      "mood": "calm",
+      "keywords": [
+        "lisbon",
+        "1755",
+        "earthquake",
+        "atlantic tsunami",
+        "portugal",
+        "seismology",
+        "fault line",
+        "trident",
+        "enosichthon"
+      ],
+      "historicalContext": "On 1 November 1755, an estimated magnitude 8.5 to 9.0 submarine earthquake struck southwest of Portugal, shaking western Europe and triggering a basin-wide Atlantic tsunami. As Lisbon's harbour water receded and returned in waves exceeding six metres, tens of thousands perished from the combined quake, waves, and fires, while surges were recorded as far away as Cornwall and the Caribbean. The Marquis of Pombal's systematic survey of shaking and wave arrival times laid the groundwork for modern seismology.",
+      "poseidonDialogue": "Your scholars call it a submarine fault rupture; the ancients named me Enosichthon, the Earth-Shaker. First I pulled the Tagus River back until Lisbon's riverbed lay bare, and then I returned the Atlantic over the quays. That single tremor crossed an entire ocean before the day was done.",
+      "semanticConcepts": [
+        "transoceanic tsunami",
+        "birth of seismology",
+        "submarine megathrust",
+        "atlantic coastal hazard"
+      ],
+      "citations": [
+        "Baptista and Miranda, Revision of the Portuguese Catalog of Tsunamis (2009)",
+        "USGS Historic Earthquakes Archive, Great Lisbon Earthquake of 1755"
+      ]
+    },
+    {
+      "id": "indian_ocean_tsunami_2004",
+      "title": "The 2004 Indian Ocean Tsunami",
+      "topic": "Catastrophic Sea Events",
+      "mood": "calm",
+      "keywords": [
+        "2004",
+        "boxing day tsunami",
+        "indian ocean",
+        "sumatra",
+        "megathrust",
+        "warning system",
+        "mangroves",
+        "earthquake",
+        "aceh"
+      ],
+      "historicalContext": "On 26 December 2004, a magnitude 9.1 to 9.3 megathrust earthquake ruptured over 1,200 kilometres of the Sunda subduction zone off Sumatra, displacing the seafloor upward by several metres. The resulting tsunami travelled at jetliner speeds across the Indian Ocean, killing approximately 230,000 people across 14 countries because no regional basin warning system existed. Post-disaster studies showed that intact coastal mangrove forests and coral reefs noticeably reduced wave energy in several hard-hit areas, accelerating the rollout of the UNESCO Indian Ocean Tsunami Warning System.",
+      "poseidonDialogue": "Twelve hundred kilometres of ocean floor snapped upward off Sumatra, lifting a column of water that raced from Indonesia to eastern Africa. Where mortals had kept their mangrove roots and living reefs intact, the shoreline held better against the surge. The sea moves without malice, yet it punishes anyone who strips away its natural shields.",
+      "semanticConcepts": [
+        "subduction zone megathrust",
+        "tsunami warning networks",
+        "coastal mangrove buffers",
+        "indian ocean disaster"
+      ],
+      "citations": [
+        "UNESCO Intergovernmental Oceanographic Commission, Indian Ocean Tsunami Warning System",
+        "Lay et al., The Great Sumatra-Andaman Earthquake of 26 December 2004, Science (2005)"
+      ]
+    },
+    {
+      "id": "tohoku_tsunami_2011",
+      "title": "The 2011 Tohoku Earthquake and Pacific Tsunami",
+      "topic": "Catastrophic Sea Events",
+      "mood": "calm",
+      "keywords": [
+        "tohoku",
+        "2011",
         "japan",
-        "symbiosis"
+        "fukushima",
+        "pacific tsunami",
+        "seawall",
+        "marine debris",
+        "subduction",
+        "earthquake"
       ],
-      "scholarView": {
-        "summary": "Described by Dr. Naoto Jimi at 791 meters depth on Japan's Shichiyo Seamount Chain during the 2025-2026 Ocean Census. This polychaete worm lives as an obligate endosymbiont inside the silica lattice of deep-sea glass sponges (Hexactinellida).",
-        "habitat": "Deep-sea glass sponge reefs (791 m), Shichiyo Seamount Chain, Japan",
-        "citations": ["Nippon Foundation-Nekton Ocean Census Report (May 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "Even on submerged volcanic peaks off Japan, my smallest subjects build fortresses of living glass. No mortal architect ever wove a finer hall.",
-        "wrathfulTone": "Heavy bottom-dragging gear shatters centuries-old glass sponge palaces in seconds, leaving my benthic creatures homeless!"
-      }
+      "historicalContext": "On 11 March 2011, a magnitude 9.0 to 9.1 earthquake off northeastern Japan generated tsunami waves reaching up to 40 metres in narrow coastal valleys of Iwate Prefecture, overtopping concrete seawalls and claiming more than 18,000 lives. The inundation knocked out backup cooling at the Fukushima Daiichi nuclear plant and swept roughly five million tonnes of debris into the Pacific. Over the following years, currents carried floating docks and nearly 300 living Japanese coastal species all the way to North America and Hawaii.",
+      "poseidonDialogue": "Concrete seawalls are impressive until the Pacific trench shifts beneath them and lifts forty metres of water over the crest. My currents carried fragments of those towns clear across the basin for years, carrying living crabs and mussels on rafts of timber and fibreglass. No wall on Earth outlasts a restless trench.",
+      "semanticConcepts": [
+        "pacific subduction earthquake",
+        "transoceanic debris rafting",
+        "coastal engineering limits",
+        "marine species dispersal"
+      ],
+      "citations": [
+        "Carlton et al., Tsunami-driven rafting: Transoceanic species dispersal, Science (2017)",
+        "NOAA Marine Debris Program, Japan Tsunami Marine Debris Report"
+      ]
     },
     {
-      "id": "species_mediterranean_cave_shrimp",
-      "name": "Mediterranean Sea Cave Shrimp (Caridion sp. 1)",
-      "categoryBitmask": 2,
-      "affinity": 2,
-      "searchTokens": [
-        "cave shrimp",
-        "caridion",
-        "marseille",
-        "mediterranean",
-        "sea cave",
-        "ocean census",
-        "orange banding"
+      "id": "hms_challenger_expedition_1872",
+      "title": "The HMS Challenger Expedition (1872-1876)",
+      "topic": "Deep-Sea Exploration",
+      "mood": "calm",
+      "keywords": [
+        "hms challenger",
+        "1872",
+        "oceanography",
+        "expedition",
+        "sounding",
+        "deep sea",
+        "azoic hypothesis",
+        "challenger deep",
+        "royal navy"
       ],
-      "scholarView": {
-        "summary": "Identified by Dr. Hossein Ashrafi at 15 to 35 meters depth inside a dark marine cave off Marseille, France (2025-2026 Ocean Census). Featuring vivid orange banding, its discovery proves novel macro-species remain hidden within the heavily studied Mediterranean Sea.",
-        "habitat": "Dark sublittoral marine caves (15-35 m), Marseille, Mediterranean Sea",
-        "citations": ["Nippon Foundation-Nekton Ocean Census Report (May 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "Hah! Mortals have sailed the waters off Massalia for three thousand years and still missed the orange-banded shrimp hiding in my coastal sea caves!",
-        "wrathfulTone": "Even in the heart of my own Mediterranean, mortals think they have mapped every cove, yet they remain blind to what shelters beneath the rock."
-      }
+      "historicalContext": "Between 1872 and 1876, the converted Royal Navy corvette HMS Challenger sailed nearly 127,500 kilometres across every major ocean basin except the Arctic on the first dedicated global oceanographic survey. Scientists completed 492 deep-sea soundings, discovered the deepest region of the Mariana Trench, and catalogued roughly 4,700 previously unknown marine species. Their 50-volume report decisively overturned the 19th-century Azoic Hypothesis, proving that life thrives miles beneath the sunlit surface.",
+      "poseidonDialogue": "For ages your scholars insisted nothing could survive in the cold dark below three hundred fathoms. Then a wooden ship lowered hemp lines and dredges across every ocean and hauled up thousands of my hidden subjects. It took them nearly four years at sea just to realise my kingdom goes all the way to the floor.",
+      "semanticConcepts": [
+        "founding of oceanography",
+        "disproving the azoic theory",
+        "deep-sea biodiversity survey",
+        "global bathymetry"
+      ],
+      "citations": [
+        "Thomson and Murray, Report on the Scientific Results of the Voyage of HMS Challenger (1880-1895)",
+        "Natural History Museum London, The Challenger Expedition Archive"
+      ]
     },
     {
-      "id": "species_ribbon_worm_death_ball_sponge",
-      "name": "Aposematic Ribbon Worm & Carnivorous Death Ball Sponge",
-      "categoryBitmask": 6,
-      "affinity": 0,
-      "searchTokens": [
-        "ribbon worm",
-        "drepanophoridae",
-        "death ball sponge",
-        "chondrocladia",
-        "carnivorous sponge",
-        "timor leste",
-        "rov subastian"
-      ],
-      "scholarView": {
-        "summary": "Documented in the May 2026 Ocean Census report: Drepanophoridae sp. 1 (a toxic, brightly colored ribbon worm under 3 cm found off Timor-Leste at 1-5 m) and Chondrocladia sp. (a deep-sea predatory sponge filmed by ROV SuBastian that traps crustaceans with microscopic hooks).",
-        "habitat": "Shallow reefs of Timor-Leste (1-5 m) and abyssal benthic basins",
-        "citations": [
-          "Nippon Foundation-Nekton Ocean Census Report (May 2026)",
-          "Schmidt Ocean Institute"
-        ]
-      },
-      "divineView": {
-        "favoredTone": "In my realm, even a sponge rooted to the abyssal mud becomes a hunter armed with microscopic hooks, while a tiny ribbon worm wears bright colors to warn predators of its venom.",
-        "wrathfulTone": "Do not judge my subjects by size or stillness, mortal. Even the quietest creature on my seafloor carries hooks or poison for the careless."
-      }
-    },
-    {
-      "id": "species_atlantic_manta_ray",
-      "name": "Atlantic Manta Ray (Mobula yarae)",
-      "categoryBitmask": 2,
-      "affinity": 2,
-      "searchTokens": [
-        "manta ray",
-        "mobula yarae",
-        "atlantic manta",
-        "worms 2025",
-        "third species",
-        "ray"
-      ],
-      "scholarView": {
-        "summary": "Formally confirmed in 2025 and listed in the WoRMS Top Ten Marine Species of 2025 (March 2026) as a distinct third species of manta ray endemic to the Atlantic Ocean, resolving 15 years of genetic and morphological debate.",
-        "habitat": "Tropical and subtropical pelagic waters of the Atlantic Ocean",
-        "citations": ["WoRMS Top Ten Marine Species of 2025 (March 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "Fifteen years your scholars argued over the winged giants gliding through the western ocean before finally recognizing Mobula yarae. Grace like that belongs to my domain alone.",
-        "wrathfulTone": "Your scholars barely finish naming a new manta ray before fishing lines and warming currents drive its kind toward danger!"
-      }
-    },
-    {
-      "id": "species_darth_vader_isopod",
-      "name": "Darth Vader Supergiant Isopod (Bathynomus vaderi)",
-      "categoryBitmask": 6,
-      "affinity": 0,
-      "searchTokens": [
-        "bathynomus vaderi",
-        "supergiant isopod",
-        "isopod",
-        "darth vader",
-        "vietnam",
-        "scavenger",
-        "worms 2025"
-      ],
-      "scholarView": {
-        "summary": "Described in 2025 by Ng, Sidabalok, and Nguyen from deep benthic waters off Vietnam and named to the WoRMS Top Ten of 2025. Exceeding 30 cm in length, this giant crustacean scavenges on the deep seabed and was named for its helmet-like head shield.",
-        "habitat": "Deep benthic seafloor off Vietnam, South China Sea",
-        "citations": ["WoRMS Top Ten Marine Species of 2025 (March 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "What strange names you mortals invent from your stories! Down in the cold mud off Vietnam, that armored scavenger simply cleans the seafloor as its ancestors have for eons.",
-        "wrathfulTone": "You haul my deep-sea scavengers up in trawl nets and name them after masked villains of your fiction. Have you no reverence for the deep?"
-      }
-    },
-    {
-      "id": "species_golden_glow_zoantharian",
-      "name": "Golden Glow Zoantharian (Corallizoanthus aureus)",
-      "categoryBitmask": 6,
-      "affinity": 1,
-      "searchTokens": [
-        "corallizoanthus aureus",
-        "golden glow",
-        "zoantharian",
-        "precious coral",
-        "deep coral",
-        "worms 2025"
-      ],
-      "scholarView": {
-        "summary": "An epibiotic colonial anthozoan described in 2025 (WoRMS Top Ten of 2025) that lives in lightless benthic depths upon deep-sea precious corals, displaying a striking golden tissue coloration under underwater imaging.",
-        "habitat": "Lightless deep-sea precious coral beds",
-        "citations": ["WoRMS Top Ten Marine Species of 2025 (March 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "Far below where Helios's sunbeams ever reach, my deep corals still bloom in living gold. Beauty in my kingdom needs no mortal eyes to admire it.",
-        "wrathfulTone": "Mortals dredge the deep slopes for precious corals and crush golden colonies they never even knew existed!"
-      }
-    },
-    {
-      "id": "species_iskras_glitter_worm",
-      "name": "Iskra's Glitter Worm (Photinopolynoe iskrae)",
-      "categoryBitmask": 6,
-      "affinity": 1,
-      "searchTokens": [
-        "photinopolynoe iskrae",
-        "glitter worm",
-        "scaleworm",
-        "hydrothermal vent",
-        "cold seep",
-        "iridescent",
-        "worms 2025"
-      ],
-      "scholarView": {
-        "summary": "A deep-sea scaleworm described in 2025 (WoRMS Top Ten of 2025) featuring iridescent dorsal scales (elytra). It thrives across multiple chemosynthetic habitats, inhabiting both high-temperature hydrothermal vents and methane cold seeps.",
-        "habitat": "Hydrothermal vents and methane cold seeps",
-        "citations": ["WoRMS Top Ten Marine Species of 2025 (March 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "Where boiling vents and cold methane seeps meet the dark floor, this scaleworm wears shimmering armor forged without a single ray of sunlight.",
-        "wrathfulTone": "Even the scalding vents of the seafloor are eyed by mortal miners now, threatening creatures forged in the dark!"
-      }
-    },
-    {
-      "id": "species_elven_abyss_tunicate",
-      "name": "Elven Abyss Tunicate (Kaikoja undume)",
-      "categoryBitmask": 6,
-      "affinity": 0,
-      "searchTokens": [
-        "kaikoja undume",
-        "elven abyss tunicate",
-        "tunicate",
-        "predatory tunicate",
-        "abyssal",
-        "worms 2025"
-      ],
-      "scholarView": {
-        "summary": "A specialized deep-sea predatory tunicate described in 2025 (WoRMS Top Ten of 2025). Unlike shallow filter-feeding sea squirts, Kaikoja undume uses an expanded muscular oral siphon in abyssal currents to actively trap drifting copepods and small invertebrates.",
-        "habitat": "Abyssal benthic currents",
-        "citations": ["WoRMS Top Ten Marine Species of 2025 (March 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "In the crushing currents of the abyss, even humble sea squirts abandon passive feeding and snap up passing prey like ambush hunters.",
-        "wrathfulTone": "Nothing survives the abyss without adapting to its harshness, a lesson surface-dwelling mortals routinely forget."
-      }
-    },
-    {
-      "id": "species_good_luck_flatworm",
-      "name": "Good Luck Flatworm (Acanthobothrium goleketen)",
-      "categoryBitmask": 10,
-      "affinity": -1,
-      "searchTokens": [
-        "acanthobothrium goleketen",
-        "good luck flatworm",
-        "tapeworm",
-        "brazilian guitarfish",
-        "coextinction",
-        "worms 2025"
-      ],
-      "scholarView": {
-        "summary": "A parasitic tapeworm described in 2025 (WoRMS Top Ten of 2025) found exclusively inside the critically endangered Brazilian guitarfish (Pseudobatos horkelii), illustrating how host extinction triggers co-extinction of specialized dependent species.",
-        "habitat": "Endoparasitic within Brazilian guitarfish, southwestern Atlantic",
-        "citations": ["WoRMS Top Ten Marine Species of 2025 (March 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "Every creature in my sea is bound to another in an intricate web, even the unseen passenger carried within the Brazilian guitarfish.",
-        "wrathfulTone": "When mortals drive the Brazilian guitarfish toward extinction with reckless nets, you erase entire hidden lineages bound to its survival!"
-      }
-    },
-    {
-      "id": "habitat_unmapped_seafloor_zones",
-      "name": "Unmapped Seafloor (72.7%) & Vertical Ocean Zones",
-      "categoryBitmask": 4,
-      "affinity": 1,
-      "searchTokens": [
-        "unmapped seafloor",
-        "bathypelagic",
-        "abyssal",
-        "hadal",
+      "id": "trieste_mariana_trench_1960",
+      "title": "The Bathyscaphe Trieste Descent to Challenger Deep (1960)",
+      "topic": "Deep-Sea Exploration",
+      "mood": "calm",
+      "keywords": [
+        "trieste",
+        "1960",
         "mariana trench",
-        "sonar",
-        "depth zones",
-        "27.3%"
+        "challenger deep",
+        "jacques piccard",
+        "don walsh",
+        "hadal zone",
+        "bathyscaphe",
+        "pressure"
       ],
-      "scholarView": {
-        "summary": "According to the June 2026 UN Third World Ocean Assessment (WOA III), only 27.3% of Earth's seafloor was mapped to modern high-resolution standards by late 2025, leaving 72.7% unmapped across the bathypelagic (1,000-4,000 m), abyssal (4,000-6,000 m), and hadal (6,000-11,000 m) zones.",
-        "habitat": "Global deep ocean basins and subduction trenches",
-        "citations": ["UN Third World Ocean Assessment (WOA III, June 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "For all your satellites and sonar beams, nearly three-quarters of my seafloor remains an unmapped mystery to mortal eyes, just as it was when triremes hugged the coast.",
-        "wrathfulTone": "You have not even mapped three-quarters of my seafloor, yet you already scheme to carve it up for metals and cables!"
-      }
+      "historicalContext": "On 23 January 1960, Swiss oceanographer Jacques Piccard and US Navy Lieutenant Don Walsh descended nearly 10,916 metres in the bathyscaphe Trieste to reach the floor of Challenger Deep in the Mariana Trench. At pressures exceeding 1,000 times surface atmospheric pressure, their steel sphere endured a cracked outer plexiglass window during the five-hour dive. Peering through the porthole onto the diatomaceous ooze, they spotted living benthic organisms, confirming complex animal life exists even at the deepest point in Earth's oceans.",
+      "poseidonDialogue": "Two mortals sealed themselves inside a hollow sphere of steel and sank nearly eleven kilometres until a thousand atmospheres pressed against their glass. They stayed twenty minutes on the pale silt of my deepest trench and saw life already waiting there in the pitch black. I respect nerve like that, even if they were only brief guests.",
+      "semanticConcepts": [
+        "hadal zone exploration",
+        "extreme hydrostatic pressure",
+        "challenger deep milestone",
+        "deep-sea manned submersibles"
+      ],
+      "citations": [
+        "Piccard and Dietz, Seven Miles Down: The Story of the Bathyscaph Trieste (1961)",
+        "NOAA Ocean Exploration, Mariana Trench and Challenger Deep"
+      ]
     },
     {
-      "id": "habitat_polymetallic_nodules_ccz",
-      "name": "Polymetallic Nodule Micro-Habitats (Clarion-Clipperton Zone)",
-      "categoryBitmask": 12,
-      "affinity": -2,
-      "searchTokens": [
+      "id": "galapagos_hydrothermal_vents_1977",
+      "title": "Discovery of Hydrothermal Vents and Chemosynthesis (1977)",
+      "topic": "Deep-Sea Exploration",
+      "mood": "calm",
+      "keywords": [
+        "hydrothermal vents",
+        "1977",
+        "galapagos rift",
+        "alvin",
+        "chemosynthesis",
+        "tube worms",
+        "black smokers",
+        "deep sea",
+        "riftia"
+      ],
+      "historicalContext": "In February 1977, geologists diving 2,500 metres down along the Galapagos Rift in the submersible Alvin discovered warm, mineral-rich seafloor springs surrounded by dense colonies of giant red-plumed tube worms, clams, and shrimp. Previously, biologists assumed virtually all complex ecosystems depended on sunlight and photosynthesis. The vents revealed chemosynthesis, where specialised microbes convert toxic hydrogen sulphide and methane from Earth's crust into food, transforming both marine biology and the search for life on icy ocean moons.",
+      "poseidonDialogue": "Where Hephaestus's subterranean fires crack my seabed, whole gardens of crimson tube worms flourish without ever borrowing a single ray from the sun. Your scientists tumbled down to the Galapagos Rift expecting barren basalt and found a second engine of life running on brimstone and pressure. My depths never needed the sky to survive.",
+      "semanticConcepts": [
+        "sunlight-independent ecosystems",
+        "chemosynthetic food webs",
+        "mid-ocean ridge geology",
+        "astrobiology ocean analogues"
+      ],
+      "citations": [
+        "Corliss et al., Submarine Thermal Springs on the Galapagos Rift, Science (1979)",
+        "Woods Hole Oceanographic Institution, Hydrothermal Vents Discovery Archive"
+      ]
+    },
+    {
+      "id": "unmapped_seafloor_seabed_2030",
+      "title": "Mapping the Uncharted Seafloor (Seabed 2030)",
+      "topic": "Deep-Sea Exploration",
+      "mood": "calm",
+      "keywords": [
+        "unmapped seafloor",
+        "seabed 2030",
+        "bathymetry",
+        "gebco",
+        "sonar",
+        "seamounts",
+        "abyssal plain",
+        "depth zones",
+        "uncharted"
+      ],
+      "historicalContext": "Despite covering more than 70% of Earth's surface, the ocean floor remains less mapped at high resolution than the surfaces of Mars and the Moon. Launched in 2017 by the Nippon Foundation and GEBCO, the Seabed 2030 initiative coordinates multibeam sonar data from research vessels and commercial ships, raising global high-resolution coverage from 6% to roughly 26% by the mid-2020s. Nearly three-quarters of the bathypelagic, abyssal, and hadal seafloor remains uncharted, hiding tens of thousands of unmapped seamounts that steer deep currents and nurture biodiversity.",
+      "poseidonDialogue": "You launch telescopes to peer across galaxies, yet nearly three-quarters of the floor beneath your own ships remains a blank blur to mortal eyes. Submerged mountain ranges taller than Olympus still wait in the dark, steering my deep currents without a name on your charts. Humility begins when you realise how little of my realm you actually know.",
+      "semanticConcepts": [
+        "global bathymetry gap",
+        "multibeam sonar mapping",
+        "uncharted volcanic seamounts",
+        "deep-ocean circulation"
+      ],
+      "citations": [
+        "The Nippon Foundation-GEBCO Seabed 2030 Project, Annual Progress Reports",
+        "UN Third World Ocean Assessment (WOA III)"
+      ]
+    },
+    {
+      "id": "bikini_atoll_nuclear_tests_1946",
+      "title": "Nuclear Testing at Bikini Atoll (1946-1958)",
+      "topic": "Marine Pollution & Disasters",
+      "mood": "wrathful",
+      "keywords": [
+        "bikini atoll",
+        "nuclear tests",
+        "1946",
+        "castle bravo",
+        "1954",
+        "operation crossroads",
+        "radiation",
+        "marshall islands",
+        "fallout"
+      ],
+      "historicalContext": "Between 1946 and 1958, the United States detonated 23 nuclear weapons across Bikini Atoll in the Marshall Islands, starting with Operation Crossroads and peaking with the 15-megaton Castle Bravo hydrogen bomb in March 1954. The blasts vaporised entire reef islands, carved a two-kilometre crater into the lagoon floor, and showered radioactive fallout over neighbouring atolls and the Japanese fishing vessel Daigo Fukuryu Maru. Although corals eventually recolonised the blast craters, persistent radionuclides like caesium-137 remain in lagoon sediments and local crops decades later.",
+      "poseidonDialogue": "You tore open the heart of the atom and dropped artificial suns straight into a living coral lagoon. Twenty-three blasts turned reef islands into radioactive vapour, poisoned fishermen miles downwind, and left scars in the silt that still glow with mortal arrogance. No ancient king ever dared desecrate my waters on that scale.",
+      "semanticConcepts": [
+        "cold war marine fallout",
+        "coral reef cratering",
+        "radiological sediment contamination",
+        "marshall islands displacement"
+      ],
+      "citations": [
+        "International Atomic Energy Agency (IAEA), Radiological Conditions at Bikini Atoll",
+        "Palumbi et al., Coral Reef Recovery at Bikini Atoll, Stanford Marine Biology Studies"
+      ]
+    },
+    {
+      "id": "torrey_canyon_oil_spill_1967",
+      "title": "The Torrey Canyon Oil Spill (1967)",
+      "topic": "Marine Pollution & Disasters",
+      "mood": "wrathful",
+      "keywords": [
+        "torrey canyon",
+        "1967",
+        "cornwall",
+        "oil spill",
+        "supertanker",
+        "dispersants",
+        "english channel",
+        "seabirds",
+        "uk coast"
+      ],
+      "historicalContext": "On 18 March 1967, the Liberian-registered supertanker SS Torrey Canyon struck Pollard's Rock between Land's End and the Isles of Scilly, spilling roughly 119,000 tonnes of crude oil into the Celtic Sea and English Channel. As black slicks coated 190 kilometres of Cornish coastline and Brittany's beaches, authorities bombed the wreck and sprayed over 10,000 tonnes of toxic solvent dispersants. Scientists later found the harsh chemicals killed far more intertidal limpets, barnacles, and seaweed than the oil alone, reshaping global spill response and liability law.",
+      "poseidonDialogue": "Your first giant tanker split its hull off Cornwall and bled a hundred thousand tonnes of black sludge onto the Channel tides. Then, in panic, mortals poured chemical poisons over the slick and scrubbed the rocky shore dead down to the limpets. You cannot cure one wound in my sea by pouring venom into the next.",
+      "semanticConcepts": [
+        "first supertanker disaster",
+        "toxic dispersant damage",
+        "intertidal ecosystem mortality",
+        "uk coastal pollution history"
+      ],
+      "citations": [
+        "Marine Biological Association of the UK, Torrey Canyon Pollution and Marine Life (1968)",
+        "Hawkins et al., Long-term recovery of rocky shores after Torrey Canyon, Marine Pollution Bulletin (2017)"
+      ]
+    },
+    {
+      "id": "exxon_valdez_oil_spill_1989",
+      "title": "The Exxon Valdez Oil Spill (1989)",
+      "topic": "Marine Pollution & Disasters",
+      "mood": "wrathful",
+      "keywords": [
+        "exxon valdez",
+        "1989",
+        "alaska",
+        "prince william sound",
+        "oil spill",
+        "sea otters",
+        "orcas",
+        "herring",
+        "double hull"
+      ],
+      "historicalContext": "On 24 March 1989, the oil tanker Exxon Valdez ran aground on Bligh Reef in Alaska's Prince William Sound, releasing roughly 37,000 tonnes (11 million US gallons) of crude oil across 2,100 kilometres of subarctic coastline. The spill killed an estimated 250,000 seabirds, nearly 3,000 sea otters, hundreds of harbour seals, and devastated local Pacific herring fisheries and an indigenous pod of killer whales. Pockets of unweathered oil persisted under cold cobble beaches for decades, prompting the US Oil Pollution Act of 1990 and the global phase-in of double-hulled tankers.",
+      "poseidonDialogue": "One careless helm in Prince William Sound blackened two thousand kilometres of cold Alaskan shore and choked hundreds of thousands of seabirds and otters. Even decades later, lift the stones on those beaches and the stench of crude still rises from the gravel. Your double hulls came only after an entire sound paid the blood price.",
+      "semanticConcepts": [
+        "subarctic oil persistence",
+        "double-hull tanker mandate",
+        "marine mammal mortality",
+        "long-term fishery collapse"
+      ],
+      "citations": [
+        "Exxon Valdez Oil Spill Trustee Council, Status of Injured Resources and Services",
+        "Peterson et al., Long-Term Ecosystem Response to the Exxon Valdez Oil Spill, Science (2003)"
+      ]
+    },
+    {
+      "id": "deepwater_horizon_disaster_2010",
+      "title": "The Deepwater Horizon Blowout (2010)",
+      "topic": "Marine Pollution & Disasters",
+      "mood": "wrathful",
+      "keywords": [
+        "deepwater horizon",
+        "2010",
+        "gulf of mexico",
+        "bp",
+        "oil spill",
+        "macondo",
+        "blowout",
+        "deep sea coral",
+        "dolphins"
+      ],
+      "historicalContext": "On 20 April 2010, a methane blowout destroyed the Deepwater Horizon drilling rig in the Gulf of Mexico, killing 11 crew members and rupturing the Macondo well 1,500 metres beneath the surface. Oil and gas gushed unchecked for 87 days, releasing an estimated 4.9 million barrels (around 780,000 cubic metres) in the largest accidental marine oil spill in history. Subsurface plumes and oil-laden marine snow coated deep-sea coral communities, severely damaged coastal salt marshes, and caused chronic lung disease and reproductive failure in Bottlenose dolphins.",
+      "poseidonDialogue": "Not satisfied with spilling oil on the surface, you drilled a mile into my seabed and left an open artery bleeding for eighty-seven days. Toxic clouds drifted through the deep dark, smothering ancient corals and sickening my sacred dolphins in the Gulf. Drive iron into the floor of my realm, and you invite ruin on every creature above it.",
+      "semanticConcepts": [
+        "ultra-deepwater drilling blowout",
+        "marine oil snow sedimentation",
+        "deep-sea coral smothering",
+        "cetacean chronic toxicity"
+      ],
+      "citations": [
+        "NOAA Deepwater Horizon Natural Resource Damage Assessment (2016)",
+        "National Commission on the BP Deepwater Horizon Oil Spill, Final Report (2011)"
+      ]
+    },
+    {
+      "id": "great_pacific_garbage_patch",
+      "title": "The Great Pacific Garbage Patch and Ocean Microplastics",
+      "topic": "Marine Pollution & Disasters",
+      "mood": "wrathful",
+      "keywords": [
+        "plastic",
+        "microplastics",
+        "great pacific garbage patch",
+        "gyre",
+        "ghost nets",
+        "pollution",
+        "seabirds",
+        "turtles",
+        "debris"
+      ],
+      "historicalContext": "First brought to wide attention by Captain Charles Moore in 1997, the Great Pacific Garbage Patch spans roughly 1.6 million square kilometres inside the North Pacific Subtropical Gyre, holding an estimated 1.8 trillion plastic fragments weighing around 80,000 to 100,000 tonnes. Nearly half of that mass consists of discarded fishing nets and gear, while sunlight breaks other plastics into microscopic particles now found from Arctic sea ice to the Mariana Trench. Across global oceans, millions of tonnes of plastic enter annually, entangling marine mammals and filling the stomachs of seabirds and sea turtles.",
+      "poseidonDialogue": "Ancient sailors cast clay amphorae and bronze into my waves, things the sea could turn to reef and sand. You flood my gyres with trillions of undying plastic shards and drifting ghost nets that strangle turtles and starve seabirds with full bellies. Even the creatures of my deepest trenches now carry your synthetic dust inside them.",
+      "semanticConcepts": [
+        "ocean gyre plastic accumulation",
+        "abandoned ghost fishing gear",
+        "microplastic food-web ingestion",
+        "persistent marine debris"
+      ],
+      "citations": [
+        "Lebreton et al., Evidence that the Great Pacific Garbage Patch is rapidly accumulating plastic, Scientific Reports (2018)",
+        "UNEP, From Pollution to Solution: A Global Assessment of Marine Litter and Plastic Pollution (2021)"
+      ]
+    },
+    {
+      "id": "coastal_dead_zones_hypoxia",
+      "title": "Agricultural Runoff and Marine Dead Zones",
+      "topic": "Marine Pollution & Disasters",
+      "mood": "wrathful",
+      "keywords": [
+        "dead zones",
+        "hypoxia",
+        "eutrophication",
+        "fertiliser",
+        "runoff",
+        "algal bloom",
+        "gulf of mexico",
+        "baltic sea",
+        "oxygen"
+      ],
+      "historicalContext": "Since the mid-20th century, nitrogen and phosphorus fertilisers washed off farmland and urban sewage have triggered explosive coastal algal blooms worldwide. When those algae die and sink, decomposing bacteria consume dissolved oxygen faster than it can be replenished, creating hypoxic dead zones where fish, crabs, and bottom-dwelling life suffocate or flee. More than 400 coastal dead zones have been documented globally, including the Baltic Sea and a recurring Gulf of Mexico zone fed by the Mississippi River that regularly exceeds 10,000 square kilometres each summer.",
+      "poseidonDialogue": "Every spring your rivers pour chemical fertiliser from inland fields straight into my estuaries, turning clear water into a suffocating green soup. Beneath the rotting bloom, the oxygen vanishes and everything that cannot swim fast enough dies on the mud. You are choking the very nurseries where your own food fish are born.",
+      "semanticConcepts": [
+        "coastal eutrophication",
+        "dissolved oxygen depletion",
+        "agricultural nutrient runoff",
+        "benthic habitat suffocation"
+      ],
+      "citations": [
+        "Diaz and Rosenberg, Spreading Dead Zones and Consequences for Marine Ecosystems, Science (2008)",
+        "NOAA Gulf of Mexico Hypoxia Watch Annual Surveys"
+      ]
+    },
+    {
+      "id": "industrial_whaling_and_1986_moratorium",
+      "title": "Industrial Whaling and the 1986 Commercial Moratorium",
+      "topic": "Overfishing & Ecosystem Shifts",
+      "mood": "wrathful",
+      "keywords": [
+        "whaling",
+        "1986",
+        "moratorium",
+        "iwc",
+        "blue whale",
+        "factory ships",
+        "southern ocean",
+        "harpoon",
+        "cetaceans"
+      ],
+      "historicalContext": "The invention of steam catcher boats, exploding harpoons, and floating factory ships turned 20th-century whaling into an industrial slaughter that killed nearly 2.9 million great whales worldwide. Antarctic blue whales collapsed from an estimated 240,000 individuals to fewer than 1,000, stripping the Southern Ocean of crucial nutrient cycling known as the whale pump. Facing imminent extinction of multiple species, the International Whaling Commission voted in 1982 for a global pause on commercial whaling, which took effect in 1986.",
+      "poseidonDialogue": "For a century your steel factory ships hunted my greatest leviathans across the Southern Ocean until nearly three million lay flensed on bloodied decks. My blue whales were driven to less than one percent of their ancient numbers before mortal councils finally called a halt in 1986. Do not expect me to forget a slaughter that silenced the deep.",
+      "semanticConcepts": [
+        "industrial cetacean depletion",
+        "southern ocean whale pump",
+        "1986 iwc whaling moratorium",
+        "marine megafauna collapse"
+      ],
+      "citations": [
+        "Rocha, Clapham, and Ivashchenko, Emptying the Oceans: A Summary of Industrial Whaling Catches in the 20th Century, Marine Fisheries Review (2014)",
+        "International Whaling Commission (IWC), Commercial Whaling Moratorium"
+      ]
+    },
+    {
+      "id": "atlantic_cod_collapse_1992",
+      "title": "The 1992 Northwest Atlantic Cod Collapse",
+      "topic": "Overfishing & Ecosystem Shifts",
+      "mood": "wrathful",
+      "keywords": [
+        "atlantic cod",
+        "1992",
+        "newfoundland",
+        "grand banks",
+        "overfishing",
+        "moratorium",
+        "bottom trawling",
+        "fishery collapse",
+        "canada"
+      ],
+      "historicalContext": "For nearly 500 years, Newfoundland's Grand Banks sustained one of the richest cod fisheries on Earth, until foreign and domestic factory freezer trawlers mechanised bottom fishing in the 1960s and 1970s. Despite warnings from inshore fishers, catches stayed unsustainably high until northern cod spawning biomass plunged to roughly 1% of historical levels. In July 1992, Canada declared an emergency moratorium that ended around 30,000 jobs overnight, and over three decades later the altered ecosystem still has not returned to its former abundance.",
+      "poseidonDialogue": "Early mariners claimed the cod off Newfoundland were so thick they slowed wooden keels. Then your factory trawlers dragged weighted steel across the spawning grounds until ninety-nine percent of the fish were gone. You stripped the pantry bare, shattered the coastal towns that depended on it, and still wonder why the shoals will not return.",
+      "semanticConcepts": [
+        "industrial overfishing collapse",
+        "trophic ecosystem regime shift",
+        "bottom trawling depletion",
+        "fisheries management failure"
+      ],
+      "citations": [
+        "Myers, Hutchings, and Barrowman, Why Do Fish Stocks Collapse? The Example of Cod in Atlantic Canada, Ecological Applications (1997)",
+        "Fisheries and Oceans Canada, Northern Cod Stock Assessments"
+      ]
+    },
+    {
+      "id": "suez_canal_lessepsian_migration",
+      "title": "The Suez Canal and Lessepsian Migration (1869-Present)",
+      "topic": "Overfishing & Ecosystem Shifts",
+      "mood": "wrathful",
+      "keywords": [
+        "suez canal",
+        "1869",
+        "lessepsian migration",
+        "invasive species",
+        "red sea",
+        "mediterranean",
+        "lionfish",
+        "toadfish",
+        "tropicalisation"
+      ],
+      "historicalContext": "When the Suez Canal opened in 1869 and was later widened and deepened in 2015, it created a direct sea-level corridor between the tropical Red Sea and the temperate Mediterranean. Hundreds of Indo-Pacific marine species, known as Lessepsian migrants, have since streamed northward into a rapidly warming eastern Mediterranean. Predators and toxic newcomers such as the common lionfish and silver-cheeked toadfish now outcompete native reef fish, shred fishing nets, and permanently alter Mediterranean food webs.",
+      "poseidonDialogue": "You carved a ditch through desert sand to shave days off your cargo schedules and stitched two separate seas together without asking leave. Now venomous lionfish and toxic puffers pour out of the Red Sea into my warming Mediterranean, pushing native shoals off their own reefs. Every shortcut mortals cut through nature opens a door they cannot close.",
+      "semanticConcepts": [
+        "marine biological invasions",
+        "mediterranean tropicalisation",
+        "shipping corridor ecology",
+        "native species displacement"
+      ],
+      "citations": [
+        "Galil et al., Double Trouble: The Expansion of the Suez Canal and Marine Bioinvasions, Biological Invasions (2015)",
+        "CIESM Atlas of Exotic Species in the Mediterranean"
+      ]
+    },
+    {
+      "id": "shark_ray_population_crash",
+      "title": "Global Decline of Sharks and Rays (1970-Present)",
+      "topic": "Overfishing & Ecosystem Shifts",
+      "mood": "wrathful",
+      "keywords": [
+        "sharks",
+        "rays",
+        "elasmobranchs",
+        "overfishing",
+        "bycatch",
+        "shark finning",
+        "extinction",
+        "71 percent",
+        "apex predators"
+      ],
+      "historicalContext": "A landmark 2021 study in Nature revealed that global abundance of oceanic sharks and rays plummeted by 71% between 1970 and 2018 as industrial longline and purse-seine fishing pressure grew 18-fold. Targeted for fins and meat or killed indiscriminately as bycatch, slow-growing species like oceanic whitetip and scalloped hammerhead sharks cannot reproduce fast enough to replace losses. According to the IUCN Red List, more than one-third of all known sharks, rays, and chimaeras now face extinction, destabilising reef and open-ocean food webs.",
+      "poseidonDialogue": "Sharks patrolled my currents before trees ever took root on your land, keeping every reef and shoal in balance. In less than a single mortal lifetime, your longlines and fin trades wiped out seven in ten open-ocean sharks and rays. Tear the apex hunters out of the sea, and the whole web beneath them starts to unravel.",
+      "semanticConcepts": [
+        "apex predator depletion",
+        "industrial longline bycatch",
+        "elasmobranch extinction crisis",
+        "trophic cascade risk"
+      ],
+      "citations": [
+        "Pacoureau et al., Half a century of global decline in oceanic sharks and rays, Nature (2021)",
+        "Dulvy et al., Overfishing drives over one-third of all sharks and rays toward a global extinction crisis, Current Biology (2021)"
+      ]
+    },
+    {
+      "id": "shipping_noise_whale_strikes",
+      "title": "Commercial Shipping Noise and Whale Ship Strikes",
+      "topic": "Overfishing & Ecosystem Shifts",
+      "mood": "wrathful",
+      "keywords": [
+        "underwater noise",
+        "ship strikes",
+        "shipping",
+        "whales",
+        "right whale",
+        "fin whale",
+        "sonar",
+        "acoustic masking",
+        "speed limits"
+      ],
+      "historicalContext": "Because sound travels more than four times faster in water than in air, marine mammals rely on acoustics to navigate, hunt, and find mates across entire ocean basins. Since the mid-20th century, container ships, seismic airguns, and naval sonar have doubled low-frequency ambient ocean noise roughly every decade along major trade corridors, shrinking whale communication range dramatically. At the same time, collisions with high-speed vessels have become a leading cause of death for critically endangered North Atlantic right whales and Mediterranean fin whales, even where voluntary slow-down zones exist.",
+      "poseidonDialogue": "My whales sing across hundreds of kilometres of dark water to find their calves and mates, yet your roaring iron hulls have turned the sea lanes into a deafening foundry. Worse still, twenty-knot ferries and container ships cleave straight through their feeding grounds and refuse to slow down. You blind my kin with noise and strike them down in their own waters.",
+      "semanticConcepts": [
+        "anthropogenic underwater noise",
+        "whale acoustic masking",
+        "cetacean vessel collisions",
+        "maritime speed restrictions"
+      ],
+      "citations": [
+        "Duarte et al., The soundscape of the Anthropocene ocean, Science (2021)",
+        "International Maritime Organization (IMO), Revised Guidelines for the Reduction of Underwater Radiated Noise (MEPC 80)"
+      ]
+    },
+    {
+      "id": "deep_sea_mining_clarion_clipperton",
+      "title": "Deep-Sea Mining Threats in the Clarion-Clipperton Zone",
+      "topic": "Overfishing & Ecosystem Shifts",
+      "mood": "wrathful",
+      "keywords": [
+        "deep sea mining",
         "polymetallic nodules",
         "clarion clipperton",
         "ccz",
         "seabed mining",
-        "marum",
-        "nioz",
-        "thurammina",
-        "meiofauna"
+        "international seabed authority",
+        "cobalt",
+        "sediment plume",
+        "abyssal"
       ],
-      "scholarView": {
-        "summary": "In November 2026, MARUM, GEOMAR, and NIOZ researchers dissecting 244 polymetallic nodules from 4,000+ meters in the Pacific Clarion-Clipperton Zone found 4,139 microscopic animals (up to 245 in a single nodule) living inside internal crevices. Nodules grow only millimeters per million years, making deep-sea mining irreversible.",
-        "habitat": "Clarion-Clipperton Fracture Zone (3,500-6,000 m), central Pacific Ocean",
-        "citations": ["MARUM / University of Bremen & NIOZ Study (November 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "Inside single stones no larger than a fist, four thousand meters down, hundreds of tiny lives shelter across millennia of slow mineral growth.",
-        "wrathfulTone": "Mortals would scrape the very stones off my abyssal plains for battery metals, destroying habitats that took millions of years to form!"
-      }
+      "historicalContext": "Across the Pacific's Clarion-Clipperton Zone, four to five kilometres below the surface, abyssal plains are carpeted with potato-sized polymetallic nodules rich in nickel, cobalt, copper, and manganese. These nodules grow only millimetres per million years and serve as the sole hard habitat for thousands of newly documented sponges, corals, worms, and microbes, over 90% of which are still unnamed by science. Proposed robotic harvesters would strip the seafloor and raise smothering sediment plumes across vast areas, prompting dozens of countries and hundreds of marine scientists to call for a precautionary moratorium at the International Seabed Authority.",
+      "poseidonDialogue": "Now you look four thousand metres down at stones that took millions of years to crystallise on my abyssal plains and see nothing but battery ore. Entire communities of fragile deep-sea life cling to those nodules, yet your machines would vacuum them bare and choke the dark currents in silt. Leave one corner of my floor unplundered, mortals.",
+      "semanticConcepts": [
+        "abyssal polymetallic nodules",
+        "irreversible benthic habitat loss",
+        "deep-sea sediment plumes",
+        "international seabed governance"
+      ],
+      "citations": [
+        "Rabone et al., How many metazoan species live in the world's largest mineral exploration region?, Current Biology (2023)",
+        "International Seabed Authority (ISA), Clarion-Clipperton Zone Environmental Management Plan"
+      ]
     },
     {
-      "id": "habitat_hydrothermal_vents_active_inactive",
-      "name": "Active & Inactive Hydrothermal Vents",
-      "categoryBitmask": 4,
-      "affinity": 0,
-      "searchTokens": [
-        "hydrothermal vents",
-        "chemosynthesis",
-        "inactive vents",
-        "dracograllus miguelitus",
-        "dragon nematode",
-        "tube worms",
-        "hephaestus"
-      ],
-      "scholarView": {
-        "summary": "Active hydrothermal vents along mid-ocean ridges (2,000+ m depth) emit mineral-rich fluids over 300°C, sustaining chemosynthetic bacteria and giant tube worms without sunlight. Recent 2025 taxonomy (such as the Dragon Nematode, Dracograllus miguelitus) proved cooled, inactive sulfide chimneys also harbor unique endemic species.",
-        "habitat": "Mid-ocean ridge systems (2,000+ meters depth)",
-        "citations": ["WoRMS 2025 Taxonomic Records", "NOAA Ocean Exploration"]
-      },
-      "divineView": {
-        "favoredTone": "Where Hephaestus's subterranean fires crack my seabed, life thrives on brimstone and heat without ever needing Apollo's sun. Even after the vents cool, new creatures claim the stone.",
-        "wrathfulTone": "Even the cooled chimneys of my seabed harbor life found nowhere else, yet your mining rigs treat them as dead rock!"
-      }
-    },
-    {
-      "id": "habitat_seamounts_glass_sponges",
-      "name": "Seamounts & Deep-Sea Glass Sponge Reefs",
-      "categoryBitmask": 4,
-      "affinity": 1,
-      "searchTokens": [
-        "seamounts",
-        "glass sponges",
-        "hexactinellida",
-        "eunice siphoninsidiator",
-        "sponge ambusher worm",
-        "nodule crown coral"
-      ],
-      "scholarView": {
-        "summary": "Submerged volcanic seamounts generate nutrient-rich upwelling currents that support ancient hexactinellid glass sponge reefs and specialized commensal species described in 2025, including the Sponge Ambusher Worm (Eunice siphoninsidiator) and Nodule Crown Coral (Deltocyathus zoemetallicus).",
-        "habitat": "Submerged volcanic seamounts and abyssal hardgrounds",
-        "citations": ["WoRMS 2025 Taxonomic Records", "Nippon Foundation-Nekton Ocean Census"]
-      },
-      "divineView": {
-        "favoredTone": "Beneath the waves rise mountain ranges taller than Olympus, crowned with lattices of living glass where ambush worms wait in the current.",
-        "wrathfulTone": "Bottom trawlers drag weighted nets across my submerged peaks and reduce centuries-old glass reefs to rubble!"
-      }
-    },
-    {
-      "id": "pressure_ocean_warming_sea_level",
-      "name": "Ocean Warming & Accelerated Sea-Level Rise (WOA III 2026)",
-      "categoryBitmask": 8,
-      "affinity": -2,
-      "searchTokens": [
-        "ocean warming",
-        "sea level rise",
-        "ocean heat",
-        "woa iii",
+      "id": "global_coral_bleaching_events",
+      "title": "Mass Coral Bleaching Events (1998, 2016, and 2023-2024)",
+      "topic": "Climate & Warming Ocean",
+      "mood": "wrathful",
+      "keywords": [
         "coral bleaching",
-        "4.3 mm",
+        "great barrier reef",
+        "1998",
+        "2016",
+        "2023",
+        "2024",
+        "reefs",
+        "zooxanthellae",
+        "warming"
+      ],
+      "historicalContext": "Warm-water coral reefs support roughly a quarter of all marine species while covering less than 1% of the seafloor, yet they sit dangerously close to their upper thermal limit. When prolonged ocean heat forces corals to expel their symbiotic algae (zooxanthellae), reefs turn stark white and starve unless temperatures drop quickly. Four global mass bleaching events have struck since 1998, with the fourth crisis beginning in 2023-2024 exposing over 70% of the world's coral reef areas, including repeated hits to Australia's Great Barrier Reef, to bleaching-level heat stress.",
+      "poseidonDialogue": "A quarter of my sea's living creatures shelter inside coral reefs that took millennia to build, and you are turning them into bone-white graveyards in a single summer. Four times since 1998 the heat has swept across the tropics, leaving less time between blows for the reefs to heal. Keep stoking the fever, and the brightest gardens of my kingdom will crumble to rubble.",
+      "semanticConcepts": [
+        "mass coral mortality",
+        "thermal reef stress",
+        "symbiotic algae expulsion",
+        "tropical biodiversity loss"
+      ],
+      "citations": [
+        "NOAA Coral Reef Watch, Fourth Global Coral Bleaching Event Updates (2024)",
+        "Hughes et al., Spatial and temporal patterns of mass bleaching of corals in the Anthropocene, Science (2018)"
+      ]
+    },
+    {
+      "id": "ocean_acidification_carbon_sink",
+      "title": "Ocean Acidification and Shell-Forming Marine Life",
+      "topic": "Climate & Warming Ocean",
+      "mood": "wrathful",
+      "keywords": [
+        "ocean acidification",
+        "carbon dioxide",
+        "ph",
+        "shells",
+        "pteropods",
+        "oysters",
+        "carbonate",
+        "corals",
+        "chemistry"
+      ],
+      "historicalContext": "The ocean acts as Earth's largest active carbon buffer, absorbing roughly 25% to 30% of human carbon dioxide emissions each year. When that CO2 dissolves in seawater, it forms carbonic acid, lowering average surface ocean pH by about 0.1 units since the Industrial Revolution, which equals roughly a 30% increase in acidity. That chemical shift strips away carbonate ions needed by pteropods (sea butterflies), oysters, mussels, and reef-building corals to grow and maintain their shells, threatening the base of polar and coastal food chains.",
+      "poseidonDialogue": "My sea swallowed nearly a third of the smoke from your furnaces to spare your sky, and you repaid that mercy by souring the chemistry of the water itself. Thirty percent more acid in two centuries, eating away the delicate shells of sea butterflies, oysters, and young corals before they can even mature. Poison the smallest link in the chain, and the whales above them feel the hunger.",
+      "semanticConcepts": [
+        "seawater carbonate chemistry",
+        "anthropogenic co2 absorption",
+        "calcifying organism dissolution",
+        "marine food-web base threat"
+      ],
+      "citations": [
+        "IPCC Sixth Assessment Report (AR6), Working Group I, Chapter 5: Global Carbon and Other Biogeochemical Cycles (2021)",
+        "NOAA Ocean Acidification Program, Scientific Overview"
+      ]
+    },
+    {
+      "id": "record_ocean_heatwaves_2023",
+      "title": "Marine Heatwaves and Record Ocean Temperatures",
+      "topic": "Climate & Warming Ocean",
+      "mood": "wrathful",
+      "keywords": [
+        "marine heatwave",
+        "ocean warming",
+        "the blob",
+        "2023",
+        "2024",
+        "sea surface temperature",
+        "kelp forests",
+        "ocean heat",
         "climate"
       ],
-      "scholarView": {
-        "summary": "Published June 10, 2026, the UN Third World Ocean Assessment (WOA III) reported that ~16% of total ocean heat gain since 1955 occurred post-2018, while global mean sea-level rise more than doubled from under 2.0 mm/year pre-2015 to 4.3 mm/year by 2023, driving mass coral bleaching.",
-        "habitat": "Global ocean basins, especially Atlantic, Southern Indian, and Southern Pacific",
-        "citations": ["UN Third World Ocean Assessment (WOA III, June 10, 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "The sea remembers every degree of heat poured into it, and the tides are rising faster than your coastal cities are prepared to withstand.",
-        "wrathfulTone": "You boil my currents with your smoke and then weep when my rising waters reclaim your coastlines! I warned you I am the Earth-Shaker!"
-      }
-    },
-    {
-      "id": "pressure_plastic_pollution_sharks",
-      "name": "Marine Plastic Pollution & Elasmobranch Extinction Risk",
-      "categoryBitmask": 8,
-      "affinity": -2,
-      "searchTokens": [
-        "plastic",
-        "microplastics",
-        "pollution",
-        "52.1 million tonnes",
-        "sharks",
-        "rays",
-        "extinction",
-        "overfishing"
+      "historicalContext": "Oceans have absorbed more than 90% of the excess heat trapped by greenhouse gases since the 1970s, pushing global ocean heat content to consecutive annual records and doubling the frequency of severe marine heatwaves. Events like the 2013-2016 Northeast Pacific 'Blob' collapsed cold-water kelp forests and caused mass starvation among seabirds and salmon, while 2023-2024 shattered global sea surface temperature records across the North Atlantic and tropics. Warmer surface layers also stratify the water column, blocking nutrient-rich deep water from rising and reducing dissolved oxygen.",
+      "poseidonDialogue": "The ocean has a long memory, and it holds ninety percent of the fever your chimneys have poured into the air. Patches of water now boil degrees above normal for months on end, withering kelp forests and driving fish poleward out of their ancestral waters. A heated sea breeds stronger storms, and your shores stand squarely in their path.",
+      "semanticConcepts": [
+        "global ocean heat content",
+        "extreme marine heatwaves",
+        "kelp forest collapse",
+        "upper-ocean stratification"
       ],
-      "scholarView": {
-        "summary": "WOA III (June 2026) documented 52.1 million tonnes of plastic entering the ocean annually, creating ~24.4 trillion surface microplastic particles and harming over 4,000 marine species. Meanwhile, roughly one-third of all known sharks, rays, and chimaeras face extinction from overfishing and bycatch.",
-        "habitat": "Global surface gyres, coastal shelves, and deep benthic trenches",
-        "citations": ["UN Third World Ocean Assessment (WOA III, June 10, 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "For millennia mortals cast only amphorae of wine and bronze offerings into my waves. Never did they choke four thousand species with undying synthetic filth.",
-        "wrathfulTone": "Fifty-two million tonnes of mortal garbage dumped into my domain every year, while a third of my sharks and rays are slaughtered! You invite a tempest upon yourselves!"
-      }
+      "citations": [
+        "Cheng et al., New Record Ocean Temperatures and Related Climate Indicators, Advances in Atmospheric Sciences (2024)",
+        "Oliver et al., Longer and more frequent marine heatwaves over the past century, Nature Communications (2018)"
+      ]
     },
     {
-      "id": "pressure_underwater_noise_ship_strikes",
-      "name": "Underwater Noise, Mediterranean Ship Strikes & The Whale Pump",
-      "categoryBitmask": 8,
-      "affinity": -2,
-      "searchTokens": [
-        "underwater noise",
-        "ship strikes",
+      "id": "arctic_sea_ice_retreat",
+      "title": "Arctic Sea Ice Decline and Polar Ecosystem Shifts",
+      "topic": "Climate & Warming Ocean",
+      "mood": "wrathful",
+      "keywords": [
+        "arctic",
+        "sea ice",
+        "polar",
+        "albedo",
+        "polar bears",
+        "northwest passage",
+        "1979",
+        "2012",
+        "melting"
+      ],
+      "historicalContext": "Continuous satellite measurements beginning in 1979 show September Arctic sea ice extent shrinking by roughly 12% to 13% per decade, with multi-year thick ice declining even faster and hitting a record minimum in September 2012. As reflective white ice melts away, dark open ocean absorbs far more solar radiation, accelerating Arctic warming at nearly four times the global average. The loss disrupts ice-edge algae blooms, seals, walruses, and polar bears while opening previously frozen passages to commercial shipping and resource extraction.",
+      "poseidonDialogue": "Every summer the white crown of the north shrinks further back, trading bright ice for dark water that drinks in even more heat. Seals and bears lose the frozen platforms they depend on, while your shipping companies rub their hands together at newly opened Arctic lanes. You watch a polar world melt and see only another shortcut for cargo.",
+      "semanticConcepts": [
+        "ice-albedo warming feedback",
+        "arctic amplification",
+        "polar sea-ice habitat loss",
+        "northern shipping expansion"
+      ],
+      "citations": [
+        "National Snow and Ice Data Center (NSIDC), Arctic Sea Ice News and Analysis",
+        "Rantanen et al., The Arctic has warmed nearly four times faster than the globe since 1979, Communications Earth & Environment (2022)"
+      ]
+    },
+    {
+      "id": "accelerated_sea_level_rise",
+      "title": "Accelerated Global Sea-Level Rise and Coastal Loss",
+      "topic": "Climate & Warming Ocean",
+      "mood": "wrathful",
+      "keywords": [
+        "sea level rise",
+        "glaciers",
+        "greenland",
+        "antarctica",
+        "thermal expansion",
+        "coastal flooding",
+        "islands",
+        "storm surge",
+        "4 mm"
+      ],
+      "historicalContext": "Global mean sea level has risen roughly 20 to 24 centimetres since 1880, driven by two forces: warming seawater physically expanding and accelerating ice loss from mountain glaciers, Greenland, and Antarctica. Satellite altimetry launched in 1993 reveals that the pace of rise has more than doubled, climbing from under 2 millimetres per year in the 20th century to over 4 millimetres per year in the 2020s. Even modest baseline increases amplify king tides and storm surges, salinising freshwater aquifers and threatening low-lying Pacific island nations and major coastal cities worldwide.",
+      "poseidonDialogue": "Warm water swells, ancient ice sheets slide into the cold, and the tide rises twice as fast as it did in your grandparents' youth. Every extra centimetre pushes storm surges deeper into your harbours, salting coastal wells and swallowing low islands whole. You ignored the warnings of the Earth-Shaker, and now the sea itself is redrawing your maps.",
+      "semanticConcepts": [
+        "ocean thermal expansion",
+        "ice sheet mass loss",
+        "amplified storm surges",
+        "coastal displacement risk"
+      ],
+      "citations": [
+        "NASA Sea Level Change Portal, Satellite Altimetry Global Mean Sea Level Data",
+        "World Meteorological Organization (WMO), State of the Global Climate Reports"
+      ]
+    },
+    {
+      "id": "marpol_international_shipping_law",
+      "title": "The MARPOL Convention (1973/1978) and Marine Law",
+      "topic": "Ocean Governance & Recovery",
+      "mood": "calm",
+      "keywords": [
+        "marpol",
+        "1973",
+        "1978",
+        "imo",
+        "shipping law",
+        "oil tankers",
+        "treaty",
+        "regulations",
+        "pollution control"
+      ],
+      "historicalContext": "Adopted by the International Maritime Organization in 1973 and strengthened by the 1978 Protocol following disasters like Torrey Canyon, MARPOL is the foundational global treaty governing pollution from ships. Across six technical annexes, it bans plastic dumping at sea, restricts oil and chemical discharges, regulates ship sewage, and caps sulphur in marine fuels. Alongside double-hull tanker mandates, MARPOL helped cut large accidental tanker oil spills by more than 90% between the 1970s and the 2020s, even as global maritime trade expanded massively.",
+      "poseidonDialogue": "At times mortals do learn from the wrecks they leave behind. After the oil slicks of the seventies, your seafaring nations finally bound their fleets to rules against dumping oil and waste overboard, cutting major tanker spills by nine-tenths. Laws only hold value when captains obey them, yet MARPOL proved restraint at sea is possible.",
+      "semanticConcepts": [
+        "international maritime pollution law",
+        "operational discharge bans",
+        "tanker spill reduction",
+        "imo regulatory framework"
+      ],
+      "citations": [
+        "International Maritime Organization (IMO), International Convention for the Prevention of Pollution from Ships (MARPOL)",
+        "ITOPF, Oil Tanker Spill Statistics Annual Report"
+      ]
+    },
+    {
+      "id": "humpback_whale_conservation_recovery",
+      "title": "The Recovery of Humpback Whale Populations",
+      "topic": "Ocean Governance & Recovery",
+      "mood": "calm",
+      "keywords": [
+        "humpback whale",
+        "recovery",
+        "conservation",
         "whales",
-        "fin whale",
-        "sperm whale",
-        "mediterranean",
-        "pssa",
-        "whale pump",
-        "imo"
+        "success story",
+        "south atlantic",
+        "moratorium",
+        "whale song",
+        "rebound"
       ],
-      "scholarView": {
-        "summary": "Commercial shipping generates continuous low-frequency noise that masks whale communication. November 2026 AIS tracking analyses of the Northwestern Mediterranean PSSA showed merchant ships exceeded 10 knots for over 80% of their distance (and ferries for 90.4%), endangering Mediterranean fin and sperm whales that drive the carbon-sequestering whale pump.",
-        "habitat": "Northwestern Mediterranean (Pelagos Sanctuary) and global shipping lanes",
-        "citations": [
-          "OceanCare & Mediterranean Conservation Reports (November 2026)",
-          "IMO MEPC 80 Guidelines"
-        ]
-      },
-      "divineView": {
-        "favoredTone": "My great whales dive two thousand meters into the dark and carry life-giving nutrients back to the sunlit surface to feed the entire sea.",
-        "wrathfulTone": "Your roaring steel ferries tear through my Mediterranean at twenty-five knots, deafening my whales and striking them down while ignoring every plea to slow!"
-      }
+      "historicalContext": "Driven to the brink by 20th-century industrial whaling, humpback whales stand as one of modern marine conservation's strongest recovery stories following the 1986 commercial whaling moratorium. In the Southwest Atlantic, humpback numbers rebounded from fewer than 500 individuals in the mid-1950s to more than 25,000, nearing pre-whaling estimates, with strong recoveries also recorded off eastern and western Australia. Though entanglement in fishing gear and shifting prey from warming waters remain threats, their comeback demonstrates the ocean's resilience when industrial slaughter stops.",
+      "poseidonDialogue": "When mortals finally laid down their harpoons in the South Atlantic, my humpbacks returned from fewer than five hundred survivors to tens of thousands breaching once more beneath the southern stars. Their songs carry across the basins again, proof that my realm still knows how to heal when you step back. Give the sea breathing room, and life rushes to fill it.",
+      "semanticConcepts": [
+        "marine megafauna rebound",
+        "post-moratorium conservation success",
+        "ecosystem resilience",
+        "southwest atlantic humpbacks"
+      ],
+      "citations": [
+        "Zerbini et al., Assessing the recovery of an Antarctic predator from historical exploitation, Royal Society Open Science (2019)",
+        "IUCN Red List, Megaptera novaeangliae (Humpback Whale) Assessment"
+      ]
     },
     {
-      "id": "governance_un_high_seas_treaty_bbnj",
-      "name": "UN High Seas Treaty (BBNJ Agreement, January 2026) & 30x30",
-      "categoryBitmask": 8,
-      "affinity": 1,
-      "searchTokens": [
+      "id": "un_high_seas_treaty_bbnj",
+      "title": "The UN High Seas Treaty (BBNJ Agreement) and 30x30",
+      "topic": "Ocean Governance & Recovery",
+      "mood": "calm",
+      "keywords": [
         "high seas treaty",
         "bbnj",
-        "january 17 2026",
         "30x30",
         "marine protected areas",
         "mpa",
-        "governance",
-        "treaty"
+        "united nations",
+        "international waters",
+        "2026",
+        "governance"
       ],
-      "scholarView": {
-        "summary": "On January 17, 2026, the UN BBNJ Agreement (High Seas Treaty) entered into legal force after surpassing 80 ratifications, establishing binding rules for Marine Protected Areas, Marine Genetic Resources, and Environmental Impact Assessments across two-thirds of the ocean to support the 30x30 target.",
-        "habitat": "Areas Beyond National Jurisdiction (High Seas and international seabed)",
-        "citations": ["UN DOALOS BBNJ Agreement (January 17, 2026)", "UN WOA III (June 2026)"]
-      },
-      "divineView": {
-        "favoredTone": "At last, mortal nations have sworn a binding pact to shield a third of my open ocean from plunder. Keep your word, and perhaps my wrath will stay sheathed.",
-        "wrathfulTone": "Treaties on paper mean nothing to the tide unless mortals enforce them across all fifty-seven squabbling councils of the sea!"
-      }
+      "historicalContext": "Nearly two-thirds of the ocean lies beyond any nation's exclusive economic zone, long governed by a fragmented patchwork of fishing and shipping rules with almost no mechanism to protect entire ecosystems. Adopted at the United Nations in June 2023 and entering into force in January 2026 after surpassing its 60-ratification threshold, the BBNJ Agreement (High Seas Treaty) creates legally binding tools for high-seas Marine Protected Areas, environmental impact assessments, and fair sharing of marine genetic resources. It provides the legal backbone needed to pursue the global 30x30 goal of protecting 30% of the ocean by 2030.",
+      "poseidonDialogue": "For centuries the open ocean beyond your borders was treated as a lawless commons where any fleet could take without answering to anyone. Now your nations have signed a binding pact to shield international waters and judge the cost of your schemes before you strike the seabed. Keep your oath on the waves, not just on parchment, and my trident stays calm.",
+      "semanticConcepts": [
+        "high seas biodiversity treaty",
+        "areas beyond national jurisdiction",
+        "30x30 ocean protection target",
+        "binding environmental assessments"
+      ],
+      "citations": [
+        "United Nations DOALOS, Agreement under UNCLOS on Marine Biological Diversity of Areas beyond National Jurisdiction (BBNJ)",
+        "Kunming-Montreal Global Biodiversity Framework, Target 3 (30x30)"
+      ]
     }
   ]
 }
