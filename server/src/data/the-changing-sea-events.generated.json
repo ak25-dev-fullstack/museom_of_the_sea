@@ -1,0 +1,556 @@
+{
+  "metadata": {
+    "domain": "museum_of_the_sea_knowledge",
+    "version": "1.0.0",
+    "timeWindow": "2020 to 2026"
+  },
+  "entries": [
+    {
+      "id": "cl_2023_027_sea_surface_record",
+      "title": "Global sea surface temperature record",
+      "topic": "Climate & Warming Ocean",
+      "kind": "history",
+      "mood": "wrathful",
+      "keywords": [
+        "sea surface temperature",
+        "record",
+        "ocean heat",
+        "north atlantic",
+        "hottest sea",
+        "2023"
+      ],
+      "historicalContext": "Global sea surface temperature record (Aug 2023): Global daily sea surface temperature hit a record 21.02 °C (23–24 Aug); the North Atlantic hit 25.19 °C on 31 Aug. SSTs were record-high for the time of year from April to December.",
+      "poseidonDialogue": "In August 2023, my seas grew hotter than ever measured. On the 23rd and 24th of August, the surface of the world's seas averaged 21.02 degrees Celsius for the day. That was a record. On the 31st, the North Atlantic reached 25.19 degrees. From April to December, the seas were the warmest on record for the time of year.",
+      "followUps": [],
+      "semanticConcepts": [
+        "ocean, coral & marine life",
+        "global"
+      ],
+      "citations": [
+        {
+          "publisher": "Copernicus C3S – Global Climate Highlights 2023",
+          "title": "Government / scientific agency",
+          "url": "https://climate.copernicus.eu/global-climate-highlights-2023"
+        }
+      ],
+      "related": [
+        "record_ocean_heatwaves_2023",
+        "cl_2026_044_hottest_sea_day",
+        "global_coral_bleaching_events"
+      ]
+    },
+    {
+      "id": "cl_2025_001_biggest_coral_bleaching",
+      "title": "Biggest coral bleaching event ever: 84% of reefs",
+      "topic": "Climate & Warming Ocean",
+      "kind": "history",
+      "mood": "wrathful",
+      "keywords": [
+        "coral",
+        "bleaching",
+        "reef",
+        "heat stress",
+        "noaa",
+        "record"
+      ],
+      "historicalContext": "Biggest coral bleaching event ever: 84% of reefs (Jan 2023 – Apr 2025 (NOAA update Apr 2025)): Bleaching-level heat stress hit 83.7% of the world's coral reef area, beating the previous record of 68.2% (2014–2017). Bleaching was confirmed in the Atlantic, Pacific and Indian Oceans. Climate link (as stated by source): Driven by record ocean temperatures. Note: 84% experienced bleaching-level heat stress; not every reef in that area fully bleached (see Science Feedback).",
+      "poseidonDialogue": "From January 2023 to April 2025, my reefs suffered the biggest bleaching event ever. Heat strong enough to bleach coral struck 83.7 per cent of the world's reef area. The old record was 68.2 per cent, from 2014 to 2017. Bleaching was confirmed in the Atlantic, the Pacific and the Indian Oceans.",
+      "followUps": [
+        "Record heat in my oceans drove it.",
+        "Mark this, though. 84 per cent felt heat strong enough to bleach. Not every reef in that area bleached fully. For more, see Science Feedback."
+      ],
+      "semanticConcepts": [
+        "ocean, coral & marine life",
+        "global"
+      ],
+      "citations": [
+        {
+          "publisher": "ABC News (Good Morning America)",
+          "title": "News media",
+          "url": "https://www.goodmorningamerica.com/amp/news/story/largest-coral-bleaching-event-record-impacts-84-worlds-121100992"
+        },
+        {
+          "publisher": "The Maritime Executive",
+          "title": "News media",
+          "url": "https://maritime-executive.com/article/unprecedented-bleaching-event-affects-84-percent-of-world-s-corals"
+        }
+      ],
+      "related": [
+        "global_coral_bleaching_events",
+        "cl_2023_027_sea_surface_record",
+        "record_ocean_heatwaves_2023"
+      ]
+    },
+    {
+      "id": "cl_2026_044_hottest_sea_day",
+      "title": "Hottest day ever recorded for the world's seas",
+      "topic": "Climate & Warming Ocean",
+      "kind": "history",
+      "mood": "wrathful",
+      "keywords": [
+        "hottest day",
+        "sea surface temperature",
+        "record",
+        "august",
+        "ocean heat",
+        "2026"
+      ],
+      "historicalContext": "Hottest day ever recorded for the world's seas (22 Aug 2026): 22 August 2026 set a record for the hottest day measured in the world's seas (about 21.10 °C daily average); August tied the all-time monthly sea-surface record. Note: 2026 figures may be revised.",
+      "poseidonDialogue": "On the 22nd of August 2026, my seas had their hottest day ever measured. The daily average was about 21.10 degrees Celsius. August as a whole tied the record for the warmest month at the sea surface. Remember, 2026 figures may be revised.",
+      "followUps": [],
+      "semanticConcepts": [
+        "ocean, coral & marine life",
+        "global"
+      ],
+      "citations": [
+        {
+          "publisher": "NPR / KUOW (citing Copernicus)",
+          "title": "News media",
+          "url": "https://www.kuow.org/npr-news/2026-09-10/scientists-say-august-was-earths-hottest-month-theyve-measured"
+        },
+        {
+          "publisher": "Wikipedia – Weather of 2026",
+          "title": "Encyclopedia (Wikipedia, cites primary sources)",
+          "url": "https://en.wikipedia.org/wiki/Weather_of_2026"
+        }
+      ],
+      "related": [
+        "cl_2023_027_sea_surface_record",
+        "record_ocean_heatwaves_2023"
+      ]
+    },
+    {
+      "id": "cl_2020_009_antarctica_record_heat",
+      "title": "Antarctica's hottest temperature on record: 18.3 °C",
+      "topic": "Climate & Warming Ocean",
+      "kind": "history",
+      "mood": "calm",
+      "keywords": [
+        "antarctica",
+        "temperature record",
+        "esperanza",
+        "wmo",
+        "hottest",
+        "polar"
+      ],
+      "historicalContext": "Antarctica's hottest temperature on record: 18.3 °C (6 Feb 2020 (verified 1 Jul 2021)): A temperature of 18.3 °C was recorded on the Antarctic continent, beating the previous record of 17.5 °C from March 2015. WMO verified it in 2021.",
+      "poseidonDialogue": "On the 6th of February 2020, at Esperanza Base on the Antarctic Peninsula, a temperature of 18.3 degrees Celsius was recorded. No higher temperature had been recorded on the Antarctic continent. The old record was 17.5 degrees, from March 2015. The WMO checked it and confirmed it in 2021.",
+      "followUps": [],
+      "semanticConcepts": [
+        "sea ice, glaciers & polar",
+        "antarctica & southern ocean"
+      ],
+      "citations": [
+        {
+          "publisher": "WMO",
+          "title": "UN / intergovernmental body",
+          "url": "https://wmo.int/news/media-centre/wmo-verifies-one-temperature-record-antarctic-continent-and-rejects-another"
+        }
+      ],
+      "related": [
+        "cl_2024_034_sea_ice_both_poles",
+        "cl_2026_047_ice_sheet_loss",
+        "arctic_sea_ice_retreat"
+      ]
+    },
+    {
+      "id": "cl_2024_034_sea_ice_both_poles",
+      "title": "Record-low sea ice at both poles",
+      "topic": "Climate & Warming Ocean",
+      "kind": "history",
+      "mood": "calm",
+      "keywords": [
+        "sea ice",
+        "arctic",
+        "antarctic",
+        "record low",
+        "poles",
+        "ice extent"
+      ],
+      "historicalContext": "Record-low sea ice at both poles (Nov – Dec 2024): Antarctic sea ice set a record low for November, and Arctic sea ice had its lowest December extent on record.",
+      "poseidonDialogue": "At the end of 2024, the ice shrank at both ends of the world. In November, Antarctic sea ice fell to a record low for the month. In December, Arctic sea ice had its lowest December extent on record.",
+      "followUps": [],
+      "semanticConcepts": [
+        "sea ice, glaciers & polar",
+        "global"
+      ],
+      "citations": [
+        {
+          "publisher": "Copernicus C3S – Global Climate Highlights 2024",
+          "title": "Government / scientific agency",
+          "url": "https://climate.copernicus.eu/global-climate-highlights-2024"
+        }
+      ],
+      "related": [
+        "arctic_sea_ice_retreat",
+        "cl_2020_009_antarctica_record_heat",
+        "cl_2026_047_ice_sheet_loss"
+      ]
+    },
+    {
+      "id": "cl_2026_047_ice_sheet_loss",
+      "title": "Greenland and Antarctica lost 11,309 billion tonnes of ice",
+      "topic": "Climate & Warming Ocean",
+      "kind": "history",
+      "mood": "calm",
+      "keywords": [
+        "greenland",
+        "antarctica",
+        "ice sheet",
+        "ice loss",
+        "glaciers",
+        "gigatonnes"
+      ],
+      "historicalContext": "Greenland and Antarctica lost 11,309 billion tonnes of ice (16 Sep 2026): The two ice sheets lost about 11,309 gigatonnes of ice between 1979 and 2023, mostly from glaciers flowing faster into the sea. Note: Wikipedia entry cites Scientific Data. 2026 figures may be revised.",
+      "poseidonDialogue": "Between 1979 and 2023, Greenland and Antarctica lost about 11,309 gigatonnes of ice. That is 11,309 billion tonnes. Most of it went as glaciers flowed faster into the sea. Word of it came on the 16th of September 2026. Wikipedia gives this, citing Scientific Data. 2026 figures may be revised.",
+      "followUps": [],
+      "semanticConcepts": [
+        "sea ice, glaciers & polar",
+        "global"
+      ],
+      "citations": [
+        {
+          "publisher": "Wikipedia – 2026 in climate change",
+          "title": "Encyclopedia (Wikipedia, cites primary sources)",
+          "url": "https://en.wikipedia.org/wiki/2026_in_climate_change"
+        }
+      ],
+      "related": [
+        "accelerated_sea_level_rise",
+        "cl_2021_020_glaciers_sea_level",
+        "cl_2026_054_thwaites_glacier"
+      ]
+    },
+    {
+      "id": "cl_2020_058_atlantic_hurricane_season",
+      "title": "Record-breaking 2020 Atlantic hurricane season",
+      "topic": "Catastrophic Sea Events",
+      "kind": "history",
+      "mood": "wrathful",
+      "keywords": [
+        "hurricane",
+        "atlantic",
+        "hurricane season",
+        "named storms",
+        "storm surge",
+        "2020"
+      ],
+      "historicalContext": "Record-breaking 2020 Atlantic hurricane season (Season ended 30 Nov 2020): A record 30 named storms formed, including 14 hurricanes (2nd most), with record water levels at several sites. Human impact: 400+ deaths; 200,000+ displaced; about US$41 billion losses (Christian Aid). Climate link (as stated by source): A 2022 study found climate change increased extreme 3-hour hurricane rainfall by about 11% in 2020.",
+      "poseidonDialogue": "2020 brought my Atlantic a record-breaking hurricane season. A record 30 named storms formed. 14 of them became hurricanes, the second most of any season. At several places, the water rose higher than ever recorded. The season ended on the 30th of November 2020.",
+      "followUps": [
+        "More than 400 people died. More than 200,000 were forced from their homes. Christian Aid put the losses at about 41 billion US dollars.",
+        "A study in 2022 found that climate change made the most extreme 3-hour bursts of hurricane rain about 11 per cent heavier in 2020."
+      ],
+      "semanticConcepts": [
+        "tropical cyclone (hurricane/typhoon/cyclone)",
+        "atlantic ocean"
+      ],
+      "citations": [
+        {
+          "publisher": "NOAA",
+          "title": "Government / scientific agency",
+          "url": "https://www.noaa.gov/media-release/record-breaking-atlantic-hurricane-season-draws-to-end"
+        },
+        {
+          "publisher": "Nature Communications – 2020 storm rainfall attribution",
+          "title": "Scientific journal / study",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9005694"
+        }
+      ],
+      "related": [
+        "cl_2024_029_hurricane_helene",
+        "cl_2020_015_cyclone_amphan"
+      ]
+    },
+    {
+      "id": "cl_2020_015_cyclone_amphan",
+      "title": "Super Cyclone Amphan",
+      "topic": "Catastrophic Sea Events",
+      "kind": "history",
+      "mood": "wrathful",
+      "keywords": [
+        "cyclone",
+        "amphan",
+        "bay of bengal",
+        "india",
+        "bangladesh",
+        "super cyclone"
+      ],
+      "historicalContext": "Super Cyclone Amphan (16 – 21 May 2020): The first super cyclonic storm in the Bay of Bengal since 1999 and the costliest cyclone on record in the North Indian Ocean. Human impact: 128 deaths; 4.9 million displaced (the biggest displacement of 2020); about US$13–13.7 billion damage. Climate link (as stated by source): Listed by Christian Aid as influenced by climate change.",
+      "poseidonDialogue": "From the 16th to the 21st of May 2020, Super Cyclone Amphan raged over the Bay of Bengal, India and Bangladesh. It was the first super cyclonic storm in the Bay of Bengal since 1999. No cyclone on record in the North Indian Ocean has cost more.",
+      "followUps": [
+        "It killed 128 people. 4.9 million were forced from their homes, the biggest displacement of 2020. The damage came to about 13 to 13.7 billion US dollars.",
+        "Christian Aid lists it as a storm influenced by climate change."
+      ],
+      "semanticConcepts": [
+        "tropical cyclone (hurricane/typhoon/cyclone)",
+        "asia"
+      ],
+      "citations": [
+        {
+          "publisher": "Wikipedia – Cyclone Amphan",
+          "title": "Encyclopedia (Wikipedia, cites primary sources)",
+          "url": "https://en.wikipedia.org/wiki/Cyclone_Amphan"
+        },
+        {
+          "publisher": "Christian Aid – Counting the cost 2020",
+          "title": "NGO / research organisation",
+          "url": "https://mediacentre.christianaid.org.uk/?p=6539"
+        }
+      ],
+      "related": [
+        "cl_2020_058_atlantic_hurricane_season",
+        "indian_ocean_tsunami_2004"
+      ]
+    },
+    {
+      "id": "cl_2024_029_hurricane_helene",
+      "title": "Hurricane Helene",
+      "topic": "Catastrophic Sea Events",
+      "kind": "history",
+      "mood": "wrathful",
+      "keywords": [
+        "hurricane",
+        "helene",
+        "florida",
+        "appalachians",
+        "flooding",
+        "katrina"
+      ],
+      "historicalContext": "Hurricane Helene (24 – 27 Sep 2024): Helene hit Florida and caused catastrophic flooding far inland across the south-eastern US and the Appalachians. Human impact: 252 deaths (deadliest mainland US hurricane since Katrina); about US$78.7 billion damage.",
+      "poseidonDialogue": "From the 24th to the 27th of September 2024, Hurricane Helene struck. It hit Florida. Then it brought catastrophic flooding far inland across the south-eastern US and the Appalachians.",
+      "followUps": [
+        "It killed 252 people. No hurricane on the US mainland had been so deadly since Katrina. The damage came to about 78.7 billion US dollars."
+      ],
+      "semanticConcepts": [
+        "tropical cyclone (hurricane/typhoon/cyclone)",
+        "north america"
+      ],
+      "citations": [
+        {
+          "publisher": "Wikipedia – Hurricane Helene",
+          "title": "Encyclopedia (Wikipedia, cites primary sources)",
+          "url": "https://en.wikipedia.org/wiki/Hurricane_Helene"
+        }
+      ],
+      "related": [
+        "cl_2020_058_atlantic_hurricane_season",
+        "cl_2026_034_coastal_floods"
+      ]
+    },
+    {
+      "id": "cl_2021_020_glaciers_sea_level",
+      "title": "Glaciers cause a fifth of sea-level rise",
+      "topic": "Climate & Warming Ocean",
+      "kind": "history",
+      "mood": "calm",
+      "keywords": [
+        "glaciers",
+        "sea level rise",
+        "ice loss",
+        "melting",
+        "tonnes of ice"
+      ],
+      "historicalContext": "Glaciers cause a fifth of sea-level rise (28 Apr 2021): Glaciers lost 267 billion tonnes of ice a year (2000–2019), causing 21% of sea-level rise.",
+      "poseidonDialogue": "Hear what the glaciers did. From 2000 to 2019, they lost 267 billion tonnes of ice a year. That loss caused 21 per cent of the rise in sea level, a fifth of it. This was made known on the 28th of April 2021.",
+      "followUps": [],
+      "semanticConcepts": [
+        "sea level & coasts",
+        "global"
+      ],
+      "citations": [
+        {
+          "publisher": "Nature",
+          "title": "Scientific journal / study",
+          "url": "https://doi.org/10.1038/s41586-021-03436-z"
+        }
+      ],
+      "related": [
+        "accelerated_sea_level_rise",
+        "cl_2026_047_ice_sheet_loss",
+        "cl_2026_054_thwaites_glacier"
+      ]
+    },
+    {
+      "id": "cl_2026_034_coastal_floods",
+      "title": "Extreme coastal floods 12 times more frequent",
+      "topic": "Climate & Warming Ocean",
+      "kind": "history",
+      "mood": "wrathful",
+      "keywords": [
+        "coastal flooding",
+        "floods",
+        "sea level",
+        "100-year flood",
+        "coasts",
+        "climate change"
+      ],
+      "historicalContext": "Extreme coastal floods 12 times more frequent (10 Jun 2026): 1-in-100-year coastal floods have become about 12 times more frequent since 1900, and human-caused climate change has quadrupled their likelihood. Note: 2026 figures may be revised.",
+      "poseidonDialogue": "On the 10th of June 2026, word came from my coasts. Coastal floods that should come once in 100 years have become about 12 times more frequent since 1900. And human-caused climate change has quadrupled their likelihood. Remember, 2026 figures may be revised.",
+      "followUps": [],
+      "semanticConcepts": [
+        "sea level & coasts",
+        "global"
+      ],
+      "citations": [
+        {
+          "publisher": "Nature Climate Change (Dangendorf et al.)",
+          "title": "Scientific journal / study",
+          "url": "https://doi.org/10.1038/s41558-026-02659-0"
+        }
+      ],
+      "related": [
+        "accelerated_sea_level_rise",
+        "cl_2026_054_thwaites_glacier",
+        "cl_2021_020_glaciers_sea_level"
+      ]
+    },
+    {
+      "id": "cl_2026_054_thwaites_glacier",
+      "title": "Thwaites 'Doomsday Glacier' sea-level estimate",
+      "topic": "Climate & Warming Ocean",
+      "kind": "history",
+      "mood": "calm",
+      "keywords": [
+        "thwaites",
+        "doomsday glacier",
+        "west antarctica",
+        "sea level",
+        "glacier",
+        "2100"
+      ],
+      "historicalContext": "Thwaites 'Doomsday Glacier' sea-level estimate (12 Oct 2026): A study estimated Thwaites Glacier will add about 30±6 mm to sea level by 2100. Note: Wikipedia entry cites Nature Communications. 2026 figures may be revised.",
+      "poseidonDialogue": "On the 12th of October 2026, a study gave its estimate for Thwaites Glacier, in West Antarctica. Some call it the Doomsday Glacier. By 2100, it will add about 30 millimetres to sea level, give or take 6. Wikipedia gives this, citing Nature Communications. 2026 figures may be revised.",
+      "followUps": [],
+      "semanticConcepts": [
+        "sea level & coasts",
+        "antarctica & southern ocean"
+      ],
+      "citations": [
+        {
+          "publisher": "Wikipedia – 2026 in climate change",
+          "title": "Encyclopedia (Wikipedia, cites primary sources)",
+          "url": "https://en.wikipedia.org/wiki/2026_in_climate_change"
+        }
+      ],
+      "related": [
+        "accelerated_sea_level_rise",
+        "cl_2026_047_ice_sheet_loss",
+        "cl_2021_020_glaciers_sea_level"
+      ]
+    },
+    {
+      "id": "cl_2023_007_high_seas_treaty_adopted",
+      "title": "High Seas Treaty agreed and adopted",
+      "topic": "Ocean Governance & Recovery",
+      "kind": "history",
+      "mood": "calm",
+      "keywords": [
+        "high seas treaty",
+        "bbnj",
+        "united nations",
+        "international waters",
+        "marine protection",
+        "treaty"
+      ],
+      "historicalContext": "High Seas Treaty agreed and adopted (4 Mar & 19 Jun 2023): Negotiators agreed the text of a UN treaty to protect marine life in international waters on 4 March 2023; it was adopted on 19 June 2023.",
+      "poseidonDialogue": "On the 4th of March 2023, negotiators agreed the text of a UN treaty. It protects marine life in international waters. On the 19th of June 2023, the treaty was adopted. You call it the High Seas Treaty.",
+      "followUps": [],
+      "semanticConcepts": [
+        "policy, diplomacy & cop summits",
+        "global"
+      ],
+      "citations": [
+        {
+          "publisher": "Wikipedia – High Seas Treaty",
+          "title": "Encyclopedia (Wikipedia, cites primary sources)",
+          "url": "https://en.wikipedia.org/wiki/High_Seas_Treaty"
+        },
+        {
+          "publisher": "BBC News",
+          "title": "News media",
+          "url": "https://www.bbc.com/news/articles/cq5j87114deo"
+        }
+      ],
+      "related": [
+        "un_high_seas_treaty_bbnj",
+        "cl_2024_018_itlos_opinion",
+        "marpol_international_shipping_law"
+      ]
+    },
+    {
+      "id": "cl_2023_040_cop28",
+      "title": "COP28: agreement to 'transition away' from fossil fuels",
+      "topic": "Ocean Governance & Recovery",
+      "kind": "history",
+      "mood": "calm",
+      "keywords": [
+        "cop28",
+        "dubai",
+        "uae consensus",
+        "fossil fuels",
+        "climate summit",
+        "loss and damage"
+      ],
+      "historicalContext": "COP28: agreement to 'transition away' from fossil fuels (30 Nov – 13 Dec 2023): The 'UAE Consensus' called for transitioning away from fossil fuels in energy systems and tripling renewable capacity by 2030, without a firm phase-out. The loss and damage fund was launched with about US$430m pledged.",
+      "poseidonDialogue": "From the 30th of November to the 13th of December 2023, the nations met in Dubai for COP28. Their 'UAE Consensus' called for transitioning away from fossil fuels in energy systems. It called for tripling renewable capacity by 2030. But it set no firm phase-out. The loss and damage fund was launched too, with about 430 million US dollars pledged.",
+      "followUps": [],
+      "semanticConcepts": [
+        "policy, diplomacy & cop summits",
+        "middle east"
+      ],
+      "citations": [
+        {
+          "publisher": "The Guardian",
+          "title": "News media",
+          "url": "https://www.theguardian.com/environment/2023/dec/13/cop28-landmark-deal-agreed-to-transition-away-from-fossil-fuels"
+        },
+        {
+          "publisher": "Wikipedia – 2023 United Nations Climate Change Conference",
+          "title": "Encyclopedia (Wikipedia, cites primary sources)",
+          "url": "https://en.wikipedia.org/wiki/2023_United_Nations_Climate_Change_Conference"
+        }
+      ],
+      "related": [
+        "cl_2023_007_high_seas_treaty_adopted",
+        "cl_2024_018_itlos_opinion"
+      ]
+    },
+    {
+      "id": "cl_2024_018_itlos_opinion",
+      "title": "Law of the Sea tribunal: greenhouse gases are marine pollution",
+      "topic": "Ocean Governance & Recovery",
+      "kind": "history",
+      "mood": "calm",
+      "keywords": [
+        "itlos",
+        "law of the sea",
+        "tribunal",
+        "greenhouse gases",
+        "marine pollution",
+        "hamburg"
+      ],
+      "historicalContext": "Law of the Sea tribunal: greenhouse gases are marine pollution (21 May 2024): ITLOS advised that greenhouse gases absorbed by the ocean count as marine pollution, so states must monitor and reduce them. Note: Wikipedia entry cites Inside Climate News.",
+      "poseidonDialogue": "On the 21st of May 2024, the International Tribunal for the Law of the Sea, ITLOS, gave its advice in Hamburg. Greenhouse gases that my ocean absorbs count as marine pollution, it said. So states must monitor them and reduce them.",
+      "followUps": [
+        "Wikipedia gives this, citing Inside Climate News."
+      ],
+      "semanticConcepts": [
+        "courts & legal action",
+        "global"
+      ],
+      "citations": [
+        {
+          "publisher": "Wikipedia – 2024 in climate change",
+          "title": "Encyclopedia (Wikipedia, cites primary sources)",
+          "url": "https://en.wikipedia.org/wiki/2024_in_climate_change"
+        }
+      ],
+      "related": [
+        "marpol_international_shipping_law",
+        "cl_2023_007_high_seas_treaty_adopted",
+        "ocean_acidification_carbon_sink"
+      ]
+    }
+  ]
+}

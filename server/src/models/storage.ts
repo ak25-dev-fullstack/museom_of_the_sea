@@ -18,6 +18,7 @@ export const LORE_FILES = [
   'gods.json',
   'mythological-creatures.json',
   'the-changing-sea.json',
+  'the-changing-sea-events.generated.json',
 ] as const;
 
 const DEFAULT_DATA_DIR = fileURLToPath(new URL('../data/', import.meta.url));

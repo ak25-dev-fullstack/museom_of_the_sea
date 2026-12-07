@@ -9,7 +9,8 @@
     "start": "tsx src/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "convert:events": "tsx scripts/convert-researched-events.ts"
   },
   "dependencies": {
     "cors": "^2.8.6",
