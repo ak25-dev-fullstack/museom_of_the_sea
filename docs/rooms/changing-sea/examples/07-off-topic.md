@@ -11,7 +11,7 @@ Setup: a fresh session (seed 42).
 
 ## Off-topic at −4 starts the flood
 
-Setup: a fresh session (seed 42), then this state is applied over the start state (see `README.md`).
+Setup: a fresh session (seed 42), then this state is applied over the start state.
 
 1. −4 − 1 = −5, which is the flood limit.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "What's for lunch?"} → **200** flood

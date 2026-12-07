@@ -17,7 +17,7 @@ Setup: a fresh session (seed 42).
 
 ## Apology at negative favour (not flooded)
 
-Setup: a fresh session (seed 42), then this state is applied over the start state (see `README.md`).
+Setup: a fresh session (seed 42), then this state is applied over the start state.
 
 1. Favour −3 but not flooded: still noNeed, favour stays −3.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "I apologise"} → **200** noNeed

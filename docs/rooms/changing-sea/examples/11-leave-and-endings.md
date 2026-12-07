@@ -4,7 +4,7 @@
 
 ## 2 tokens: Student of the Sea
 
-Setup: a fresh session (seed 42), then this state is applied over the start state (see `README.md`).
+Setup: a fresh session (seed 42), then this state is applied over the start state.
 
 1. Leave. 2 tokens gives Student of the Sea. Favour 4 (warm) only picks the farewell wording.  
    `POST /api/sessions/:id/turns` {"type": "choice", "choiceId": "leave"} → **200** ending
@@ -22,7 +22,7 @@ Setup: a fresh session (seed 42).
 
 ## 5 tokens: Keeper of the Tides
 
-Setup: a fresh session (seed 42), then this state is applied over the start state (see `README.md`).
+Setup: a fresh session (seed 42), then this state is applied over the start state.
 
 1. All five tokens.  
    `POST /api/sessions/:id/turns` {"type": "choice", "choiceId": "leave"} → **200** ending

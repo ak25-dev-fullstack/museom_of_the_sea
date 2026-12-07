@@ -4,7 +4,7 @@
 
 ## Flooded at −6, at the hub
 
-Setup: a fresh session (seed 42), then this state is applied over the start state (see `README.md`).
+Setup: a fresh session (seed 42), then this state is applied over the start state.
 
 1. A climate question while flooded gets only the flood reply. Nothing is told.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "Tell me about coral"} → **200** flood

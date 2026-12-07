@@ -4,7 +4,7 @@
 
 ## Warming waters: flood in the middle, then a pass
 
-Setup: a fresh session (seed 42), then this state is applied over the start state (see `README.md`).
+Setup: a fresh session (seed 42), then this state is applied over the start state.
 
 1. Start the test. Question 1 of 3.  
    `POST /api/sessions/:id/turns` {"type": "choice", "choiceId": "quiz.start"} → **200** quiz
@@ -21,7 +21,7 @@ Setup: a fresh session (seed 42), then this state is applied over the start stat
 
 ## Ice and the poles: a fail, then re-reading unlocks a retry
 
-Setup: a fresh session (seed 42), then this state is applied over the start state (see `README.md`).
+Setup: a fresh session (seed 42), then this state is applied over the start state.
 
 1. Start the test.  
    `POST /api/sessions/:id/turns` {"type": "choice", "choiceId": "quiz.start"} → **200** quiz

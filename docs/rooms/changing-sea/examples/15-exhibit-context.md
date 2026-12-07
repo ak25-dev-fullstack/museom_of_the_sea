@@ -11,7 +11,7 @@ Setup: a fresh session (seed 42).
 
 ## Inside Ice and the poles (entry 1 showing)
 
-Setup: a fresh session (seed 42), then this state is applied over the start state (see `README.md`).
+Setup: a fresh session (seed 42), then this state is applied over the start state.
 
 1. Same question. The polar category comes first, so the top untold pick is CL-2020-043 (CL-2020-009 is the entry already shown, but it sorts below 043 anyway). Choices stay those of entry 1.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "What happened in 2020?"} → **200** answer

@@ -4,7 +4,7 @@
 
 ## Warming waters quiz, question 2
 
-Setup: a fresh session (seed 42), then this state is applied over the start state (see `README.md`).
+Setup: a fresh session (seed 42), then this state is applied over the start state.
 
 1. A list question mid-quiz. Same 13 storms as example 14 (exhibit context doesn't change the order, because storms aren't a Warming waters category). Hear choices first, then question 2's options. The quiz is untouched.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "How many storms were there in 2020?"} → **200** list

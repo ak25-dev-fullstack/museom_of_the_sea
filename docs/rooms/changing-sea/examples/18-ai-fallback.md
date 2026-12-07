@@ -5,7 +5,7 @@
 ## The stub answers a noMatch question
 
 Setup: a fresh session (seed 42).
-AI: `AI_ENABLED` on, stub `answer` (see `README.md`).
+AI: `AI_ENABLED` on, stub `answer`.
 
 1. No match in the records, so the AI service is asked, with only the visitor's text.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "Tell me about volcanoes in 2019"} → **200** aiAnswer
@@ -13,7 +13,7 @@ AI: `AI_ENABLED` on, stub `answer` (see `README.md`).
 ## The stub throws an error
 
 Setup: a fresh session (seed 42).
-AI: `AI_ENABLED` on, stub `error` (see `README.md`).
+AI: `AI_ENABLED` on, stub `error`.
 
 1. The AI call fails, so the visitor gets the normal in-character noMatch.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "Tell me about volcanoes in 2019"} → **200** noMatch
@@ -21,7 +21,7 @@ AI: `AI_ENABLED` on, stub `error` (see `README.md`).
 ## The stub is too slow
 
 Setup: a fresh session (seed 42).
-AI: `AI_ENABLED` on, stub `slow` (see `README.md`).
+AI: `AI_ENABLED` on, stub `slow`.
 
 1. The AI call times out (the runner sets timeoutMs: 50), so the visitor gets the normal noMatch.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "Tell me about volcanoes in 2019"} → **200** noMatch
@@ -29,7 +29,7 @@ AI: `AI_ENABLED` on, stub `slow` (see `README.md`).
 ## AI is on but not needed
 
 Setup: a fresh session (seed 42).
-AI: `AI_ENABLED` on, stub `answer` (see `README.md`).
+AI: `AI_ENABLED` on, stub `answer`.
 
 1. A question the records answer never goes to the AI.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "What hurricanes happened in 2020?"} → **200** answer

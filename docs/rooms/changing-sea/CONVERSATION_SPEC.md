@@ -5,8 +5,8 @@ Status: **draft for sign-off** (Phase 1, 21 Nov 2026). Decisions are numbered `D
 Phase 2 tests, so when this spec and an example disagree, fix one of them before coding.
 
 This spec says **"the guide"** for the character who talks to the visitor. Who the guide is
-(currently Poseidon) lives only in content files, so the figure can be swapped (root
-`CLAUDE.md`, open decisions).
+(currently Poseidon) lives only in content files, so the figure can be swapped (see open
+decisions).
 
 > **How to read this.** Normal text explains the idea. Boxes marked **Rule** are exact: code
 > and tests depend on them, so don't change them without updating `DECISIONS.md` and the
@@ -51,7 +51,7 @@ enough to **flood** the room, and only an apology stops it. Passing each exhibit
 **token**. The number of tokens decides the **ending** when the visitor leaves.
 
 No LLM is involved in the core conversation. Every reply comes from our content files, our data
-and the rules in this spec (a hard rule in root `CLAUDE.md`). The only exception is an
+and the rules in this spec. The only exception is an
 **optional AI fallback** that is off by default, runs only on the server, and is always labelled
 "AI, unverified" (§17, D21).
 
@@ -61,7 +61,7 @@ and the rules in this spec (a hard rule in root `CLAUDE.md`). The only exception
 | ------------------- | --------------------------------------------------------------------------------------------------------- |
 | **Event**           | One row of `research/events.csv` (366 rows, IDs like `CL-2020-058`). Generated into room data in Phase 3. |
 | **Fact**            | The fields of one event sent to the client, copied word for word, with its sources.                       |
-| **Node**            | A hand-written step of dialogue in the agreed node schema (root `CLAUDE.md`): intro, hub, exhibit entry.  |
+| **Node**            | A hand-written step of dialogue in the agreed node schema: intro, hub, exhibit entry.          |
 | **Exhibit**         | A themed group of three curated events, with a three-question quiz.                                       |
 | **Entry**           | One of an exhibit's three events, shown as a node.                                                        |
 | **Turn**            | One visitor input and the server's reply.                                                                 |
@@ -94,18 +94,18 @@ request (D2). The server does this, in order:
 8. **Return** the `TurnResponse` (§13.3).
 
 Steps 1–3 and 7 happen in the route and service. Steps 4–6 (apart from the optional AI swap) are
-the engine, which has no Express and no I/O (root `CLAUDE.md`). The AI swap is **not** engine code:
+the engine, which has no Express and no I/O. The AI swap is **not** engine code:
 the engine finishes and returns its reply first, and only then does the `/turns` service decide
 whether to call `aiFallback` (§17). Any `4xx` leaves the state exactly as it was, including `turn`.
 
 ## 4. The state the server keeps
 
-Sessions live in memory (D1). The shared fields follow the visitor state in root `CLAUDE.md`, so
-other rooms can read them. Fields only this room needs sit under `changingSea`.
+Sessions live in memory (D1). The shared fields follow the museum-wide visitor state, so other
+rooms can read them. Fields only this room needs sit under `changingSea`.
 
 ```ts
 interface VisitState {
-  // shared with the museum (root CLAUDE.md)
+  // shared with the museum
   currentNodeId: string; // e.g. 'cs.intro', 'cs.hub', 'cs.warming-waters.2'
   favour: number; // whole number, −10..+10, starts at 0
   flags: { flooded: boolean }; // plus any flags other rooms add
@@ -541,7 +541,7 @@ room does not depend on that.
 
 ## 11. Facts, sources and accuracy
 
-These follow the room's `CLAUDE.md`.
+These rules govern factual accuracy in this room.
 
 > **Rule (facts word for word).** Every fact field is copied from the generated event data with no
 > changes: no rounding, no reordering, no re-punctuating. The guide's own words go **around** the
@@ -600,7 +600,7 @@ generated files are never edited by hand.
 
 ### 12.1 Node schema addition (D4)
 
-The agreed node schema (root `CLAUDE.md`) gets one optional field:
+The agreed node schema gets one optional field:
 
 ```json
 {
@@ -699,7 +699,7 @@ engine slice 5 tests.
 There is **no** `/ask` route (D21). This room's AI fallback (§17) runs inside the `/turns`
 service, only on `noMatch`, and only when `AI_ENABLED` is on.
 
-When the museum's gallery routes exist (root `CLAUDE.md` planned API), entering the
+When the museum's gallery routes exist, entering the
 `changing-sea` gallery produces the same `intro` view, and `room` in `POST /api/sessions`
 becomes the starting gallery. That join is a later integration task, not part of this room's
 tests.
@@ -899,7 +899,7 @@ The engine (§§5–11) doesn't depend on this choice at all.
   museum-wide trial reads this room's tokens, is for the team once the other rooms exist.
 - **Quiz wording** (§9.1) and the guide's lines are authored content: please review them before
   Phase 3.
-- **Root `CLAUDE.md` and AI:** updated to match D21 (the AI extra is approved, runs only as a
+- **AI decision:** D21 approves an optional AI extra that runs only as a
   `noMatch` fallback inside `/turns`, and `/ask` is no longer reserved).
 
 ## 17. Optional AI fallback (off by default)
@@ -937,4 +937,4 @@ room works. This section is the design only, so the core code leaves room for it
 >   checks the `aiAnswer` shape and label. Neither makes a real network call.
 
 Which AI provider to use, and whether it needs a new package (Node's built-in `fetch` may be
-enough), is decided when it is built. Adding any package is the team's call (root `CLAUDE.md`).
+enough), is decided when it is built. Adding any package is the team's call.

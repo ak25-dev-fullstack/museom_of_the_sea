@@ -2,7 +2,7 @@
 
 The scripts that produce the example conversations in `../NN-*.md`. Facts, event names and list
 contents are copied from `../../research/events.csv` by code, never typed by hand, so the
-examples stay word for word (room `CLAUDE.md`).
+examples stay word for word.
 
 They need **Python 3** (standard library only, no packages to install).
 

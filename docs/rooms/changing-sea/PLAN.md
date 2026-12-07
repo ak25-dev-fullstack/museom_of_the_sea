@@ -4,8 +4,8 @@ How the backend for the changing sea room gets built with Claude Code, in phases
 check that must pass before moving on.
 
 **Scope:** a fully working, tested backend for this room, with designed conversation logic.
-No logins or accounts: visits are anonymous, in-memory sessions (as the root `CLAUDE.md`
-decides). The optional AI extra is out of scope until everything else is done.
+No logins or accounts: visits are anonymous, in-memory sessions. The optional AI extra is out of
+scope until everything else is done.
 
 **Deadline:** 15 December 2026, 12:00. This room's backend should be done by 4 December, so
 the team has 5–8 December to fit the other rooms in before the feature freeze.
@@ -39,10 +39,7 @@ checks → review in a fresh subagent → clean up → pull request.
 - [x] `.claude/settings.json`: pre-approved test/lint/typecheck commands, `.env` reads denied
 - [x] Hooks: format and lint every edited file; block edits to generated files and `.env`
 - [x] ESLint rule that keeps `server/src/engine/` pure
-- [x] Root `CLAUDE.md`: final four rooms, Claude Code setup, AI use log
-- [x] Room `CLAUDE.md` with the data accuracy rules
 - [x] Research workbook in `research/`
-- [x] `docs/AI_USE_LOG.md`
 - [ ] Private copies of the brief and rubric in `docs/_private/` (not committed)
 - [ ] On your machine: `npm install`, open Claude Code in the repo, confirm it runs `npm test`
       without asking and that the hooks fire after an edit

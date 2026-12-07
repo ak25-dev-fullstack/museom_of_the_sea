@@ -4,7 +4,7 @@
 
 ## Repeat a question with more answers, then one with a single answer
 
-Setup: a fresh session (seed 42), then this state is applied over the start state (see `README.md`).
+Setup: a fresh session (seed 42), then this state is applied over the start state.
 
 1. Same hurricane question again: CL-2020-058 is told, so the next one, CL-2020-015, comes back.  
    `POST /api/sessions/:id/turns` {"type": "text", "text": "What hurricanes happened in 2020?"} → **200** answer
