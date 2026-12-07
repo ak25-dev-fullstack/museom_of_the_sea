@@ -1,34 +1,60 @@
-/**
- * @module config/env
- *
- * Loads and validates environment variables once at startup, so the rest of
- * the server can rely on a typed `env` object instead of reading
- * `process.env` directly. Secrets (e.g. an optional AI API key) must only
- * ever be read here, never hard-coded.
- */
-import { z } from 'zod';
-
-// Load `server/.env` if it exists. Variables already set (e.g. in CI) win.
+/** Load the local env file when present; environment variables already set win. */
 try {
   process.loadEnvFile();
-} catch {
-  // No .env file: fall back to the defaults below.
+} catch (error) {
+  if (
+    typeof error !== 'object' ||
+    error === null ||
+    !('code' in error) ||
+    error.code !== 'ENOENT'
+  ) {
+    throw error;
+  }
 }
 
-const envSchema = z.object({
-  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  PORT: z.coerce.number().int().positive().default(3001),
-  CLIENT_ORIGIN: z.string().url().default('http://localhost:5173'),
-});
+const NODE_ENV_VALUES = ['development', 'test', 'production'] as const;
 
-/** Validated environment configuration. */
-export type Env = z.infer<typeof envSchema>;
+/** Environment configuration used by the server. */
+export interface Env {
+  NODE_ENV: (typeof NODE_ENV_VALUES)[number];
+  PORT: number;
+  CLIENT_ORIGIN: string;
+}
 
-const parsed = envSchema.safeParse(process.env);
+function isNodeEnvironment(value: string): value is Env['NODE_ENV'] {
+  return NODE_ENV_VALUES.some((candidate) => candidate === value);
+}
 
-if (!parsed.success) {
-  console.error('Invalid environment variables:', parsed.error.flatten().fieldErrors);
+function isValidUrl(value: string): boolean {
+  try {
+    new URL(value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const errors: Record<string, string[]> = {};
+const nodeEnvValue = process.env.NODE_ENV ?? 'development';
+let nodeEnv: Env['NODE_ENV'] = 'development';
+const port = process.env.PORT === undefined ? 3001 : Number(process.env.PORT);
+const clientOrigin = process.env.CLIENT_ORIGIN ?? 'http://localhost:5173';
+
+if (isNodeEnvironment(nodeEnvValue)) {
+  nodeEnv = nodeEnvValue;
+} else {
+  errors.NODE_ENV = ['Invalid enum value'];
+}
+if (!Number.isInteger(port) || port <= 0) {
+  errors.PORT = ['Expected a positive integer'];
+}
+if (!isValidUrl(clientOrigin)) {
+  errors.CLIENT_ORIGIN = ['Invalid URL'];
+}
+
+if (Object.keys(errors).length > 0) {
+  console.error('Invalid environment variables:', errors);
   throw new Error('Invalid environment configuration. See server/.env.example.');
 }
 
-export const env: Env = parsed.data;
+export const env: Env = { NODE_ENV: nodeEnv, PORT: port, CLIENT_ORIGIN: clientOrigin };
