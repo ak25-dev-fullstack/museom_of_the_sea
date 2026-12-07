@@ -7,20 +7,35 @@
  *
  * - "ta" dropped (too short and easily confused with other words);
  * - the old guide's name replaced by ways of addressing Poseidon ({@link ADDRESS});
- * - {@link ACTION} is new: "what can I do?" is made only of filler words, so search finds nothing.
+ * - {@link ACTION} is new: "what can I do?" is made only of filler words, so search finds nothing;
+ * - the `apology` group is new (change R3): it answers the calming suggestion, "I meant no
+ *   offence, great Poseidon", which search would otherwise send to the Great Pacific Garbage
+ *   Patch.
  *
  * Every phrase is written already normalised (lowercase, a–z and 0–9, single spaces), so it can
  * be compared with `normalise(text)` directly. A test checks this.
  */
 
 /** The small-talk groups, in the order that decides which one answers ("hi, how are you"). */
-export const SMALL_TALK_GROUPS = ['howAreYou', 'thanks', 'bye', 'greeting', 'ack'] as const;
+export const SMALL_TALK_GROUPS = [
+  'apology',
+  'howAreYou',
+  'thanks',
+  'bye',
+  'greeting',
+  'ack',
+] as const;
 
 /** A small-talk group: which kind of short line Poseidon answers with. */
 export type SmallTalkGroup = (typeof SMALL_TALK_GROUPS)[number];
 
-/** Greetings, "how are you", thanks, goodbye and short acknowledgements. */
+/** Apologies, greetings, "how are you", thanks, goodbye and short acknowledgements. */
 export const SMALL_TALK: Readonly<Record<SmallTalkGroup, readonly string[]>> = {
+  apology: [
+    'i meant no offence', 'i meant no offense', 'no offence', 'no offense', 'sorry', 'i m sorry',
+    'i am sorry', 'so sorry', 'forgive me', 'i apologise', 'i apologize', 'my apologies',
+    'apologies', 'pardon me', 'i beg your pardon', 'i didn t mean it', 'i did not mean it',
+  ],
   greeting: [
     'hello', 'hi', 'hey', 'hiya', 'howdy', 'greetings', 'good morning', 'good afternoon',
     'good evening', 'good day', 'ahoy', 'what s up',
@@ -75,3 +90,23 @@ export const ADDRESS: readonly string[] = [
   'poseidon', 'lord poseidon', 'great poseidon', 'mighty poseidon', 'earth shaker', 'my lord',
   'lord',
 ]; // prettier-ignore
+
+/**
+ * How Poseidon names each lore topic when he offers topics in the out-of-scope reply (change R4).
+ * A test checks every topic in the lore has a name here.
+ */
+export const TOPIC_NAMES: Readonly<Record<string, string>> = {
+  Poseidon: 'my own story',
+  'Titans & Primordials': 'the Titans of old',
+  'Sea Deities': 'the gods of the sea',
+  'Minor Deities & Heroes': 'heroes and lesser gods',
+  'Olympian Gods': 'the gods of Olympus',
+  'Mythological Creatures': 'the beasts of myth',
+  'Ancient Sea': 'the ancient sea',
+  'Catastrophic Sea Events': 'storms and great waves',
+  'Deep-Sea Exploration': 'the exploring of the deep',
+  'Marine Pollution & Disasters': 'the poisoning of the sea',
+  'Overfishing & Ecosystem Shifts': 'the emptying of the sea',
+  'Climate & Warming Ocean': 'the warming ocean',
+  'Ocean Governance & Recovery': 'the laws that guard the sea',
+};

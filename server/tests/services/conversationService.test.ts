@@ -11,14 +11,17 @@ import {
   ANOTHER,
   FOLLOW_UP,
   SMALL_TALK,
+  TOPIC_NAMES,
 } from '../../src/services/conversationPhrases.js';
 import {
   ACTION_TOPIC,
   intentOf,
   NOTHING_LIKE_IT_REPLY,
   NOTHING_TO_FOLLOW_REPLY,
-  OUT_OF_SCOPE_REPLY,
+  OUT_OF_SCOPE_OPENINGS,
+  outOfScopeReply,
   respond,
+  SMALL_TALK_LINES,
 } from '../../src/services/conversationService.js';
 import { normalise } from '../../src/services/text.js';
 
@@ -63,6 +66,8 @@ describe('intentOf', () => {
     ['tell me more about coral', 'search'],
     ['another one please', 'another'],
     ['What can I do?', 'action'],
+    ['I meant no offence, great Poseidon', 'smallTalk'],
+    ['sorry, what about coral?', 'search'],
     ['what about coral?', 'search'],
   ])('reads %j as %s', (text, kind) => {
     expect(intentOf(text).kind).toBe(kind);
@@ -94,6 +99,21 @@ describe('respond: small talk', () => {
     const furious = respond(index, { ...newSessionState(), patience: 1 }, 'hello').reply.text;
 
     expect(furious).not.toBe(calm);
+  });
+});
+
+describe('respond: apology (the calming suggestion)', () => {
+  it.each([3, 2, 1] as const)('answers it with an apology line at patience %i', (patience) => {
+    const reply = respond(
+      index,
+      { ...newSessionState(), patience },
+      'I meant no offence, great Poseidon',
+    ).reply;
+
+    expect(reply.step).toBe('smallTalk');
+    expect(
+      SMALL_TALK_LINES.apology[patience === 3 ? 'calm' : patience === 2 ? 'agitated' : 'furious'],
+    ).toContain(reply.text);
   });
 });
 
@@ -163,11 +183,35 @@ describe('respond: search', () => {
     expect(replies[0]?.entry?.kind).toBeDefined();
   });
 
-  it('gives the out-of-scope reply when nothing matches', () => {
-    expect(converse(['how to bake a cake']).replies[0]).toEqual({
-      step: 'outOfScope',
-      text: OUT_OF_SCOPE_REPLY,
-    });
+  it('gives the out-of-scope reply (R4) when nothing matches', () => {
+    const reply = converse(['how to bake a cake']).replies[0];
+
+    expect(reply?.step).toBe('outOfScope');
+    expect(reply?.entry).toBeUndefined();
+    expect(reply?.text.startsWith(OUT_OF_SCOPE_OPENINGS.calm)).toBe(true);
+  });
+
+  it.each([
+    ['calm', 3],
+    ['agitated', 2],
+    ['furious', 1],
+  ] as const)(
+    'gives the out-of-scope reply in the %s mood, naming 2 or 3 topics',
+    (mood, patience) => {
+      const reply = respond(index, { ...newSessionState(), patience }, 'how to bake a cake').reply;
+      const named = Object.values(TOPIC_NAMES).filter((name) => reply.text.includes(name));
+
+      expect(reply.text.startsWith(OUT_OF_SCOPE_OPENINGS[mood])).toBe(true);
+      expect(named.length).toBeGreaterThanOrEqual(2);
+      expect(named.length).toBeLessThanOrEqual(3);
+    },
+  );
+
+  it('lists topics as "a, b or c"', () => {
+    expect(outOfScopeReply('calm', ['Sea Deities', 'Ancient Sea', 'Olympian Gods'])).toBe(
+      `${OUT_OF_SCOPE_OPENINGS.calm} Ask me instead of the gods of the sea, the ancient sea or ` +
+        'the gods of Olympus.',
+    );
   });
 
   it('answers the known BM25 misses from step 6a', () => {

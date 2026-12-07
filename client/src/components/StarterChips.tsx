@@ -1,8 +1,9 @@
 /**
  * @module StarterChips
  *
- * Example questions the visitor can tap instead of typing. The server sends
- * suggestions that its matcher understands (`suggestions` in each view).
+ * Suggested questions the visitor can tap instead of typing. They come from
+ * the server: up to 3 `suggestions` with every `/api/chat` and `/api/reset`
+ * response, fetched through `api/client.ts`. Each one leads to a real answer.
  */
 import './StarterChips.css';
 

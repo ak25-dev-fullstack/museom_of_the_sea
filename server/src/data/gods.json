@@ -54,7 +54,7 @@
           "title": "Table Talk 9.6 (Moralia 741A-B)"
         }
       ],
-      "related": ["god_cyclopes_elder", "god_leucothea"]
+      "related": ["creature_elder-cyclopes", "god_leucothea"]
     },
     {
       "id": "god_kronos",
@@ -98,7 +98,7 @@
           "title": "Description of Greece 8.8.2"
         }
       ],
-      "related": ["god_oceanus", "god_briareus", "god_cyclopes_elder"]
+      "related": ["god_oceanus", "god_briareus", "creature_elder-cyclopes"]
     },
     {
       "id": "god_rhea",
@@ -191,51 +191,7 @@
           "title": "Geography 10.5.16"
         }
       ],
-      "related": ["god_themis", "god_briareus", "god_cyclopes_elder"]
-    },
-    {
-      "id": "god_cyclopes_elder",
-      "title": "The Elder Cyclopes (Brontes, Steropes, and Arges)",
-      "topic": "Titans & Primordials",
-      "kind": "myth",
-      "mood": "calm",
-      "keywords": [
-        "cyclopes",
-        "cyclops",
-        "brontes",
-        "steropes",
-        "arges",
-        "trident",
-        "forge",
-        "smith",
-        "weapon",
-        "thunderbolt",
-        "lipara"
-      ],
-      "historicalContext": "Brontes (Thunder), Steropes (Lightning), and Arges (Bright) were three primordial one-eyed smiths, distinct from Homer's later pastoral Cyclopes such as Polyphemus. Freed from Tartarus by Zeus during the Titanomachy, they forged the thunderbolt for Zeus, the helmet of invisibility for Hades, and the trident for Poseidon. Later poetry by Callimachus still depicts them hammering away at their Lipara forge to build a drinking trough for Poseidon's sea horses, though another tradition credits the Telchines with crafting the trident.",
-      "poseidonDialogue": "Three brothers, one eye each, and the finest hands ever to swing a hammer; my trident came straight from their anvil. Do not confuse those master smiths with my son Polyphemus, for they are different blood and a different story. Zeus took the lightning and Hades took a helmet, while they gave me the weapon that moves oceans and splits rock.",
-      "followUps": [],
-      "semanticConcepts": [
-        "forging of the trident",
-        "primordial divine smiths",
-        "titanomachy weapons",
-        "distinction from homeric cyclopes"
-      ],
-      "citations": [
-        {
-          "publisher": "Hesiod",
-          "title": "Theogony 139-146; 501-506"
-        },
-        {
-          "publisher": "Apollodorus",
-          "title": "Bibliotheca 1.2.1"
-        },
-        {
-          "publisher": "Callimachus",
-          "title": "Hymn 3 (To Artemis) 46-50"
-        }
-      ],
-      "related": ["god_briareus", "god_gaia", "god_helios"]
+      "related": ["god_themis", "god_briareus", "creature_elder-cyclopes"]
     },
     {
       "id": "god_briareus",
@@ -278,7 +234,7 @@
           "title": "Description of Greece 2.1.6"
         }
       ],
-      "related": ["god_helios", "god_cyclopes_elder", "god_gaia"]
+      "related": ["god_helios", "creature_elder-cyclopes", "god_gaia"]
     },
     {
       "id": "god_oceanus",
@@ -320,7 +276,7 @@
           "title": "Library of History 5.55.1"
         }
       ],
-      "related": ["god_kronos", "god_briareus", "god_cyclopes_elder"]
+      "related": ["god_kronos", "god_briareus", "creature_elder-cyclopes"]
     },
     {
       "id": "god_nereus",
@@ -405,49 +361,6 @@
         }
       ],
       "related": ["god_amphitrite", "god_leucothea", "god_nereus"]
-    },
-    {
-      "id": "god_telchines",
-      "title": "The Telchines of Rhodes",
-      "topic": "Minor Deities & Heroes",
-      "kind": "myth",
-      "mood": "calm",
-      "keywords": [
-        "telchines",
-        "rhodes",
-        "halia",
-        "kapheira",
-        "nurses",
-        "raised",
-        "childhood",
-        "smiths",
-        "rhodos",
-        "trident"
-      ],
-      "historicalContext": "In Rhodian tradition recorded by Diodorus Siculus, the Telchines were sea-born metalworkers and magicians who raised the infant Poseidon alongside the Oceanid Kapheira after Rhea entrusted him to them. Callimachus even credits them with forging Poseidon's trident, rivalling the Elder Cyclopes. Poseidon later wed their sister Halia, fathering Rhodos (who gave Rhodes its name) and six sons who offended Aphrodite, were driven mad, and committed an outrage against their mother, leading Poseidon to bury them beneath the earth while Halia leapt into the sea to become Leucothea.",
-      "poseidonDialogue": "The Telchines raised me beside the ringing bronze forges of Rhodes, so I knew the sound of hammers almost as early as the roar of waves. My daughter Rhodos gave her name to that island before Helios took it as his own. As for my six sons by Halia, they brought a dark curse upon themselves and I sealed them beneath the earth; ask me about the forges or my daughter instead.",
-      "followUps": [],
-      "semanticConcepts": [
-        "rhodian upbringing of poseidon",
-        "mythical metalworking spirits",
-        "rival origin of the trident",
-        "founding myth of rhodes"
-      ],
-      "citations": [
-        {
-          "publisher": "Diodorus Siculus",
-          "title": "Library of History 5.55-56"
-        },
-        {
-          "publisher": "Callimachus",
-          "title": "Hymn 4 (To Delos) 30-35"
-        },
-        {
-          "publisher": "Ovid",
-          "title": "Metamorphoses 7.365-367"
-        }
-      ],
-      "related": ["god_aeolus", "god_heracles", "god_iris"]
     },
     {
       "id": "god_zeus",
@@ -1093,56 +1006,7 @@
           "title": "Description of Greece 2.1.7-8"
         }
       ],
-      "related": ["god_leucothea", "god_thetis", "god_triton"]
-    },
-    {
-      "id": "god_triton",
-      "title": "Triton, Herald of the Sea",
-      "topic": "Sea Deities",
-      "kind": "myth",
-      "mood": "calm",
-      "keywords": [
-        "triton",
-        "son",
-        "conch",
-        "shell",
-        "herald",
-        "merman",
-        "tritons",
-        "argonauts",
-        "lake tritonis",
-        "misenus",
-        "deucalion",
-        "flood"
-      ],
-      "historicalContext": "Born to Poseidon and Amphitrite, the merman god Triton dwelt in their golden underwater palace and served as his father's herald, using a twisted conch shell to stir or calm the ocean. In Ovid's Metamorphoses, after Jupiter and Neptune flooded the earth down to Deucalion and Pyrrha, Neptune set aside his trident and commanded Triton to blow his shell and call every river and wave back to its bed. Triton also guided Jason and the Argonauts out of Libya's Lake Tritonis to open water, and in Virgil's Aeneid drowned the trumpeter Misenus for challenging the gods with a shell.",
-      "poseidonDialogue": "My son Triton carries my voice across every basin; one note from his twisted conch makes the wildest gale fold back into glass. After Zeus drowned the ancient world, I laid down my trident and called my boy up from the deep, and every river ran back to its banks at his call. One foolish mortal trumpeter named Misenus dared challenge the gods on a shell, and Triton taught him what a real conch sounds like.",
-      "followUps": [],
-      "semanticConcepts": [
-        "herald of poseidon",
-        "conch shell wave control",
-        "receding of deucalion flood",
-        "guidance of the argonauts"
-      ],
-      "citations": [
-        {
-          "publisher": "Hesiod",
-          "title": "Theogony 930-933"
-        },
-        {
-          "publisher": "Ovid",
-          "title": "Metamorphoses 1.274-347"
-        },
-        {
-          "publisher": "Apollonius of Rhodes",
-          "title": "Argonautica 4.1537-1622"
-        },
-        {
-          "publisher": "Virgil",
-          "title": "Aeneid 6.162-174"
-        }
-      ],
-      "related": ["god_amphitrite", "god_leucothea", "god_nereus"]
+      "related": ["god_leucothea", "god_thetis", "creature_triton"]
     },
     {
       "id": "god_thetis",
@@ -1323,7 +1187,7 @@
           "title": "Olympian Ode 7.14; 54-76"
         }
       ],
-      "related": ["god_briareus", "god_rhea", "god_cyclopes_elder"]
+      "related": ["god_briareus", "god_rhea", "creature_elder-cyclopes"]
     },
     {
       "id": "god_leto",
@@ -1367,7 +1231,7 @@
           "title": "Hymn 4 (To Delos) 30-54"
         }
       ],
-      "related": ["god_rhea", "god_briareus", "god_cyclopes_elder"]
+      "related": ["god_rhea", "god_briareus", "creature_elder-cyclopes"]
     },
     {
       "id": "god_iris",
@@ -1402,7 +1266,7 @@
           "title": "Iliad 15.157-219"
         }
       ],
-      "related": ["god_aeolus", "god_heracles", "god_telchines"]
+      "related": ["god_aeolus", "god_heracles", "creature_telchines"]
     },
     {
       "id": "god_themis",
@@ -1444,7 +1308,7 @@
           "title": "Iliad 20.4-18"
         }
       ],
-      "related": ["god_gaia", "god_briareus", "god_cyclopes_elder"]
+      "related": ["god_gaia", "god_briareus", "creature_elder-cyclopes"]
     },
     {
       "id": "god_aeolus",
@@ -1487,7 +1351,7 @@
           "title": "Library of History 4.67.3-6"
         }
       ],
-      "related": ["god_heracles", "god_iris", "god_telchines"]
+      "related": ["god_heracles", "god_iris", "creature_telchines"]
     },
     {
       "id": "god_heracles",
@@ -1537,7 +1401,7 @@
           "title": "Theogony 950-955"
         }
       ],
-      "related": ["god_aeolus", "god_iris", "god_telchines"]
+      "related": ["god_aeolus", "god_iris", "creature_telchines"]
     }
   ]
 }

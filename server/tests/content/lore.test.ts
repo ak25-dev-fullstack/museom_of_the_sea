@@ -3,7 +3,11 @@
  * checks the shape; these tests check what a schema can't: labels, sources and numbers.
  */
 import { describe, expect, it } from 'vitest';
-import { loadLore } from '../../src/models/storage.js';
+import { loadLore, newSessionState } from '../../src/models/storage.js';
+import { buildIndex } from '../../src/services/bm25Service.js';
+import { TOPIC_NAMES } from '../../src/services/conversationPhrases.js';
+import { respond } from '../../src/services/conversationService.js';
+import { tellMeAbout } from '../../src/services/suggestionService.js';
 import missing from './missing-citation-urls.json' with { type: 'json' };
 
 const lore = loadLore();
@@ -70,5 +74,30 @@ describe('lore content', () => {
 
       expect(stale).toEqual([]);
     });
+  });
+});
+
+describe('lore for suggestions (R3) and the out-of-scope reply (R4)', () => {
+  const index = buildIndex(lore.entries);
+
+  it('lets every entry be found by its own suggestion, "Tell me about {title}"', () => {
+    // Fix a miss in the content (title or keywords), never with a special case in the code.
+    const misses = lore.entries
+      .map((entry) => ({
+        entry,
+        reply: respond(index, newSessionState(), tellMeAbout(entry)).reply,
+      }))
+      .filter(({ entry, reply }) => reply.step !== 'search' || reply.entry?.id !== entry.id)
+      .map(({ entry, reply }) => `${entry.id} → ${reply.entry?.id ?? reply.step}`);
+
+    expect(misses).toEqual([]);
+  });
+
+  it('gives every topic a name Poseidon can say', () => {
+    const unnamed = [...new Set(lore.entries.map((e) => e.topic))].filter(
+      (topic) => TOPIC_NAMES[topic] === undefined,
+    );
+
+    expect(unnamed).toEqual([]);
   });
 });

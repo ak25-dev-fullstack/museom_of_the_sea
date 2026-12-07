@@ -12,6 +12,9 @@
  * talk, a follow-up, another entry, or a BM25 search. A reply about an entry carries its
  * myth/history `kind` in both modes and its citations in learning mode only. The lockout and
  * insult checks are later steps and plug in before the conversation layer (see `chat`).
+ *
+ * `/chat` and `/reset` also send up to three suggested questions, built from the session after
+ * the reply (`services/suggestionService.ts`, change R3).
  */
 import { randomUUID } from 'node:crypto';
 import type { RequestHandler } from 'express';
@@ -29,12 +32,11 @@ import type { LoreEntry } from '../models/loreSchema.js';
 import { newSessionState, type SessionState, type SessionStore } from '../models/storage.js';
 import type { Bm25Index } from '../services/bm25Service.js';
 import { moodOf, respond, type ConversationReply } from '../services/conversationService.js';
+import { suggest } from '../services/suggestionService.js';
 import { notLocked, sessionNotFound, HttpError } from '../errors.js';
 
 /** Poseidon's opening line for a new audience. */
 export const GREETING = 'Speak, mortal. The ocean listens.';
-
-export { OUT_OF_SCOPE_REPLY } from '../services/conversationService.js';
 
 /** The part of the session the client may see. */
 export function toStateView(state: SessionState): SessionStateView {
@@ -105,12 +107,22 @@ export function createConversationController({ sessions, lore }: ConversationDep
     // a visitor who isn't locked reaches `respond`.
 
     const { reply: planned, state } = respond(lore, session.state, body.text);
+
+    // ── Optional AI fallback (clash F): NOT BUILT, OFF BY DEFAULT ──────────────────────────────
+    // If it is ever added, it plugs in here and only here:
+    // - only when `planned.step === 'outOfScope'` (nothing in the lore matched);
+    // - only when switched on in config (`config/env.ts`), off unless set;
+    // - its reply is labelled as AI-generated in the message, never shown as Poseidon's lore;
+    // - it runs on the server, through Express: the client never calls an AI service itself.
+    // Until then the out-of-scope reply (change R4) and its suggestions are the answer.
+
     sessions.save(session.id, state);
 
     const response: ConversationResponse = {
       sessionId: session.id,
       message: conversationReply(planned, body.mode),
       state: toStateView(state),
+      suggestions: suggest(lore, state),
     };
     res.json(response);
   };
@@ -135,6 +147,7 @@ export function createConversationController({ sessions, lore }: ConversationDep
       sessionId: session.id,
       message: reply(GREETING, state.mode),
       state: toStateView(state),
+      suggestions: suggest(lore, state),
     };
     res.json(response);
   };

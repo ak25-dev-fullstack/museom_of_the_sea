@@ -126,4 +126,9 @@ export interface ConversationResponse {
   sessionId: string;
   message: ChatMessage;
   state: SessionStateView;
+  /**
+   * Up to 3 questions the visitor can send next, built by the server from the session. Each one
+   * leads to a real answer when sent back as `text`. Empty while the visitor is locked out.
+   */
+  suggestions: string[];
 }

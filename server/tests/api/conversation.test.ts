@@ -2,7 +2,9 @@ import { describe, it, expect } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../../src/app.js';
 import { loadLore, MemorySessionStore } from '../../src/models/storage.js';
-import { OUT_OF_SCOPE_REPLY } from '../../src/controllers/conversationController.js';
+import { OUT_OF_SCOPE_OPENINGS, SMALL_TALK_LINES } from '../../src/services/conversationService.js';
+import { CALMING_SUGGESTION, TELL_ME_MORE } from '../../src/services/suggestionService.js';
+import { TOPIC_NAMES } from '../../src/services/conversationPhrases.js';
 
 /** Loaded once: lore never changes between tests. */
 const lore = loadLore();
@@ -152,16 +154,60 @@ describe('POST /api/chat: answers from the lore', () => {
     expect(res.body.message).not.toHaveProperty('citations');
   });
 
-  it('gives the out-of-scope reply, with no kind, when nothing matches', async () => {
+  it('gives the in-character out-of-scope reply (R4), with topics and suggestions', async () => {
     const { app } = freshApp();
     const res = await request(app)
       .post('/api/chat')
       .send({ text: 'how to bake a cake', mode: 'learning' });
 
     expect(res.status).toBe(200);
-    expect(res.body.message.text).toBe(OUT_OF_SCOPE_REPLY);
+    const text = res.body.message.text as string;
+    expect(text.startsWith(OUT_OF_SCOPE_OPENINGS.calm)).toBe(true);
+    const named = Object.values(TOPIC_NAMES).filter((name) => text.includes(name));
+    expect(named.length).toBeGreaterThanOrEqual(2);
+    expect(named.length).toBeLessThanOrEqual(3);
+    expect(res.body.suggestions).toHaveLength(3);
     expect(res.body.message).not.toHaveProperty('kind');
     expect(res.body.message).not.toHaveProperty('citations');
+  });
+});
+
+describe('suggestions (R3)', () => {
+  it('come with every chat reply, up to 3', async () => {
+    const { app } = freshApp();
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'what about coral?', mode: 'immersion' });
+
+    expect(res.body.suggestions[0]).toBe(TELL_ME_MORE);
+    expect(res.body.suggestions.length).toBeLessThanOrEqual(3);
+  });
+
+  it.each([2, 1] as const)('offer the calming option at patience %i', async (patience) => {
+    const { app, sessions } = freshApp();
+    const id = await startSession(app);
+    const state = sessions.get(id);
+    if (!state) throw new Error('session missing');
+    sessions.save(id, { ...state, patience });
+
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ sessionId: id, text: 'what about coral?', mode: 'immersion' });
+    expect(res.body.suggestions).toContain(CALMING_SUGGESTION);
+
+    // Sending it back gets an apology line, not the out-of-scope reply.
+    const calmed = await request(app)
+      .post('/api/chat')
+      .send({ sessionId: id, text: CALMING_SUGGESTION, mode: 'immersion' });
+    const mood = patience === 2 ? 'agitated' : 'furious';
+    expect(SMALL_TALK_LINES.apology[mood]).toContain(calmed.body.message.text);
+  });
+
+  it('do not offer the calming option while Poseidon is calm', async () => {
+    const { app } = freshApp();
+    const res = await request(app).post('/api/chat').send({ text: 'hello', mode: 'immersion' });
+
+    expect(res.body.suggestions).not.toContain(CALMING_SUGGESTION);
   });
 });
 
@@ -173,6 +219,7 @@ describe('POST /api/reset', () => {
     expect(res.status).toBe(200);
     expect(res.body.sessionId).toMatch(/^[0-9a-f-]{36}$/);
     expect(res.body.state.patience).toBe(3);
+    expect(res.body.suggestions).toHaveLength(3);
   });
 
   it('resets an existing session and keeps its id and mode', async () => {

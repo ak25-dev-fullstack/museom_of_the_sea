@@ -11,7 +11,9 @@
  * 4. **"What can I do?"**: the first unseen entry from {@link ACTION_TOPIC}. Every word of that
  *    question is a filler word, so search alone finds nothing.
  * 5. **Search**: the best BM25 hit not seen yet. If every hit has been seen, a short reminder,
- *    never the same full text again. If nothing matches, {@link OUT_OF_SCOPE_REPLY}.
+ *    never the same full text again. If nothing matches, {@link outOfScopeReply} (change R4):
+ *    Poseidon says, by mood, that his records don't hold it and names two or three topics, the
+ *    ones the suggestions offer (`services/suggestionService.ts`).
  *
  * A message counts as one of steps 1–4 only when it is made of those phrases and filler words
  * alone: "tell me more about coral" goes to search. Small talk wins only when the message has no
@@ -32,16 +34,11 @@ import {
   FOLLOW_UP,
   SMALL_TALK,
   SMALL_TALK_GROUPS,
+  TOPIC_NAMES,
   type SmallTalkGroup,
 } from './conversationPhrases.js';
+import { suggestedEntries, topicOrder } from './suggestionService.js';
 import { normalise, STOP_WORDS } from './text.js';
-
-/**
- * Reply when no lore entry scores above the BM25 threshold. It stays in character and invents
- * nothing.
- */
-export const OUT_OF_SCOPE_REPLY =
-  'The tide carries your words to me, but the deep holds no answer to them yet.';
 
 /** The topic that answers "what can I do?". */
 export const ACTION_TOPIC = 'Ocean Governance & Recovery';
@@ -58,7 +55,63 @@ export function moodOf(patience: PatienceLevel): MoodLevel {
   return MOOD_BY_PATIENCE[patience];
 }
 
-type SpeakingMood = Exclude<MoodLevel, 'refusal'>;
+/** The moods Poseidon speaks in. At `refusal` the visitor is locked out and this layer isn't reached. */
+export type SpeakingMood = Exclude<MoodLevel, 'refusal'>;
+
+/** The mood Poseidon speaks in. A locked Poseidon never reaches this layer; if he did, furious. */
+function speakingMood(state: SessionState): SpeakingMood {
+  const mood = moodOf(state.patience);
+  return mood === 'refusal' ? 'furious' : mood;
+}
+
+/**
+ * How the out-of-scope reply begins, by mood. Every out-of-scope reply starts with one of these,
+ * so tests can tell it apart from any other reply.
+ */
+export const OUT_OF_SCOPE_OPENINGS: Readonly<Record<SpeakingMood, string>> = {
+  calm: 'My records hold nothing of that, mortal.',
+  agitated: 'That is not written in my records.',
+  furious: 'My records hold nothing of that, and my patience holds less.',
+};
+
+/** "a", "a or b", "a, b or c". */
+function orList(items: readonly string[]): string {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} or ${items.at(-1) ?? ''}`;
+}
+
+/**
+ * The out-of-scope reply (change R4): in character, by mood, that Poseidon's records don't hold
+ * it, then the topics he offers instead.
+ *
+ * @param mood - Poseidon's mood.
+ * @param topics - Two or three lore topics, named with `TOPIC_NAMES`.
+ */
+export function outOfScopeReply(mood: SpeakingMood, topics: readonly string[]): string {
+  const list = orList(topics.map((topic) => TOPIC_NAMES[topic] ?? topic.toLowerCase()));
+  const opening = OUT_OF_SCOPE_OPENINGS[mood];
+  switch (mood) {
+    case 'calm':
+      return `${opening} Ask me instead of ${list}.`;
+    case 'agitated':
+      return `${opening} Ask of ${list}, and be quick.`;
+    case 'furious':
+      return `${opening} Choose: ${list}.`;
+  }
+}
+
+/**
+ * The topics the out-of-scope reply names: those of the suggested entries first, so the words
+ * match the chips, then others in `topicOrder` until there are at least two. At most three.
+ */
+export function topicsToOffer(index: Bm25Index, state: SessionState): string[] {
+  const topics = [...new Set(suggestedEntries(index, state).map((entry) => entry.topic))];
+  for (const topic of topicOrder(index)) {
+    if (topics.length >= 2) break;
+    if (!topics.includes(topic)) topics.push(topic);
+  }
+  return topics.slice(0, 3);
+}
 
 /**
  * Small-talk lines by group and mood. Each group's lines are used in turn, so saying "ok" twice
@@ -67,6 +120,11 @@ type SpeakingMood = Exclude<MoodLevel, 'refusal'>;
 export const SMALL_TALK_LINES: Readonly<
   Record<SmallTalkGroup, Readonly<Record<SpeakingMood, readonly string[]>>>
 > = {
+  apology: {
+    calm: ['There is nothing to forgive, mortal. Ask on.'],
+    agitated: ['Hm. Your words are heard. Choose the next ones better.'],
+    furious: ['Words cost you little. Still, I will hear you, for now.'],
+  },
   greeting: {
     calm: [
       'Greetings, mortal. Ask, and the sea will answer.',
@@ -204,8 +262,7 @@ function tell(step: ReplyStep, state: SessionState, entry: LoreEntry): Conversat
 }
 
 function smallTalk(state: SessionState, group: SmallTalkGroup): ConversationResult {
-  const mood = moodOf(state.patience);
-  const lines = SMALL_TALK_LINES[group][mood === 'refusal' ? 'furious' : mood];
+  const lines = SMALL_TALK_LINES[group][speakingMood(state)];
   const count = state.smallTalkTold[group] ?? 0;
   return {
     reply: { step: 'smallTalk', text: lines[count % lines.length] ?? lines[0] ?? '' },
@@ -256,7 +313,7 @@ function action(index: Bm25Index, state: SessionState): ConversationResult {
   const next = inTopic.find((e) => !state.seenEntryIds.includes(e.id));
   if (next) return tell('action', state, next);
   const first = inTopic[0];
-  if (!first) return { reply: { step: 'outOfScope', text: OUT_OF_SCOPE_REPLY }, state };
+  if (!first) return outOfScope(index, state);
   return reminder(state, first);
 }
 
@@ -272,10 +329,16 @@ function reminder(state: SessionState, entry: LoreEntry): ConversationResult {
   };
 }
 
+/** Nothing in the lore matches: say so in character and offer topics (change R4). */
+function outOfScope(index: Bm25Index, state: SessionState): ConversationResult {
+  const text = outOfScopeReply(speakingMood(state), topicsToOffer(index, state));
+  return { reply: { step: 'outOfScope', text }, state };
+}
+
 function searchLore(index: Bm25Index, state: SessionState, text: string): ConversationResult {
   const hits = search(index, text);
   const best = hits[0];
-  if (!best) return { reply: { step: 'outOfScope', text: OUT_OF_SCOPE_REPLY }, state };
+  if (!best) return outOfScope(index, state);
   const unseen = hits.find((hit) => !state.seenEntryIds.includes(hit.entry.id));
   return unseen ? tell('search', state, unseen.entry) : reminder(state, best.entry);
 }
