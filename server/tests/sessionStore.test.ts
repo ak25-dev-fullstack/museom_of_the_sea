@@ -57,7 +57,8 @@ describe('MemorySessionStore', () => {
   it('returns copies, so a change outside the store counts only once saved', () => {
     const { store } = storeWithClock();
     const { id } = store.create();
-    const state = store.get(id)!;
+    const state = store.get(id);
+    if (!state) throw new Error('session missing');
     state.patience = 0;
 
     expect(store.get(id)?.patience).toBe(3);

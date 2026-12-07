@@ -112,7 +112,8 @@ describe('POST /api/chat', () => {
 });
 
 describe('POST /api/chat: answers from the lore', () => {
-  const polyphemus = lore.byId.get('creature_polyphemus')!;
+  const polyphemus = lore.byId.get('creature_polyphemus');
+  if (!polyphemus) throw new Error('creature_polyphemus missing');
 
   it('answers with the best entry, its kind and its citations in learning mode', async () => {
     const { app } = freshApp();
@@ -129,8 +130,8 @@ describe('POST /api/chat: answers from the lore', () => {
     expect(res.body.message.citations).toHaveLength(polyphemus.citations.length);
     expect(res.body.message.citations[0]).toMatchObject({
       id: 'creature_polyphemus-1',
-      source: polyphemus.citations[0]!.publisher,
-      title: polyphemus.citations[0]!.title,
+      source: polyphemus.citations[0]?.publisher,
+      title: polyphemus.citations[0]?.title,
       snippet: polyphemus.historicalContext,
     });
   });

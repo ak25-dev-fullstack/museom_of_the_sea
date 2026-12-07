@@ -12,6 +12,8 @@ import { createApp } from '../../src/app.js';
 import { loadLore, MemorySessionStore } from '../../src/models/storage.js';
 import { OUT_OF_SCOPE_OPENINGS } from '../../src/services/conversationService.js';
 
+const lore = loadLore();
+
 /** Whether a reply is the out-of-scope reply, in any mood. */
 const isOutOfScope = (text: string) =>
   Object.values(OUT_OF_SCOPE_OPENINGS).some((opening) => text.startsWith(opening));
@@ -45,8 +47,7 @@ const EXPECTED_KIND: Record<string, 'myth' | 'history'> = {
 
 describe.each(['learning', 'immersion'] as const)('replay conversation in %s mode', (mode) => {
   it('never falls back, never repeats, and labels every entry it tells', async () => {
-    const sessions = new MemorySessionStore();
-    const app = createApp({ sessions, lore: loadLore() });
+    const app = createApp({ sessions: new MemorySessionStore(), lore });
     let sessionId: string | undefined;
     const texts: string[] = [];
 
@@ -71,8 +72,6 @@ describe.each(['learning', 'immersion'] as const)('replay conversation in %s mod
 describe.each(['learning', 'immersion'] as const)(
   'suggestions offered during the replay in %s mode',
   (mode) => {
-    const lore = loadLore();
-
     /** A fresh session that has said the first `turns` messages of the replay. */
     async function sessionAfter(app: ReturnType<typeof createApp>, turns: number) {
       const reset = await request(app).post('/api/reset').send({});
@@ -115,7 +114,7 @@ describe.each(['learning', 'immersion'] as const)(
 
 describe('conversation memory stays on the server', () => {
   it('never sends lastEntryId or seenEntryIds, and ignores them from the client', async () => {
-    const app = createApp({ sessions: new MemorySessionStore(), lore: loadLore() });
+    const app = createApp({ sessions: new MemorySessionStore(), lore });
     const first = await request(app)
       .post('/api/chat')
       .send({ text: 'what about coral?', mode: 'learning' });

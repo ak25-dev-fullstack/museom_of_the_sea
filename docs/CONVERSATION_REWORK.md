@@ -1,7 +1,7 @@
 # Conversation rework plan (refined for the BM25 backend)
 
-**Status:** proposed, 7 Dec 2026. Replaces the first version of this plan, which was written for
-the old rule-based engine.
+**Status:** R1–R4 built, 7 Dec 2026; insults, patience and tributes are not built yet.
+Replaces the first version of this plan, which was written for the old rule-based engine.
 **Based on:** _Poseidon Backend Guide (Team Edition)_ (the team's BM25 design) and the data on
 `main` and `origin/41-update-json-to-fit-a-set-schema`.
 
@@ -55,7 +55,8 @@ These will make the chat feel off again, so the plan adds them:
 
 ## The refined changes, in build order
 
-Each change is one branch and one PR, merged before the next starts.
+Each change is one branch, made from the previous change's branch. The chain goes in as one
+pull request.
 
 ### R1: Lore entry schema and content rules (content + loader)
 
@@ -67,23 +68,25 @@ Fix the content shape before writing code on top of it.
   - `kind`: `"myth"` or `"history"` (clash A)
   - `citations[]`: `{ publisher, title, url }` (clash C)
   - `followUps`: up to 2 more short spoken lines, for "tell me more" (used in R2)
-  - `related`: ids of 1–3 other entries, for "another one" and suggestions (used in R2 and R3)
+  - `related`: ids of up to 3 other entries, for "another one" and suggestions (used in R2 and R3)
 - **Content rules** carried over from the old engine (they were good):
   - **Say a cause only when the source does.** `poseidonDialogue` never claims climate change
     caused an event unless `historicalContext` says so.
   - **2026 figures are provisional.** Any 2026 figure is followed by "may be revised".
   - **Speech never changes a number.** A content test checks that every number in
     `poseidonDialogue` also appears in `historicalContext`.
-- **Content test:** every entry has a `kind` and at least one citation with a URL, every
-  `related` id exists, and no two entries share an `id`.
+- **Content test:** every entry has a `kind` and at least one citation with a URL (or is listed
+  in `tests/content/missing-citation-urls.json` until it has one), every `related` id exists,
+  and no two entries share an `id`.
 
 **Files:** `server/src/data/*.json`, a schema next to `models/storage.ts`,
 `tests/storage.test.ts`. **Size:** about 1 day, mostly content.
 
 ### R2: A conversation layer before BM25 (`conversationService.ts`)
 
-A new, pure service the controller calls **before** `bm25Service`. It needs two new session
-fields: `lastEntryId` and `seenEntryIds`.
+A new, pure service the controller calls **before** `bm25Service`. It needs new session fields,
+kept on the server: `lastEntryId`, `seenEntryIds`, and counts of the follow-up and small-talk
+lines already used.
 
 In order:
 
@@ -91,11 +94,13 @@ In order:
    line matched to the mood. No search, no patience change.
 2. **Follow-up** ("tell me more", "why?", "go on"): the next unused `followUps` line of
    `lastEntryId`. If none is left: "That is all I will say of it", plus suggestions (R3).
-3. **"Another one":** the first `related` entry not in `seenEntryIds`.
-4. **Otherwise, BM25.** If the best hit is already in `seenEntryIds`, take the next-best unseen hit
+3. **"Another one":** the first `related` entry not in `seenEntryIds`, then the first unseen
+   entry with the same topic.
+4. **"What can I do?":** the first unseen entry from _Ocean Governance & Recovery_.
+5. **Otherwise, BM25.** If the best hit is already in `seenEntryIds`, take the next-best unseen hit
    above the threshold. Only if every hit is seen, give a short reminder, never the same full
    text again.
-5. The reply's entry goes into `seenEntryIds` and becomes `lastEntryId`.
+6. The reply's entry goes into `seenEntryIds` and becomes `lastEntryId`.
 
 Insult handling and patience stay exactly as the guide says. This layer runs only when the
 message isn't an insult and Poseidon isn't locked.
@@ -114,14 +119,15 @@ the session:
 1. "Tell me more" when the last entry has follow-up lines left.
 2. "Tell me about {title}" for an unseen `related` entry.
 3. An unseen entry from a topic the visitor hasn't touched yet.
-4. While Poseidon is agitated or furious: a calming option ("I meant no offence, great
+4. If slots are still free, unseen entries from topics already touched.
+5. While Poseidon is agitated or furious: a calming option ("I meant no offence, great
    Poseidon"). This makes mood change the choices on offer (clash G).
 
 Every suggestion must lead to a real answer when sent back. A test sends each suggestion
 offered during the replay conversation back to `/api/chat` and checks that none hits the
 fallback.
 
-**Files:** `conversationService.ts`, `views/chatView.ts`, `shared/src/index.ts`.
+**Files:** `suggestionService.ts`, `conversationController.ts`, `shared/src/index.ts`.
 **Size:** about 1 day.
 
 ### R4: A fallback that keeps the conversation going
@@ -169,5 +175,4 @@ because follow-ups and small talk are what visitors type first.
    depth, or both?
 4. **The quiz and exhibits are gone.** Are we happy that patience, offerings and state-driven
    suggestions are enough "consequences" for the brief?
-5. **Where does this guide live?** It's on a desktop, not in the repo. Adding it to `docs/` would
-   make the design rationale visible to the markers.
+5. **Where does this guide live?** Settled: it is in the repo as `docs/BACKEND_GUIDE.md`.

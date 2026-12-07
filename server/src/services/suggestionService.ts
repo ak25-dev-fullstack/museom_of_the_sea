@@ -67,6 +67,12 @@ export function isAngry(state: SessionState): boolean {
   return !state.isLocked && (state.patience === 2 || state.patience === 1);
 }
 
+/** Whether the entry told last still has `followUps` lines, so "Tell me more" is offered. */
+function hasFollowUpsLeft(index: Bm25Index, state: SessionState): boolean {
+  const last = index.docs.find((doc) => doc.entry.id === state.lastEntryId)?.entry;
+  return last !== undefined && (state.followUpsTold[last.id] ?? 0) < last.followUps.length;
+}
+
 /**
  * The entries {@link suggest} offers ("Tell me about {title}"), in order: steps 2–4 of the
  * module comment. The out-of-scope reply names their topics.
@@ -78,7 +84,7 @@ export function suggestedEntries(index: Bm25Index, state: SessionState): LoreEnt
   const last = state.lastEntryId === null ? undefined : byId.get(state.lastEntryId);
 
   let slots = MAX_SUGGESTIONS - (isAngry(state) ? 1 : 0);
-  if (last && (state.followUpsTold[last.id] ?? 0) < last.followUps.length) slots--;
+  if (hasFollowUpsLeft(index, state)) slots--;
 
   const seen = new Set(state.seenEntryIds);
   const chosen: LoreEntry[] = [];
@@ -111,12 +117,8 @@ export function suggestedEntries(index: Bm25Index, state: SessionState): LoreEnt
  */
 export function suggest(index: Bm25Index, state: SessionState): string[] {
   if (state.isLocked || state.patience === 0) return [];
-  const entries = index.docs.map((doc) => doc.entry);
-  const last = entries.find((entry) => entry.id === state.lastEntryId);
-  const hasMore = last !== undefined && (state.followUpsTold[last.id] ?? 0) < last.followUps.length;
-
   return [
-    ...(hasMore ? [TELL_ME_MORE] : []),
+    ...(hasFollowUpsLeft(index, state) ? [TELL_ME_MORE] : []),
     ...suggestedEntries(index, state).map(tellMeAbout),
     ...(isAngry(state) ? [CALMING_SUGGESTION] : []),
   ];

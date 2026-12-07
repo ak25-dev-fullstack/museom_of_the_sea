@@ -94,8 +94,6 @@ export interface MemorySessionStoreOptions {
   idleTtlMs?: number;
   /** Current time in ms. Default `Date.now`. */
   now?: () => number;
-  /** Makes a new id. Default `crypto.randomUUID`. */
-  newId?: () => string;
 }
 
 /** Default limits. */
@@ -111,7 +109,6 @@ export class MemorySessionStore implements SessionStore {
   readonly maxSessions: number;
   readonly idleTtlMs: number;
   private readonly now: () => number;
-  private readonly newId: () => string;
   /** Insertion order = least recently active first (entries are re-inserted on use). */
   private readonly sessions = new Map<string, Entry>();
 
@@ -119,7 +116,6 @@ export class MemorySessionStore implements SessionStore {
     this.maxSessions = options.maxSessions ?? SESSION_DEFAULTS.maxSessions;
     this.idleTtlMs = options.idleTtlMs ?? SESSION_DEFAULTS.idleTtlMs;
     this.now = options.now ?? Date.now;
-    this.newId = options.newId ?? randomUUID;
     if (this.maxSessions < 1) throw new Error('maxSessions must be at least 1');
   }
 
@@ -135,9 +131,7 @@ export class MemorySessionStore implements SessionStore {
       if (oldest === undefined) break;
       this.sessions.delete(oldest);
     }
-    let id = this.newId();
-    while (this.sessions.has(id)) id = this.newId();
-
+    const id = randomUUID();
     const state = newSessionState();
     this.touch(id, state);
     return { id, state: structuredClone(state) };

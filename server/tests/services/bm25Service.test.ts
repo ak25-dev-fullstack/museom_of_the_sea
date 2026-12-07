@@ -106,10 +106,9 @@ describe('search: ordering', () => {
     const hits = search(buildIndex(entries), 'marine heatwaves and coral bleaching');
 
     expect(hits.length).toBeGreaterThan(1);
-    for (const hit of hits) expect(hit.score).toBeGreaterThanOrEqual(MIN_SCORE);
-    for (let i = 1; i < hits.length; i += 1) {
-      expect(hits[i - 1]!.score).toBeGreaterThanOrEqual(hits[i]!.score);
-    }
+    const scores = hits.map((hit) => hit.score);
+    expect(Math.min(...scores)).toBeGreaterThanOrEqual(MIN_SCORE);
+    expect(scores).toEqual([...scores].sort((a, b) => b - a));
   });
 
   it('orders equal scores by id, whatever order the entries came in', () => {

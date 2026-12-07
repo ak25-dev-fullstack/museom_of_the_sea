@@ -36,10 +36,10 @@ import { suggest } from '../services/suggestionService.js';
 import { notLocked, sessionNotFound, HttpError } from '../errors.js';
 
 /** Poseidon's opening line for a new audience. */
-export const GREETING = 'Speak, mortal. The ocean listens.';
+const GREETING = 'Speak, mortal. The ocean listens.';
 
 /** The part of the session the client may see. */
-export function toStateView(state: SessionState): SessionStateView {
+function toStateView(state: SessionState): SessionStateView {
   return {
     patience: state.patience,
     mood: moodOf(state.patience),
@@ -57,7 +57,7 @@ function reply(text: string, mode: ChatMode): ChatMessage {
 }
 
 /** An entry's sources in the shape the client shows. */
-export function toCitations(entry: LoreEntry): ChatCitation[] {
+function toCitations(entry: LoreEntry): ChatCitation[] {
   return entry.citations.map((citation, i) => ({
     id: `${entry.id}-${i + 1}`,
     title: citation.title,
@@ -71,7 +71,7 @@ export function toCitations(entry: LoreEntry): ChatCitation[] {
  * Turns the conversation layer's reply into a message. A reply about an entry keeps the entry's
  * myth/history `kind`, and its citations in learning mode.
  */
-export function conversationReply(planned: ConversationReply, mode: ChatMode): ChatMessage {
+function conversationReply(planned: ConversationReply, mode: ChatMode): ChatMessage {
   const { entry } = planned;
   if (!entry) return reply(planned.text, mode);
   return {

@@ -5,9 +5,10 @@ Each one is written to work on its own.
 
 **Rules for the whole chain**
 
-- After each step: read what changed, run `npm run chat` or the tests yourself, and only then
+- After each step: read what changed, run the tests or `npm run dev` yourself, and only then
   go on.
-- One step = one branch = one pull request, reviewed by a teammate before merging.
+- One step = one branch, made from the previous step's branch. The whole chain goes in as one
+  pull request, reviewed by a teammate before merging.
 - The old engine is on `feat/spoken-retellings`. Copy single files from it when needed; **never
   merge that branch**.
 
@@ -60,7 +61,7 @@ working on it (from git history), and what's missing. Don't change any code.
 ## Step 3: R1, the lore schema and content checks
 
 ```
-Do change R1 from docs/CONVERSATION_REWORK.md on a new branch from main.
+Do change R1 from docs/CONVERSATION_REWORK.md on a new branch from the previous step's branch.
 - Write a Zod schema for lore entries: start from the shape in server/src/data/the-changing-sea.json
   and add kind ("myth" | "history"), citations as { publisher, title, url }, followUps (up to 2
   short lines) and related (entry ids).
@@ -78,7 +79,8 @@ Run npm test, lint and typecheck. Explain what you built in plain words.
 ## Step 4: Bring in the researched events
 
 ```
-On a new branch from main: turn my researched 2020–2026 events into lore entries.
+On a new branch from the previous step's branch: turn my researched 2020–2026 events into lore
+entries.
 - Copy docs/rooms/changing-sea/research/events.csv and server/content/changing-sea/retellings.json
   from branch feat/spoken-retellings (git show, don't merge).
 - Pick the strongest 20–30 events (ocean link, a climate link, the 15 that have retellings first)
@@ -98,9 +100,10 @@ Show me 3 converted entries before converting the rest. I'll check them against 
 Only if the team agreed in step 0 that this is yours.
 
 ```
-On a new branch from main, build the guide's models/storage.ts using my old session store as a
-starting point: copy server/src/services/sessionStore.ts, server/src/middleware/validate.ts and
-server/src/errors.ts from branch feat/spoken-retellings (git show, don't merge).
+On a new branch from the previous step's branch, build the guide's models/storage.ts using my old
+session store as a starting point: copy server/src/services/sessionStore.ts,
+server/src/middleware/validate.ts and server/src/errors.ts from branch feat/spoken-retellings
+(git show, don't merge).
 - Sessions in memory, behind an interface so storage can be swapped later. The server creates a
   random UUID; the client never chooses the id. Sessions expire after 2 hours.
 - Zod schemas for POST /api/chat, /api/tribute and /api/reset bodies (mode must be exactly
@@ -116,7 +119,7 @@ the client (ignored). Explain the security choices simply, so I can use them in 
 ## Step 6: R2, the conversation layer
 
 ```
-Do change R2 from docs/CONVERSATION_REWORK.md on a new branch from main. Build
+Do change R2 from docs/CONVERSATION_REWORK.md on a new branch from the previous step's branch. Build
 server/src/services/conversationService.ts as pure functions, called by the chat controller
 before BM25 (insults and lockout still come first, as in the guide).
 For the word lists, reuse my old ones: copy the smallTalk, followUp and another lists from
@@ -136,7 +139,8 @@ Explain each part simply.
 ## Step 7: R3 and R4, suggestions and the fallback
 
 ```
-Do changes R3 and R4 from docs/CONVERSATION_REWORK.md on a new branch from main.
+Do changes R3 and R4 from docs/CONVERSATION_REWORK.md on a new branch from the previous step's
+branch.
 - Every /api/chat and /api/reset response gets suggestions: up to 3 questions, built from the
   session (tell me more → an unseen related entry → an untouched topic), plus a calming option
   when Poseidon is agitated or furious.
@@ -153,7 +157,8 @@ Then wire the suggestions into the client's StarterChips through client/src/api/
 
 ```
 Final checks before the 15 December deadline:
-1. Run npm test, npm run lint, npm run typecheck and npm run build. Fix anything red.
+1. Run npm test, npm run lint, npm run typecheck, npm run format:check and npm run build from
+   the repo root. Fix anything red.
 2. Check every significant function, component and module has JSDoc/TSDoc.
 3. Update README.md (setup, routes, folders) and CLAUDE.md.
 4. Add entries to docs/AI_USE_LOG.md for the AI-assisted work in steps 1–7.

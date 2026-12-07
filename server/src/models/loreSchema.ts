@@ -61,5 +61,3 @@ export const loreFileSchema = z.strictObject({
 
 export type Citation = z.infer<typeof citationSchema>;
 export type LoreEntry = z.infer<typeof loreEntrySchema>;
-export type LoreFile = z.infer<typeof loreFileSchema>;
-export type LoreKind = (typeof LORE_KINDS)[number];

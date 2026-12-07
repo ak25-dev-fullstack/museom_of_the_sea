@@ -58,7 +58,7 @@ export function moodOf(patience: PatienceLevel): MoodLevel {
 /** The moods Poseidon speaks in. At `refusal` the visitor is locked out and this layer isn't reached. */
 export type SpeakingMood = Exclude<MoodLevel, 'refusal'>;
 
-/** The mood Poseidon speaks in. A locked Poseidon never reaches this layer; if he did, furious. */
+/** The mood Poseidon speaks in: `refusal` counts as furious. */
 function speakingMood(state: SessionState): SpeakingMood {
   const mood = moodOf(state.patience);
   return mood === 'refusal' ? 'furious' : mood;
@@ -115,7 +115,7 @@ export function topicsToOffer(index: Bm25Index, state: SessionState): string[] {
 
 /**
  * Small-talk lines by group and mood. Each group's lines are used in turn, so saying "ok" twice
- * gets two different lines. A locked Poseidon (`refusal`) never reaches this layer.
+ * gets two different lines.
  */
 export const SMALL_TALK_LINES: Readonly<
   Record<SmallTalkGroup, Readonly<Record<SpeakingMood, readonly string[]>>>
@@ -265,7 +265,7 @@ function smallTalk(state: SessionState, group: SmallTalkGroup): ConversationResu
   const lines = SMALL_TALK_LINES[group][speakingMood(state)];
   const count = state.smallTalkTold[group] ?? 0;
   return {
-    reply: { step: 'smallTalk', text: lines[count % lines.length] ?? lines[0] ?? '' },
+    reply: { step: 'smallTalk', text: lines[count % lines.length] ?? '' },
     state: { ...state, smallTalkTold: { ...state.smallTalkTold, [group]: count + 1 } },
   };
 }
