@@ -1,0 +1,62 @@
+{
+  "_note": "Hand-written spoken retellings of the 15 curated events (D29). One per layer the event has: whatHappened (layer 1), humanImpact (2), climateLink (3), notes (4). The guide speaks these; the exact source wording and links stay in facts[] (the fact card). Never change a number, name, date or place, and add no new fact: tests/content/retellings.test.ts checks every number against the event's data, and a person reviews names, places and meaning.",
+  "retellings": {
+    "CL-2023-027": {
+      "whatHappened": "In August 2023, my seas grew hotter than ever measured. On the 23rd and 24th of August, the surface of the world's seas averaged 21.02 degrees Celsius for the day. That was a record. On the 31st, the North Atlantic reached 25.19 degrees. From April to December, the seas were the warmest on record for the time of year."
+    },
+    "CL-2025-001": {
+      "whatHappened": "From January 2023 to April 2025, my reefs suffered the biggest bleaching event ever. Heat strong enough to bleach coral struck 83.7 per cent of the world's reef area. The old record was 68.2 per cent, from 2014 to 2017. Bleaching was confirmed in the Atlantic, the Pacific and the Indian Oceans.",
+      "climateLink": "Record heat in my oceans drove it.",
+      "notes": "Mark this, though. 84 per cent felt heat strong enough to bleach. Not every reef in that area bleached fully. For more, see Science Feedback."
+    },
+    "CL-2026-044": {
+      "whatHappened": "On the 22nd of August 2026, my seas had their hottest day ever measured. The daily average was about 21.10 degrees Celsius. August as a whole tied the record for the warmest month at the sea surface.",
+      "notes": "Remember, 2026 figures may be revised."
+    },
+    "CL-2020-009": {
+      "whatHappened": "On the 6th of February 2020, at Esperanza Base on the Antarctic Peninsula, a temperature of 18.3 degrees Celsius was recorded. No higher temperature had been recorded on the Antarctic continent. The old record was 17.5 degrees, from March 2015. The WMO checked it and confirmed it in 2021."
+    },
+    "CL-2024-034": {
+      "whatHappened": "At the end of 2024, the ice shrank at both ends of the world. In November, Antarctic sea ice fell to a record low for the month. In December, Arctic sea ice had its lowest December extent on record."
+    },
+    "CL-2026-047": {
+      "whatHappened": "Between 1979 and 2023, Greenland and Antarctica lost about 11,309 gigatonnes of ice. That is 11,309 billion tonnes. Most of it went as glaciers flowed faster into the sea. Word of it came on the 16th of September 2026.",
+      "notes": "Wikipedia gives this, citing Scientific Data. 2026 figures may be revised."
+    },
+    "CL-2020-058": {
+      "whatHappened": "2020 brought my Atlantic a record-breaking hurricane season. A record 30 named storms formed. 14 of them became hurricanes, the second most of any season. At several places, the water rose higher than ever recorded. The season ended on the 30th of November 2020.",
+      "humanImpact": "More than 400 people died. More than 200,000 were forced from their homes. Christian Aid put the losses at about 41 billion US dollars.",
+      "climateLink": "A study in 2022 found that climate change made the most extreme 3-hour bursts of hurricane rain about 11 per cent heavier in 2020."
+    },
+    "CL-2020-015": {
+      "whatHappened": "From the 16th to the 21st of May 2020, Super Cyclone Amphan raged over the Bay of Bengal, India and Bangladesh. It was the first super cyclonic storm in the Bay of Bengal since 1999. No cyclone on record in the North Indian Ocean has cost more.",
+      "humanImpact": "It killed 128 people. 4.9 million were forced from their homes, the biggest displacement of 2020. The damage came to about 13 to 13.7 billion US dollars.",
+      "climateLink": "Christian Aid lists it as a storm influenced by climate change."
+    },
+    "CL-2024-029": {
+      "whatHappened": "From the 24th to the 27th of September 2024, Hurricane Helene struck. It hit Florida. Then it brought catastrophic flooding far inland across the south-eastern US and the Appalachians.",
+      "humanImpact": "It killed 252 people. No hurricane on the US mainland had been so deadly since Katrina. The damage came to about 78.7 billion US dollars."
+    },
+    "CL-2021-020": {
+      "whatHappened": "Hear what the glaciers did. From 2000 to 2019, they lost 267 billion tonnes of ice a year. That loss caused 21 per cent of the rise in sea level, a fifth of it. This was made known on the 28th of April 2021."
+    },
+    "CL-2026-034": {
+      "whatHappened": "On the 10th of June 2026, word came from my coasts. Coastal floods that should come once in 100 years have become about 12 times more frequent since 1900. And human-caused climate change has quadrupled their likelihood.",
+      "notes": "Remember, 2026 figures may be revised."
+    },
+    "CL-2026-054": {
+      "whatHappened": "On the 12th of October 2026, a study gave its estimate for Thwaites Glacier, in West Antarctica. Some call it the Doomsday Glacier. By 2100, it will add about 30 millimetres to sea level, give or take 6.",
+      "notes": "Wikipedia gives this, citing Nature Communications. 2026 figures may be revised."
+    },
+    "CL-2023-007": {
+      "whatHappened": "On the 4th of March 2023, negotiators agreed the text of a UN treaty. It protects marine life in international waters. On the 19th of June 2023, the treaty was adopted. You call it the High Seas Treaty."
+    },
+    "CL-2023-040": {
+      "whatHappened": "From the 30th of November to the 13th of December 2023, the nations met in Dubai for COP28. Their 'UAE Consensus' called for transitioning away from fossil fuels in energy systems. It called for tripling renewable capacity by 2030. But it set no firm phase-out. The loss and damage fund was launched too, with about 430 million US dollars pledged."
+    },
+    "CL-2024-018": {
+      "whatHappened": "On the 21st of May 2024, the International Tribunal for the Law of the Sea, ITLOS, gave its advice in Hamburg. Greenhouse gases that my ocean absorbs count as marine pollution, it said. So states must monitor them and reduce them.",
+      "notes": "Wikipedia gives this, citing Inside Climate News."
+    }
+  }
+}

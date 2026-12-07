@@ -152,7 +152,7 @@ describe('answers (§9)', () => {
     const fact = content.eventsById.get('CL-2020-009')!;
     expect(response.reply).toMatchObject({ kind: 'quiz', factKind: 'history' });
     expect(replies.quizWrong.some((l) => response.reply.text.startsWith(l))).toBe(true);
-    expect(response.reply.text).toContain(fact.whatHappened);
+    expect(response.reply.text).toContain(content.retellings['CL-2020-009']!.whatHappened);
     expect(response.reply.text).toContain(question('ice-poles', 2).question);
     expect(response.facts).toEqual([fact]);
     expect(response.facts[0]?.sources.length).toBeGreaterThan(0);
@@ -212,7 +212,7 @@ describe('pass and fail (§9)', () => {
       expect(response.facts).toEqual([fact]);
       const text = response.reply.text;
       const wrongAt = Math.max(...replies.quizWrong.map((l) => text.indexOf(l)));
-      const factAt = text.indexOf(fact.whatHappened);
+      const factAt = text.indexOf(content.retellings['CL-2026-044']!.whatHappened);
       const resultAt = Math.max(...result.map((l) => text.indexOf(l)));
       expect(wrongAt).toBe(0);
       expect(factAt).toBeGreaterThan(wrongAt);

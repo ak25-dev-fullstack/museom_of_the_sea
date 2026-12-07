@@ -61,7 +61,7 @@ and the rules in this spec (a hard rule in root `CLAUDE.md`). The only exception
 | Word                | Meaning                                                                                                   |
 | ------------------- | --------------------------------------------------------------------------------------------------------- |
 | **Event**           | One row of `research/events.csv` (366 rows, IDs like `CL-2020-058`). Generated into room data in Phase 3. |
-| **Fact**            | The fields of one event sent to the client, copied word for word, with its sources.                       |
+| **Fact**            | The fields of one event sent to the client (the fact card), copied exactly, with its sources (D29).       |
 | **Node**            | A hand-written step of dialogue in the agreed node schema (root `CLAUDE.md`): intro, hub, exhibit entry.  |
 | **Exhibit**         | A themed group of three curated events, with a three-question quiz.                                       |
 | **Entry**           | One of an exhibit's three events, shown as a node.                                                        |
@@ -611,14 +611,20 @@ room does not depend on that.
 
 These follow the room's `CLAUDE.md`.
 
-> **Rule (facts word for word).** Every fact field is copied from the generated event data with no
-> changes: no rounding, no reordering, no re-punctuating. The guide's own words go **around** the
-> fact, never inside it.
+> **Rule (exact in the fact card, retold in speech, D29).** Every field in `facts[]` is copied from
+> the generated event data with no changes: no rounding, no reordering, no re-punctuating. That is
+> the fact card the client shows under the reply, with its sources and links. The reply **text** is
+> the guide speaking: for the 15 curated events it uses the hand-written retellings in
+> `retellings.json` (one per layer the event has); for the others, a spoken `layer1` template
+> around the exact What happened and short spoken lead-ins before the exact Human impact, Climate
+> link and Notes. A retelling never changes a number, name, date or place and adds no fact (a
+> content test checks every number, digits and number words, against the event's data; a person
+> reviews the rest). Guide lines never cite ("the source says", "here is what the record says").
 
 > **Rule (cause claims, D15).** The guide's own words (openers, connecting lines, quiz feedback)
 > may say that climate change caused, drove or worsened an event **only when that event's Climate
 > link is filled**. When it is filled, the reply that shows layer 3 (a follow-up, an exhibit entry
-> or a wrong quiz answer) includes the Climate link text word for word.
+> or a wrong quiz answer) includes the Climate link, exactly or as its retelling (D29).
 > When it is empty, the guide's words must not contain any **cause phrase**:
 > `caused by climate change`, `because of climate change`, `climate change caused`,
 > `climate change made`, `driven by climate change`, `due to climate change`,
@@ -640,19 +646,27 @@ These follow the room's `CLAUDE.md`.
 ### 11.1 How an answer's text is built
 
 ```
-reply.text = opener + " " + event + " (" + date + "): " + whatHappened
-           + (humanImpact ? " " + impactLead + " " + humanImpact : "")
-           + (climateLink ? " " + causeLead + " " + climateLink : "")
-           + (year === 2026 ? " 2026 figures may be revised." : "")
+layer(1) = retold.whatHappened
+        ?? fill(layer1, { event, when: spokenDate(date), whatHappened })
+        + (year === 2026 && not already there ? " 2026 figures may be revised." : "")
+layer(2) = humanImpact ? (retold.humanImpact ?? impactLead + " " + humanImpact) : skipped
+layer(3) = climateLink ? (retold.climateLink ?? causeLead + " " + climateLink) : skipped
+reply.text = opener + " " + layer(1) + " " + layer(2) + " " + layer(3)
 ```
 
-- `opener`, `impactLead` and `causeLead` are guide lines from `templates.json` (several variants
-  each; the seed picks one, §12.4). `causeLead` is used only when Climate link is filled.
+- `retold` is the event's entry in `retellings.json`, if any (D29). `opener`, `layer1`,
+  `impactLead` and `causeLead` are guide lines from `templates.json` (several variants each; the
+  seed picks one, §12.4). `causeLead` is used only when Climate link is filled.
+- `spokenDate` says the Date as speech ("22 Aug 2026" → "on the 22nd of August 2026", "16 – 21
+  May 2020" → "from the 16th to the 21st of May 2020"); 324 of 366 dates have a shape it knows.
+  Any other date is kept word for word in brackets. It never changes a digit.
+- Built in `server/src/engine/tell.ts` (`spokenLayer`, `firstLayerText`, `factText`).
 - This full build (layers 1–3) is used by **exhibit entries** (with the entry node's own text as
   the opener) and a **wrong quiz answer**. A typed `answer`, a `hear.*` choice and `alreadyTold`
   use only the first line plus the 2026 caveat (layer 1); follow-ups add the rest one layer at a
   time (§6.7, D25).
-- Tests check that the text **contains** the fact fields and lacks cause phrases. They don't
+- Tests check that the text **contains** the spoken layers (the retelling, or the exact field
+  for other events) and lacks cause phrases, and that `facts[]` is exact. They don't
   check the exact wording of guide lines, so content writers can change the voice freely.
 
 ## 12. Content files
@@ -669,6 +683,7 @@ generated files are never edited by hand.
 | `templates.json`        | hand-written              | Guide lines by reply kind (`flood`, `repent`, `noNeed`, `meta`, `noMatch`, `list`…), answer openers by category, farewell lines by band, ending titles, and the `suggestions` pool. |
 | `lexicon.json`          | hand-written              | Word lists: `rude`, `repent`, `meta`, `count`, `stop`, `topic`, `synonyms`.                                                                                                         |
 | `guide.json`            | hand-written              | The guide's id and display name (`speaker`). The only place the figure is named.                                                                                                    |
+| `retellings.json`       | hand-written, reviewed    | Spoken retellings of the 15 curated events, one per layer the event has (D29). The loader checks each id and that layers match the event's fields.                                  |
 
 ### 12.1 Node schema addition (D4)
 

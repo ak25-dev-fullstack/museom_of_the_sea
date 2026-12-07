@@ -70,11 +70,7 @@
       "Just so. You were listening.",
       "Right. Well remembered."
     ],
-    "quizWrong": [
-      "Not so. Here is what the record says.",
-      "No. Read the record again.",
-      "That is wrong. Let the record set you straight."
-    ],
+    "quizWrong": ["Not so. Listen again.", "No, that is not it.", "Wrong. Hear it once more."],
     "quizPass": [
       "You have earned this exhibit's token. Keep it safe.",
       "Well done. Take this token, a mark of what you have learned.",
@@ -213,21 +209,23 @@
       "Hear of a fire that I could not reach."
     ]
   },
+  "layer1": [
+    "I speak of {event}, {when}. {whatHappened}",
+    "This was {event}, {when}. {whatHappened}",
+    "Let me tell you of {event}, {when}. {whatHappened}",
+    "{event}, {when}. I remember it well. {whatHappened}"
+  ],
   "impactLead": [
-    "What it cost mortals:",
-    "For your kind, the cost was this:",
-    "Those on land paid this price:"
+    "And the cost to mortals?",
+    "What did it cost your kind?",
+    "Hear what it cost those on land."
   ],
   "causeLead": [
-    "Of the climate, the source says this:",
-    "Those who studied it wrote:",
-    "On the climate's part in it, the record says:"
+    "And the warming world's part in it?",
+    "Why did it happen? Hear this.",
+    "As for the climate's hand in it:"
   ],
-  "notesLead": [
-    "One thing more is written beside it:",
-    "The record carries a note:",
-    "Mark this note in the margin:"
-  ],
+  "notesLead": ["One thing more.", "Mark this, too.", "And remember this."],
   "relatedLead": [
     "If you would hear of a kindred event, ask me of {event}.",
     "Its kin in my records is {event}. Shall I tell it?",

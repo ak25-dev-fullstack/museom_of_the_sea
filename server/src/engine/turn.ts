@@ -45,10 +45,10 @@ import type {
   TurnResult,
   VisitState,
 } from './types.js';
+import { factText } from './tell.js';
 import {
   buildResponse,
   entryOf,
-  factText,
   favourBand,
   fill,
   hasToken,

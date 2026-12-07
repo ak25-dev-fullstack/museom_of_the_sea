@@ -11,7 +11,8 @@ import type { ChoiceView } from '@museum/shared';
 import type { Fact } from '../content/schemas/fact.js';
 import type { Picker } from './random.js';
 import type { EngineContent } from './types.js';
-import { fill, firstLayerText, SUGGESTION_COUNT, type ReplyParts } from './view.js';
+import { firstLayerText, spokenLayer } from './tell.js';
+import { fill, SUGGESTION_COUNT, type ReplyParts } from './view.js';
 
 /** Prefix of a choice that tells one listed event (§6.5 rule 5). */
 export const HEAR_PREFIX = 'hear.';
@@ -80,8 +81,8 @@ export function nextLayer(fact: Fact, shown: number, related: Fact | null): Laye
 }
 
 /**
- * A follow-up reply (§6.7): only the new layer's text, never the text already shown, with the
- * event in `facts` so its sources go with it. Layer 4 puts the related event's `hear.*` choice in
+ * A follow-up reply (§6.7): only the new layer, spoken (D29), never the text already shown, with
+ * the event in `facts` so its exact wording and sources go with it. Layer 4 puts the related event's `hear.*` choice in
  * front of the kept choices.
  *
  * @param content - The room content.
@@ -100,21 +101,13 @@ export function followUpReply(
   kept: readonly ChoiceView[],
   picker: Picker,
 ): ReplyParts {
-  const { templates } = content;
   const parts: string[] = [];
   let choices: ChoiceView[] = [...kept];
-  if (layer === 2 && fact.humanImpact) {
-    parts.push(`${picker.pick(templates.impactLead)} ${fact.humanImpact}`);
-  }
-  if (layer === 3 && fact.climateLink) {
-    parts.push(`${picker.pick(templates.causeLead)} ${fact.climateLink}`);
-  }
-  if (layer === 4) {
-    if (fact.notes) parts.push(`${picker.pick(templates.notesLead)} ${fact.notes}`);
-    if (related) {
-      parts.push(fill(picker.pick(templates.relatedLead), { event: related.event }));
-      choices = [{ id: hearChoiceId(related.eventId), label: related.event }, ...withoutHear(kept)];
-    }
+  const spoken = spokenLayer(content, fact, layer, picker);
+  if (layer !== 1 && spoken !== null) parts.push(spoken);
+  if (layer === 4 && related) {
+    parts.push(fill(picker.pick(content.templates.relatedLead), { event: related.event }));
+    choices = [{ id: hearChoiceId(related.eventId), label: related.event }, ...withoutHear(kept)];
   }
   return { kind: 'followUp', text: parts.join(' '), facts: [fact], choices };
 }
@@ -139,7 +132,7 @@ function pickOpener(content: EngineContent, fact: Fact, picker: Picker): string 
 export function answerReply(content: EngineContent, fact: Fact, picker: Picker): ReplyParts {
   return {
     kind: 'answer',
-    text: firstLayerText(fact, pickOpener(content, fact, picker)),
+    text: firstLayerText(content, fact, pickOpener(content, fact, picker), picker),
     facts: [fact],
   };
 }
@@ -156,7 +149,7 @@ export function answerReply(content: EngineContent, fact: Fact, picker: Picker):
 export function alreadyToldReply(content: EngineContent, fact: Fact, picker: Picker): ReplyParts {
   return {
     kind: 'alreadyTold',
-    text: firstLayerText(fact, picker.pick(content.templates.replies.alreadyTold)),
+    text: firstLayerText(content, fact, picker.pick(content.templates.replies.alreadyTold), picker),
     facts: [fact],
   };
 }

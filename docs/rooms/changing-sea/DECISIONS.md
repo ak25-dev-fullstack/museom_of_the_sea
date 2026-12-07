@@ -393,3 +393,31 @@ and the examples.
   question, and checking it before climate questions stops name-index words like "great" from
   matching. Reusing `meta` means the client needs no change. No favour for politeness avoids an
   easy way to farm it. (6 Dec 2026; §5, §6.2 step 6, §6.7, §12.2, example 13)
+
+### D29. Exact in the fact card, retold in speech
+
+- **Decision:**
+  1. The reply text is the guide **speaking**; `facts[]` is the **fact card** with the source's
+     exact fields and links. The old rule "facts word for word" now applies to the fact card only.
+  2. The 15 curated events get hand-written spoken retellings in `retellings.json`, one per layer
+     the event has (What happened, Human impact, Climate link, Notes): short sentences, first
+     person where natural, dates and units said as speech (°C → degrees Celsius, % → per cent).
+     They change no number, name, date or place and add no fact. The loader checks the ids and
+     that a layer is retold exactly when the event has it; a content test checks every number
+     (digits and number words) against the event's data and that each quiz answer's numbers are
+     in its entry's retelling. A person reviews names, places and meaning.
+  3. The other 351 events use seeded `layer1` templates ("This was {event}, {when}.
+     {whatHappened}") with the date said as speech (`spokenDate`), and spoken lead-ins ("And the
+     cost to mortals?") before the exact Human impact, Climate link and Notes.
+  4. Lead-ins that cite are removed ("Of the climate, the source says this:", "Here is what the
+     record says.", "The record carries a note:"); a content test bans them.
+  5. The cause rule (D15) is unchanged: a retelling claims a cause only when the Climate link is
+     filled or the source's own What happened says so.
+- **Options:** keep quoting word for word; hand-retell all 366 events now; generate retellings
+  with an LLM (not allowed in the core conversation); retell at runtime with rules (too fragile to
+  keep numbers safe).
+- **Why:** quoting the record made the guide sound like a database. The fact card keeps accuracy
+  and sources visible, so speech can sound natural. Hand-written retellings for the curated
+  events (the ones every visitor sees) give the best voice where it matters most, and the
+  number test makes "no changed numbers" checkable rather than a promise. Templates keep the
+  other events exact. (6 Dec 2026; §11, §11.1, §12)

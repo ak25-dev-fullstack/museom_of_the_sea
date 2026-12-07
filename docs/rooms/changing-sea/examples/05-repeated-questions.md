@@ -51,11 +51,11 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
             "reply": {
               "kind": "answer",
               "textIncludes": [
-                "The first super cyclonic storm in the Bay of Bengal since 1999 and the costliest cyclone on record in the North Indian Ocean."
+                "From the 16th to the 21st of May 2020, Super Cyclone Amphan raged over the Bay of Bengal, India and Bangladesh. It was the first super cyclonic storm in the Bay of Bengal since 1999. No cyclone on record in the North Indian Ocean has cost more."
               ],
               "textExcludes": [
-                "128 deaths; 4.9 million displaced (the biggest displacement of 2020); about US$13–13.7 billion damage.",
-                "Listed by Christian Aid as influenced by climate change."
+                "It killed 128 people. 4.9 million were forced from their homes, the biggest displacement of 2020. The damage came to about 13 to 13.7 billion US dollars.",
+                "Christian Aid lists it as a storm influenced by climate change."
               ]
             },
             "facts": [
@@ -109,7 +109,7 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
             "reply": {
               "kind": "answer",
               "textIncludes": [
-                "Glaciers lost 267 billion tonnes of ice a year (2000–2019), causing 21% of sea-level rise."
+                "Hear what the glaciers did. From 2000 to 2019, they lost 267 billion tonnes of ice a year. That loss caused 21 per cent of the rise in sea level, a fifth of it. This was made known on the 28th of April 2021."
               ],
               "textExcludes": [
                 "caused by climate change",

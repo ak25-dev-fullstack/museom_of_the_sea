@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import type { z } from 'zod';
 import { eventsFileSchema, type Fact } from './schemas/fact.js';
 import { nodesFileSchema, type DialogueNode } from './schemas/node.js';
+import { RETOLD_FIELDS, retellingsFileSchema, type Retelling } from './schemas/retelling.js';
 import {
   exhibitsFileSchema,
   guideFileSchema,
@@ -36,6 +37,7 @@ export const CONTENT_FILES = {
   templates: 'templates.json',
   lexicon: 'lexicon.json',
   guide: 'guide.json',
+  retellings: 'retellings.json',
 } as const;
 
 /** A content file key. */
@@ -63,6 +65,8 @@ export interface ChangingSeaContent {
   quiz: QuizQuestion[];
   templates: Templates;
   lexicon: Lexicon;
+  /** Spoken retellings by event id (D29); events without one use the spoken templates. */
+  retellings: Readonly<Record<string, Retelling>>;
 }
 
 /** One problem in one content file. */
@@ -140,8 +144,18 @@ export function validateContent(raw: RawContent): ChangingSeaContent {
   const templates = check(templatesFileSchema, 'templates', raw.templates, problems);
   const lexicon = check(lexiconFileSchema, 'lexicon', raw.lexicon, problems);
   const guide = check(guideFileSchema, 'guide', raw.guide, problems);
+  const retellingsFile = check(retellingsFileSchema, 'retellings', raw.retellings, problems);
 
-  if (!eventsFile || !nodesFile || !exhibitsFile || !quizFile || !templates || !lexicon || !guide) {
+  if (
+    !eventsFile ||
+    !nodesFile ||
+    !exhibitsFile ||
+    !quizFile ||
+    !templates ||
+    !lexicon ||
+    !guide ||
+    !retellingsFile
+  ) {
     throw new ContentError(problems);
   }
 
@@ -208,6 +222,23 @@ export function validateContent(raw: RawContent): ChangingSeaContent {
     }
   }
 
+  // A retelling must match its event layer for layer, so a follow-up never speaks a layer the
+  // records don't have, and never skips one they do (D29).
+  for (const [eventId, retelling] of Object.entries(retellingsFile.retellings)) {
+    const at = `retellings.${eventId}`;
+    const fact = eventsById.get(eventId);
+    if (!fact) {
+      add('retellings', at, `no event with id ${eventId} in events.generated.json`);
+      continue;
+    }
+    for (const field of RETOLD_FIELDS) {
+      const has = fact[field] !== null;
+      const told = retelling[field] !== undefined;
+      if (told && !has) add('retellings', `${at}.${field}`, `the event has no ${field}`);
+      if (has && !told) add('retellings', `${at}.${field}`, `missing (the event has a ${field})`);
+    }
+  }
+
   if (problems.length > 0) throw new ContentError(problems);
 
   return {
@@ -220,6 +251,7 @@ export function validateContent(raw: RawContent): ChangingSeaContent {
     quiz: quizFile.questions,
     templates,
     lexicon,
+    retellings: retellingsFile.retellings,
   };
 }
 

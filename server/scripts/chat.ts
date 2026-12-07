@@ -20,7 +20,16 @@ interface View {
   sessionId?: string;
   status?: string;
   reply?: { kind?: string; text?: string; label?: string | null };
-  facts?: { eventId: string; event: string; sources?: { publisher: string; url: string }[] }[];
+  facts?: {
+    eventId: string;
+    event: string;
+    date?: string;
+    whatHappened?: string;
+    humanImpact?: string | null;
+    climateLink?: string | null;
+    notes?: string | null;
+    sources?: { publisher: string; url: string }[];
+  }[];
   choices?: { id: string; label: string }[];
   progress?: { favourBand?: string; tokens?: number };
   effects?: string[];
@@ -52,7 +61,7 @@ async function post(path: string, body: unknown): Promise<{ status: number; view
 }
 
 /**
- * Prints a view: the reply, its facts and sources, the quiz question number, an earned token, the
+ * Prints a view: the reply, the fact card (exact fields and sources), the quiz question number, an earned token, the
  * ending, mood and the numbered choices.
  *
  * @param status - HTTP status of the response.
@@ -65,9 +74,14 @@ function show(status: number, view: View): void {
   }
   const label = view.reply?.label ? ` (${view.reply.label})` : '';
   say(`\n${view.reply?.kind ?? '?'}${label}: ${view.reply?.text ?? ''}`);
+  // The fact card (D29): the guide's reply above is spoken; the source's exact words are here.
   for (const fact of view.facts ?? []) {
-    say(`  • ${fact.eventId} ${fact.event}`);
-    for (const source of fact.sources ?? []) say(`      ${source.publisher}: ${source.url}`);
+    say(`  ┌ Fact card: ${fact.eventId} ${fact.event}${fact.date ? ` (${fact.date})` : ''}`);
+    if (fact.whatHappened) say(`  │ What happened: ${fact.whatHappened}`);
+    if (fact.humanImpact) say(`  │ Human impact: ${fact.humanImpact}`);
+    if (fact.climateLink) say(`  │ Climate link: ${fact.climateLink}`);
+    if (fact.notes) say(`  │ Notes: ${fact.notes}`);
+    for (const source of fact.sources ?? []) say(`  └ Source: ${source.publisher}: ${source.url}`);
   }
   if (view.quiz) {
     const { exhibitId, questionNumber, of, paused } = view.quiz;

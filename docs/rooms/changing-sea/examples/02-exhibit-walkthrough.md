@@ -48,7 +48,7 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
               "kind": "exhibit",
               "factKind": "history",
               "textIncludes": [
-                "Global daily sea surface temperature hit a record 21.02 °C (23–24 Aug); the North Atlantic hit 25.19 °C on 31 Aug. SSTs were record-high for the time of year from April to December."
+                "In August 2023, my seas grew hotter than ever measured. On the 23rd and 24th of August, the surface of the world's seas averaged 21.02 degrees Celsius for the day. That was a record. On the 31st, the North Atlantic reached 25.19 degrees. From April to December, the seas were the warmest on record for the time of year."
               ],
               "textExcludes": [
                 "caused by climate change",
@@ -147,8 +147,8 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
               "kind": "exhibit",
               "factKind": "history",
               "textIncludes": [
-                "Bleaching-level heat stress hit 83.7% of the world's coral reef area, beating the previous record of 68.2% (2014–2017). Bleaching was confirmed in the Atlantic, Pacific and Indian Oceans.",
-                "Driven by record ocean temperatures."
+                "From January 2023 to April 2025, my reefs suffered the biggest bleaching event ever. Heat strong enough to bleach coral struck 83.7 per cent of the world's reef area. The old record was 68.2 per cent, from 2014 to 2017. Bleaching was confirmed in the Atlantic, the Pacific and the Indian Oceans.",
+                "Record heat in my oceans drove it."
               ]
             },
             "facts": [
@@ -241,7 +241,7 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
               "kind": "exhibit",
               "factKind": "history",
               "textIncludes": [
-                "22 August 2026 set a record for the hottest day measured in the world's seas (about 21.10 °C daily average); August tied the all-time monthly sea-surface record.",
+                "On the 22nd of August 2026, my seas had their hottest day ever measured. The daily average was about 21.10 degrees Celsius. August as a whole tied the record for the warmest month at the sea surface.",
                 "2026 figures may be revised."
               ],
               "textExcludes": [

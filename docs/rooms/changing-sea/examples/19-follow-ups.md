@@ -84,11 +84,11 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
             "reply": {
               "kind": "answer",
               "textIncludes": [
-                "A record 30 named storms formed, including 14 hurricanes (2nd most), with record water levels at several sites."
+                "2020 brought my Atlantic a record-breaking hurricane season. A record 30 named storms formed. 14 of them became hurricanes, the second most of any season. At several places, the water rose higher than ever recorded. The season ended on the 30th of November 2020."
               ],
               "textExcludes": [
-                "400+ deaths; 200,000+ displaced; about US$41 billion losses (Christian Aid).",
-                "A 2022 study found climate change increased extreme 3-hour hurricane rainfall by about 11% in 2020."
+                "More than 400 people died. More than 200,000 were forced from their homes. Christian Aid put the losses at about 41 billion US dollars.",
+                "A study in 2022 found that climate change made the most extreme 3-hour bursts of hurricane rain about 11 per cent heavier in 2020."
               ]
             },
             "facts": [
@@ -155,11 +155,11 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
               "kind": "followUp",
               "factKind": "history",
               "textIncludes": [
-                "400+ deaths; 200,000+ displaced; about US$41 billion losses (Christian Aid)."
+                "More than 400 people died. More than 200,000 were forced from their homes. Christian Aid put the losses at about 41 billion US dollars."
               ],
               "textExcludes": [
-                "A record 30 named storms formed, including 14 hurricanes (2nd most), with record water levels at several sites.",
-                "A 2022 study found climate change increased extreme 3-hour hurricane rainfall by about 11% in 2020."
+                "2020 brought my Atlantic a record-breaking hurricane season. A record 30 named storms formed. 14 of them became hurricanes, the second most of any season. At several places, the water rose higher than ever recorded. The season ended on the 30th of November 2020.",
+                "A study in 2022 found that climate change made the most extreme 3-hour bursts of hurricane rain about 11 per cent heavier in 2020."
               ]
             },
             "facts": [
@@ -224,10 +224,10 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
             "reply": {
               "kind": "followUp",
               "textIncludes": [
-                "A 2022 study found climate change increased extreme 3-hour hurricane rainfall by about 11% in 2020."
+                "A study in 2022 found that climate change made the most extreme 3-hour bursts of hurricane rain about 11 per cent heavier in 2020."
               ],
               "textExcludes": [
-                "400+ deaths; 200,000+ displaced; about US$41 billion losses (Christian Aid)."
+                "More than 400 people died. More than 200,000 were forced from their homes. Christian Aid put the losses at about 41 billion US dollars."
               ]
             },
             "facts": [
@@ -284,7 +284,7 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
               "kind": "followUp",
               "textIncludes": ["Super Cyclone Amphan"],
               "textExcludes": [
-                "A 2022 study found climate change increased extreme 3-hour hurricane rainfall by about 11% in 2020."
+                "A study in 2022 found that climate change made the most extreme 3-hour bursts of hurricane rain about 11 per cent heavier in 2020."
               ]
             },
             "facts": [
@@ -394,11 +394,11 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
             "reply": {
               "kind": "answer",
               "textIncludes": [
-                "The first super cyclonic storm in the Bay of Bengal since 1999 and the costliest cyclone on record in the North Indian Ocean."
+                "From the 16th to the 21st of May 2020, Super Cyclone Amphan raged over the Bay of Bengal, India and Bangladesh. It was the first super cyclonic storm in the Bay of Bengal since 1999. No cyclone on record in the North Indian Ocean has cost more."
               ],
               "textExcludes": [
-                "128 deaths; 4.9 million displaced (the biggest displacement of 2020); about US$13–13.7 billion damage.",
-                "Listed by Christian Aid as influenced by climate change."
+                "It killed 128 people. 4.9 million were forced from their homes, the biggest displacement of 2020. The damage came to about 13 to 13.7 billion US dollars.",
+                "Christian Aid lists it as a storm influenced by climate change."
               ]
             },
             "facts": [

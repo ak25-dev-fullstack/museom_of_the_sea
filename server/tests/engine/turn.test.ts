@@ -66,12 +66,12 @@ describe('startVisit', () => {
 });
 
 describe('exhibits', () => {
-  it('entry 1 shows its event word for word, with its sources, and records the visit', () => {
+  it('entry 1 retells its event, keeps it exact in facts with its sources, and records the visit', () => {
     const { state, response } = choose(fresh(), 'exhibit.ice-poles');
     const fact = content.eventsById.get('CL-2020-009')!;
     expect(response.reply).toMatchObject({ kind: 'exhibit', factKind: 'history' });
     expect(response.facts).toEqual([fact]);
-    expect(response.reply.text).toContain(`${fact.event} (${fact.date}): ${fact.whatHappened}`);
+    expect(response.reply.text).toContain(content.retellings['CL-2020-009']!.whatHappened);
     expect(ids({ response })).toEqual(['next', 'hub', 'leave']);
     expect(state.currentNodeId).toBe('cs.ice-poles.1');
     expect(state.visited).toEqual(['cs.intro', 'cs.ice-poles.1']);
@@ -82,9 +82,10 @@ describe('exhibits', () => {
 
   it('includes Human impact and Climate link when filled, and the 2026 caveat', () => {
     const at2 = choose(choose(fresh(), 'exhibit.storms-floods').state, 'next');
-    const amphan = content.eventsById.get('CL-2020-015')!;
+    const amphan = content.retellings['CL-2020-015']!; // spoken (D29); exact in facts[]
     expect(at2.response.reply.text).toContain(amphan.humanImpact!);
     expect(at2.response.reply.text).toContain(amphan.climateLink!);
+    expect(at2.response.facts).toEqual([content.eventsById.get('CL-2020-015')]);
 
     const thwaites = walk(fresh(), 'rising-seas');
     expect(thwaites.lastView.reply.text).toContain('2026 figures may be revised.');
@@ -287,8 +288,9 @@ describe('typed climate questions (§6.3, §6.4)', () => {
     expect(response.reply).toMatchObject({ kind: 'answer', factKind: 'history' });
     expect(response.facts).toEqual([fact]);
     expect(response.facts[0]?.sources.length).toBeGreaterThan(0);
-    expect(response.reply.text).toContain(fact.whatHappened);
-    expect(response.reply.text).not.toContain(fact.climateLink!); // layer 1 only (D25)
+    const retold = content.retellings['CL-2020-058']!;
+    expect(response.reply.text).toContain(retold.whatHappened);
+    expect(response.reply.text).not.toContain(retold.climateLink!); // layer 1 only (D25)
     expect(response.list).toBeNull();
     expect(ids({ response })).toEqual(INTRO_CHOICES);
     expect(state).toMatchObject({ currentNodeId: 'cs.intro', favour: 1, turn: 1 });

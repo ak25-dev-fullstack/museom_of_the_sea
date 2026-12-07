@@ -52,11 +52,11 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
             "reply": {
               "kind": "answer",
               "textIncludes": [
-                "A record 30 named storms formed, including 14 hurricanes (2nd most), with record water levels at several sites."
+                "2020 brought my Atlantic a record-breaking hurricane season. A record 30 named storms formed. 14 of them became hurricanes, the second most of any season. At several places, the water rose higher than ever recorded. The season ended on the 30th of November 2020."
               ],
               "textExcludes": [
-                "400+ deaths; 200,000+ displaced; about US$41 billion losses (Christian Aid).",
-                "A 2022 study found climate change increased extreme 3-hour hurricane rainfall by about 11% in 2020."
+                "More than 400 people died. More than 200,000 were forced from their homes. Christian Aid put the losses at about 41 billion US dollars.",
+                "A study in 2022 found that climate change made the most extreme 3-hour bursts of hurricane rain about 11 per cent heavier in 2020."
               ]
             },
             "facts": [
@@ -280,10 +280,10 @@ Phase 2's runner reads this block. Fact objects were copied from `research/event
             "reply": {
               "kind": "answer",
               "textIncludes": [
-                "Helene hit Florida and caused catastrophic flooding far inland across the south-eastern US and the Appalachians."
+                "From the 24th to the 27th of September 2024, Hurricane Helene struck. It hit Florida. Then it brought catastrophic flooding far inland across the south-eastern US and the Appalachians."
               ],
               "textExcludes": [
-                "252 deaths (deadliest mainland US hurricane since Katrina); about US$78.7 billion damage.",
+                "It killed 252 people. No hurricane on the US mainland had been so deadly since Katrina. The damage came to about 78.7 billion US dollars.",
                 "caused by climate change",
                 "because of climate change",
                 "climate change caused",

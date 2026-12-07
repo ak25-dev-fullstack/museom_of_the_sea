@@ -47,7 +47,7 @@ tests should cover it instead.
 | §9    | Flood mid-quiz pauses the quiz; repent resumes the same question (D18)                                           | 10               |
 | §10   | Endings by tokens (0, 2, 5); facts learned in order; `VISIT_ENDED`                                               | 11               |
 | §10   | `GET` after the end shows the ending                                                                             | 11               |
-| §11   | Facts word for word with sources                                                                                 | 02–05, 10, 13–17 |
+| §11   | Facts exact in the fact card with sources; retold in speech (D29)                                                | 02–05, 10, 13–17 |
 | §11   | Cause rule both ways (with and without a Climate link)                                                           | 02, 03, 15       |
 | §11   | 2026 caveat                                                                                                      | 02, 04           |
 | §13.1 | `POST /api/sessions` → 201 and the intro; `GET` resumes                                                          | 01               |

@@ -110,9 +110,18 @@ export const templatesFileSchema = z.strictObject({
   }),
   /** Answer openers, by event category: every one of the 17 categories needs lines. */
   openers: z.record(categorySchema, linesSchema()),
-  /** Put before Human impact (§11.1). */
+  /**
+   * Layer 1 of an event with no retelling (D29): `{event}` is its name, `{when}` its date said as
+   * speech, `{whatHappened}` the source's text, exactly. Every line must use all three.
+   */
+  layer1: linesSchema(['event', 'when', 'whatHappened']).refine(
+    (lines) =>
+      lines.every((l) => ['{event}', '{when}', '{whatHappened}'].every((p) => l.includes(p))),
+    { message: 'every layer1 line must use {event}, {when} and {whatHappened}' },
+  ),
+  /** Put before Human impact (§11.1); spoken, never a citation (D29). */
   impactLead: linesSchema(),
-  /** Put before Climate link, used only when it is filled (§11.1). */
+  /** Put before Climate link, used only when it is filled (§11.1); spoken, never a citation. */
   causeLead: linesSchema(),
   /** Put before an event's Notes, in the fourth follow-up layer (§6.7). */
   notesLead: linesSchema(),

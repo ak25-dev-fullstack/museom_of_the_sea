@@ -11,8 +11,12 @@ climate and oceans (2020–2026) and what humans are doing about it. These add t
   are exact exports of the spreadsheet's two sheets, readable without any package. Temperature
   figures in the indicators come from different datasets and are not exactly comparable
   (2020's NASA figure uses a 1951–1980 baseline).
-- **Facts are shown word for word.** Poseidon's lines can wrap a fact in his voice, but never
-  change its numbers, dates, names or places.
+- **Exact in the fact card, retold in speech (D29).** `facts[]` (the fact card under the reply)
+  carries the source's exact wording and links. The guide's spoken reply retells it: hand-written
+  retellings in `server/content/changing-sea/retellings.json` for the 15 curated events, spoken
+  templates around the exact text for the rest. A retelling never changes a number, name, date or
+  place, and adds no fact; `tests/content/retellings.test.ts` checks every number. No lead-ins
+  that cite ("the source says", "here is what the record says").
 - **Only claim a cause when the data does.** Say climate change caused or worsened an event only
   when that event's "Climate link" field is filled. Otherwise describe what happened without
   claiming a cause.

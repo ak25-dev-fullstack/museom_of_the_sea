@@ -107,6 +107,7 @@ The changing sea room's data lives in `server/content/changing-sea/`:
 | `exhibits.json`         | The five exhibits, their entries and categories                                          |
 | `quiz.json`             | Three quiz questions per exhibit                                                         |
 | `templates.json`        | The guide's lines for every kind of reply (incl. follow-up leads), plus suggestions      |
+| `retellings.json`       | Hand-written spoken retellings of the 15 curated events (exact text stays in `facts[]`)  |
 | `lexicon.json`          | Word lists used to classify typed input (rude, repent, small talk, follow-up, synonyms…) |
 | `guide.json`            | Who the guide is: the only file that names the figure                                    |
 
@@ -119,7 +120,10 @@ The server checks every content file with Zod when it starts, and stops with an 
 file and the field if anything is wrong. `npm test` also runs the content checks in
 `server/tests/content/` (spec §12.3): curated events exist, quiz answers quote the facts word for
 word, no unsupported cause claims, the lexicon is normalised, and every suggested question gets an
-answer. It prints a `[content check]` report of known data problems to fix in the spreadsheet.
+answer. `retellings.test.ts` checks the guide's spoken retellings (D29): every curated event has
+one, and no retelling changes or adds a number (digits or number words) or uses a citing lead-in.
+The reply text is the guide speaking; the exact source wording and links are in `facts[]`, which
+`npm run chat` prints as a fact card under each reply. It prints a `[content check]` report of known data problems to fix in the spreadsheet.
 
 `npm run chat` accepts `--seed N` (e.g. `npm run chat -- --seed 42`) and the `API_URL` env var
 (default `http://localhost:3001`). Type a number to pick a choice, any other text to ask a

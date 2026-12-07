@@ -2,7 +2,8 @@
 
 - every fact object in `expect.facts` must equal the CSV row exactly (generate_examples.fact);
 - every event id used must exist;
-- every `textIncludes` string must be a fact field (Notes included, for follow-ups), an event name, the 2026 caveat, a noMatch
+- every `textIncludes` string must be a fact field (Notes included, for follow-ups) or its spoken retelling
+  (retellings.json, D29), an event name, the 2026 caveat, a noMatch
   phrase, a list phrase, a quiz question, or example 18's stubbed AI reply.
 
 Exits with status 1 if anything is wrong. From the repo root:
@@ -30,7 +31,7 @@ for p in sorted(glob.glob(D + "examples/[0-9]*.md")):
             for x in ids: assert x in rows
             for inc in e.get("reply", {}).get("textIncludes", []):
                 names = {r["Event"] for r in rows.values()}
-                ok = inc in names or inc in g.NOMATCH_INC or inc == "in my records" or inc.isdigit() or re.fullmatch(r"and \d+ more", inc) or inc == "2026 figures may be revised." or any(inc == rows[i][k] for i in ids for k in fields) or "?" in inc or inc == g.AI_REPLY
+                ok = inc in names or inc in g.NOMATCH_INC or inc == "in my records" or inc.isdigit() or re.fullmatch(r"and \d+ more", inc) or inc == "2026 figures may be revised." or any(inc == rows[i][k] for i in ids for k in fields) or any(inc in g.RETOLD.get(i, {}).values() for i in ids) or "?" in inc or inc == g.AI_REPLY
                 if not ok: bad += 1; print("INCLUDE not a fact field", p, inc[:50])
             # cause rule: textExcludes present for every shown fact without Climate link
             for i in ids:

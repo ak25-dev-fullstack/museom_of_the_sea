@@ -75,6 +75,31 @@ describe('validateContent names the file and field of each problem', () => {
     expect(errorOf(raw)).toMatch(/nodes\.json → nodes\[2\]\.eventId: no event with id CL-2099-001/);
   });
 
+  it('a retelling for an event that does not exist (D29)', () => {
+    const raw = rawCopy();
+    raw.retellings.retellings['CL-2099-001'] = { whatHappened: 'Nothing happened.' };
+    expect(errorOf(raw)).toMatch(
+      /retellings\.json → retellings\.CL-2099-001: no event with id CL-2099-001/,
+    );
+  });
+
+  it('a retold layer the event does not have (D29)', () => {
+    const raw = rawCopy();
+    // CL-2023-027 has no Human impact in the data.
+    raw.retellings.retellings['CL-2023-027'].humanImpact = 'Many were hurt.';
+    expect(errorOf(raw)).toMatch(
+      /retellings\.json → retellings\.CL-2023-027\.humanImpact: the event has no humanImpact/,
+    );
+  });
+
+  it('a layer the event has but the retelling leaves out (D29)', () => {
+    const raw = rawCopy();
+    delete raw.retellings.retellings['CL-2020-058'].climateLink;
+    expect(errorOf(raw)).toMatch(
+      /retellings\.json → retellings\.CL-2020-058\.climateLink: missing/,
+    );
+  });
+
   it('a node whose speaker is not the guide', () => {
     const raw = rawCopy();
     raw.nodes.nodes[0].speaker = 'zeus';

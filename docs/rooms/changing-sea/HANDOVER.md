@@ -1,4 +1,38 @@
-# Changing sea: handover after the conversation fix (follow-ups, layers, typed quiz answers)
+# Changing sea: handover after spoken retellings (D29)
+
+Branch `feat/spoken-retellings`, cut from `fix/conversation-follow-ups` (main doesn't have the
+layers yet). Not pushed. Merge order: slice 3 → slice 4 → conversation fix → this.
+
+### Spoken retellings: exact in the fact card, retold in speech (D29; spec §11, §11.1, §12)
+
+| Where                            | What it does                                                                                                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `content/retellings.json` (new)  | Hand-written spoken retellings of the 15 curated events, one per layer the event has (26 texts). **Review these by hand**: names, places, meaning.                  |
+| `schemas/retelling.ts`, `loader` | Zod schema; the loader fails if a retelling names an unknown event, retells a layer the event lacks, or leaves out one it has.                                      |
+| `engine/tell.ts` (new)           | `spokenDate` (324 of 366 dates said as speech, the rest kept in brackets), `spokenLayer`, and `firstLayerText` / `factText` (moved here from `view.ts`).            |
+| `engine/replies.ts`              | `followUpReply` speaks a layer through `spokenLayer`.                                                                                                               |
+| `templates.json`                 | New `layer1` lines (`{event}`, `{when}`, `{whatHappened}`); spoken `impactLead`/`causeLead`/`notesLead`; `quizWrong` without "the record". No citing lead-ins left. |
+| `scripts/chat.ts`                | Prints a fact card (exact fields + sources) under each reply.                                                                                                       |
+| examples tools                   | `generate_examples.py` reads `retellings.json` (`said()`); `check_examples.py` accepts a retelling as included text. Examples 02, 03, 05, 13, 15, 18, 19 changed.   |
+
+Tests (written first; 13 failed and 2 files could not load before the code):
+`tests/content/retellings.test.ts` (coverage, numbers in digits and words, quiz answers in the
+entry retelling, cause rule, sentence length ≤ 25 words, no citing lead-ins),
+`tests/engine/tell.test.ts` (dates, layers, templates, fact card exact in a visit), 3 loader
+cases; older tests now expect the retelling for curated events. **815 tests (814 pass, 1
+skipped).** `test:examples`: 29 of 32 (only example 18's AI scenarios, as before).
+
+**For the frontend owner:** `reply.text` is now speech. Show `facts[]` as a fact card under the
+reply: the Event name and Date, What happened (and Human impact, Climate link, Notes when
+present), and each source as a link. That is where the exact wording lives now.
+
+**Flagged in review of the retellings:** "Word of it came on …" / "This was made known on …" for
+CL-2026-047 and CL-2021-020, where the data doesn't say what the Date means; "struck" for Helene
+(the data says "hit Florida"); "30 millimetres, give or take 6" for 30±6 mm.
+
+---
+
+# Earlier: handover after the conversation fix (follow-ups, layers, typed quiz answers)
 
 Branch `fix/conversation-follow-ups`, cut from `feat/engine-slice-4-quiz` (slices 3 and 4 are
 **not on `main` yet**). Merge slice 3 (`finish-engine` → `main`) and slice 4 first; then this PR
@@ -129,7 +163,7 @@ but not needed", passes already). The slice 3 handover's "18 (4 scenarios) ✗" 
 ## How to check the work
 
 ```sh
-npm test                 # 630 server (1 skipped)
+npm test                 # 814 server pass (1 skipped); the client has no tests on this branch
 npm run lint
 npm run typecheck
 npm run format:check

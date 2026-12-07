@@ -1,6 +1,6 @@
 /**
  * Tests for the replies to typed questions and `hear.*` choices (spec §6.4, §6.5, §11, §11.1):
- * facts word for word, the cause rule, the 2026 caveat, `noMatch` staying in character, the list
+ * exact facts in `facts[]` and spoken retellings in the text (D29), the cause rule, the 2026 caveat, `noMatch` staying in character, the list
  * text and its `hear.*` choices. Every wording rule is checked across many seeds, because the seed
  * picks the guide's lines.
  */
@@ -46,17 +46,28 @@ const THEMES = [
 ];
 
 describe('answerReply (§6.4, §11.1)', () => {
-  it('shows the first layer only: the event and What happened word for word (D25)', () => {
+  it('shows the first layer only: a curated event is retold (D25, D29)', () => {
     const fact = event('CL-2020-058');
+    const retold = content.retellings['CL-2020-058']!;
     for (const seed of SEEDS) {
       const reply = answerReply(content, fact, createPicker(seed, 1));
       expect(reply).toMatchObject({ kind: 'answer', facts: [fact] });
-      expect(reply.text).toContain(`${fact.event} (${fact.date}): ${fact.whatHappened}`);
-      expect(reply.text).not.toContain(fact.humanImpact!);
-      expect(reply.text).not.toContain(fact.climateLink!);
-      const opener = reply.text.slice(0, reply.text.indexOf(` ${fact.event} (`));
+      expect(reply.text).toContain(retold.whatHappened);
+      expect(reply.text).not.toContain(retold.humanImpact!);
+      expect(reply.text).not.toContain(retold.climateLink!);
+      const opener = reply.text.slice(0, reply.text.indexOf(` ${retold.whatHappened}`));
       expect(content.templates.openers[fact.category as never]).toContain(opener);
-      expect(content.templates.causeLead.some((l) => reply.text.includes(l))).toBe(false);
+    }
+  });
+
+  it('shows the first layer only: another event keeps What happened exactly (D25, D29)', () => {
+    const fact = event('CL-2022-025');
+    for (const seed of SEEDS) {
+      const reply = answerReply(content, fact, createPicker(seed, 1));
+      expect(reply).toMatchObject({ kind: 'answer', facts: [fact] });
+      expect(reply.text).toContain(fact.event);
+      expect(reply.text).toContain(fact.whatHappened);
+      expect(reply.text).not.toContain(fact.humanImpact!);
     }
   });
 
@@ -109,7 +120,7 @@ describe('alreadyToldReply (§6.4)', () => {
     const reply = alreadyToldReply(content, fact, createPicker(42, 3));
     expect(reply).toMatchObject({ kind: 'alreadyTold', facts: [fact] });
     expect(reply.text.startsWith('I have told you of this already.')).toBe(true);
-    expect(reply.text).toContain(fact.whatHappened);
+    expect(reply.text).toContain(content.retellings['CL-2026-054']!.whatHappened);
     expect(reply.text).toContain('2026 figures may be revised.');
   });
 });
@@ -227,11 +238,10 @@ describe('nextLayer and followUpReply (§6.7, D25)', () => {
     const picker = createPicker(42, 1);
     const two = followUpReply(content, full, 2, related, [], picker);
     expect(two).toMatchObject({ kind: 'followUp', facts: [full], choices: [] });
-    expect(two.text).toContain(full.humanImpact!);
-    expect(two.text).not.toContain(full.whatHappened);
+    const retold = content.retellings['CL-2020-058']!; // spoken, D29
+    expect(two.text).toBe(retold.humanImpact);
     const three = followUpReply(content, full, 3, related, [], picker);
-    expect(three.text).toContain(full.climateLink!);
-    expect(three.text).not.toContain(full.humanImpact!);
+    expect(three.text).toBe(retold.climateLink);
   });
 
   it('layer 4 offers the related event as a hear.* choice in front of the kept ones', () => {

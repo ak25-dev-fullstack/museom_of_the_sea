@@ -40,10 +40,11 @@ describe('a typed answer shows only the first layer (§11.1)', () => {
   it('what happened, without the human impact or the climate link', () => {
     const { response } = ask(fresh(), 'What hurricanes happened in 2020?');
     const fact = event('CL-2020-058');
+    const retold = content.retellings['CL-2020-058']!;
     expect(response.reply.kind).toBe('answer');
-    expect(response.reply.text).toContain(fact.whatHappened);
-    expect(response.reply.text).not.toContain(fact.humanImpact!);
-    expect(response.reply.text).not.toContain(fact.climateLink!);
+    expect(response.reply.text).toContain(retold.whatHappened);
+    expect(response.reply.text).not.toContain(retold.humanImpact!);
+    expect(response.reply.text).not.toContain(retold.climateLink!);
     expect(response.facts).toEqual([fact]);
   });
 
@@ -60,19 +61,20 @@ describe('follow-ups go through the layers (§6.7)', () => {
     let r = ask(fresh(), 'What hurricanes happened in 2020?');
     const seen = [r.response.reply.text];
 
+    const retold = content.retellings['CL-2020-058']!;
     r = ask(r.state, 'Tell me more');
     expect(r.response.reply.kind).toBe('followUp');
-    expect(r.response.reply.text).toContain(fact.humanImpact!);
-    expect(r.response.reply.text).not.toContain(fact.whatHappened);
-    expect(r.response.reply.text).not.toContain(fact.climateLink!);
+    expect(r.response.reply.text).toContain(retold.humanImpact!);
+    expect(r.response.reply.text).not.toContain(retold.whatHappened);
+    expect(r.response.reply.text).not.toContain(retold.climateLink!);
     expect(r.response.facts).toEqual([fact]);
     expect(r.response.reply.factKind).toBe('history');
     seen.push(r.response.reply.text);
 
     r = ask(r.state, 'Why?');
     expect(r.response.reply.kind).toBe('followUp');
-    expect(r.response.reply.text).toContain(fact.climateLink!);
-    expect(r.response.reply.text).not.toContain(fact.humanImpact!);
+    expect(r.response.reply.text).toContain(retold.climateLink!);
+    expect(r.response.reply.text).not.toContain(retold.humanImpact!);
     seen.push(r.response.reply.text);
 
     // CL-2020-058 has no notes, so layer 4 is the related event only.
@@ -125,7 +127,7 @@ describe('follow-ups go through the layers (§6.7)', () => {
     expect(r.response.reply.kind).toBe('answer');
     expect(r.state.changingSea.focus).toBe('CL-2020-015');
     r = ask(r.state, 'tell me more');
-    expect(r.response.reply.text).toContain(event('CL-2020-015').humanImpact!);
+    expect(r.response.reply.text).toContain(content.retellings['CL-2020-015']!.humanImpact!);
   });
 
   it('with nothing told yet, a follow-up is noMatch (and costs nothing)', () => {
@@ -140,9 +142,9 @@ describe('follow-ups go through the layers (§6.7)', () => {
     expect(r.state.changingSea.focus).toBe(eventId);
     expect(r.state.changingSea.depth[eventId]).toBe(3);
     r = ask(r.state, 'tell me more');
-    const fact = event(eventId);
-    if (fact.humanImpact) expect(r.response.reply.text).not.toContain(fact.humanImpact);
-    expect(r.response.reply.text).not.toContain(fact.whatHappened);
+    const retold = content.retellings[eventId]!;
+    if (retold.humanImpact) expect(r.response.reply.text).not.toContain(retold.humanImpact);
+    expect(r.response.reply.text).not.toContain(retold.whatHappened);
   });
 
   it('alreadyTold moves the focus back, but keeps the layers already shown', () => {
@@ -157,7 +159,7 @@ describe('follow-ups go through the layers (§6.7)', () => {
     expect(r.state.changingSea.depth['CL-2020-058']).toBe(2);
     r = ask(r.state, 'tell me more');
     expect(r.response.reply.text).not.toBe(shown);
-    expect(r.response.reply.text).toContain(event('CL-2020-058').climateLink!);
+    expect(r.response.reply.text).toContain(content.retellings['CL-2020-058']!.climateLink!);
   });
 
   it.each([

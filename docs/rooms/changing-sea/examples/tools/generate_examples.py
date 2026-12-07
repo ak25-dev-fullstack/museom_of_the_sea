@@ -1,8 +1,9 @@
 """Generates the example conversations in docs/rooms/changing-sea/examples/NN-*.md.
 
 Every fact object, event name and list in the examples is copied from research/events.csv by this
-script, never typed by hand, so the examples stay word for word (room CLAUDE.md). Expected picks
-come from the reference matcher in matcher.py (spec §6).
+script, never typed by hand, so the fact card stays exact (room CLAUDE.md). The guide's spoken text
+for the 15 curated events comes from server/content/changing-sea/retellings.json (D29: exact in the
+fact card, retold in speech). Expected picks come from the reference matcher in matcher.py (spec §6).
 
 Standard library only. From the repo root:
     python3 docs/rooms/changing-sea/examples/tools/generate_examples.py
@@ -17,6 +18,15 @@ import csv, json, os
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT = os.path.join(ROOT, "examples")
 rows = {r["ID"]: r for r in csv.DictReader(open(os.path.join(ROOT, "research/events.csv"), encoding="utf-8-sig"))}
+
+
+RETOLD = json.load(open(os.path.join(ROOT, "../../../server/content/changing-sea/retellings.json"),
+                       encoding="utf-8"))["retellings"]
+
+
+def said(i, key):
+    """What the guide says for one layer field of event i: its retelling if curated, else the exact field (D29)."""
+    return RETOLD.get(i, {}).get(key, fact(i)[key])
 
 
 def fact(i):
@@ -40,22 +50,22 @@ CAUSE = ["caused by climate change", "because of climate change", "climate chang
 
 
 def includes(i):
-    """Text the reply must contain for event i (spec §11.1)."""
+    """Text the reply must contain for event i (spec §11.1): layers 1–3 as spoken (D29)."""
     f = fact(i)
-    out = [f["whatHappened"]]
+    out = [said(i, "whatHappened")]
     if f["humanImpact"]:
-        out.append(f["humanImpact"])
+        out.append(said(i, "humanImpact"))
     if f["climateLink"]:
-        out.append(f["climateLink"])
+        out.append(said(i, "climateLink"))
     if f["year"] == 2026:
         out.append("2026 figures may be revised.")
     return out
 
 
 def first_layer(i):
-    """Text a typed answer or hear.* reply must contain: the first layer only (spec §11.1, D25)."""
+    """Text a typed answer or hear.* reply must contain: the first layer only (spec §11.1, D25), as spoken (D29)."""
     f = fact(i)
-    out = [f["whatHappened"]]
+    out = [said(i, "whatHappened")]
     if f["year"] == 2026:
         out.append("2026 figures may be revised.")
     return out
@@ -64,8 +74,9 @@ def first_layer(i):
 def answer_excludes(i):
     """What a first-layer answer must not contain: the later layers, and cause phrases (D15, D25)."""
     f = fact(i)
-    later = [x for x in (f["humanImpact"], f["climateLink"]) if x and x not in f["whatHappened"]]
-    return later + excludes(i)
+    first = said(i, "whatHappened")
+    later = [said(i, k) for k in ("humanImpact", "climateLink") if f[k]]
+    return [x for x in later if x not in first] + excludes(i)
 
 
 def excludes(i):
@@ -767,19 +778,19 @@ examples.append(dict(
                  dict(say="'Tell me more': the human impact, and nothing already said. No favour change.",
                       request=text("Tell me more"),
                       expect={"status": 200, "reply": {"kind": "followUp", "factKind": "history",
-                                                       "textIncludes": [hf["humanImpact"]],
-                                                       "textExcludes": [hf["whatHappened"], hf["climateLink"]]},
+                                                       "textIncludes": [said(H, "humanImpact")],
+                                                       "textExcludes": [said(H, "whatHappened"), said(H, "climateLink")]},
                               "facts": [hf], "choices": HUB,
                               "state": {"favour": 1, "changingSea": {"told": [H], "depth": {H: 2}}}}),
                  dict(say="'Why?': the climate link, as the source states it.",
                       request=text("Why?"),
-                      expect={"status": 200, "reply": {"kind": "followUp", "textIncludes": [hf["climateLink"]],
-                                                       "textExcludes": [hf["humanImpact"]]},
+                      expect={"status": 200, "reply": {"kind": "followUp", "textIncludes": [said(H, "climateLink")],
+                                                       "textExcludes": [said(H, "humanImpact")]},
                               "facts": [hf], "state": {"favour": 1, "changingSea": {"depth": {H: 3}}}}),
                  dict(say="'What happened next?': no notes for this event, so the related event is offered as a hear choice.",
                       request=text("What happened next?"),
                       expect={"status": 200, "reply": {"kind": "followUp", "textIncludes": [fact(H_REL)["event"]],
-                                                       "textExcludes": [hf["climateLink"]]},
+                                                       "textExcludes": [said(H, "climateLink")]},
                               "facts": [hf], "choices": ["hear." + H_REL.lower()] + HUB,
                               "state": {"favour": 1, "changingSea": {"depth": {H: 4}}}}),
                  dict(say="'Expand': the records have nothing more, so noMatch. Choices stay as they were.",

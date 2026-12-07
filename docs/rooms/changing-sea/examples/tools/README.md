@@ -1,8 +1,9 @@
 # Example generator tools
 
 The scripts that produce the example conversations in `../NN-*.md`. Facts, event names and list
-contents are copied from `../../research/events.csv` by code, never typed by hand, so the
-examples stay word for word (room `CLAUDE.md`).
+contents are copied from `../../research/events.csv` by code, never typed by hand, so the fact
+card stays exact (room `CLAUDE.md`). The guide's spoken text for the curated events is read from
+`server/content/changing-sea/retellings.json` (D29).
 
 They need **Python 3** (standard library only, no packages to install).
 

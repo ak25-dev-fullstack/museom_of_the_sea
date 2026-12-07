@@ -2,8 +2,8 @@
  * @module engine/view
  *
  * Builds the view the client receives (`TurnResponse`, spec §13.3) from the visit state: the
- * choices for the current node (§7.1), exhibit progress, the favour band (§8.1), and the text of
- * an event-backed reply (§11.1). Everything here is derived from state, never stored twice.
+ * choices for the current node (§7.1), exhibit progress and the favour band (§8.1). How an event
+ * is spoken lives in `tell.ts`. Everything here is derived from state, never stored twice.
  */
 import type {
   ChoiceView,
@@ -15,7 +15,6 @@ import type {
 } from '@museum/shared';
 import type { Condition, DialogueNode } from '../content/schemas/node.js';
 import { quizView } from './quiz.js';
-import type { Picker } from './random.js';
 import type { EngineContent, VisitState } from './types.js';
 
 /** The longest text a visitor may type (§13.2). */
@@ -186,46 +185,6 @@ export function fill(line: string, values: Record<string, string | number>): str
 export function nodeText(content: EngineContent, node: DialogueNode, state: VisitState): string {
   const variant = node.text.variants.find((v) => v.when.every((c) => conditionHolds(c, state)));
   return fill(variant ? variant.text : node.text.default, { guideName: content.guide.name });
-}
-
-/**
- * The first layer of an event (§11.1, D25): the opener, the Event name and Date, What happened
- * word for word, and the 2026 caveat. A typed answer, a `hear.*` choice and `alreadyTold` show
- * only this; the human impact and climate link come with follow-ups.
- *
- * @param fact - The event.
- * @param opener - The guide's line before the fact.
- * @returns The reply text.
- */
-export function firstLayerText(fact: Fact, opener: string): string {
-  let text = `${opener} ${fact.event} (${fact.date}): ${fact.whatHappened}`;
-  if (fact.year === 2026) text += ` ${CAVEAT_2026}`;
-  return text;
-}
-
-/**
- * The text of a reply that tells one event in full (§11.1): the opener, then the fact word for
- * word, the human impact and the source's climate link when present, and the 2026 caveat. Used
- * by exhibit entries and a wrong quiz answer (layers 1–3 at once, D25).
- *
- * @param content - The room content.
- * @param fact - The event.
- * @param opener - The guide's line before the fact (an entry's node text or an answer opener).
- * @param picker - The turn's seeded picker, for the lead-in lines.
- * @returns The reply text.
- */
-export function factText(
-  content: EngineContent,
-  fact: Fact,
-  opener: string,
-  picker: Picker,
-): string {
-  const { templates } = content;
-  let text = `${opener} ${fact.event} (${fact.date}): ${fact.whatHappened}`;
-  if (fact.humanImpact) text += ` ${picker.pick(templates.impactLead)} ${fact.humanImpact}`;
-  if (fact.climateLink) text += ` ${picker.pick(templates.causeLead)} ${fact.climateLink}`;
-  if (fact.year === 2026) text += ` ${CAVEAT_2026}`;
-  return text;
 }
 
 /** The parts of a reply a turn decides; {@link buildResponse} fills in the rest. */
