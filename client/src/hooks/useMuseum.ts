@@ -134,6 +134,17 @@ export function useMuseumChat() {
     );
   }
 
+  function switchMode(nextMode?: ChatMode) {
+    setMode((prev) =>
+      nextMode ?? (prev === 'learning' ? 'immersion' : 'learning')
+    );
+  }
+
+  function resetChat() {
+    setIsThinking(false);
+    setMessages(createOpeningMessages(mode));
+  }
+
   return {
     mode,
     messages,
@@ -141,5 +152,7 @@ export function useMuseumChat() {
     sendMessage,
     editMessage,
     deleteMessage,
+    switchMode,
+    resetChat,
   };
 }
