@@ -1,18 +1,12 @@
 import { useState } from 'react';
 import { sendChatMessage } from '../api/client';
-import type {
-  ChatCitation,
-  ChatMessage,
-  ChatMode,
-} from '../types/museumOfTheSea';
+import type { ChatCitation, ChatMessage, ChatMode } from '../types/museumOfTheSea';
 
 export const OPENING_GREETING = 'Speak, mortal. The ocean listens.';
 
 export const ERROR_REPLY: { learning: string; immersion: string } = {
-  learning:
-    'The deep archive could not be reached just now. Ask your question again in a moment.',
-  immersion:
-    'The rough tides swallowed your words, mortal. Speak again once the waters calm.',
+  learning: 'The deep archive could not be reached just now. Ask your question again in a moment.',
+  immersion: 'The rough tides swallowed your words, mortal. Speak again once the waters calm.',
 };
 
 interface ApiCitation {
@@ -36,7 +30,7 @@ function createOpeningMessages(mode: ChatMode): ChatMessage[] {
 
 export function mapReplyCitations(
   citation: ApiCitation | null | undefined,
-  activeMode: ChatMode
+  activeMode: ChatMode,
 ): ChatCitation[] | undefined {
   if (activeMode !== 'learning' || !citation) {
     return undefined;
@@ -52,9 +46,7 @@ export function mapReplyCitations(
 
 export function useMuseumChat() {
   const [mode, setMode] = useState<ChatMode>('immersion');
-  const [messages, setMessages] = useState<ChatMessage[]>(() =>
-    createOpeningMessages('immersion')
-  );
+  const [messages, setMessages] = useState<ChatMessage[]>(() => createOpeningMessages('immersion'));
   const [isThinking, setIsThinking] = useState(false);
 
   async function fetchPoseidonReply(userText: string, activeMode: ChatMode) {
@@ -112,11 +104,9 @@ export function useMuseumChat() {
     const index = messages.findIndex((m) => m.id === messageId);
     if (index === -1 || messages[index]?.sender !== 'user') return;
 
-    const updated = messages.slice(0, index + 1).map((m) =>
-      m.id === messageId
-        ? { ...m, text: trimmed, timestamp: Date.now() }
-        : m
-    );
+    const updated = messages
+      .slice(0, index + 1)
+      .map((m) => (m.id === messageId ? { ...m, text: trimmed, timestamp: Date.now() } : m));
 
     setMessages(updated);
     await fetchPoseidonReply(trimmed, mode);
@@ -127,17 +117,12 @@ export function useMuseumChat() {
     if (index === -1 || messages[index]?.sender !== 'user') return;
 
     setMessages((prev) =>
-      prev.filter(
-        (m, i) =>
-          m.id !== messageId && !(i === index + 1 && m.sender === 'poseidon')
-      )
+      prev.filter((m, i) => m.id !== messageId && !(i === index + 1 && m.sender === 'poseidon')),
     );
   }
 
   function switchMode(nextMode?: ChatMode) {
-    setMode((prev) =>
-      nextMode ?? (prev === 'learning' ? 'immersion' : 'learning')
-    );
+    setMode((prev) => nextMode ?? (prev === 'learning' ? 'immersion' : 'learning'));
   }
 
   function resetChat() {

@@ -14,10 +14,7 @@ export interface ChatApiResponse {
   };
 }
 
-export async function sendChatMessage(
-  text: string,
-  mode: ChatMode
-): Promise<ChatApiResponse> {
+export async function sendChatMessage(text: string, mode: ChatMode): Promise<ChatApiResponse> {
   const response = await fetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
