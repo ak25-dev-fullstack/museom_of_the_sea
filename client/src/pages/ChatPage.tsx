@@ -10,7 +10,7 @@ import ChatFeed from '../components/ChatFeed';
 import CommandDock from '../components/CommandDock';
 import Nav from '../components/Header';
 import StarterChips from '../components/StarterChips';
-import type { ChatMessage, ChatMode } from '../types/poseiden';
+import type { ChatMessage, ChatMode } from '../types/museumOfTheSea';
 import './ChatPage.css';
 
 const DEMO_MESSAGES: ChatMessage[] = [

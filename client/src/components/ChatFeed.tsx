@@ -6,7 +6,7 @@
 
 import { useEffect, useRef } from 'react';
 import { GUIDE_NAME } from '../content/guide';
-import type { ChatMessage } from '../types/poseiden';
+import type { ChatMessage } from '../types/museumOfTheSea';
 import MessageBubble from './MessageBubble';
 import './ChatFeed.css';
 

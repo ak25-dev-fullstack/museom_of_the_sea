@@ -1,4 +1,4 @@
-import type { IconProps } from '../../types/poseiden';
+import type { IconProps } from '../../types/museumOfTheSea';
 
 export default function Book({ className, size = 16 }: IconProps) {
   return (
