@@ -1,4 +1,4 @@
-import type { IconProps } from '../../types/poseiden';
+import type { IconProps } from '../../types/museumOfTheSea';
 
 export default function ResetArrow({ className, size = 24 }: IconProps) {
   return (

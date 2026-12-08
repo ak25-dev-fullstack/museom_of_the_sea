@@ -1,6 +1,6 @@
 export type ChatMode = 'learning' | 'immersion';
 
-export type Sender = 'user' | 'poseiden' | 'system';
+export type Sender = 'user' | 'poseidon' | 'system';
 
 export type PatienceLevel = 0 | 1 | 2 | 3;
 
@@ -8,12 +8,21 @@ export type MoodLevel = 'calm' | 'agitated' | 'furious' | 'refusal';
 
 export type TributeLevel = 'minor' | 'medium' | 'grand';
 
+export interface ChatCitation {
+  id: string;
+  title: string;
+  source: string;
+  snippet: string;
+}
+
 export interface ChatMessage {
   id: string;
-  sender: string;
+  sender: Sender | string;
   text: string;
-  timestamp: string;
-  modeAtCreation: ChatMode;
+  timestamp: number | string;
+  mode?: ChatMode;
+  modeAtCreation?: ChatMode;
+  citations?: ChatCitation[];
   citation?: string;
   isTributeAcceptance?: boolean;
   isEasterEgg?: boolean;

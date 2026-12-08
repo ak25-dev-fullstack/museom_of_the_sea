@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import type { ChatMode } from '../types/poseiden';
+import type { ChatMode } from '../types/museumOfTheSea';
 import Book from './icons/Book';
 import Trident from './icons/Trident';
 import SendPlane from './icons/SendPlane';

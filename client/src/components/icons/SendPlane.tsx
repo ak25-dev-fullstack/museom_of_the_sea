@@ -1,4 +1,4 @@
-import type { IconProps } from '../../types/poseiden';
+import type { IconProps } from '../../types/museumOfTheSea';
 
 export default function SendPlane({ className, size = 17 }: IconProps) {
   return (

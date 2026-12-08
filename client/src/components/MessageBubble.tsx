@@ -5,7 +5,7 @@
  */
 
 import { GUIDE_NAME } from '../content/guide';
-import type { ChatMessage } from '../types/poseiden';
+import type { ChatMessage } from '../types/museumOfTheSea';
 import Trident from './icons/Trident';
 import './MessageBubble.css';
 
