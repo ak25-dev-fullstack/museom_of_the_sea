@@ -105,11 +105,41 @@ export function useMuseumChat() {
     await fetchPoseidonReply(trimmed, mode);
   }
 
+  async function editMessage(messageId: string, newText: string) {
+    const trimmed = newText.trim();
+    if (!trimmed || isThinking) return;
+
+    const index = messages.findIndex((m) => m.id === messageId);
+    if (index === -1 || messages[index]?.sender !== 'user') return;
+
+    const updated = messages.slice(0, index + 1).map((m) =>
+      m.id === messageId
+        ? { ...m, text: trimmed, timestamp: Date.now() }
+        : m
+    );
+
+    setMessages(updated);
+    await fetchPoseidonReply(trimmed, mode);
+  }
+
+  function deleteMessage(messageId: string) {
+    const index = messages.findIndex((m) => m.id === messageId);
+    if (index === -1 || messages[index]?.sender !== 'user') return;
+
+    setMessages((prev) =>
+      prev.filter(
+        (m, i) =>
+          m.id !== messageId && !(i === index + 1 && m.sender === 'poseidon')
+      )
+    );
+  }
+
   return {
     mode,
-    setMode,
     messages,
     isThinking,
     sendMessage,
+    editMessage,
+    deleteMessage,
   };
 }
