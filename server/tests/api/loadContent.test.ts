@@ -19,18 +19,18 @@ function validFile() {
       domain: 'test',
       version: '1.0.0',
       timeWindow: '2020-2026',
-      bitmaskDefinitions: { '1': 'CLASSICAL_LORE' },
-      transitionPrefixes: { CALM_TO_WRATHFUL: ['Enough.'] },
     },
     entries: [
       {
         id: 'test_entry',
-        name: 'Test Entry',
-        categoryBitmask: 1,
-        affinity: 0,
-        searchTokens: ['test'],
-        scholarView: { summary: 'A summary.', habitat: 'Somewhere', citations: ['A source'] },
-        divineView: { favoredTone: 'Calm words.', wrathfulTone: 'Angry words.' },
+        title: 'Test Entry',
+        topic: 'Ancient Sea',
+        mood: 'calm',
+        keywords: ['test'],
+        historicalContext: 'Some history.',
+        poseidonDialogue: 'Calm words.',
+        semanticConcepts: ['testing'],
+        citations: ['A source'],
       },
     ],
   };
@@ -40,14 +40,14 @@ describe('loadContent', () => {
   it('loads the real the-changing-sea.json with all 31 entries', () => {
     const content = loadContent();
     expect(content.entries).toHaveLength(31);
-    expect(content.metadata.bitmaskDefinitions['1']).toBe('CLASSICAL_LORE');
+    expect(content.metadata.version).toBe('2.0.0');
   });
 
-  it('gives every real entry a summary, at least one citation and a favoured tone', () => {
+  it('gives every real entry a historical context, at least one citation and Poseidon dialogue', () => {
     for (const entry of loadContent().entries) {
-      expect(entry.scholarView.summary.length).toBeGreaterThan(0);
-      expect(entry.scholarView.citations.length).toBeGreaterThan(0);
-      expect(entry.divineView.favoredTone.length).toBeGreaterThan(0);
+      expect(entry.historicalContext.length).toBeGreaterThan(0);
+      expect(entry.citations.length).toBeGreaterThan(0);
+      expect(entry.poseidonDialogue.length).toBeGreaterThan(0);
     }
   });
 
@@ -68,26 +68,26 @@ describe('loadContent', () => {
 
   it('throws when an entry is missing a field', () => {
     const file = validFile();
-    const broken = { ...file.entries[0], scholarView: { summary: 'x', habitat: 'y' } };
+    const { citations: _removed, ...broken } = file.entries[0]!;
     const filePath = writeTempFile(JSON.stringify({ ...file, entries: [broken] }));
     expect(() => loadContent(filePath)).toThrow(ContentError);
     expect(() => loadContent(filePath)).toThrow(/missing field "citations"/);
   });
 
-  it('throws when affinity is outside -2 to 2', () => {
+  it('throws when mood is not calm or wrathful', () => {
     const file = validFile();
-    const broken = { ...file.entries[0], affinity: 5 };
+    const broken = { ...file.entries[0], mood: 'angry' };
     const filePath = writeTempFile(JSON.stringify({ ...file, entries: [broken] }));
     expect(() => loadContent(filePath)).toThrow(ContentError);
-    expect(() => loadContent(filePath)).toThrow(/affinity must be an integer from -2 to 2/);
+    expect(() => loadContent(filePath)).toThrow(/mood must be "calm" or "wrathful"/);
   });
 
   it('throws when an entry has a misspelt extra key', () => {
     const file = validFile();
-    const broken = { ...file.entries[0], scholarVeiw: {} };
+    const broken = { ...file.entries[0], historicalContxt: 'x' };
     const filePath = writeTempFile(JSON.stringify({ ...file, entries: [broken] }));
     expect(() => loadContent(filePath)).toThrow(ContentError);
-    expect(() => loadContent(filePath)).toThrow(/unknown key "scholarVeiw"/);
+    expect(() => loadContent(filePath)).toThrow(/unknown key "historicalContxt"/);
   });
 
   it('throws when two entries share an id', () => {
