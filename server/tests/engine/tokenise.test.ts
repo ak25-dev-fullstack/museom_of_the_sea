@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { tokenise } from '../../../src/engine/tokenise.js';
+import { tokenise } from '../../src/engine/tokenise.js';
 
 describe('tokenise', () => {
   it('lowercases words and removes punctuation', () => {

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import type { ContentEntry } from '../../../src/content/schema.js';
-import { loadContent } from '../../../src/content/loadContent.js';
-import { buildIndex, idf, scoreEntry, search, RELEVANCE_FLOOR } from '../../../src/engine/bm25.js';
+import type { ContentEntry } from '../../src/content/schema.js';
+import { loadContent } from '../../src/content/loadContent.js';
+import { buildIndex, idf, scoreEntry, search, RELEVANCE_FLOOR } from '../../src/engine/bm25.js';
 
 /** Makes a small fake entry. Only the searched fields matter here. */
 function makeEntry(
