@@ -4,6 +4,7 @@ import type { ChatMode } from '../types/museumOfTheSea';
 import Book from './icons/Book';
 import Trident from './icons/Trident';
 import SendPlane from './icons/SendPlane';
+import './CommandDock.css';
 
 interface CommandDockProps {
   mode: ChatMode;
