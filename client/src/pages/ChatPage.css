@@ -61,6 +61,11 @@
   gap: 0.65rem;
 }
 
+/* The dock sits inside .visit-dock, which already sets the width and padding. */
+.visit-dock .floating-dock-outer {
+  padding: 0;
+}
+
 .visit-dock::before {
   content: '';
   position: absolute;

@@ -4,6 +4,7 @@ import type { ChatMode } from '../types/museumOfTheSea';
 import Book from './icons/Book';
 import Trident from './icons/Trident';
 import SendPlane from './icons/SendPlane';
+import './CommandDock.css';
 
 interface CommandDockProps {
   mode: ChatMode;
@@ -66,7 +67,7 @@ export default function CommandDock({
   }
 
   return (
-    <footer className="floating-dock-outer">
+    <div className="floating-dock-outer">
       <div className="floating-dock-wrapper">
         <div className="command-dock-card">
           <div className="command-dock-slots">
@@ -125,6 +126,6 @@ export default function CommandDock({
           </div>
         </div>
       </div>
-    </footer>
+    </div>
   );
 }
