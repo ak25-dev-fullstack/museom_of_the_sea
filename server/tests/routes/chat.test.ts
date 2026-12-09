@@ -16,6 +16,16 @@ describe('POST /api/chat', () => {
     expect(res.body.reply.citation.entryId).toBe('exxon_valdez_oil_spill_1989');
   });
 
+  it('answers from the mythological creatures content too', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'Tell me about the Cretan Bull', mode: 'learning' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.reply.matched).toBe(true);
+    expect(res.body.reply.citation.entryId).toBe('creature_cretan_bull');
+  });
+
   it('answers an Immersion Mode question without a citation', async () => {
     const res = await request(app)
       .post('/api/chat')

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { loadContent, ContentError } from '../../src/content/loadContent.js';
+import { loadContent, loadAllContent, ContentError } from '../../src/content/loadContent.js';
 
 /** Writes text to a new temporary file and returns its path. */
 function writeTempFile(text: string): string {
@@ -97,5 +97,42 @@ describe('loadContent', () => {
     const filePath = writeTempFile(JSON.stringify({ ...file, entries: [first, first] }));
     expect(() => loadContent(filePath)).toThrow(ContentError);
     expect(() => loadContent(filePath)).toThrow(/Duplicate entry id "test_entry"/);
+  });
+});
+
+describe('loadAllContent', () => {
+  it('loads all three real content files with 94 entries', () => {
+    const content = loadAllContent();
+    expect(content.sources).toHaveLength(3);
+    expect(content.entries).toHaveLength(94);
+  });
+
+  it('includes entries from the gods and mythological creatures files', () => {
+    const ids = loadAllContent().entries.map((entry) => entry.id);
+    expect(ids).toContain('god_poseidon');
+    expect(ids).toContain('creature_polyphemus');
+    expect(ids).toContain('rms_titanic_solas_1912');
+  });
+
+  it('merges several valid files in order', () => {
+    const first = validFile();
+    const second = validFile();
+    second.metadata.timeWindow = 'Antiquity';
+    second.entries[0] = { ...second.entries[0]!, id: 'second_entry' };
+    const content = loadAllContent([
+      writeTempFile(JSON.stringify(first)),
+      writeTempFile(JSON.stringify(second)),
+    ]);
+    expect(content.entries.map((entry) => entry.id)).toEqual(['test_entry', 'second_entry']);
+    expect(content.sources.map((source) => source.timeWindow)).toEqual(['2020-2026', 'Antiquity']);
+  });
+
+  it('throws when two files share an entry id', () => {
+    const filePaths = [
+      writeTempFile(JSON.stringify(validFile())),
+      writeTempFile(JSON.stringify(validFile())),
+    ];
+    expect(() => loadAllContent(filePaths)).toThrow(ContentError);
+    expect(() => loadAllContent(filePaths)).toThrow(/Duplicate entry id "test_entry" in .* and /);
   });
 });

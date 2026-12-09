@@ -8,14 +8,38 @@
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { ContentError, validateContentFile, type ContentFile } from './schema.js';
+import {
+  ContentError,
+  validateContentFile,
+  type ContentEntry,
+  type ContentFile,
+  type ContentMetadata,
+} from './schema.js';
 
 export { ContentError };
 
-/** Where the real content file lives (server/src/data/the-changing-sea.json). */
-export const DEFAULT_CONTENT_PATH = fileURLToPath(
-  new URL('../data/the-changing-sea.json', import.meta.url),
-);
+/** Turns a file name in server/src/data into an absolute path. */
+function toDataPath(fileName: string): string {
+  return fileURLToPath(new URL(`../data/${fileName}`, import.meta.url));
+}
+
+/** Where the default single content file lives (server/src/data/the-changing-sea.json). */
+export const DEFAULT_CONTENT_PATH = toDataPath('the-changing-sea.json');
+
+/** Every content file the museum serves, from server/src/data. */
+export const CONTENT_FILES: readonly string[] = [
+  'the-changing-sea.json',
+  'gods.json',
+  'mythological-creatures.json',
+].map(toDataPath);
+
+/** All museum content, merged from every content file. */
+export interface MuseumContent {
+  /** One metadata block per file, in file order (their timeWindow values differ). */
+  sources: ContentMetadata[];
+  /** Every entry from every file. */
+  entries: ContentEntry[];
+}
 
 /**
  * Loads and validates a content file.
@@ -60,15 +84,43 @@ export function loadContent(filePath: string = DEFAULT_CONTENT_PATH): ContentFil
   return content;
 }
 
-let cachedContent: ContentFile | null = null;
+/**
+ * Loads and checks several content files, then merges their entries.
+ *
+ * @param filePaths - Paths to the JSON files. Defaults to every real content file.
+ * @returns The metadata of each file and all their entries.
+ * @throws {ContentError} If any file fails to load, or two files share an entry id.
+ */
+export function loadAllContent(filePaths: readonly string[] = CONTENT_FILES): MuseumContent {
+  const sources: ContentMetadata[] = [];
+  const entries: ContentEntry[] = [];
+  const fileById = new Map<string, string>();
+
+  for (const filePath of filePaths) {
+    const content = loadContent(filePath);
+    sources.push(content.metadata);
+    for (const entry of content.entries) {
+      const otherFile = fileById.get(entry.id);
+      if (otherFile !== undefined) {
+        throw new ContentError(`Duplicate entry id "${entry.id}" in ${filePath} and ${otherFile}`);
+      }
+      fileById.set(entry.id, filePath);
+      entries.push(entry);
+    }
+  }
+
+  return { sources, entries };
+}
+
+let cachedContent: MuseumContent | null = null;
 
 /**
- * Returns the real museum content, loading it the first time only.
- * Use this in the app. Use loadContent(path) in tests.
+ * Returns all the real museum content, loading it the first time only.
+ * Use this in the app. Use loadContent(path) or loadAllContent(paths) in tests.
  */
-export function getContent(): ContentFile {
+export function getContent(): MuseumContent {
   if (cachedContent === null) {
-    cachedContent = loadContent();
+    cachedContent = loadAllContent();
   }
   return cachedContent;
 }
