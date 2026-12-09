@@ -68,7 +68,8 @@ describe('loadContent', () => {
 
   it('throws when an entry is missing a field', () => {
     const file = validFile();
-    const { citations: _removed, ...broken } = file.entries[0]!;
+    const broken: Record<string, unknown> = { ...file.entries[0]! };
+    delete broken.citations;
     const filePath = writeTempFile(JSON.stringify({ ...file, entries: [broken] }));
     expect(() => loadContent(filePath)).toThrow(ContentError);
     expect(() => loadContent(filePath)).toThrow(/missing field "citations"/);
