@@ -67,7 +67,7 @@ export default function CommandDock({
   }
 
   return (
-    <footer className="floating-dock-outer">
+    <div className="floating-dock-outer">
       <div className="floating-dock-wrapper">
         <div className="command-dock-card">
           <div className="command-dock-slots">
@@ -126,6 +126,6 @@ export default function CommandDock({
           </div>
         </div>
       </div>
-    </footer>
+    </div>
   );
 }
