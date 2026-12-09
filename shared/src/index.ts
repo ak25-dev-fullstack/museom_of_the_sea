@@ -26,7 +26,7 @@ export interface ApiErrorBody {
   };
 }
 
-/** The two chat modes. Must match ChatMode in client/src/types/poseiden.ts. */
+/** The two chat modes. Must match ChatMode in client/src/types/museumOfTheSea.ts. */
 export type ChatMode = 'learning' | 'immersion';
 
 /** Request body of `POST /api/chat`. */
