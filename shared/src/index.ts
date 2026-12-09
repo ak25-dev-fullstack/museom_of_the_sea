@@ -25,3 +25,46 @@ export interface ApiErrorBody {
     details?: unknown;
   };
 }
+
+/** The two chat modes. Must match ChatMode in client/src/types/poseiden.ts. */
+export type ChatMode = 'learning' | 'immersion';
+
+/** Request body of `POST /api/chat`. */
+export interface ChatRequest {
+  /** What the visitor typed (1 to 500 characters after trimming). */
+  text: string;
+  mode: ChatMode;
+}
+
+/** Where a Learning Mode answer came from. Only sent in Learning Mode. */
+export interface ChatCitation {
+  /** The entry id from the content file, e.g. `god_poseidon`. */
+  entryId: string;
+  /** The entry title, e.g. `Poseidon (Neptune)`. */
+  entryName: string;
+  /** The entry's exhibit topic, e.g. `Poseidon`. */
+  topic: string;
+  /** The entry's citations (1 or more source strings). */
+  sources: string[];
+}
+
+/** Poseidon's answer to one visitor message. */
+export interface ChatReply {
+  /** The mode this answer was written for. */
+  mode: ChatMode;
+  /** The text to show in the chat bubble. */
+  text: string;
+  /** False when nothing in the museum matched, so `text` is the fallback line. */
+  matched: boolean;
+  /** Learning Mode with a match only. Always null in Immersion Mode. */
+  citation: ChatCitation | null;
+}
+
+/**
+ * Response body of `POST /api/chat`. The reply is wrapped in an object so a
+ * `state` field (patience, mood, offerings, lockout) can be added next to it
+ * later without breaking the client.
+ */
+export interface ChatResponse {
+  reply: ChatReply;
+}

@@ -1,0 +1,55 @@
+import { describe, it, expect } from 'vitest';
+import request from 'supertest';
+import { createApp } from '../../src/app.js';
+
+const app = createApp();
+
+describe('POST /api/chat', () => {
+  it('answers a Learning Mode question with a citation', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'Tell me about the Exxon Valdez oil spill', mode: 'learning' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.reply.matched).toBe(true);
+    expect(res.body.reply.mode).toBe('learning');
+    expect(res.body.reply.citation.entryId).toBe('exxon_valdez_oil_spill_1989');
+  });
+
+  it('answers an Immersion Mode question without a citation', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'Tell me about the Exxon Valdez oil spill', mode: 'immersion' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.reply.matched).toBe(true);
+    expect(res.body.reply.citation).toBeNull();
+  });
+
+  it('rejects an unknown mode such as "scholar" with a 400', async () => {
+    const res = await request(app).post('/api/chat').send({ text: 'Hello', mode: 'scholar' });
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
+  });
+
+  it('rejects empty or blank text with a 400', async () => {
+    const res = await request(app).post('/api/chat').send({ text: '   ', mode: 'learning' });
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
+  });
+
+  it('rejects text over 500 characters with a 400', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'a'.repeat(501), mode: 'learning' });
+    expect(res.status).toBe(400);
+  });
+
+  it('ignores extra fields the client sends, such as patience', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'Tell me about the Exxon Valdez oil spill', mode: 'learning', patience: 99 });
+    expect(res.status).toBe(200);
+    expect(Object.keys(res.body)).toEqual(['reply']);
+  });
+});

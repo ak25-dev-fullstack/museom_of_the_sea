@@ -12,6 +12,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import { env } from './config/env.js';
 import { healthRouter } from './routes/health.js';
+import { chatRouter } from './routes/chat.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -29,6 +30,7 @@ export function createApp(): Express {
   app.use(express.json({ limit: '10kb' }));
 
   app.use('/api/health', healthRouter);
+  app.use('/api/chat', chatRouter);
 
   app.use(notFound);
   app.use(errorHandler);
