@@ -1,0 +1,92 @@
+import { describe, it, expect } from 'vitest';
+import type { ContentEntry } from '../../../src/content/schema.js';
+import { loadContent } from '../../../src/content/loadContent.js';
+import { buildIndex, idf, scoreEntry, search, RELEVANCE_FLOOR } from '../../../src/engine/bm25.js';
+
+/** Makes a small fake entry. Only the searched fields matter here. */
+function makeEntry(
+  id: string,
+  title: string,
+  keywords: string[],
+  historicalContext: string,
+): ContentEntry {
+  return {
+    id,
+    title,
+    topic: 'Test topic',
+    mood: 'calm',
+    keywords,
+    historicalContext,
+    poseidonDialogue: 'Test line.',
+    semanticConcepts: [],
+    citations: ['Test source'],
+  };
+}
+
+const realIndex = buildIndex(loadContent().entries);
+
+describe('BM25 search', () => {
+  it('gives rare words a higher IDF than common words, and stop words 0', () => {
+    expect(idf(realIndex, 'titanic')).toBeGreaterThan(1.5);
+    expect(idf(realIndex, 'titanic')).toBeGreaterThan(idf(realIndex, 'sea'));
+    expect(idf(realIndex, 'the')).toBe(0);
+  });
+
+  it('finds the Titanic entry first', () => {
+    const results = search(realIndex, 'Tell me about the Titanic');
+    expect(results[0]?.entry.id).toBe('rms_titanic_solas_1912');
+  });
+
+  it('finds the Thera eruption by a keyword (santorini)', () => {
+    const results = search(realIndex, 'what happened at santorini');
+    expect(results[0]?.entry.id).toBe('thera_eruption_minoan_tsunami');
+  });
+
+  it('returns nothing for an off-topic question (below the relevance floor)', () => {
+    expect(search(realIndex, 'How do I bake a cake?')).toEqual([]);
+  });
+
+  it('returns nothing for empty, blank or punctuation-only questions', () => {
+    expect(search(realIndex, '')).toEqual([]);
+    expect(search(realIndex, '   ')).toEqual([]);
+    expect(search(realIndex, '!???')).toEqual([]);
+  });
+
+  it('only returns scores at or above the floor, best first, never NaN', () => {
+    const results = search(realIndex, 'ocean', 10);
+    for (let i = 0; i < results.length; i++) {
+      const result = results[i]!;
+      expect(Number.isNaN(result.score)).toBe(false);
+      expect(result.score).toBeGreaterThanOrEqual(RELEVANCE_FLOOR);
+      if (i > 0) expect(results[i - 1]!.score).toBeGreaterThanOrEqual(result.score);
+    }
+  });
+
+  it('ranks a title match above a historicalContext-only match (field weights)', () => {
+    const index = buildIndex([
+      makeEntry('in_context', 'Coral Reefs', ['coral'], 'Reefs near Atlantis are warm.'),
+      makeEntry('in_title', 'Atlantis', ['legend'], 'A sunken city.'),
+      makeEntry('other', 'Kelp Forest', ['kelp'], 'Tall seaweed.'),
+    ]);
+    const titleScore = scoreEntry(index, index.entries[1]!, ['atlantis']);
+    const contextScore = scoreEntry(index, index.entries[0]!, ['atlantis']);
+    expect(titleScore).toBeGreaterThan(contextScore);
+    expect(search(index, 'atlantis')[0]?.entry.id).toBe('in_title');
+  });
+
+  it('breaks equal scores by entry id, A to Z', () => {
+    const index = buildIndex([
+      makeEntry('b_entry', 'Storm Two', ['storm'], 'Storm.'),
+      makeEntry('a_entry', 'Storm One', ['storm'], 'Storm.'),
+      makeEntry('c_entry', 'Kelp', ['kelp'], 'Seaweed.'),
+      makeEntry('d_entry', 'Sand', ['sand'], 'Beach.'),
+    ]);
+    const results = search(index, 'storm');
+    expect(results[0]!.score).toBe(results[1]!.score);
+    expect(results.map((r) => r.entry.id)).toEqual(['a_entry', 'b_entry']);
+  });
+
+  it('respects the limit', () => {
+    expect(search(realIndex, 'oil spill 1989', 2).length).toBeLessThanOrEqual(2);
+  });
+});
