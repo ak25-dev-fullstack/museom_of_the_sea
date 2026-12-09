@@ -3,7 +3,7 @@ import type { ChatMode } from '../types/museumOfTheSea';
 interface ApiCitation {
   entryId: string;
   entryName: string;
-  habitat: string;
+  topic: string;
   sources: string[];
 }
 

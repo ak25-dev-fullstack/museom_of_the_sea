@@ -12,7 +12,7 @@ export const ERROR_REPLY: { learning: string; immersion: string } = {
 interface ApiCitation {
   entryId: string;
   entryName: string;
-  habitat: string;
+  topic: string;
   sources: string[];
 }
 
@@ -40,7 +40,7 @@ export function mapReplyCitations(
     id: `${citation.entryId}-${index}`,
     title: citation.entryName,
     source: sourceText,
-    snippet: citation.habitat ?? '',
+    snippet: citation.topic ?? '',
   }));
 }
 
