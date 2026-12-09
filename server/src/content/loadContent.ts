@@ -8,11 +8,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import {
-  ContentError,
-  validateContentFile,
-  type ContentFile,
-} from './schema.js';
+import { ContentError, validateContentFile, type ContentFile } from './schema.js';
 
 export { ContentError };
 
