@@ -15,7 +15,7 @@
  */
 import type { ContentEntry } from '../content/schema.js';
 import { tokenise } from './tokenise.js';
- 
+
 export const K1 = 1.2;
 export const B = 0.75;
 export const NAME_WEIGHT = 3;
@@ -23,7 +23,7 @@ export const TOKEN_WEIGHT = 2;
 export const SUMMARY_WEIGHT = 1;
 /** Results scoring below this are treated as "no match" (Backend Test Plan). */
 export const RELEVANCE_FLOOR = 0.75;
- 
+
 /** One entry, prepared for searching. */
 export interface IndexedEntry {
   entry: ContentEntry;
@@ -32,7 +32,7 @@ export interface IndexedEntry {
   /** Total weighted words in this entry. */
   length: number;
 }
- 
+
 /** Everything BM25 needs, built once at start-up. */
 export interface SearchIndex {
   entries: IndexedEntry[];
@@ -40,13 +40,13 @@ export interface SearchIndex {
   docFrequency: Map<string, number>;
   averageLength: number;
 }
- 
+
 /** One search hit. */
 export interface SearchResult {
   entry: ContentEntry;
   score: number;
 }
- 
+
 function addWords(termCounts: Map<string, number>, text: string, weight: number): number {
   let added = 0;
   for (const token of tokenise(text)) {
@@ -55,31 +55,31 @@ function addWords(termCounts: Map<string, number>, text: string, weight: number)
   }
   return added;
 }
- 
+
 /** Builds the search index for a list of entries. */
 export function buildIndex(entries: ContentEntry[]): SearchIndex {
   const indexed: IndexedEntry[] = [];
   const docFrequency = new Map<string, number>();
   let totalLength = 0;
- 
+
   for (const entry of entries) {
     const termCounts = new Map<string, number>();
     let length = 0;
     length += addWords(termCounts, entry.title, NAME_WEIGHT);
     length += addWords(termCounts, entry.keywords.join(' '), TOKEN_WEIGHT);
     length += addWords(termCounts, entry.historicalContext, SUMMARY_WEIGHT);
- 
+
     for (const term of termCounts.keys()) {
       docFrequency.set(term, (docFrequency.get(term) ?? 0) + 1);
     }
     indexed.push({ entry, termCounts, length });
     totalLength += length;
   }
- 
+
   const averageLength = indexed.length > 0 ? totalLength / indexed.length : 0;
   return { entries: indexed, docFrequency, averageLength };
 }
- 
+
 /**
  * Inverse document frequency: high for rare words, low for common ones,
  * and 0 for words that are in no entry (including stop words).
@@ -90,7 +90,7 @@ export function idf(index: SearchIndex, term: string): number {
   const n = index.entries.length;
   return Math.log(1 + (n - df + 0.5) / (df + 0.5));
 }
- 
+
 /** BM25 score of one entry for a list of query words. */
 export function scoreEntry(index: SearchIndex, item: IndexedEntry, queryTerms: string[]): number {
   let score = 0;
@@ -104,7 +104,7 @@ export function scoreEntry(index: SearchIndex, item: IndexedEntry, queryTerms: s
   }
   return score;
 }
- 
+
 /**
  * Searches the index. Returns hits above the relevance floor, best first.
  * Equal scores are sorted by entry id (A to Z) so results never change order.
@@ -114,7 +114,7 @@ export function scoreEntry(index: SearchIndex, item: IndexedEntry, queryTerms: s
 export function search(index: SearchIndex, query: string, limit = 3): SearchResult[] {
   const queryTerms = [...new Set(tokenise(query))];
   if (queryTerms.length === 0) return [];
- 
+
   const results: SearchResult[] = [];
   for (const item of index.entries) {
     const score = scoreEntry(index, item, queryTerms);
@@ -122,8 +122,7 @@ export function search(index: SearchIndex, query: string, limit = 3): SearchResu
       results.push({ entry: item.entry, score });
     }
   }
- 
+
   results.sort((a, b) => b.score - a.score || a.entry.id.localeCompare(b.entry.id));
   return results.slice(0, limit);
 }
-
