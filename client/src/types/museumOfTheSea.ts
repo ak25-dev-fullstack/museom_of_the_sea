@@ -26,6 +26,8 @@ export interface ChatMessage {
   citation?: string;
   isTributeAcceptance?: boolean;
   isEasterEgg?: boolean;
+  /** True when Poseidon breaks character in Learning Mode; shows the "Switch to Immersion Mode" button. */
+  isFourthWall?: boolean;
 }
 
 export interface TributeOffering {
