@@ -233,3 +233,23 @@
     opacity: 1;
   }
 }
+
+.delete-dialog {
+  width: min(400px, calc(100% - 2rem));
+  padding: 1.25rem;
+  border-radius: 16px;
+  border: 1px solid var(--focus-cyan);
+  background-color: var(--surface-dock);
+  color: var(--color-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.delete-dialog::backdrop {
+  background-color: rgba(2, 6, 23, 0.6);
+}
+
+.delete-dialog-text {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}

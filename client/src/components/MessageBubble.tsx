@@ -4,7 +4,7 @@
  * A single row in the chat feed: either a visitor's message or Poseidon's reply.
  */
 
-import { useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/museumOfTheSea';
 import Trident from './icons/Trident';
@@ -32,6 +32,7 @@ interface MessageBubbleProps {
 export default function MessageBubble({ message, onCopy, onEdit, onDelete }: MessageBubbleProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [draftText, setDraftText] = useState(message.text);
+  const deleteDialogRef = useRef<HTMLDialogElement>(null);
 
   function handleStartEdit() {
     setDraftText(message.text);
@@ -60,10 +61,9 @@ export default function MessageBubble({ message, onCopy, onEdit, onDelete }: Mes
     }
   }
 
-  function handleDelete() {
-    if (window.confirm('Are you sure you want to delete this message?')) {
-      onDelete?.(message.id);
-    }
+  function handleConfirmDelete() {
+    deleteDialogRef.current?.close();
+    onDelete?.(message.id);
   }
 
   if (message.sender === 'user') {
@@ -163,7 +163,7 @@ export default function MessageBubble({ message, onCopy, onEdit, onDelete }: Mes
             <button
               type="button"
               className="user-action-btn user-action-delete"
-              onClick={handleDelete}
+              onClick={() => deleteDialogRef.current?.showModal()}
               aria-label="Delete message"
               title="Delete"
             >
@@ -186,6 +186,28 @@ export default function MessageBubble({ message, onCopy, onEdit, onDelete }: Mes
               </svg>
             </button>
           </div>
+
+          <dialog ref={deleteDialogRef} className="delete-dialog" aria-label="Confirm delete">
+            <p className="delete-dialog-text">Are you sure you want to delete this message?</p>
+
+            <div className="user-edit-actions">
+              <button
+                type="button"
+                className="user-edit-btn user-edit-cancel-btn"
+                onClick={() => deleteDialogRef.current?.close()}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="user-edit-btn user-edit-save-btn"
+                onClick={handleConfirmDelete}
+              >
+                OK
+              </button>
+            </div>
+          </dialog>
         </div>
       </div>
     );
