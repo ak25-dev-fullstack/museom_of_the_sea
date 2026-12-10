@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { ChatCitation as ApiCitation } from '@museum/shared';
 import { sendChatMessage } from '../api/client';
 import type { ChatCitation, ChatMessage, ChatMode } from '../types/museumOfTheSea';
 
@@ -8,13 +9,6 @@ export const ERROR_REPLY: { learning: string; immersion: string } = {
   learning: 'The deep archive could not be reached just now. Ask your question again in a moment.',
   immersion: 'The rough tides swallowed your words, mortal. Speak again once the waters calm.',
 };
-
-interface ApiCitation {
-  entryId: string;
-  entryName: string;
-  topic: string;
-  sources: string[];
-}
 
 function createOpeningMessages(mode: ChatMode): ChatMessage[] {
   return [

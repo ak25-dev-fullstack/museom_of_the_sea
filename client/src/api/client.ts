@@ -1,29 +1,79 @@
-import type { ChatMode } from '../types/museumOfTheSea';
+/**
+ * @module api/client
+ *
+ * Typed fetch wrapper for talking to the Express backend via Vite's /api proxy.
+ */
+import type {
+  ApiErrorBody,
+  ChatMode,
+  ChatRequest,
+  ChatResponse,
+  HealthResponse,
+} from '@museum/shared';
 
-interface ApiCitation {
-  entryId: string;
-  entryName: string;
-  topic: string;
-  sources: string[];
+export class ApiError extends Error {
+  status: number;
+  code: string;
+  details?: unknown;
+
+  constructor(status: number, code: string, message: string, details?: unknown) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.code = code;
+    this.details = details;
+  }
 }
 
-export interface ChatApiResponse {
-  reply: {
-    text: string;
-    citation?: ApiCitation | null;
-  };
-}
-
-export async function sendChatMessage(text: string, mode: ChatMode): Promise<ChatApiResponse> {
-  const response = await fetch('/api/chat', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, mode }),
-  });
-
-  if (!response.ok) {
-    throw new Error(`Chat request failed (${response.status})`);
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`/api${path}`, {
+      ...init,
+      headers: {
+        'Content-Type': 'application/json',
+        ...init?.headers,
+      },
+    });
+  } catch {
+    throw new ApiError(0, 'NETWORK_ERROR', 'Could not reach the server.');
   }
 
-  return (await response.json()) as ChatApiResponse;
+  let payload: unknown = null;
+  try {
+    payload = await response.json();
+  } catch {
+    payload = null;
+  }
+
+  if (!response.ok) {
+    const body = payload as Partial<ApiErrorBody> | null;
+    throw new ApiError(
+      response.status,
+      body?.error?.code ?? 'HTTP_ERROR',
+      body?.error?.message ?? `Request failed with status ${response.status}`,
+      body?.error?.details,
+    );
+  }
+
+  return payload as T;
+}
+
+export function getHealth(): Promise<HealthResponse> {
+  return request<HealthResponse>('/health');
+}
+
+/**
+ * Sends a visitor message to Poseidon and returns his reply.
+ * Called by the chat hook in hooks/useMuseum.ts.
+ *
+ * @param text - What the visitor typed.
+ * @param mode - 'learning' or 'immersion'.
+ */
+export function sendChatMessage(text: string, mode: ChatMode): Promise<ChatResponse> {
+  const body: ChatRequest = { text, mode };
+  return request<ChatResponse>('/chat', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
 }
