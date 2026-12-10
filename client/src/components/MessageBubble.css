@@ -87,3 +87,149 @@
   background-color: rgba(11, 29, 53, 0.7);
   outline: none;
 }
+
+.user-message-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  max-width: min(82%, 520px);
+}
+
+.user-message-group .user-bubble {
+  max-width: 100%;
+}
+
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.3rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.user-message-group:hover .user-actions,
+.user-message-group:focus-within .user-actions {
+  opacity: 1;
+}
+
+.user-action-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.user-action-btn:hover {
+  color: var(--color-text);
+  border-color: rgba(125, 211, 252, 0.45);
+  background-color: rgba(11, 29, 53, 0.75);
+}
+
+.user-action-btn:focus-visible {
+  color: var(--color-text);
+  background-color: rgba(11, 29, 53, 0.85);
+  outline: 2px solid var(--focus-cyan);
+  outline-offset: 2px;
+}
+
+.user-action-delete:hover,
+.user-action-delete:focus-visible {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
+.user-edit-box {
+  width: 100%;
+  max-width: 520px;
+  padding: 0.85rem;
+  border-radius: 16px;
+  background-color: var(--surface-dock);
+  border: 1px solid var(--focus-cyan);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.user-edit-textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  background-color: rgba(4, 11, 20, 0.75);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.user-edit-textarea:focus-visible {
+  outline: 2px solid var(--focus-cyan);
+  outline-offset: 2px;
+}
+
+.user-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.user-edit-btn {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.user-edit-cancel-btn {
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  background: transparent;
+  color: var(--color-muted);
+}
+
+.user-edit-cancel-btn:hover,
+.user-edit-cancel-btn:focus-visible {
+  color: var(--color-text);
+  border-color: var(--focus-cyan);
+  outline: 2px solid var(--focus-cyan);
+  outline-offset: 2px;
+}
+
+.user-edit-save-btn {
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #0369a1, #075985);
+  color: #f8fafc;
+}
+
+.user-edit-save-btn:hover:not(:disabled),
+.user-edit-save-btn:focus-visible {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  outline: 2px solid var(--focus-cyan);
+  outline-offset: 2px;
+}
+
+.user-edit-save-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (hover: none) {
+  .user-actions {
+    opacity: 1;
+  }
+}
