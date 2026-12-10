@@ -4,6 +4,7 @@
  * A single row in the chat feed: either a visitor's message or Poseidon's reply.
  */
 
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/museumOfTheSea';
 import Trident from './icons/Trident';
@@ -14,21 +15,199 @@ interface MessageBubbleProps {
   message: ChatMessage;
   /** Called with the reply text when the Copy button is clicked. Optional until clipboard copying is wired in. */
   onCopy?: (text: string) => void;
+  /** Called with the message id and the new text when the visitor saves an edit to their own message. */
+  onEdit?: (messageId: string, newText: string) => void;
+  /** Called with the message id when the visitor deletes their own message. */
+  onDelete?: (messageId: string) => void;
 }
 
 /**
  * Renders one chat message.
  *
- * Visitor messages appear as a right-aligned blue pill. Poseidon's replies
- * appear on the left with a gold trident badge and a Copy button.
+ * Visitor messages appear as a right-aligned blue pill, with Edit, Copy and
+ * Delete buttons underneath. Poseidon's replies appear on the left with a
+ * gold trident badge and a Copy button.
  */
 
-export default function MessageBubble({ message, onCopy }: MessageBubbleProps) {
+export default function MessageBubble({ message, onCopy, onEdit, onDelete }: MessageBubbleProps) {
+  const [isEditing, setIsEditing] = useState(false);
+  const [draftText, setDraftText] = useState(message.text);
+  const deleteDialogRef = useRef<HTMLDialogElement>(null);
+
+  function handleStartEdit() {
+    setDraftText(message.text);
+    setIsEditing(true);
+  }
+
+  function handleCancelEdit() {
+    setDraftText(message.text);
+    setIsEditing(false);
+  }
+
+  function handleSaveEdit() {
+    const trimmed = draftText.trim();
+    if (!trimmed) {
+      return;
+    }
+
+    onEdit?.(message.id, trimmed);
+    setIsEditing(false);
+  }
+
+  function handleEditKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      handleCancelEdit();
+    }
+  }
+
+  function handleConfirmDelete() {
+    deleteDialogRef.current?.close();
+    onDelete?.(message.id);
+  }
+
   if (message.sender === 'user') {
+    if (isEditing) {
+      const canSave = draftText.trim().length > 0;
+
+      return (
+        <div className="message-row message-row-user">
+          <div className="user-edit-box">
+            <textarea
+              className="user-edit-textarea"
+              rows={2}
+              value={draftText}
+              aria-label="Edit your message"
+              autoFocus
+              onChange={(event) => setDraftText(event.target.value)}
+              onKeyDown={handleEditKeyDown}
+            />
+
+            <div className="user-edit-actions">
+              <button
+                type="button"
+                className="user-edit-btn user-edit-cancel-btn"
+                onClick={handleCancelEdit}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="user-edit-btn user-edit-save-btn"
+                disabled={!canSave}
+                onClick={handleSaveEdit}
+              >
+                Save and Resend
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="message-row message-row-user">
-        <div className="user-bubble">
-          <p className="message-text">{message.text}</p>
+        <div className="user-message-group">
+          <div className="user-bubble">
+            <p className="message-text">{message.text}</p>
+          </div>
+
+          <div className="user-actions" role="group" aria-label="Message actions">
+            <button
+              type="button"
+              className="user-action-btn"
+              onClick={handleStartEdit}
+              aria-label="Edit message"
+              title="Edit"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              className="user-action-btn"
+              onClick={() => onCopy?.(message.text)}
+              aria-label="Copy message"
+              title="Copy"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              className="user-action-btn user-action-delete"
+              onClick={() => deleteDialogRef.current?.showModal()}
+              aria-label="Delete message"
+              title="Delete"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 6h18" />
+                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+              </svg>
+            </button>
+          </div>
+
+          <dialog ref={deleteDialogRef} className="delete-dialog" aria-label="Confirm delete">
+            <p className="delete-dialog-text">Are you sure you want to delete this message?</p>
+
+            <div className="user-edit-actions">
+              <button
+                type="button"
+                className="user-edit-btn user-edit-cancel-btn"
+                onClick={() => deleteDialogRef.current?.close()}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="user-edit-btn user-edit-save-btn"
+                onClick={handleConfirmDelete}
+              >
+                OK
+              </button>
+            </div>
+          </dialog>
         </div>
       </div>
     );

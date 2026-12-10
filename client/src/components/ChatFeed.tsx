@@ -19,9 +19,13 @@ interface ChatFeedProps {
   messages: ChatMessage[];
   /** Passed down to each message so the Copy button can copy a reply. */
   onCopy?: (text: string) => void;
+  /** Passed down to each message so the Edit action can save a new text. */
+  onEdit?: (messageId: string, newText: string) => void;
+  /** Passed down to each message so the Delete action can remove it. */
+  onDelete?: (messageId: string) => void;
 }
 
-export default function ChatFeed({ messages, onCopy }: ChatFeedProps) {
+export default function ChatFeed({ messages, onCopy, onEdit, onDelete }: ChatFeedProps) {
   const endRef = useRef<HTMLDivElement>(null);
 
   // Keep the newest message in view.
@@ -41,7 +45,13 @@ export default function ChatFeed({ messages, onCopy }: ChatFeedProps) {
         aria-label={`Conversation with ${GUIDE_NAME}`}
       >
         {messages.map((message) => (
-          <MessageBubble key={message.id} message={message} onCopy={onCopy} />
+          <MessageBubble
+            key={message.id}
+            message={message}
+            onCopy={onCopy}
+            onEdit={onEdit}
+            onDelete={onDelete}
+          />
         ))}
       </div>
       <div ref={endRef} />

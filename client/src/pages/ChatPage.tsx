@@ -46,9 +46,52 @@ const DEMO_PROMPTS = [
 
 export function ChatPage() {
   const [mode, setMode] = useState<ChatMode>('learning');
+  const [messages, setMessages] = useState<ChatMessage[]>(DEMO_MESSAGES);
 
   function handleSend(text: string) {
     console.info(`[${mode}] Sent:`, text);
+  }
+
+  function handleCopy(text: string) {
+    navigator.clipboard?.writeText(text).catch((error: unknown) => {
+      console.error('Copy failed:', error);
+    });
+  }
+
+  function handleEdit(messageId: string, newText: string) {
+    const index = messages.findIndex((msg) => msg.id === messageId);
+    if (index === -1) {
+      return;
+    }
+
+    const updatedHistory = messages
+      .slice(0, index + 1)
+      .map((msg) =>
+        msg.id === messageId ? { ...msg, text: newText, timestamp: Date.now() } : msg,
+      );
+
+    const newReply: ChatMessage = {
+      id: `demo-reply-${Date.now()}`,
+      sender: 'poseidon',
+      text: `The tides shift with your revised words: "${newText}".`,
+      timestamp: Date.now(),
+      mode: 'immersion',
+    };
+
+    setMessages([...updatedHistory, newReply]);
+  }
+
+  function handleDelete(messageId: string) {
+    const index = messages.findIndex((msg) => msg.id === messageId);
+    if (index === -1) {
+      return;
+    }
+
+    setMessages((prev) =>
+      prev.filter(
+        (msg, i) => msg.id !== messageId && !(i === index + 1 && msg.sender === 'poseidon'),
+      ),
+    );
   }
 
   return (
@@ -56,7 +99,12 @@ export function ChatPage() {
       <div className="ocean-glow" aria-hidden="true" />
       <Nav />
       <div className="visit__scroll">
-        <ChatFeed messages={DEMO_MESSAGES} />
+        <ChatFeed
+          messages={messages}
+          onCopy={handleCopy}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+        />
       </div>
       <footer className="visit-dock">
         <StarterChips prompts={DEMO_PROMPTS} />
