@@ -32,15 +32,15 @@ const DEMO_PROMPTS = [
 ];
 
 export function ChatPage() {
-  const { messages, isThinking, sendMessage, editMessage, deleteMessage } = useMuseumChat();
-  const [mode, setMode] = useState<ChatMode>('learning');
+  const { mode, messages, isThinking, sendMessage, editMessage, deleteMessage, switchMode } =
+    useMuseumChat();
   const [pendingMode, setPendingMode] = useState<ChatMode | null>(null);
 
   //CommandDock's mode toggle calls this. Ask for confirmation first, unless the
   // visitor has ticked "Don't ask again" earlier.
   function handleRequestModeChange(newMode: ChatMode) {
     if (shouldSkipModeSwitchWarning()) {
-      setMode(newMode);
+      switchMode(newMode);
       return;
     }
     setPendingMode(newMode);
@@ -48,7 +48,7 @@ export function ChatPage() {
 
   function handleConfirmModeSwitch() {
     if (pendingMode) {
-      setMode(pendingMode);
+      switchMode(pendingMode);
     }
     setPendingMode(null);
   }
