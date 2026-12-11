@@ -23,9 +23,17 @@ interface ChatFeedProps {
   onEdit?: (messageId: string, newText: string) => void;
   /** Passed down to each message so the Delete action can remove it. */
   onDelete?: (messageId: string) => void;
+  /** Passed down to each message so the Learning Mode reply can switch back to Immersion. */
+  onSwitchToImmersion?: () => void;
 }
 
-export default function ChatFeed({ messages, onCopy, onEdit, onDelete }: ChatFeedProps) {
+export default function ChatFeed({
+  messages,
+  onCopy,
+  onEdit,
+  onDelete,
+  onSwitchToImmersion,
+}: ChatFeedProps) {
   const endRef = useRef<HTMLDivElement>(null);
 
   // Keep the newest message in view.
@@ -51,6 +59,7 @@ export default function ChatFeed({ messages, onCopy, onEdit, onDelete }: ChatFee
             onCopy={onCopy}
             onEdit={onEdit}
             onDelete={onDelete}
+            onSwitchToImmersion={onSwitchToImmersion}
           />
         ))}
       </div>

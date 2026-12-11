@@ -7,6 +7,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/museumOfTheSea';
+import CitationBox from './CitationBox';
 import Trident from './icons/Trident';
 import './MessageBubble.css';
 
@@ -19,6 +20,8 @@ interface MessageBubbleProps {
   onEdit?: (messageId: string, newText: string) => void;
   /** Called with the message id when the visitor deletes their own message. */
   onDelete?: (messageId: string) => void;
+  /** Called when the visitor clicks "Switch to Immersion Mode" on a fourth-wall reply in Learning Mode. */
+  onSwitchToImmersion?: () => void;
 }
 
 /**
@@ -29,8 +32,15 @@ interface MessageBubbleProps {
  * gold trident badge and a Copy button.
  */
 
-export default function MessageBubble({ message, onCopy, onEdit, onDelete }: MessageBubbleProps) {
+export default function MessageBubble({
+  message,
+  onCopy,
+  onEdit,
+  onDelete,
+  onSwitchToImmersion,
+}: MessageBubbleProps) {
   const [isEditing, setIsEditing] = useState(false);
+  const [showCitations, setShowCitations] = useState(false);
   const [draftText, setDraftText] = useState(message.text);
   const deleteDialogRef = useRef<HTMLDialogElement>(null);
 
@@ -213,6 +223,11 @@ export default function MessageBubble({ message, onCopy, onEdit, onDelete }: Mes
     );
   }
 
+  const isLearningMode = message.mode === 'learning';
+  const hasCitations = isLearningMode && Boolean(message.citations && message.citations.length > 0);
+  const showImmersionSwitch = isLearningMode && Boolean(message.isFourthWall);
+  const citationBoxId = `citations-${message.id}`;
+
   return (
     <div className="message-row message-row-poseidon">
       <div className="poseidon-avatar">
@@ -245,7 +260,45 @@ export default function MessageBubble({ message, onCopy, onEdit, onDelete }: Mes
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
             </svg>
           </button>
+
+          {hasCitations && (
+            <button
+              type="button"
+              className={`citation-toggle-btn ${showCitations ? 'citation-toggle-active' : ''}`}
+              onClick={() => setShowCitations((prev) => !prev)}
+              aria-expanded={showCitations}
+              aria-controls={citationBoxId}
+              aria-label={showCitations ? 'Hide source citations' : 'Show source citations'}
+              title={showCitations ? 'Hide sources' : 'View sources'}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </button>
+          )}
         </div>
+
+        {hasCitations && showCitations && message.citations && (
+          <CitationBox id={citationBoxId} citations={message.citations} />
+        )}
+
+        {showImmersionSwitch && (
+          <button type="button" className="switch-immersion-btn" onClick={onSwitchToImmersion}>
+            <Trident size={16} />
+            <span>Switch to Immersion Mode</span>
+          </button>
+        )}
       </div>
     </div>
   );
