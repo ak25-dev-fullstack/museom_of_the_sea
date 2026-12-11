@@ -8,6 +8,7 @@
 import { useState } from 'react';
 import ChatFeed from '../components/ChatFeed';
 import CommandDock from '../components/CommandDock';
+import ModeSwitchModal, { MODE_SWITCH_SKIP_KEY } from '../components/ModeSwitchModal';
 import Nav from '../components/Header';
 import StarterChips from '../components/StarterChips';
 import type { ChatMessage, ChatMode } from '../types/museumOfTheSea';
@@ -37,6 +38,15 @@ const DEMO_MESSAGES: ChatMessage[] = [
   },
 ];
 
+/**True when the visitor ticked "Don't ask again". Storage errors count as "not skipped".  */
+function shouldSkipModeSwitchWarning(): boolean {
+  try {
+    return window.localStorage.getItem(MODE_SWITCH_SKIP_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
 const DEMO_PROMPTS = [
   'Who are you, Poseidon?',
   'How deep is the Mariana Trench?',
@@ -47,6 +57,24 @@ const DEMO_PROMPTS = [
 export function ChatPage() {
   const [mode, setMode] = useState<ChatMode>('learning');
   const [messages, setMessages] = useState<ChatMessage[]>(DEMO_MESSAGES);
+  const [pendingMode, setPendingMode] = useState<ChatMode | null>(null);
+
+  //CommandDock's mode toggle calls this. Ask for confirmation first, unless the
+  // visitor has ticked "Don't ask again" earlier.
+  function handleRequestModeChange(newMode: ChatMode) {
+    if (shouldSkipModeSwitchWarning()) {
+      setMode(newMode);
+      return;
+    }
+    setPendingMode(newMode);
+  }
+
+  function handleConfirmModeSwitch() {
+    if (pendingMode) {
+      setMode(pendingMode);
+    }
+    setPendingMode(null);
+  }
 
   function handleSend(text: string) {
     console.info(`[${mode}] Sent:`, text);
@@ -112,9 +140,15 @@ export function ChatPage() {
           mode={mode}
           isThinking={false}
           onSend={handleSend}
-          onRequestModeChange={setMode}
+          onRequestModeChange={handleRequestModeChange}
         />
       </footer>
+      <ModeSwitchModal
+        isOpen={pendingMode !== null}
+        targetMode={pendingMode ?? 'learning'}
+        onConfirm={handleConfirmModeSwitch}
+        onCancel={() => setPendingMode(null)}
+      />
     </div>
   );
 }
