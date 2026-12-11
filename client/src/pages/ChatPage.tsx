@@ -1,9 +1,9 @@
 /**
  * @module pages/ChatPage
  *
- * The conversation with the guide. A demo for now: the team's chat UI
- * (header, feed, bubbles, starter chips) with a fixed set of messages, until
- * the chat state is built.
+ * The conversation with the guide. Chat state comes from `useMuseumChat`,
+ * which sends questions to `/api/chat`. Switching mode asks for confirmation
+ * first (ModeSwitchModal) unless the visitor chose "Don't ask again".
  */
 import { useState } from 'react';
 import ChatFeed from '../components/ChatFeed';
