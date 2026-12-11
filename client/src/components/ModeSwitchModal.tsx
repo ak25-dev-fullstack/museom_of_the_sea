@@ -95,48 +95,50 @@ export default function ModeSwitchModal({
       onCancel={handleCancel}
       onClick={handleBackdropClick}
     >
-      <div
-        className={`mode-modal-badge ${
-          isSwitchingToImmersion ? 'mode-modal-badge-gold' : 'mode-modal-badge-cyan'
-        }`}
-        aria-hidden="true"
-      >
-        {isSwitchingToImmersion ? <Trident size={22} /> : <Book size={22} />}
-      </div>
-
-      <h2 id={titleId} className="mode-modal-title">
-        {isSwitchingToImmersion ? 'Switch to Immersion Mode?' : 'Switch to Learning Mode?'}
-      </h2>
-
-      <p id={descId} className="mode-modal-desc">
-        {isSwitchingToImmersion
-          ? 'Poseidon will speak fully in character, and source citations will stay hidden.'
-          : 'Poseidon will give calm, factual museum answers, with source citations you can open.'}
-      </p>
-
-      <label className="mode-modal-checkbox-row">
-        <input
-          type="checkbox"
-          className="mode-modal-checkbox"
-          checked={dontAskAgain}
-          onChange={(event) => setDontAskAgain(event.target.checked)}
-        />
-        <span>Don&apos;t ask again</span>
-      </label>
-
-      <div className="mode-modal-actions">
-        <button type="button" className="mode-modal-btn mode-modal-cancel-btn" onClick={onCancel}>
-          Cancel
-        </button>
-        <button
-          type="button"
-          className={`mode-modal-btn ${
-            isSwitchingToImmersion ? 'mode-modal-confirm-gold' : 'mode-modal-confirm-cyan'
+      <div className="mode-modal-body">
+        <div
+          className={`mode-modal-badge ${
+            isSwitchingToImmersion ? 'mode-modal-badge-gold' : 'mode-modal-badge-cyan'
           }`}
-          onClick={handleConfirm}
+          aria-hidden="true"
         >
-          {isSwitchingToImmersion ? 'Enter Immersion Mode' : 'Enter Learning Mode'}
-        </button>
+          {isSwitchingToImmersion ? <Trident size={22} /> : <Book size={22} />}
+        </div>
+
+        <h2 id={titleId} className="mode-modal-title">
+          {isSwitchingToImmersion ? 'Switch to Immersion Mode?' : 'Switch to Learning Mode?'}
+        </h2>
+
+        <p id={descId} className="mode-modal-desc">
+          {isSwitchingToImmersion
+            ? 'Poseidon will speak fully in character, and source citations will stay hidden.'
+            : 'Poseidon will give calm, factual museum answers, with source citations you can open.'}
+        </p>
+
+        <label className="mode-modal-checkbox-row">
+          <input
+            type="checkbox"
+            className="mode-modal-checkbox"
+            checked={dontAskAgain}
+            onChange={(event) => setDontAskAgain(event.target.checked)}
+          />
+          <span>Don&apos;t ask again</span>
+        </label>
+
+        <div className="mode-modal-actions">
+          <button type="button" className="mode-modal-btn mode-modal-cancel-btn" onClick={onCancel}>
+            Cancel
+          </button>
+          <button
+            type="button"
+            className={`mode-modal-btn ${
+              isSwitchingToImmersion ? 'mode-modal-confirm-gold' : 'mode-modal-confirm-cyan'
+            }`}
+            onClick={handleConfirm}
+          >
+            {isSwitchingToImmersion ? 'Enter Immersion Mode' : 'Enter Learning Mode'}
+          </button>
+        </div>
       </div>
     </dialog>
   );

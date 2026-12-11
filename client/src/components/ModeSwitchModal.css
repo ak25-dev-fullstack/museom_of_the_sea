@@ -1,19 +1,22 @@
 .mode-modal {
   width: min(440px, calc(100% - 2rem));
-  padding: 1.5rem;
+  padding: 0;
   border-radius: 20px;
   border: 1px solid rgba(125, 211, 252, 0.35);
   background-color: var(--surface-dock);
   color: var(--color-text);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-  flex-direction: column;
-  gap: 0.9rem;
   animation: modeModalFadeIn 0.18s ease-out both;
 }
 
-/* The browser hides a closed dialog with display: none, so only lay it out when open. */
-.mode-modal[open] {
+/* The padding and gaps live on this inner wrapper, not the dialog, so a click
+   anywhere inside the modal lands on the wrapper or its children. Only a real
+   backdrop click has the dialog itself as its target. */
+.mode-modal-body {
+  padding: 1.5rem;
   display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
 .mode-modal::backdrop {
