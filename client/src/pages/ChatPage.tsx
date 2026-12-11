@@ -24,7 +24,7 @@ function shouldSkipModeSwitchWarning(): boolean {
   }
 }
 
-const DEMO_PROMPTS = [
+const STARTER_PROMPTS = [
   'Who are you, Poseidon?',
   'How deep is the Mariana Trench?',
   'Tell me about the Odyssey',
@@ -72,7 +72,11 @@ export function ChatPage() {
         />
       </div>
       <footer className="visit-dock">
-        <StarterChips prompts={DEMO_PROMPTS} />
+        <StarterChips
+          prompts={STARTER_PROMPTS}
+          onSelectPrompt={sendMessage}
+          disabled={isThinking}
+        />
         <CommandDock
           mode={mode}
           isThinking={isThinking}
