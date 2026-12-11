@@ -32,7 +32,7 @@ const DEMO_PROMPTS = [
 ];
 
 export function ChatPage() {
-  const { messages, editMessage, deleteMessage } = useMuseumChat();
+  const { messages, isThinking, sendMessage, editMessage, deleteMessage } = useMuseumChat();
   const [mode, setMode] = useState<ChatMode>('learning');
   const [pendingMode, setPendingMode] = useState<ChatMode | null>(null);
 
@@ -51,10 +51,6 @@ export function ChatPage() {
       setMode(pendingMode);
     }
     setPendingMode(null);
-  }
-
-  function handleSend(text: string) {
-    console.info(`[${mode}] Sent:`, text);
   }
 
   function handleCopy(text: string) {
@@ -79,8 +75,8 @@ export function ChatPage() {
         <StarterChips prompts={DEMO_PROMPTS} />
         <CommandDock
           mode={mode}
-          isThinking={false}
-          onSend={handleSend}
+          isThinking={isThinking}
+          onSend={sendMessage}
           onRequestModeChange={handleRequestModeChange}
         />
       </footer>
