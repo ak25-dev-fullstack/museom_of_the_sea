@@ -1,5 +1,4 @@
 import type { ChatCitation } from '../types/museumOfTheSea';
-import './CitationBox.css';
 
 interface CitationBoxProps {
   id: string;
