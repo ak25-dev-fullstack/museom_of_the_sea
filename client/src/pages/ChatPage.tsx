@@ -11,6 +11,7 @@ import CommandDock from '../components/CommandDock';
 import ModeSwitchModal, { MODE_SWITCH_SKIP_KEY } from '../components/ModeSwitchModal';
 import Nav from '../components/Header';
 import StarterChips from '../components/StarterChips';
+import ThinkingIndicator from '../components/ThinkingIndicator';
 import { useMuseumChat } from '../hooks/useMuseum';
 import type { ChatMode } from '../types/museumOfTheSea';
 import './ChatPage.css';
@@ -70,6 +71,11 @@ export function ChatPage() {
           onEdit={editMessage}
           onDelete={deleteMessage}
         />
+        {isThinking && (
+          <div className="visit__thinking">
+            <ThinkingIndicator />
+          </div>
+        )}
       </div>
       <footer className="visit-dock">
         <StarterChips
