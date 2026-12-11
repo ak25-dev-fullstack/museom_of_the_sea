@@ -70,6 +70,7 @@ export function ChatPage() {
           onCopy={handleCopy}
           onEdit={editMessage}
           onDelete={deleteMessage}
+          onSwitchToImmersion={() => handleRequestModeChange('immersion')}
         />
         {isThinking && (
           <div className="visit__thinking">
