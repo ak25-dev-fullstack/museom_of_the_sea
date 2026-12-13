@@ -1,4 +1,7 @@
-import { act, render, screen } from '@testing-library/react';
+// @vitest-environment jsdom
+// The client has no shared test setup, so this file sets up its own DOM.
+import '@testing-library/jest-dom/vitest';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CaptionCue } from '../audio/captions';
 import { VoiceCaption } from './VoiceCaption';
@@ -34,7 +37,10 @@ const spoken = () =>
 
 describe('VoiceCaption', () => {
   beforeEach(() => vi.useFakeTimers());
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
 
   it('shows nothing before the first word is spoken', () => {
     const { at } = setup();
