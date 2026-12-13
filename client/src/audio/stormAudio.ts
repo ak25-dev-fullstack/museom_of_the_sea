@@ -10,8 +10,8 @@
  * method is a safe no-op.
  */
 
-/** Overall volume when sound is on (0–1). */
-const MASTER_VOLUME = 0.8;
+/** Overall volume when sound is on (0–1). Kept low so the guide's voice is heard over it. */
+const MASTER_VOLUME = 0.35;
 
 /**
  * Fills a buffer with noise.
