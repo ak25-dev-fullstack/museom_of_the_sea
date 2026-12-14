@@ -5,9 +5,9 @@ import {
   FALLBACK_TEXT,
   refersToPoseidon,
 } from '../../src/services/chatService.js';
-import { loadContent } from '../../src/content/loadContent.js';
+import { loadAllContent } from '../../src/content/loadContent.js';
 
-const titanic = loadContent().entries.find((e) => e.id === 'rms_titanic_solas_1912')!;
+const titanic = loadAllContent().entries.find((e) => e.id === 'rms_titanic_solas_1912')!;
 
 describe('answerMessage', () => {
   it('uses historicalContext and adds a citation in Learning Mode', () => {
