@@ -30,6 +30,21 @@ describe('Museum of the Sea API (whole app, real content)', () => {
     ['What is the high seas treaty?', 'un_high_seas_treaty_bbnj'], // Ocean Governance & Recovery
   ];
 
+  // One question per topic in gods.json and mythological-creatures.json.
+  // Before B-10 these all got the "not found" line, because only
+  // the-changing-sea.json was loaded.
+  questions.push(
+    ['Who is Kronos?', 'god_kronos'], // Titans & Primordials
+    ['Who is Triton?', 'god_triton'], // Sea Deities
+    ['Tell me about Heracles', 'god_heracles'], // Minor Deities & Heroes
+    ['Tell me about Zeus', 'god_zeus'], // Olympian Gods
+    ['Tell me about the Cyclops', 'creature_polyphemus'], // Giants & Cyclopes
+    ['Tell me about Pegasus', 'creature_pegasus'], // Divine Steeds & Animals
+    ['Who is Scylla?', 'creature_scylla'], // Sea Monsters
+    ['What is the Minotaur?', 'creature_minotaur'], // Mythic Hybrids & Monsters
+    ['Tell me about the sirens', 'creature_sirens'], // Sea Beings & Spirits
+  );
+
   for (const [question, expectedId] of questions) {
     it(`learning: "${question}" -> ${expectedId}`, async () => {
       const reply = await ask(question, 'learning');
