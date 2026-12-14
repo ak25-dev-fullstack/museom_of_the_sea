@@ -1,10 +1,11 @@
 /**
  * @module content/schema
  *
- * TypeScript types and a hand-written checker for
- * server/src/data/the-changing-sea.json. The types match the real keys
- * in the JSON file. The checker throws a ContentError if a field is
- * missing, the wrong type, an invalid value, or an unknown key.
+ * TypeScript types and a hand-written checker for the three content files
+ * in server/src/data: the-changing-sea.json, gods.json and
+ * mythological-creatures.json. The types match the real keys in the JSON
+ * files. The checker throws a ContentError if a field is missing, the wrong
+ * type, an invalid value, or an unknown key.
  */
 
 /** Thrown when the content file is missing, broken or invalid. */
