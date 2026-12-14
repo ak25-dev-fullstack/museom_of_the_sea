@@ -26,6 +26,16 @@ describe('POST /api/chat', () => {
     expect(res.body.reply.citation.entryId).toBe('creature_cretan_bull');
   });
 
+  it('answers "Who are you?" with Poseidon himself', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'Who are you?', mode: 'learning' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.reply.matched).toBe(true);
+    expect(res.body.reply.citation.entryId).toBe('god_poseidon');
+  });
+
   it('answers an Immersion Mode question without a citation', async () => {
     const res = await request(app)
       .post('/api/chat')
