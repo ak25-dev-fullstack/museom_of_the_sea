@@ -1,0 +1,63 @@
+{
+  "questions": [
+    {
+      "text": "Why did the Titanic sink so fast after hitting the iceberg?",
+      "expect": "rms_titanic_solas_1912"
+    },
+    {
+      "text": "What did the Trieste find at the bottom of Challenger Deep?",
+      "expect": "trieste_mariana_trench_1960"
+    },
+    {
+      "text": "How much oil leaked from the Deepwater Horizon rig in the Gulf of Mexico?",
+      "expect": "deepwater_horizon_disaster_2010"
+    },
+    {
+      "text": "Why are so many coral reefs turning white?",
+      "expect": "global_coral_bleaching_events"
+    },
+    {
+      "text": "What did the Challenger expedition discover in the 1870s?",
+      "expect": "hms_challenger_expedition_1872"
+    },
+    {
+      "text": "How did the Suez Canal let fish move into the Mediterranean?",
+      "expect": "suez_canal_lessepsian_migration"
+    },
+    {
+      "text": "What happened when the Americans tested atomic bombs at Bikini?",
+      "expect": "bikini_atoll_nuclear_tests_1946"
+    },
+    {
+      "text": "Why was commercial whaling banned in 1986?",
+      "expect": "industrial_whaling_and_1986_moratorium"
+    },
+    { "text": "How does ship noise hurt whales?", "expect": "shipping_noise_whale_strikes" },
+    { "text": "What is happening to the ice in the Arctic?", "expect": "arctic_sea_ice_retreat" },
+    {
+      "text": "How did Odysseus escape from the cave of Polyphemus?",
+      "expect": "creature_polyphemus"
+    },
+    { "text": "Why did Athena turn Medusa into a monster?", "expect": "creature_medusa" },
+    {
+      "text": "How did Perseus save Andromeda from the sea monster?",
+      "expect": "creature_ethiopian_cetus"
+    },
+    {
+      "text": "What was the name of the winged horse born from Medusa?",
+      "expect": "creature_pegasus"
+    },
+    { "text": "Who swallowed his children and was overthrown by Zeus?", "expect": "god_kronos" },
+    { "text": "Which god forged weapons in his volcano workshop?", "expect": "god_hephaestus" },
+    { "text": "Who is the sea nymph that married Peleus?", "expect": "god_thetis" },
+    {
+      "text": "Tell me about the giant who could walk through the sea",
+      "expect": "creature_orion"
+    },
+    { "text": "What is the story of the golden fleece ram?", "expect": "creature_golden_ram" },
+    {
+      "text": "Who were the cannibal giants that sank Odysseus's ships?",
+      "expect": "creature_laestrygonians"
+    }
+  ]
+}
