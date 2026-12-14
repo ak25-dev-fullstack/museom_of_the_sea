@@ -12,6 +12,11 @@
  * Field weights (from the Backend Test Plan): a word in the entry title
  * counts 3 times, a word in keywords counts 2 times, and a word in
  * historicalContext counts once.
+ *
+ * Name bonus: a word like "poseidon" is in most entries, so BM25 treats it as
+ * common and unimportant. To make "Tell me about Poseidon" find Poseidon, an
+ * entry gets up to {@link NAME_BONUS} extra points for how much of its name
+ * (its title without any bracketed part) is in the question.
  */
 import type { ContentEntry } from '../content/schema.js';
 import { tokenise } from './tokenise.js';
@@ -23,6 +28,8 @@ export const TOKEN_WEIGHT = 2;
 export const SUMMARY_WEIGHT = 1;
 /** Results scoring below this are treated as "no match" (Backend Test Plan). */
 export const RELEVANCE_FLOOR = 0.75;
+/** The most extra points an entry can get for its name being in the question. */
+export const NAME_BONUS = 2;
 
 /** One entry, prepared for searching. */
 export interface IndexedEntry {
@@ -31,6 +38,8 @@ export interface IndexedEntry {
   termCounts: Map<string, number>;
   /** Total weighted words in this entry. */
   length: number;
+  /** Words in the entry's name: its title without any bracketed part. */
+  nameTerms: string[];
 }
 
 /** Everything BM25 needs, built once at start-up. */
@@ -56,6 +65,14 @@ function addWords(termCounts: Map<string, number>, text: string, weight: number)
   return added;
 }
 
+/**
+ * The name words of a title, without any bracketed part.
+ * "Poseidon (Neptune)" gives ['poseidon'].
+ */
+export function nameTermsOf(title: string): string[] {
+  return [...new Set(tokenise(title.replace(/\([^)]*\)/g, ' ')))];
+}
+
 /** Builds the search index for a list of entries. */
 export function buildIndex(entries: ContentEntry[]): SearchIndex {
   const indexed: IndexedEntry[] = [];
@@ -72,7 +89,7 @@ export function buildIndex(entries: ContentEntry[]): SearchIndex {
     for (const term of termCounts.keys()) {
       docFrequency.set(term, (docFrequency.get(term) ?? 0) + 1);
     }
-    indexed.push({ entry, termCounts, length });
+    indexed.push({ entry, termCounts, length, nameTerms: nameTermsOf(entry.title) });
     totalLength += length;
   }
 
@@ -106,6 +123,18 @@ export function scoreEntry(index: SearchIndex, item: IndexedEntry, queryTerms: s
 }
 
 /**
+ * Extra points for an entry whose name is in the question: NAME_BONUS times
+ * the share of its name words found in the question. "Poseidon" gets 2;
+ * "Delphin, the Dolphin of Poseidon" gets 2 x 1/3 for the same question.
+ */
+export function nameBonus(item: IndexedEntry, queryTerms: string[]): number {
+  if (item.nameTerms.length === 0) return 0;
+  const asked = new Set(queryTerms);
+  const found = item.nameTerms.filter((term) => asked.has(term)).length;
+  return NAME_BONUS * (found / item.nameTerms.length);
+}
+
+/**
  * Searches the index. Returns hits above the relevance floor, best first.
  * Equal scores are sorted by entry id (A to Z) so results never change order.
  *
@@ -117,7 +146,7 @@ export function search(index: SearchIndex, query: string, limit = 3): SearchResu
 
   const results: SearchResult[] = [];
   for (const item of index.entries) {
-    const score = scoreEntry(index, item, queryTerms);
+    const score = scoreEntry(index, item, queryTerms) + nameBonus(item, queryTerms);
     if (score >= RELEVANCE_FLOOR) {
       results.push({ entry: item.entry, score });
     }

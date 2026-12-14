@@ -1,7 +1,16 @@
 import { describe, it, expect } from 'vitest';
 import type { ContentEntry } from '../../src/content/schema.js';
-import { loadContent } from '../../src/content/loadContent.js';
-import { buildIndex, idf, scoreEntry, search, RELEVANCE_FLOOR } from '../../src/engine/bm25.js';
+import { loadAllContent, loadContent } from '../../src/content/loadContent.js';
+import {
+  buildIndex,
+  idf,
+  nameBonus,
+  nameTermsOf,
+  scoreEntry,
+  search,
+  NAME_BONUS,
+  RELEVANCE_FLOOR,
+} from '../../src/engine/bm25.js';
 
 /** Makes a small fake entry. Only the searched fields matter here. */
 function makeEntry(
@@ -88,5 +97,41 @@ describe('BM25 search', () => {
 
   it('respects the limit', () => {
     expect(search(realIndex, 'oil spill 1989', 2).length).toBeLessThanOrEqual(2);
+  });
+});
+
+describe('BM25 name bonus', () => {
+  // All three content files, so the gods and creatures are in.
+  const allIndex = buildIndex(loadAllContent().entries);
+
+  it('takes name words from the title without the bracketed part', () => {
+    expect(nameTermsOf('Poseidon (Neptune)')).toEqual(['poseidon']);
+    expect(nameTermsOf('Delphin, the Dolphin of Poseidon')).toEqual([
+      'delphin',
+      'dolphin',
+      'poseidon',
+    ]);
+  });
+
+  it('gives the full bonus for a whole name and a share for part of one', () => {
+    const poseidon = allIndex.entries.find((item) => item.entry.id === 'god_poseidon')!;
+    const delphin = allIndex.entries.find((item) => item.entry.id === 'creature_delphin')!;
+    expect(nameBonus(poseidon, ['poseidon'])).toBe(NAME_BONUS);
+    expect(nameBonus(delphin, ['poseidon'])).toBeCloseTo(NAME_BONUS / 3);
+    expect(nameBonus(poseidon, ['titanic'])).toBe(0);
+  });
+
+  it('finds Poseidon first when asked about Poseidon', () => {
+    expect(search(allIndex, 'Tell me about Poseidon')[0]?.entry.id).toBe('god_poseidon');
+    expect(search(allIndex, 'Who is Poseidon?')[0]?.entry.id).toBe('god_poseidon');
+  });
+
+  it('still finds other entries by name (Titanic guard)', () => {
+    const results = search(allIndex, 'Tell me about the Titanic');
+    expect(results[0]?.entry.id).toBe('rms_titanic_solas_1912');
+  });
+
+  it('gives no bonus to an off-topic question (cake guard)', () => {
+    expect(search(allIndex, 'How do I bake a cake?')).toEqual([]);
   });
 });
