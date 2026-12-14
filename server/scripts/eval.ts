@@ -1,0 +1,40 @@
+/**
+ * `npm run eval -w server`: asks every test question in Learning Mode and
+ * prints how many found the right entry.
+ *
+ * - eval/questions.json: the tuning set. Change the search or keywords until
+ *   this goes up.
+ * - eval/heldout.json: the held-out set. Never tune on it. If a change makes
+ *   this go down, undo the change.
+ *
+ * It only reports. It never fails the build, so it is not part of `npm test`.
+ */
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { answerMessage } from '../src/services/chatService.js';
+import { evaluate, parseQuestions } from '../src/eval/evaluate.js';
+
+const QUESTION_FILES = ['questions.json', 'heldout.json'];
+
+/** The entry id that answered, or null for "not found". */
+function answer(text: string): string | null {
+  return answerMessage(text, 'learning').citation?.entryId ?? null;
+}
+
+for (const fileName of QUESTION_FILES) {
+  const filePath = fileURLToPath(new URL(`../eval/${fileName}`, import.meta.url));
+  const questions = parseQuestions(JSON.parse(readFileSync(filePath, 'utf8')));
+  const report = evaluate(questions, answer);
+
+  console.info(`\n${fileName}`);
+  console.info(`  Score: ${report.score}% (${report.counts.correct} of ${report.total} correct)`);
+  console.info(`  wrong entry: ${report.counts.wrongEntry}`);
+  console.info(`  missed:      ${report.counts.missed} (said "not found", but an entry exists)`);
+  console.info(`  false match: ${report.counts.falseMatch} (answered an off-topic question)`);
+
+  for (const failure of report.failures) {
+    const expected = failure.expected ?? 'not found';
+    const got = failure.got ?? 'not found';
+    console.info(`  [${failure.outcome}] "${failure.text}" -> ${got} (expected ${expected})`);
+  }
+}
