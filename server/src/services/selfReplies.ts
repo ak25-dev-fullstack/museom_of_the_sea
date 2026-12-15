@@ -1,0 +1,155 @@
+/**
+ * @module services/selfReplies
+ *
+ * Poseidon's short replies that do not come from a museum entry. The content
+ * owner edits the lines here; chatService.ts holds the logic.
+ *
+ * - SELF_REPLIES: general questions about Poseidon, picked by a topic word
+ *   ("How old are you?" -> age). Learning lines use only facts from the
+ *   god_poseidon entry and its citations, which the reply cites.
+ * - SMALL_TALK_REPLIES: apologies, "how are you", thanks, goodbyes and
+ *   greetings. They are not museum answers, so they have no citation.
+ *
+ * The phrase lists come from the old fix/poseidon-self-questions branch
+ * (df2007c, conversationPhrases.ts). Keep them apart from the insult list.
+ */
+import type { ChatMode } from '@museum/shared';
+
+/** One line for each mode. */
+export type ModeLines = Readonly<Record<ChatMode, string>>;
+
+/** What a general question about Poseidon can ask after. */
+export const SELF_TOPICS = ['age', 'domain', 'home', 'names'] as const;
+
+/** One of SELF_TOPICS. */
+export type SelfTopic = (typeof SELF_TOPICS)[number];
+
+/**
+ * The words that pick each topic, written as `tokenise` leaves them. Every
+ * word must also be in ABOUT_SELF_WORDS (chatService.ts). A test checks this.
+ */
+export const SELF_TOPIC_WORDS: Readonly<Record<SelfTopic, readonly string[]>> = {
+  age: ['old', 'age'],
+  domain: ['god', 'deity', 'power', 'powers'],
+  home: ['live', 'home', 'dwell'],
+  names: ['name', 'called'],
+};
+
+/** Poseidon's reply for each topic. Awaiting content owner approval. */
+export const SELF_REPLIES: Readonly<Record<SelfTopic, ModeLines>> = {
+  age: {
+    immersion:
+      'I was old before Olympus had a king. Kronos swallowed me at birth, and I waited in his belly until Zeus set me free. Count my years in tides, mortal, not candles.',
+    learning:
+      'In Greek myth Poseidon is a son of the Titans Kronos and Rhea. Kronos swallowed his children at birth, and Zeus later made him bring them back up (Hesiod, Theogony 453–497). His name, Po-se-da-o, is already on Bronze Age Linear B tablets from Pylos and Knossos.',
+  },
+  domain: {
+    immersion:
+      'The sea is mine, every wave and every wreck. I shake the earth when I am angry, I draw springs from dry rock, and I gave mortals the horse.',
+    learning:
+      'Poseidon was the Greek god of the sea, storms, earthquakes, freshwater springs and horses. Greeks called him Ennosigaios (Earth-shaker) and Hippios (Lord of horses), and sailors prayed to him for safe voyages.',
+  },
+  home: {
+    immersion:
+      'My palace lies beneath the waves at Aegae, all gold, with bronze-hoofed horses in its stables. When Zeus calls I take my seat on Olympus, but the deep is my home.',
+    learning:
+      "In Homer's Iliad (Book 13), Poseidon lives in a golden palace under the sea at Aegae and also takes his seat on Mount Olympus. His great sanctuaries included Cape Sounion and the Isthmus of Corinth.",
+  },
+  names: {
+    immersion:
+      'Mortals call me Earth-shaker, Lord of Horses and Saviour of Ships. Rome called me Neptune. Choose one, and say it with respect.',
+    learning:
+      'Poseidon appears as Po-se-da-o on Mycenaean Linear B tablets. His epithets include Ennosigaios (Earth-shaker), Hippios (Lord of horses) and Asphaleios (the steady one). The Romans linked him with Neptune.',
+  },
+};
+
+/** The small-talk groups, in the order that decides which one answers. */
+export const SMALL_TALK_GROUPS = ['apology', 'howAreYou', 'thanks', 'bye', 'greeting'] as const;
+
+/** One of SMALL_TALK_GROUPS. */
+export type SmallTalkGroup = (typeof SMALL_TALK_GROUPS)[number];
+
+/**
+ * Whole messages that are small talk. Written lowercase with single spaces
+ * and no punctuation ("I'm sorry" is "i m sorry"), as chatService compares them.
+ */
+export const SMALL_TALK: Readonly<Record<SmallTalkGroup, readonly string[]>> = {
+  apology: [
+    'i meant no offence', 'i meant no offense', 'no offence', 'no offense', 'sorry', 'i m sorry',
+    'i am sorry', 'so sorry', 'forgive me', 'i apologise', 'i apologize', 'my apologies',
+    'apologies', 'pardon me', 'i beg your pardon', 'i didn t mean it', 'i did not mean it',
+  ],
+  howAreYou: [
+    'how are you', 'how are u', 'how r u', 'how is it going', 'how s it going', 'how are things',
+    'how do you do', 'how have you been', 'are you well', 'are you ok', 'you ok',
+    'how are you doing',
+  ],
+  thanks: [
+    'thanks', 'thank you', 'thank u', 'thx', 'cheers', 'much appreciated', 'appreciate it',
+    'many thanks', 'thank you so much', 'thanks so much', 'thanks a lot', 'thank you very much',
+    'thanks very much',
+  ],
+  bye: [
+    'bye', 'goodbye', 'good bye', 'see you', 'see ya', 'farewell', 'good night', 'see you later',
+    'catch you later', 'later',
+  ],
+  greeting: [
+    'hello', 'hi', 'hey', 'hiya', 'howdy', 'greetings', 'good morning', 'good afternoon',
+    'good evening', 'good day', 'ahoy', 'what s up',
+  ],
+}; // prettier-ignore
+
+/**
+ * Ways of addressing Poseidon. They are removed before the small-talk check,
+ * so "Thanks, great Poseidon" is thanks. Longest first.
+ */
+export const ADDRESS_WORDS: readonly string[] = [
+  'lord poseidon', 'great poseidon', 'mighty poseidon', 'earth shaker', 'my lord', 'poseidon',
+  'lord',
+]; // prettier-ignore
+
+/** Poseidon's reply for each small-talk group. Awaiting content owner approval. */
+export const SMALL_TALK_REPLIES: Readonly<Record<SmallTalkGroup, ModeLines>> = {
+  apology: {
+    immersion: 'Your words are heard. The waters grow calm, for now.',
+    learning: 'No problem. Ask about Poseidon, sea creatures or the changing ocean.',
+  },
+  howAreYou: {
+    immersion: 'Restless, as the sea always is. Few mortals think to ask.',
+    learning: "I'm ready to help. Ask about Poseidon, sea creatures or the changing ocean.",
+  },
+  thanks: {
+    immersion: 'Your gratitude is noted, mortal. The sea gives freely, for now.',
+    learning: "You're welcome. Ask about another god, creature or ocean event.",
+  },
+  bye: {
+    immersion: 'Go, then. The tide will remember you.',
+    learning: 'Goodbye, and thanks for visiting.',
+  },
+  greeting: {
+    immersion: 'Speak, mortal. The ocean listens.',
+    learning: 'Hello! Ask about Poseidon, sea creatures or the changing ocean.',
+  },
+};
+
+/**
+ * Short lines put in front of an answer when small talk starts a question
+ * ("Thank you, who are you?"). A group with a lead-in can start a question;
+ * a group without one only counts as a whole message ("How do you do
+ * earthquakes?" is a question, not "how do you do"). Awaiting content owner
+ * approval.
+ */
+export const SMALL_TALK_LEADS: Readonly<Partial<Record<SmallTalkGroup, ModeLines>>> = {
+  apology: {
+    immersion: 'Your words are heard, mortal.',
+    learning: 'No problem.',
+  },
+  thanks: {
+    immersion: 'You are welcome, mortal.',
+    learning: "You're welcome.",
+  },
+  greeting: {
+    immersion: 'Greetings, mortal.',
+    learning: 'Hello!',
+  },
+};

@@ -1,13 +1,30 @@
 import { describe, it, expect } from 'vitest';
 import {
+  ABOUT_SELF_WORDS,
   answerMessage,
   asksAboutPoseidonHimself,
   FALLBACK_TEXT,
   refersToPoseidon,
+  selfTopic,
+  splitSmallTalk,
 } from '../../src/services/chatService.js';
+import {
+  SELF_REPLIES,
+  SELF_TOPIC_WORDS,
+  SELF_TOPICS,
+  SMALL_TALK_GROUPS,
+  SMALL_TALK_LEADS,
+  SMALL_TALK_REPLIES,
+} from '../../src/services/selfReplies.js';
 import { loadAllContent } from '../../src/content/loadContent.js';
 
 const titanic = loadAllContent().entries.find((e) => e.id === 'rms_titanic_solas_1912')!;
+const poseidon = loadAllContent().entries.find((e) => e.id === 'god_poseidon')!;
+const leads = {
+  thanks: SMALL_TALK_LEADS.thanks!,
+  greeting: SMALL_TALK_LEADS.greeting!,
+  apology: SMALL_TALK_LEADS.apology!,
+};
 
 describe('answerMessage', () => {
   it('uses historicalContext and adds a citation in Learning Mode', () => {
@@ -103,15 +120,218 @@ describe('answerMessage: "you" means Poseidon', () => {
     );
   });
 
-  it('gives the fallback line to "Thank you"', () => {
+  it('gives "Thank you" the thanks reply, not the fallback line', () => {
     const reply = answerMessage('Thank you', 'learning');
     expect(reply.matched).toBe(false);
-    expect(reply.text).toBe(FALLBACK_TEXT.learning);
+    expect(reply.text).toBe(SMALL_TALK_REPLIES.thanks.learning);
   });
 
   it('still answers the topic asked about (Titanic guard)', () => {
     expect(answerMessage('Do you know about the Titanic?', 'learning').citation?.entryId).toBe(
       'rms_titanic_solas_1912',
     );
+  });
+});
+
+describe('splitSmallTalk', () => {
+  it.each([
+    ['Thank you', 'thanks'],
+    ['Thanks, Poseidon!', 'thanks'],
+    ['Thank you so much', 'thanks'],
+    ['Hello', 'greeting'],
+    ['Good morning', 'greeting'],
+    ['Goodbye', 'bye'],
+    ['See you', 'bye'],
+    ['How are you?', 'howAreYou'],
+    ['Sorry', 'apology'],
+    ['I meant no offence, great Poseidon', 'apology'],
+  ])('finds "%s" as whole-message %s', (text, group) => {
+    expect(splitSmallTalk(text)).toEqual({ group, rest: '' });
+  });
+
+  it.each([
+    ['Thank you, who are you?', 'thanks', 'who are you'],
+    ['Thanks! Who is Zeus?', 'thanks', 'who is zeus'],
+    ['Hello Poseidon, how old are you?', 'greeting', 'how old are you'],
+    ['Sorry, great Poseidon, where do you live?', 'apology', 'where do you live'],
+  ])('splits "%s" into %s and "%s"', (text, group, rest) => {
+    expect(splitSmallTalk(text)).toEqual({ group, rest });
+  });
+
+  it.each([
+    'Who are you?',
+    'How do I bake a cake?',
+    'Hippocampus facts',
+    'How do you do earthquakes?',
+    'Later, what did Poseidon do?',
+  ])('is null for "%s", which does not start with small talk', (text) => {
+    expect(splitSmallTalk(text)).toBeNull();
+  });
+});
+
+describe('selfTopic', () => {
+  it.each([
+    ['How old are you?', 'age'],
+    ['What are you the god of?', 'domain'],
+    ['Where do you live?', 'home'],
+    ['What is your name?', 'names'],
+  ])('gives "%s" the topic %s', (text, topic) => {
+    expect(selfTopic(text)).toBe(topic);
+  });
+
+  it('is null without a topic word, without "you", or when something is named', () => {
+    expect(selfTopic('Who are you?')).toBeNull();
+    expect(selfTopic('How old is the Titanic?')).toBeNull();
+    expect(selfTopic('Who is your wife?')).toBeNull();
+  });
+});
+
+describe('answerMessage: small talk', () => {
+  it.each([
+    ['Thank you', 'thanks'],
+    ['Hello', 'greeting'],
+    ['Goodbye', 'bye'],
+    ['How are you?', 'howAreYou'],
+    ['Sorry', 'apology'],
+  ] as const)('answers "%s" with the %s line in both modes', (text, group) => {
+    for (const mode of ['learning', 'immersion'] as const) {
+      expect(answerMessage(text, mode)).toEqual({
+        mode,
+        text: SMALL_TALK_REPLIES[group][mode],
+        matched: false,
+        citation: null,
+      });
+      expect(answerMessage(text, mode).text).not.toBe(FALLBACK_TEXT[mode]);
+    }
+  });
+});
+
+describe('answerMessage: small talk before a question', () => {
+  it('thanks, then answers "who are you" with his entry', () => {
+    expect(answerMessage('Thank you, who are you?', 'learning')).toEqual({
+      mode: 'learning',
+      text: `${leads.thanks.learning} ${poseidon.historicalContext}`,
+      matched: true,
+      citation: {
+        entryId: poseidon.id,
+        entryName: poseidon.title,
+        topic: poseidon.topic,
+        sources: poseidon.citations,
+      },
+    });
+    expect(answerMessage('Thank you, who are you?', 'immersion').text).toBe(
+      `${leads.thanks.immersion} ${poseidon.poseidonDialogue}`,
+    );
+  });
+
+  it('greets, then gives the topic reply', () => {
+    const reply = answerMessage('Hello Poseidon, how old are you?', 'immersion');
+    expect(reply.text).toBe(`${leads.greeting.immersion} ${SELF_REPLIES.age.immersion}`);
+    expect(reply.matched).toBe(true);
+  });
+
+  it('apologises, then gives the topic reply', () => {
+    expect(answerMessage('Sorry, great Poseidon, where do you live?', 'learning').text).toBe(
+      `${leads.apology.learning} ${SELF_REPLIES.home.learning}`,
+    );
+  });
+
+  it('thanks, then searches for the rest', () => {
+    const reply = answerMessage('Thanks! Who is Zeus?', 'learning');
+    expect(reply.citation?.entryId).toBe('god_zeus');
+    expect(reply.text.startsWith(`${leads.thanks.learning} `)).toBe(true);
+  });
+
+  it('greets, then answers "how are you" with its own line', () => {
+    expect(answerMessage('Hello, how are you?', 'learning').text).toBe(
+      `${leads.greeting.learning} ${SMALL_TALK_REPLIES.howAreYou.learning}`,
+    );
+  });
+
+  it('greets, then gives the "not found" line when the rest is off-topic', () => {
+    expect(answerMessage('Hello, how do I bake a cake?', 'learning')).toEqual({
+      mode: 'learning',
+      text: `${leads.greeting.learning} ${FALLBACK_TEXT.learning}`,
+      matched: false,
+      citation: null,
+    });
+  });
+});
+
+describe('answerMessage: replies about Poseidon himself', () => {
+  it.each([
+    ['How old are you?', 'age'],
+    ['What are you the god of?', 'domain'],
+    ['Where do you live?', 'home'],
+    ['What is your name?', 'names'],
+  ] as const)('answers "%s" with the %s reply', (text, topic) => {
+    expect(answerMessage(text, 'learning')).toEqual({
+      mode: 'learning',
+      text: SELF_REPLIES[topic].learning,
+      matched: true,
+      citation: {
+        entryId: poseidon.id,
+        entryName: poseidon.title,
+        topic: poseidon.topic,
+        sources: poseidon.citations,
+      },
+    });
+    expect(answerMessage(text, 'immersion')).toEqual({
+      mode: 'immersion',
+      text: SELF_REPLIES[topic].immersion,
+      matched: true,
+      citation: null,
+    });
+  });
+
+  it('gives a different reply to age, domain and home questions', () => {
+    const texts = ['How old are you?', 'What are you the god of?', 'Where do you live?'].map(
+      (q) => answerMessage(q, 'immersion').text,
+    );
+    expect(new Set(texts).size).toBe(3);
+  });
+
+  it('still gives "Who are you?" his whole entry', () => {
+    expect(answerMessage('Who are you?', 'learning').text).toBe(poseidon.historicalContext);
+    expect(answerMessage('Who are you?', 'immersion').text).toBe(poseidon.poseidonDialogue);
+  });
+
+  it('leaves search answers alone (guard)', () => {
+    expect(answerMessage('Who is your wife?', 'learning').citation?.entryId).toBe('god_amphitrite');
+    expect(answerMessage('How do I bake a cake?', 'learning').text).toBe(FALLBACK_TEXT.learning);
+    expect(answerMessage('Hello, tell me about the Titanic', 'learning').citation?.entryId).toBe(
+      'rms_titanic_solas_1912',
+    );
+    expect(answerMessage('How do you do earthquakes?', 'learning').text).not.toBe(
+      SMALL_TALK_REPLIES.howAreYou.learning,
+    );
+  });
+});
+
+describe('selfReplies lines', () => {
+  it('has a non-empty line in both modes for every topic and group', () => {
+    for (const topic of SELF_TOPICS) {
+      expect(SELF_REPLIES[topic].learning.trim()).not.toBe('');
+      expect(SELF_REPLIES[topic].immersion.trim()).not.toBe('');
+    }
+    for (const group of SMALL_TALK_GROUPS) {
+      expect(SMALL_TALK_REPLIES[group].learning.trim()).not.toBe('');
+      expect(SMALL_TALK_REPLIES[group].immersion.trim()).not.toBe('');
+      const lead = SMALL_TALK_LEADS[group];
+      if (lead) {
+        expect(lead.learning.trim()).not.toBe('');
+        expect(lead.immersion.trim()).not.toBe('');
+      }
+    }
+  });
+
+  it('has lead-ins for apology, thanks and greeting only', () => {
+    expect(Object.keys(SMALL_TALK_LEADS).sort()).toEqual(['apology', 'greeting', 'thanks']);
+  });
+
+  it('only uses topic words that count as general words about Poseidon', () => {
+    for (const topic of SELF_TOPICS) {
+      for (const word of SELF_TOPIC_WORDS[topic]) expect(ABOUT_SELF_WORDS.has(word)).toBe(true);
+    }
   });
 });

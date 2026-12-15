@@ -13,12 +13,29 @@
  * "you" or "your" in it also searches for "poseidon" (see refersToPoseidon).
  * "Thank you" is thanks, not a question about him. A "you" question with only
  * general words left ("How old are you?") gets his own entry (ABOUT_SELF_WORDS).
+ *
+ * Small talk is checked first. A whole message that is thanks, a greeting, a
+ * goodbye, "how are you" or an apology gets its own line from selfReplies.ts,
+ * not the "not found" line. Small talk at the start of a question ("Thank
+ * you, who are you?") gets a short lead-in, then the answer to the rest.
  */
 import type { ChatCitation, ChatMode, ChatReply } from '@museum/shared';
 import type { ContentEntry } from '../content/schema.js';
 import { getContent } from '../content/loadContent.js';
 import { buildIndex, search, type SearchIndex } from '../engine/bm25.js';
 import { tokenise } from '../engine/tokenise.js';
+import {
+  ADDRESS_WORDS,
+  SELF_REPLIES,
+  SELF_TOPIC_WORDS,
+  SELF_TOPICS,
+  SMALL_TALK,
+  SMALL_TALK_GROUPS,
+  SMALL_TALK_LEADS,
+  SMALL_TALK_REPLIES,
+  type SelfTopic,
+  type SmallTalkGroup,
+} from './selfReplies.js';
 
 /** Shown when nothing in the museum matches the question. */
 export const FALLBACK_TEXT: { learning: string; immersion: string } = {
@@ -27,6 +44,57 @@ export const FALLBACK_TEXT: { learning: string; immersion: string } = {
   immersion:
     'The tides bring no answer to that, mortal. Ask me of my sea, its creatures and its temples.',
 };
+
+/** Lowercase words only, single spaces: "I'm sorry!" -> "i m sorry". */
+function normalise(text: string): string {
+  return text
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .join(' ');
+}
+
+/** Drops ways of addressing Poseidon from the start: "great poseidon who" -> "who". */
+function dropAddress(words: string): string {
+  for (const address of ADDRESS_WORDS) {
+    if (words === address) return '';
+    if (words.startsWith(`${address} `)) return dropAddress(words.slice(address.length + 1));
+  }
+  return words;
+}
+
+/** Small talk at the start of a message, and the words after it. */
+export interface SmallTalk {
+  group: SmallTalkGroup;
+  /** The words after the small talk, normalised. Empty when the whole message is small talk. */
+  rest: string;
+}
+
+/**
+ * Finds small talk at the start of a message: the longest listed phrase it
+ * starts with. Only groups with a lead-in line (SMALL_TALK_LEADS) may have
+ * words after them. Null when the message doesn't start with small talk.
+ *
+ * @example splitSmallTalk('Thank you, who are you?') // { group: 'thanks', rest: 'who are you' }
+ */
+export function splitSmallTalk(text: string): SmallTalk | null {
+  const words = dropAddress(normalise(text));
+  let found: SmallTalk | null = null;
+  let foundLength = 0;
+  for (const group of SMALL_TALK_GROUPS) {
+    for (const phrase of SMALL_TALK[group]) {
+      if (phrase.length <= foundLength) continue;
+      let rest: string;
+      if (words === phrase) rest = '';
+      else if (words.startsWith(`${phrase} `)) rest = dropAddress(words.slice(phrase.length + 1));
+      else continue;
+      if (rest !== '' && !SMALL_TALK_LEADS[group]) continue;
+      found = { group, rest };
+      foundLength = phrase.length;
+    }
+  }
+  return found;
+}
 
 /**
  * Words a visitor uses to address Poseidon. They are stop words in the search,
@@ -94,12 +162,31 @@ export function asksAboutPoseidonHimself(text: string): boolean {
   return tokenise(text).every((token) => ABOUT_SELF_WORDS.has(token));
 }
 
+/**
+ * The topic of a general question about Poseidon ("How old are you?" ->
+ * 'age'), from its first topic word. Null for other questions and for
+ * "Who are you?", which has no topic word.
+ */
+export function selfTopic(text: string): SelfTopic | null {
+  if (!refersToPoseidon(text) || !asksAboutPoseidonHimself(text)) return null;
+  for (const token of tokenise(text)) {
+    const topic = SELF_TOPICS.find((name) => SELF_TOPIC_WORDS[name].includes(token));
+    if (topic) return topic;
+  }
+  return null;
+}
+
+/** Poseidon's own entry, or null when the index doesn't have it. */
+function poseidonEntry(index: SearchIndex): ContentEntry | null {
+  return index.entries.find((item) => item.entry.id === POSEIDON_ENTRY_ID)?.entry ?? null;
+}
+
 /** The best entry for the question, or null when nothing matches. */
 function findEntry(text: string, index: SearchIndex): ContentEntry | null {
   if (refersToPoseidon(text)) {
     if (asksAboutPoseidonHimself(text)) {
-      const poseidon = index.entries.find((item) => item.entry.id === POSEIDON_ENTRY_ID);
-      if (poseidon) return poseidon.entry;
+      const poseidon = poseidonEntry(index);
+      if (poseidon) return poseidon;
     }
     return search(index, `${text} poseidon`, 1)[0]?.entry ?? null;
   }
@@ -137,6 +224,32 @@ export function answerMessage(
   mode: ChatMode,
   index: SearchIndex = getSearchIndex(),
 ): ChatReply {
+  const smallTalk = splitSmallTalk(text);
+  if (smallTalk) {
+    const lead = SMALL_TALK_LEADS[smallTalk.group];
+    if (smallTalk.rest === '' || !lead) {
+      return {
+        mode,
+        text: SMALL_TALK_REPLIES[smallTalk.group][mode],
+        matched: false,
+        citation: null,
+      };
+    }
+    const answer = answerMessage(smallTalk.rest, mode, index);
+    return { ...answer, text: `${lead[mode]} ${answer.text}` };
+  }
+
+  const topic = selfTopic(text);
+  const poseidon = topic ? poseidonEntry(index) : null;
+  if (topic && poseidon) {
+    return {
+      mode,
+      text: SELF_REPLIES[topic][mode],
+      matched: true,
+      citation: mode === 'learning' ? toCitation(poseidon) : null,
+    };
+  }
+
   const entry = findEntry(text, index);
 
   if (!entry) {
