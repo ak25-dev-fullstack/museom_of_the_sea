@@ -26,10 +26,14 @@ import { buildIndex, search, type SearchIndex } from '../engine/bm25.js';
 import { tokenise } from '../engine/tokenise.js';
 import {
   ADDRESS_WORDS,
+  SELF_REPLIES,
+  SELF_TOPIC_WORDS,
+  SELF_TOPICS,
   SMALL_TALK,
   SMALL_TALK_GROUPS,
   SMALL_TALK_LEADS,
   SMALL_TALK_REPLIES,
+  type SelfTopic,
   type SmallTalkGroup,
 } from './selfReplies.js';
 
@@ -158,12 +162,31 @@ export function asksAboutPoseidonHimself(text: string): boolean {
   return tokenise(text).every((token) => ABOUT_SELF_WORDS.has(token));
 }
 
+/**
+ * The topic of a general question about Poseidon ("How old are you?" ->
+ * 'age'), from its first topic word. Null for other questions and for
+ * "Who are you?", which has no topic word.
+ */
+export function selfTopic(text: string): SelfTopic | null {
+  if (!refersToPoseidon(text) || !asksAboutPoseidonHimself(text)) return null;
+  for (const token of tokenise(text)) {
+    const topic = SELF_TOPICS.find((name) => SELF_TOPIC_WORDS[name].includes(token));
+    if (topic) return topic;
+  }
+  return null;
+}
+
+/** Poseidon's own entry, or null when the index doesn't have it. */
+function poseidonEntry(index: SearchIndex): ContentEntry | null {
+  return index.entries.find((item) => item.entry.id === POSEIDON_ENTRY_ID)?.entry ?? null;
+}
+
 /** The best entry for the question, or null when nothing matches. */
 function findEntry(text: string, index: SearchIndex): ContentEntry | null {
   if (refersToPoseidon(text)) {
     if (asksAboutPoseidonHimself(text)) {
-      const poseidon = index.entries.find((item) => item.entry.id === POSEIDON_ENTRY_ID);
-      if (poseidon) return poseidon.entry;
+      const poseidon = poseidonEntry(index);
+      if (poseidon) return poseidon;
     }
     return search(index, `${text} poseidon`, 1)[0]?.entry ?? null;
   }
@@ -214,6 +237,17 @@ export function answerMessage(
     }
     const answer = answerMessage(smallTalk.rest, mode, index);
     return { ...answer, text: `${lead[mode]} ${answer.text}` };
+  }
+
+  const topic = selfTopic(text);
+  const poseidon = topic ? poseidonEntry(index) : null;
+  if (topic && poseidon) {
+    return {
+      mode,
+      text: SELF_REPLIES[topic][mode],
+      matched: true,
+      citation: mode === 'learning' ? toCitation(poseidon) : null,
+    };
   }
 
   const entry = findEntry(text, index);
