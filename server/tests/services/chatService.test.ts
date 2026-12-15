@@ -5,6 +5,7 @@ import {
   FALLBACK_TEXT,
   refersToPoseidon,
 } from '../../src/services/chatService.js';
+import { SMALL_TALK_REPLIES } from '../../src/services/selfReplies.js';
 import { loadAllContent } from '../../src/content/loadContent.js';
 
 const titanic = loadAllContent().entries.find((e) => e.id === 'rms_titanic_solas_1912')!;
@@ -103,10 +104,10 @@ describe('answerMessage: "you" means Poseidon', () => {
     );
   });
 
-  it('gives the fallback line to "Thank you"', () => {
+  it('gives "Thank you" the thanks reply, not the fallback line', () => {
     const reply = answerMessage('Thank you', 'learning');
     expect(reply.matched).toBe(false);
-    expect(reply.text).toBe(FALLBACK_TEXT.learning);
+    expect(reply.text).toBe(SMALL_TALK_REPLIES.thanks.learning);
   });
 
   it('still answers the topic asked about (Titanic guard)', () => {
