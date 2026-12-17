@@ -404,3 +404,18 @@ describe('answerMessage: keyword fixes', () => {
     );
   });
 });
+
+describe('answerMessage: spelling mistakes', () => {
+  it.each([
+    ['Who is Posiedon?', 'god_poseidon'],
+    ['Tell me about the Titanik', 'rms_titanic_solas_1912'],
+    ['Meduza', 'creature_medusa'],
+  ])('answers "%s" with %s', (question, id) => {
+    expect(answerMessage(question, 'learning').citation?.entryId).toBe(id);
+  });
+
+  it('still says "not found" for off-topic questions (guard)', () => {
+    expect(answerMessage('Who is the president?', 'learning').kind).toBe('notFound');
+    expect(answerMessage('How do I bake a cake?', 'learning').kind).toBe('notFound');
+  });
+});
