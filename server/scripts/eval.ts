@@ -6,19 +6,27 @@
  *   this goes up.
  * - eval/heldout.json: the held-out set. Never tune on it. If a change makes
  *   this go down, undo the change.
+ * - eval/coverage.json: the 222 messages from the Backend Input Coverage
+ *   report (15 Dec), by kind of input. It shows which kinds of message work.
  *
  * It only reports. It never fails the build, so it is not part of `npm test`.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { answerMessage } from '../src/services/chatService.js';
-import { evaluate, parseQuestions } from '../src/eval/evaluate.js';
+import { evaluate, parseQuestions, replyResult, type Expected } from '../src/eval/evaluate.js';
 
-const QUESTION_FILES = ['questions.json', 'heldout.json'];
+const QUESTION_FILES = ['questions.json', 'heldout.json', 'coverage.json'];
 
-/** The entry id that answered, or null for "not found". */
+/** The entry id that answered, the kind of a reply with no entry, or null for "not found". */
 function answer(text: string): string | null {
-  return answerMessage(text, 'learning').citation?.entryId ?? null;
+  return replyResult(answerMessage(text, 'learning'));
+}
+
+/** "god_zeus", "god_zeus or god_hades", or "not found". */
+function describe(expected: Expected): string {
+  if (expected === null) return 'not found';
+  return Array.isArray(expected) ? expected.join(' or ') : expected;
 }
 
 for (const fileName of QUESTION_FILES) {
@@ -32,9 +40,13 @@ for (const fileName of QUESTION_FILES) {
   console.info(`  missed:      ${report.counts.missed} (said "not found", but an entry exists)`);
   console.info(`  false match: ${report.counts.falseMatch} (answered an off-topic question)`);
 
+  for (const { group, total, correct } of report.groups) {
+    console.info(`  ${group}: ${correct} of ${total}`);
+  }
+
   for (const failure of report.failures) {
-    const expected = failure.expected ?? 'not found';
     const got = failure.got ?? 'not found';
+    const expected = describe(failure.expected);
     console.info(`  [${failure.outcome}] "${failure.text}" -> ${got} (expected ${expected})`);
   }
 }
