@@ -342,3 +342,26 @@ describe('selfReplies lines', () => {
     }
   });
 });
+
+describe('answerMessage: reply kinds', () => {
+  it.each([
+    ['Tell me about the Titanic', 'answer'],
+    ['How old are you?', 'answer'],
+    ['Who are you?', 'answer'],
+    ['Thank you', 'smallTalk'],
+    ['Hello', 'smallTalk'],
+    ['How do I bake a cake?', 'notFound'],
+    ['Thank you, who are you?', 'answer'],
+    ['Hello, how do I bake a cake?', 'notFound'],
+  ] as const)('gives "%s" the kind %s in both modes', (text, kind) => {
+    expect(answerMessage(text, 'learning').kind).toBe(kind);
+    expect(answerMessage(text, 'immersion').kind).toBe(kind);
+  });
+
+  it('sets matched to true only for museum answers (guard)', () => {
+    for (const text of ['Tell me about the Titanic', 'Thank you', 'How do I bake a cake?']) {
+      const reply = answerMessage(text, 'learning');
+      expect(reply.matched).toBe(reply.kind === 'answer');
+    }
+  });
+});

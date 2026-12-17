@@ -13,7 +13,18 @@ describe('POST /api/chat', () => {
     expect(res.status).toBe(200);
     expect(res.body.reply.matched).toBe(true);
     expect(res.body.reply.mode).toBe('learning');
+    expect(res.body.reply.kind).toBe('answer');
     expect(res.body.reply.citation.entryId).toBe('exxon_valdez_oil_spill_1989');
+  });
+
+  it('sends the kind "notFound" when nothing matches', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'How do I bake a cake?', mode: 'immersion' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.reply.kind).toBe('notFound');
+    expect(res.body.reply.matched).toBe(false);
   });
 
   it('answers from the mythological creatures content too', async () => {
