@@ -7,8 +7,9 @@
  * - SELF_REPLIES: general questions about Poseidon, picked by a topic word
  *   ("How old are you?" -> age). Learning lines use only facts from the
  *   god_poseidon entry and its citations, which the reply cites.
- * - SMALL_TALK_REPLIES: apologies, "how are you", thanks, goodbyes and
- *   greetings. They are not museum answers, so they have no citation.
+ * - SMALL_TALK_REPLIES: apologies, "how are you", thanks, goodbyes,
+ *   greetings, short replies like "ok" or "cool", and introductions ("My
+ *   name is Sam"). They are not museum answers, so they have no citation.
  *
  * The phrase lists come from the old fix/poseidon-self-questions branch
  * (df2007c, conversationPhrases.ts). Keep them apart from the insult list.
@@ -64,7 +65,15 @@ export const SELF_REPLIES: Readonly<Record<SelfTopic, ModeLines>> = {
 };
 
 /** The small-talk groups, in the order that decides which one answers. */
-export const SMALL_TALK_GROUPS = ['apology', 'howAreYou', 'thanks', 'bye', 'greeting'] as const;
+export const SMALL_TALK_GROUPS = [
+  'apology',
+  'howAreYou',
+  'thanks',
+  'bye',
+  'greeting',
+  'ack',
+  'introduction',
+] as const;
 
 /** One of SMALL_TALK_GROUPS. */
 export type SmallTalkGroup = (typeof SMALL_TALK_GROUPS)[number];
@@ -82,7 +91,8 @@ export const SMALL_TALK: Readonly<Record<SmallTalkGroup, readonly string[]>> = {
   howAreYou: [
     'how are you', 'how are u', 'how r u', 'how is it going', 'how s it going', 'how are things',
     'how do you do', 'how have you been', 'are you well', 'are you ok', 'you ok',
-    'how are you doing',
+    'how are you doing', 'how are you today', 'how are you doing today', 'how is your day',
+    'are you angry', 'are you mad', 'are you happy', 'are you sad',
   ],
   thanks: [
     'thanks', 'thank you', 'thank u', 'thx', 'cheers', 'much appreciated', 'appreciate it',
@@ -95,9 +105,28 @@ export const SMALL_TALK: Readonly<Record<SmallTalkGroup, readonly string[]>> = {
   ],
   greeting: [
     'hello', 'hi', 'hey', 'hiya', 'howdy', 'greetings', 'good morning', 'good afternoon',
-    'good evening', 'good day', 'ahoy', 'what s up',
+    'good evening', 'good day', 'ahoy', 'what s up', 'hi there', 'hello there', 'hey there',
+    'hail', 'all hail', 'nice to meet you', 'pleased to meet you', 'nice to meet u',
   ],
+  ack: [
+    'ok', 'okay', 'k', 'cool', 'wow', 'lol', 'haha', 'yes', 'yeah', 'yep', 'no', 'nope', 'nah',
+    'i see', 'oh', 'ah', 'hmm', 'nice', 'interesting', 'got it', 'sure', 'alright',
+    'fair enough', 'amazing', 'awesome',
+  ],
+  introduction: ['my name is', 'my name s', 'i am called', 'i m called', 'call me'],
 }; // prettier-ignore
+
+/**
+ * Groups that may come before a question ("Hello, who is Zeus?", "Ok, and
+ * Medusa?"). The rest of the message is answered as a question.
+ */
+export const STARTS_QUESTIONS: readonly SmallTalkGroup[] = ['apology', 'thanks', 'greeting', 'ack'];
+
+/**
+ * Groups whose phrase is followed by a name, not a question ("My name is
+ * Sam"). Up to this many words may follow; the name itself is not used.
+ */
+export const NAME_WORDS_ALLOWED = 3;
 
 /**
  * Ways of addressing Poseidon. They are removed before the small-talk check,
@@ -129,6 +158,14 @@ export const SMALL_TALK_REPLIES: Readonly<Record<SmallTalkGroup, ModeLines>> = {
   greeting: {
     immersion: 'Speak, mortal. The ocean listens.',
     learning: 'Hello! Ask about Poseidon, sea creatures or the changing ocean.',
+  },
+  ack: {
+    immersion: 'The sea is patient, mortal, but not endless. Ask me something.',
+    learning: 'Ask about Poseidon, the other gods, sea creatures or the changing ocean.',
+  },
+  introduction: {
+    immersion: 'Mortals come and go like foam on the waves. Still, I will hear you. Ask.',
+    learning: 'Nice to meet you! Ask about Poseidon, sea creatures or the changing ocean.',
   },
 };
 
