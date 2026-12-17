@@ -48,13 +48,26 @@ export interface ChatCitation {
   sources: string[];
 }
 
+/**
+ * What kind of reply Poseidon gave, so the client can show each one the right way.
+ * - answer: from a museum entry (Learning Mode adds a citation)
+ * - smallTalk: thanks, greetings, goodbyes, "ok" and similar
+ * - help: what the museum holds and what to ask
+ * - insult: the visitor was rude (Learning Mode: a fourth-wall notice)
+ * - notFound: nothing in the museum matched
+ * - ai: written by the AI fallback, not from the museum. Show it as "AI, unverified".
+ */
+export type ReplyKind = 'answer' | 'smallTalk' | 'help' | 'insult' | 'notFound' | 'ai';
+
 /** Poseidon's answer to one visitor message. */
 export interface ChatReply {
   /** The mode this answer was written for. */
   mode: ChatMode;
+  /** What kind of reply this is. */
+  kind: ReplyKind;
   /** The text to show in the chat bubble. */
   text: string;
-  /** False when nothing in the museum matched, so `text` is the fallback line. */
+  /** True only when `text` comes from a museum entry (kind "answer"). */
   matched: boolean;
   /** Learning Mode with a match only. Always null in Immersion Mode. */
   citation: ChatCitation | null;

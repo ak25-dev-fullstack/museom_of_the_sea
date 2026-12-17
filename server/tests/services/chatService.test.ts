@@ -52,12 +52,14 @@ describe('answerMessage', () => {
     const immersion = answerMessage('How do I bake a cake?', 'immersion');
     expect(learning).toEqual({
       mode: 'learning',
+      kind: 'notFound',
       text: FALLBACK_TEXT.learning,
       matched: false,
       citation: null,
     });
     expect(immersion).toEqual({
       mode: 'immersion',
+      kind: 'notFound',
       text: FALLBACK_TEXT.immersion,
       matched: false,
       citation: null,
@@ -197,6 +199,7 @@ describe('answerMessage: small talk', () => {
     for (const mode of ['learning', 'immersion'] as const) {
       expect(answerMessage(text, mode)).toEqual({
         mode,
+        kind: 'smallTalk',
         text: SMALL_TALK_REPLIES[group][mode],
         matched: false,
         citation: null,
@@ -210,6 +213,7 @@ describe('answerMessage: small talk before a question', () => {
   it('thanks, then answers "who are you" with his entry', () => {
     expect(answerMessage('Thank you, who are you?', 'learning')).toEqual({
       mode: 'learning',
+      kind: 'answer',
       text: `${leads.thanks.learning} ${poseidon.historicalContext}`,
       matched: true,
       citation: {
@@ -251,6 +255,7 @@ describe('answerMessage: small talk before a question', () => {
   it('greets, then gives the "not found" line when the rest is off-topic', () => {
     expect(answerMessage('Hello, how do I bake a cake?', 'learning')).toEqual({
       mode: 'learning',
+      kind: 'notFound',
       text: `${leads.greeting.learning} ${FALLBACK_TEXT.learning}`,
       matched: false,
       citation: null,
@@ -267,6 +272,7 @@ describe('answerMessage: replies about Poseidon himself', () => {
   ] as const)('answers "%s" with the %s reply', (text, topic) => {
     expect(answerMessage(text, 'learning')).toEqual({
       mode: 'learning',
+      kind: 'answer',
       text: SELF_REPLIES[topic].learning,
       matched: true,
       citation: {
@@ -278,6 +284,7 @@ describe('answerMessage: replies about Poseidon himself', () => {
     });
     expect(answerMessage(text, 'immersion')).toEqual({
       mode: 'immersion',
+      kind: 'answer',
       text: SELF_REPLIES[topic].immersion,
       matched: true,
       citation: null,
