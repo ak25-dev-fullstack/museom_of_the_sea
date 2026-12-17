@@ -24,6 +24,7 @@ import type { ContentEntry } from '../content/schema.js';
 import { getContent } from '../content/loadContent.js';
 import { buildIndex, search, type SearchIndex } from '../engine/bm25.js';
 import { tokenise } from '../engine/tokenise.js';
+import { correctSpelling } from '../engine/spelling.js';
 import {
   ADDRESS_WORDS,
   SELF_REPLIES,
@@ -186,6 +187,8 @@ function poseidonEntry(index: SearchIndex): ContentEntry | null {
  * A "you" question also searches for "poseidon", but only when the visitor's
  * own words match something: "Can you help me with my homework?" matches
  * nothing, so it must not get Poseidon's entry just for saying "you".
+ * When nothing matches, misspelt names are corrected and the search is tried
+ * once more ("Who is Posiedon?").
  */
 function findEntry(text: string, index: SearchIndex): ContentEntry | null {
   const best = search(index, text, 1)[0]?.entry ?? null;
@@ -197,7 +200,9 @@ function findEntry(text: string, index: SearchIndex): ContentEntry | null {
     if (!best) return null;
     return search(index, `${text} poseidon`, 1)[0]?.entry ?? null;
   }
-  return best;
+  if (best) return best;
+  const corrected = correctSpelling(index, text);
+  return corrected === null ? null : (search(index, corrected, 1)[0]?.entry ?? null);
 }
 
 let cachedIndex: SearchIndex | null = null;
