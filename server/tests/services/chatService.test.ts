@@ -3,6 +3,7 @@ import {
   ABOUT_SELF_WORDS,
   answerMessage,
   asksAboutPoseidonHimself,
+  dropTrailingThanks,
   FALLBACK_TEXT,
   refersToPoseidon,
   selfTopic,
@@ -332,7 +333,7 @@ describe('selfReplies lines', () => {
     }
   });
 
-  it('has lead-ins for apology, thanks and greeting only', () => {
+  it('has lead-ins for apology, thanks and greeting only (not "ok")', () => {
     expect(Object.keys(SMALL_TALK_LEADS).sort()).toEqual(['apology', 'greeting', 'thanks']);
   });
 
@@ -417,5 +418,71 @@ describe('answerMessage: spelling mistakes', () => {
   it('still says "not found" for off-topic questions (guard)', () => {
     expect(answerMessage('Who is the president?', 'learning').kind).toBe('notFound');
     expect(answerMessage('How do I bake a cake?', 'learning').kind).toBe('notFound');
+  });
+});
+
+describe('more small talk', () => {
+  it.each([
+    ['Hi there', 'greeting'],
+    ['Hail Poseidon', 'greeting'],
+    ['Nice to meet you', 'greeting'],
+    ['How are you today?', 'howAreYou'],
+    ['Are you angry?', 'howAreYou'],
+    ['ok', 'ack'],
+    ['Cool!', 'ack'],
+    ['no', 'ack'],
+    ['I see', 'ack'],
+    ['My name is Sam', 'introduction'],
+    ['Call me Captain Ahab', 'introduction'],
+  ])('finds "%s" as whole-message %s', (text, group) => {
+    expect(splitSmallTalk(text)).toEqual({ group, rest: '' });
+  });
+
+  it('answers "ok" and an introduction with their own lines, kind smallTalk', () => {
+    expect(answerMessage('ok', 'immersion')).toEqual({
+      mode: 'immersion',
+      kind: 'smallTalk',
+      text: SMALL_TALK_REPLIES.ack.immersion,
+      matched: false,
+      citation: null,
+    });
+    expect(answerMessage('My name is Sam', 'learning').text).toBe(
+      SMALL_TALK_REPLIES.introduction.learning,
+    );
+  });
+
+  it('answers the question after "ok" with no lead-in', () => {
+    const zeus = answerMessage('Who is Zeus?', 'learning');
+    expect(answerMessage('Ok, who is Zeus?', 'learning')).toEqual(zeus);
+  });
+
+  it('keeps longer phrases and names first (guard)', () => {
+    expect(splitSmallTalk('No offence')).toEqual({ group: 'apology', rest: '' });
+    expect(splitSmallTalk('My name is not important, who is Zeus?')).toBeNull();
+    expect(answerMessage('Great Barrier Reef', 'learning').citation?.entryId).toBe(
+      'global_coral_bleaching_events',
+    );
+    expect(answerMessage('Great Pacific Garbage Patch', 'learning').citation?.entryId).toBe(
+      'great_pacific_garbage_patch',
+    );
+  });
+});
+
+describe('dropTrailingThanks', () => {
+  it("drops thanks, and Poseidon's name, from the end of a question", () => {
+    expect(dropTrailingThanks('Who are you? Thanks')).toBe('who are you');
+    expect(dropTrailingThanks('Tell me about Medusa, thank you so much')).toBe(
+      'tell me about medusa',
+    );
+    expect(dropTrailingThanks('Who is Zeus, Poseidon? Thanks')).toBe('who is zeus');
+  });
+
+  it('is null without thanks at the end, or with only thanks', () => {
+    expect(dropTrailingThanks('Who are you?')).toBeNull();
+    expect(dropTrailingThanks('Thank you')).toBeNull();
+  });
+
+  it('lets answerMessage answer the question before the thanks', () => {
+    expect(answerMessage('Who are you? Thanks', 'learning').citation?.entryId).toBe('god_poseidon');
   });
 });
