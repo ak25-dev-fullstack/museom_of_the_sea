@@ -21,6 +21,12 @@
  * Plurals: a plural question word the museum only has as a singular is
  * swapped for that singular ("tsunamis" -> "tsunami"), see
  * {@link indexedForm}. The entries themselves are never changed.
+ *
+ * Anchor rule: an entry is only a match when the question has one of its
+ * anchors: a word of its title, or a whole keyword ("boxing day tsunami"
+ * needs all three words, so "day" alone is not enough). A word that is only
+ * in the long historicalContext never makes a match on its own, and neither
+ * does a broad word like "sea" or "god" ({@link BROAD_WORDS}).
  */
 import type { ContentEntry } from '../content/schema.js';
 import { tokenise } from './tokenise.js';
@@ -44,6 +50,11 @@ export interface IndexedEntry {
   length: number;
   /** Words in the entry's name: its title without any bracketed part. */
   nameTerms: string[];
+  /**
+   * What a question must contain for this entry to match: each title word on
+   * its own, and each keyword as a whole (all its words).
+   */
+  anchors: string[][];
 }
 
 /** Everything BM25 needs, built once at start-up. */
@@ -77,6 +88,18 @@ export function nameTermsOf(title: string): string[] {
   return [...new Set(tokenise(title.replace(/\([^)]*\)/g, ' ')))];
 }
 
+/**
+ * The anchors of an entry: each title word, and each keyword's words.
+ * "The Exxon Valdez Oil Spill (1989)" with the keyword "prince william sound"
+ * gives ['exxon'], ['valdez'], ['oil'], ['spill'], ['1989'] and
+ * ['prince', 'william', 'sound'], among others.
+ */
+export function anchorsOf(entry: ContentEntry): string[][] {
+  const titleWords = tokenise(entry.title).map((term) => [term]);
+  const keywords = entry.keywords.map((keyword) => tokenise(keyword)).filter((w) => w.length > 0);
+  return [...titleWords, ...keywords];
+}
+
 /** Builds the search index for a list of entries. */
 export function buildIndex(entries: ContentEntry[]): SearchIndex {
   const indexed: IndexedEntry[] = [];
@@ -93,7 +116,13 @@ export function buildIndex(entries: ContentEntry[]): SearchIndex {
     for (const term of termCounts.keys()) {
       docFrequency.set(term, (docFrequency.get(term) ?? 0) + 1);
     }
-    indexed.push({ entry, termCounts, length, nameTerms: nameTermsOf(entry.title) });
+    indexed.push({
+      entry,
+      termCounts,
+      length,
+      nameTerms: nameTermsOf(entry.title),
+      anchors: anchorsOf(entry),
+    });
     totalLength += length;
   }
 
@@ -162,7 +191,41 @@ export function nameBonus(item: IndexedEntry, queryTerms: string[]): number {
 }
 
 /**
- * Searches the index. Returns hits above the relevance floor, best first.
+ * Words too broad to make a match on their own: most entries are about the
+ * sea, a god or a creature. They still count towards the score.
+ */
+export const BROAD_WORDS: ReadonlySet<string> = new Set([
+  'sea',
+  'seas',
+  'ocean',
+  'oceans',
+  'water',
+  'god',
+  'gods',
+  'goddess',
+  'greek',
+  'myth',
+  'myths',
+  'creature',
+  'creatures',
+  'monster',
+  'monsters',
+]);
+
+/**
+ * True when the question has all the words of one of the entry's anchors,
+ * and that anchor is not made only of broad words.
+ */
+export function hasAnchor(item: IndexedEntry, queryTerms: string[]): boolean {
+  const asked = new Set(queryTerms);
+  return item.anchors.some(
+    (words) => words.every((word) => asked.has(word)) && words.some((w) => !BROAD_WORDS.has(w)),
+  );
+}
+
+/**
+ * Searches the index. Returns hits above the relevance floor that have an
+ * anchor in the question, best first.
  * Equal scores are sorted by entry id (A to Z) so results never change order.
  *
  * @param limit - The most results to return (default 3).
@@ -173,6 +236,7 @@ export function search(index: SearchIndex, query: string, limit = 3): SearchResu
 
   const results: SearchResult[] = [];
   for (const item of index.entries) {
+    if (!hasAnchor(item, queryTerms)) continue;
     const score = scoreEntry(index, item, queryTerms) + nameBonus(item, queryTerms);
     if (score >= RELEVANCE_FLOOR) {
       results.push({ entry: item.entry, score });
