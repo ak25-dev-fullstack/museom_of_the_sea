@@ -17,6 +17,10 @@
  * common and unimportant. To make "Tell me about Poseidon" find Poseidon, an
  * entry gets up to {@link NAME_BONUS} extra points for how much of its name
  * (its title without any bracketed part) is in the question.
+ *
+ * Plurals: a plural question word the museum only has as a singular is
+ * swapped for that singular ("tsunamis" -> "tsunami"), see
+ * {@link indexedForm}. The entries themselves are never changed.
  */
 import type { ContentEntry } from '../content/schema.js';
 import { tokenise } from './tokenise.js';
@@ -108,6 +112,29 @@ export function idf(index: SearchIndex, term: string): number {
   return Math.log(1 + (n - df + 0.5) / (df + 0.5));
 }
 
+/**
+ * The singular forms a plural question word may have, most likely first:
+ * "stories" -> "story", "beaches" -> "beach", "tsunamis" -> "tsunami".
+ * Empty for a word that doesn't end in "s".
+ */
+export function singularForms(term: string): string[] {
+  const forms: string[] = [];
+  if (term.length > 4 && term.endsWith('ies')) forms.push(`${term.slice(0, -3)}y`);
+  if (term.length > 3 && term.endsWith('es')) forms.push(term.slice(0, -2));
+  if (term.length > 3 && term.endsWith('s') && !term.endsWith('ss')) forms.push(term.slice(0, -1));
+  return forms;
+}
+
+/**
+ * The form of a question word that the museum uses. A word the index
+ * already has is kept, so "Charybdis" and "Thetis" never lose their "s".
+ * A plural the museum only has as a singular becomes that singular.
+ */
+export function indexedForm(index: SearchIndex, term: string): string {
+  if (index.docFrequency.has(term)) return term;
+  return singularForms(term).find((form) => index.docFrequency.has(form)) ?? term;
+}
+
 /** BM25 score of one entry for a list of query words. */
 export function scoreEntry(index: SearchIndex, item: IndexedEntry, queryTerms: string[]): number {
   let score = 0;
@@ -141,7 +168,7 @@ export function nameBonus(item: IndexedEntry, queryTerms: string[]): number {
  * @param limit - The most results to return (default 3).
  */
 export function search(index: SearchIndex, query: string, limit = 3): SearchResult[] {
-  const queryTerms = [...new Set(tokenise(query))];
+  const queryTerms = [...new Set(tokenise(query).map((term) => indexedForm(index, term)))];
   if (queryTerms.length === 0) return [];
 
   const results: SearchResult[] = [];
