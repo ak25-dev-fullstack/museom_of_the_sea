@@ -7,6 +7,8 @@
  * - SELF_REPLIES: general questions about Poseidon, picked by a topic word
  *   ("How old are you?" -> age). Learning lines use only facts from the
  *   god_poseidon entry and its citations, which the reply cites.
+ * - FAMILY_ENTRIES: questions about his family or his animals ("Who is your
+ *   father?") are answered with that museum entry (god_kronos).
  * - SMALL_TALK_REPLIES: apologies, "how are you", thanks, goodbyes,
  *   greetings, short replies like "ok" or "cool", and introductions ("My
  *   name is Sam"). They are not museum answers, so they have no citation.
@@ -62,6 +64,33 @@ export const SELF_REPLIES: Readonly<Record<SelfTopic, ModeLines>> = {
     learning:
       'Poseidon appears as Po-se-da-o on Mycenaean Linear B tablets. His epithets include Ennosigaios (Earth-shaker), Hippios (Lord of horses) and Asphaleios (the steady one). The Romans linked him with Neptune.',
   },
+};
+
+/**
+ * Family words, and the entry that answers "Who is your <word>?" or "Who is
+ * Poseidon's <word>?". Every id must be a real entry. A test checks this.
+ */
+export const FAMILY_ENTRIES: Readonly<Record<string, string>> = {
+  father: 'god_kronos',
+  dad: 'god_kronos',
+  mother: 'god_rhea',
+  mum: 'god_rhea',
+  mom: 'god_rhea',
+  parents: 'god_rhea',
+  siblings: 'god_rhea',
+  brother: 'god_zeus',
+  brothers: 'god_zeus',
+  sister: 'god_hera',
+  sisters: 'god_hera',
+  wife: 'god_amphitrite',
+  son: 'god_triton',
+  sons: 'god_triton',
+  child: 'god_triton',
+  children: 'god_triton',
+  kids: 'god_triton',
+  animal: 'creature_first_horse',
+  animals: 'creature_first_horse',
+  pet: 'creature_first_horse',
 };
 
 /** The small-talk groups, in the order that decides which one answers. */
