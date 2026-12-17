@@ -15,9 +15,11 @@
  * general words left ("How old are you?") gets his own entry (ABOUT_SELF_WORDS).
  *
  * Small talk is checked first. A whole message that is thanks, a greeting, a
- * goodbye, "how are you" or an apology gets its own line from selfReplies.ts,
- * not the "not found" line. Small talk at the start of a question ("Thank
- * you, who are you?") gets a short lead-in, then the answer to the rest.
+ * goodbye, "how are you", an apology, a short reply like "ok", or an
+ * introduction gets its own line from selfReplies.ts, not the "not found"
+ * line. Small talk at the start of a question ("Thank you, who are you?")
+ * gets a short lead-in (or none, after "ok"), then the answer to the rest.
+ * Thanks at the end ("Who are you? Thanks") is dropped.
  */
 import type { ChatCitation, ChatMode, ChatReply } from '@museum/shared';
 import type { ContentEntry } from '../content/schema.js';
@@ -34,6 +36,8 @@ import {
   SMALL_TALK_GROUPS,
   SMALL_TALK_LEADS,
   SMALL_TALK_REPLIES,
+  NAME_WORDS_ALLOWED,
+  STARTS_QUESTIONS,
   type SelfTopic,
   type SmallTalkGroup,
 } from './selfReplies.js';
@@ -73,8 +77,9 @@ export interface SmallTalk {
 
 /**
  * Finds small talk at the start of a message: the longest listed phrase it
- * starts with. Only groups with a lead-in line (SMALL_TALK_LEADS) may have
- * words after them. Null when the message doesn't start with small talk.
+ * starts with. Only groups in STARTS_QUESTIONS may have a question after
+ * them; an introduction may have a short name after it ("my name is Sam").
+ * Null when the message doesn't start with small talk.
  *
  * @example splitSmallTalk('Thank you, who are you?') // { group: 'thanks', rest: 'who are you' }
  */
@@ -89,12 +94,36 @@ export function splitSmallTalk(text: string): SmallTalk | null {
       if (words === phrase) rest = '';
       else if (words.startsWith(`${phrase} `)) rest = dropAddress(words.slice(phrase.length + 1));
       else continue;
-      if (rest !== '' && !SMALL_TALK_LEADS[group]) continue;
+      if (group === 'introduction' && rest.split(' ').length <= NAME_WORDS_ALLOWED) rest = '';
+      if (rest !== '' && !STARTS_QUESTIONS.includes(group)) continue;
       found = { group, rest };
       foundLength = phrase.length;
     }
   }
   return found;
+}
+
+/**
+ * Drops thanks from the end of a question: "Who are you? Thanks" -> "who are
+ * you". Null when the message doesn't end with thanks, or is only thanks.
+ */
+export function dropTrailingThanks(text: string): string | null {
+  const words = normalise(text);
+  let rest: string | null = null;
+  for (const phrase of SMALL_TALK.thanks) {
+    if (!words.endsWith(` ${phrase}`)) continue;
+    const before = dropAddressAtEnd(words.slice(0, -(phrase.length + 1)));
+    if (before !== '' && (rest === null || before.length < rest.length)) rest = before;
+  }
+  return rest;
+}
+
+/** Drops a way of addressing Poseidon from the end: "who are you poseidon" -> "who are you". */
+function dropAddressAtEnd(words: string): string {
+  for (const address of ADDRESS_WORDS) {
+    if (words.endsWith(` ${address}`)) return words.slice(0, -(address.length + 1));
+  }
+  return words;
 }
 
 /**
@@ -238,8 +267,7 @@ export function answerMessage(
 ): ChatReply {
   const smallTalk = splitSmallTalk(text);
   if (smallTalk) {
-    const lead = SMALL_TALK_LEADS[smallTalk.group];
-    if (smallTalk.rest === '' || !lead) {
+    if (smallTalk.rest === '') {
       return {
         mode,
         kind: 'smallTalk',
@@ -249,8 +277,12 @@ export function answerMessage(
       };
     }
     const answer = answerMessage(smallTalk.rest, mode, index);
-    return { ...answer, text: `${lead[mode]} ${answer.text}` };
+    const lead = SMALL_TALK_LEADS[smallTalk.group];
+    return lead ? { ...answer, text: `${lead[mode]} ${answer.text}` } : answer;
   }
+
+  const withoutThanks = dropTrailingThanks(text);
+  if (withoutThanks !== null) return answerMessage(withoutThanks, mode, index);
 
   const topic = selfTopic(text);
   const poseidon = topic ? poseidonEntry(index) : null;
