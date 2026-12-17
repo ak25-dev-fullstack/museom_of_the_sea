@@ -21,6 +21,7 @@ import {
   SMALL_TALK_REPLIES,
 } from '../../src/services/selfReplies.js';
 import { loadAllContent } from '../../src/content/loadContent.js';
+import { INSULT_TEXT } from '../../src/services/insults.js';
 
 const titanic = loadAllContent().entries.find((e) => e.id === 'rms_titanic_solas_1912')!;
 const poseidon = loadAllContent().entries.find((e) => e.id === 'god_poseidon')!;
@@ -539,5 +540,27 @@ describe("Poseidon's family", () => {
   it('only names entries that exist', () => {
     const ids = new Set(loadAllContent().entries.map((entry) => entry.id));
     for (const id of Object.values(FAMILY_ENTRIES)) expect(ids.has(id)).toBe(true);
+  });
+});
+
+describe('answerMessage: insults', () => {
+  it('gives the fourth-wall notice in Learning Mode', () => {
+    expect(answerMessage('You are stupid', 'learning')).toEqual({
+      mode: 'learning',
+      kind: 'insult',
+      text: INSULT_TEXT.learning,
+      matched: false,
+      citation: null,
+    });
+  });
+
+  it("gives Poseidon's temper in Immersion Mode", () => {
+    const reply = answerMessage('Shut up', 'immersion');
+    expect(reply.kind).toBe('insult');
+    expect(reply.text).toBe(INSULT_TEXT.immersion);
+  });
+
+  it('still answers a question that mentions a stupid king (guard)', () => {
+    expect(answerMessage('Why was King Minos so stupid?', 'learning').kind).not.toBe('insult');
   });
 });
