@@ -2,7 +2,9 @@ import { describe, it, expect } from 'vitest';
 import type { ContentEntry } from '../../src/content/schema.js';
 import { loadAllContent, loadContent } from '../../src/content/loadContent.js';
 import {
+  anchorsOf,
   buildIndex,
+  hasAnchor,
   idf,
   indexedForm,
   nameBonus,
@@ -174,6 +176,48 @@ describe('BM25 plurals', () => {
     expect(search(allIndex, 'Tell me about Charybdis')[0]?.entry.id).toBe('creature_charybdis');
     expect(search(allIndex, 'Tell me about the Titanic')[0]?.entry.id).toBe(
       'rms_titanic_solas_1912',
+    );
+  });
+});
+
+describe('BM25 anchor rule', () => {
+  const allIndex = buildIndex(loadAllContent().entries);
+  const tsunami = allIndex.entries.find((item) => item.entry.id === 'indian_ocean_tsunami_2004')!;
+
+  it('makes an anchor of each title word and each whole keyword', () => {
+    const anchors = anchorsOf(tsunami.entry);
+    expect(anchors).toContainEqual(['tsunami']);
+    expect(anchors).toContainEqual(['boxing', 'day', 'tsunami']);
+    expect(anchors).not.toContainEqual(['day']);
+  });
+
+  it('needs every word of a keyword, and more than a broad word', () => {
+    expect(hasAnchor(tsunami, ['sumatra'])).toBe(true);
+    expect(hasAnchor(tsunami, ['warning', 'system'])).toBe(true);
+    expect(hasAnchor(tsunami, ['system'])).toBe(false);
+    expect(hasAnchor(tsunami, ['day'])).toBe(false);
+    expect(hasAnchor(tsunami, ['ocean'])).toBe(false);
+  });
+
+  it.each([
+    'What time is it?',
+    'What is the hottest day of 2020?',
+    'Who won the football world cup?',
+    'Tell me about the Odyssey',
+    'Why do ocean tides happen?',
+    'sea',
+  ])('finds nothing for "%s"', (question) => {
+    expect(search(allIndex, question)).toEqual([]);
+  });
+
+  it('still finds entries by title, keyword and description (guard)', () => {
+    expect(search(allIndex, 'Tell me about the Titanic')[0]?.entry.id).toBe(
+      'rms_titanic_solas_1912',
+    );
+    expect(search(allIndex, 'The winged horse')[0]?.entry.id).toBe('creature_pegasus');
+    expect(search(allIndex, 'Who is the god of the underworld?')[0]?.entry.id).toBe('god_hades');
+    expect(search(allIndex, 'What caused the 2004 tsunami?')[0]?.entry.id).toBe(
+      'indian_ocean_tsunami_2004',
     );
   });
 });

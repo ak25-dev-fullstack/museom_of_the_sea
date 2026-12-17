@@ -365,3 +365,20 @@ describe('answerMessage: reply kinds', () => {
     }
   });
 });
+
+describe('answerMessage: "you" questions that match nothing', () => {
+  it('does not give Poseidon\'s entry just for saying "you"', () => {
+    const reply = answerMessage('Can you help me with my maths homework?', 'learning');
+    expect(reply.kind).toBe('notFound');
+  });
+
+  it('still answers "you" questions that name something (guard)', () => {
+    expect(answerMessage('What is your trident?', 'learning').citation?.entryId).toBe(
+      'god_poseidon',
+    );
+    expect(answerMessage('Who is your wife?', 'learning').citation?.entryId).toBe('god_amphitrite');
+    expect(answerMessage('Do you cause earthquakes?', 'learning').citation?.entryId).toBe(
+      'god_poseidon',
+    );
+  });
+});

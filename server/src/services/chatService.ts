@@ -181,16 +181,23 @@ function poseidonEntry(index: SearchIndex): ContentEntry | null {
   return index.entries.find((item) => item.entry.id === POSEIDON_ENTRY_ID)?.entry ?? null;
 }
 
-/** The best entry for the question, or null when nothing matches. */
+/**
+ * The best entry for the question, or null when nothing matches.
+ * A "you" question also searches for "poseidon", but only when the visitor's
+ * own words match something: "Can you help me with my homework?" matches
+ * nothing, so it must not get Poseidon's entry just for saying "you".
+ */
 function findEntry(text: string, index: SearchIndex): ContentEntry | null {
+  const best = search(index, text, 1)[0]?.entry ?? null;
   if (refersToPoseidon(text)) {
     if (asksAboutPoseidonHimself(text)) {
       const poseidon = poseidonEntry(index);
       if (poseidon) return poseidon;
     }
+    if (!best) return null;
     return search(index, `${text} poseidon`, 1)[0]?.entry ?? null;
   }
-  return search(index, text, 1)[0]?.entry ?? null;
+  return best;
 }
 
 let cachedIndex: SearchIndex | null = null;
