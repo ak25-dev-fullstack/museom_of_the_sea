@@ -4,10 +4,12 @@ import { loadAllContent, loadContent } from '../../src/content/loadContent.js';
 import {
   buildIndex,
   idf,
+  indexedForm,
   nameBonus,
   nameTermsOf,
   scoreEntry,
   search,
+  singularForms,
   NAME_BONUS,
   RELEVANCE_FLOOR,
 } from '../../src/engine/bm25.js';
@@ -133,5 +135,45 @@ describe('BM25 name bonus', () => {
 
   it('gives no bonus to an off-topic question (cake guard)', () => {
     expect(search(allIndex, 'How do I bake a cake?')).toEqual([]);
+  });
+});
+
+describe('BM25 plurals', () => {
+  const allIndex = buildIndex(loadAllContent().entries);
+  const TSUNAMIS = [
+    'indian_ocean_tsunami_2004',
+    'tohoku_tsunami_2011',
+    'lisbon_earthquake_tsunami_1755',
+    'thera_eruption_minoan_tsunami',
+  ];
+
+  it('lists the singular forms of a plural, most likely first', () => {
+    expect(singularForms('tsunamis')).toEqual(['tsunami']);
+    expect(singularForms('stories')).toEqual(['story', 'stori', 'storie']);
+    expect(singularForms('glass')).toEqual([]);
+    expect(singularForms('sea')).toEqual([]);
+  });
+
+  it('swaps a plural for the singular the museum uses', () => {
+    expect(indexedForm(allIndex, 'tsunamis')).toBe('tsunami');
+    expect(indexedForm(allIndex, 'hippocamps')).toBe('hippocamp');
+  });
+
+  it('keeps words the museum already has, and unknown words (Charybdis guard)', () => {
+    expect(indexedForm(allIndex, 'charybdis')).toBe('charybdis');
+    expect(indexedForm(allIndex, 'sirens')).toBe('sirens');
+    expect(indexedForm(allIndex, 'cakes')).toBe('cakes');
+  });
+
+  it('finds entries asked about in the plural', () => {
+    expect(search(allIndex, 'What are hippocamps?')[0]?.entry.id).toBe('creature_hippocampus');
+    expect(TSUNAMIS).toContain(search(allIndex, 'Tell me about tsunamis')[0]?.entry.id);
+  });
+
+  it('still finds Charybdis and the Titanic by name (guard)', () => {
+    expect(search(allIndex, 'Tell me about Charybdis')[0]?.entry.id).toBe('creature_charybdis');
+    expect(search(allIndex, 'Tell me about the Titanic')[0]?.entry.id).toBe(
+      'rms_titanic_solas_1912',
+    );
   });
 });
