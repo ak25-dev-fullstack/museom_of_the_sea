@@ -22,6 +22,9 @@
  * line. Small talk at the start of a question ("Thank you, who are you?")
  * gets a short lead-in (or none, after "ok"), then the answer to the rest.
  * Thanks at the end ("Who are you? Thanks") is dropped.
+ *
+ * Insults are checked before anything else (see insults.ts): Learning Mode
+ * says insults have no effect there, Immersion Mode answers with his temper.
  */
 import type { ChatCitation, ChatMode, ChatReply } from '@museum/shared';
 import type { ContentEntry } from '../content/schema.js';
@@ -29,6 +32,7 @@ import { getContent } from '../content/loadContent.js';
 import { buildIndex, search, type SearchIndex } from '../engine/bm25.js';
 import { tokenise } from '../engine/tokenise.js';
 import { correctSpelling } from '../engine/spelling.js';
+import { INSULT_TEXT, isInsult } from './insults.js';
 import {
   ADDRESS_WORDS,
   FAMILY_ENTRIES,
@@ -323,6 +327,10 @@ export function answerMessage(
   mode: ChatMode,
   index: SearchIndex = getSearchIndex(),
 ): ChatReply {
+  if (isInsult(text)) {
+    return { mode, kind: 'insult', text: INSULT_TEXT[mode], matched: false, citation: null };
+  }
+
   const smallTalk = splitSmallTalk(text);
   if (smallTalk) {
     if (smallTalk.rest === '') {
