@@ -716,7 +716,8 @@
         "oysters",
         "carbonate",
         "corals",
-        "chemistry"
+        "chemistry",
+        "acidic"
       ],
       "historicalContext": "The ocean acts as Earth's largest active carbon buffer, absorbing roughly 25% to 30% of human carbon dioxide emissions each year. When that CO2 dissolves in seawater, it forms carbonic acid, lowering average surface ocean pH by about 0.1 units since the Industrial Revolution, which equals roughly a 30% increase in acidity. That chemical shift strips away carbonate ions needed by pteropods (sea butterflies), oysters, mussels, and reef-building corals to grow and maintain their shells, threatening the base of polar and coastal food chains.",
       "poseidonDialogue": "My sea swallowed nearly a third of the smoke from your furnaces to spare your sky, and you repaid that mercy by souring the chemistry of the water itself. Thirty percent more acid in two centuries, eating away the delicate shells of sea butterflies, oysters, and young corals before they can even mature. Poison the smallest link in the chain, and the whales above them feel the hunger.",
@@ -745,7 +746,8 @@
         "sea surface temperature",
         "kelp forests",
         "ocean heat",
-        "climate"
+        "climate",
+        "warmer"
       ],
       "historicalContext": "Oceans have absorbed more than 90% of the excess heat trapped by greenhouse gases since the 1970s, pushing global ocean heat content to consecutive annual records and doubling the frequency of severe marine heatwaves. Events like the 2013-2016 Northeast Pacific 'Blob' collapsed cold-water kelp forests and caused mass starvation among seabirds and salmon, while 2023-2024 shattered global sea surface temperature records across the North Atlantic and tropics. Warmer surface layers also stratify the water column, blocking nutrient-rich deep water from rising and reducing dissolved oxygen.",
       "poseidonDialogue": "The ocean has a long memory, and it holds ninety percent of the fever your chimneys have poured into the air. Patches of water now boil degrees above normal for months on end, withering kelp forests and driving fish poleward out of their ancestral waters. A heated sea breeds stronger storms, and your shores stand squarely in their path.",
@@ -803,7 +805,8 @@
         "coastal flooding",
         "islands",
         "storm surge",
-        "4 mm"
+        "4 mm",
+        "rising"
       ],
       "historicalContext": "Global mean sea level has risen roughly 20 to 24 centimetres since 1880, driven by two forces: warming seawater physically expanding and accelerating ice loss from mountain glaciers, Greenland, and Antarctica. Satellite altimetry launched in 1993 reveals that the pace of rise has more than doubled, climbing from under 2 millimetres per year in the 20th century to over 4 millimetres per year in the 2020s. Even modest baseline increases amplify king tides and storm surges, salinising freshwater aquifers and threatening low-lying Pacific island nations and major coastal cities worldwide.",
       "poseidonDialogue": "Warm water swells, ancient ice sheets slide into the cold, and the tide rises twice as fast as it did in your grandparents' youth. Every extra centimetre pushes storm surges deeper into your harbours, salting coastal wells and swallowing low islands whole. You ignored the warnings of the Earth-Shaker, and now the sea itself is redrawing your maps.",
@@ -861,7 +864,8 @@
         "south atlantic",
         "moratorium",
         "whale song",
-        "rebound"
+        "rebound",
+        "save the whales"
       ],
       "historicalContext": "Driven to the brink by 20th-century industrial whaling, humpback whales stand as one of modern marine conservation's strongest recovery stories following the 1986 commercial whaling moratorium. In the Southwest Atlantic, humpback numbers rebounded from fewer than 500 individuals in the mid-1950s to more than 25,000, nearing pre-whaling estimates, with strong recoveries also recorded off eastern and western Australia. Though entanglement in fishing gear and shifting prey from warming waters remain threats, their comeback demonstrates the ocean's resilience when industrial slaughter stops.",
       "poseidonDialogue": "When mortals finally laid down their harpoons in the South Atlantic, my humpbacks returned from fewer than five hundred survivors to tens of thousands breaching once more beneath the southern stars. Their songs carry across the basins again, proof that my realm still knows how to heal when you step back. Give the sea breathing room, and life rushes to fill it.",

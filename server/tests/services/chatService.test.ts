@@ -382,3 +382,25 @@ describe('answerMessage: "you" questions that match nothing', () => {
     );
   });
 });
+
+describe('answerMessage: keyword fixes', () => {
+  it.each([
+    ['Is the ocean becoming more acidic?', 'ocean_acidification_carbon_sink'],
+    ['Why is the sea level rising?', 'accelerated_sea_level_rise'],
+    ['Why is the sea getting warmer?', 'record_ocean_heatwaves_2023'],
+    ['How can we save the whales?', 'humpback_whale_conservation_recovery'],
+    ['Goddess of love', 'god_aphrodite'],
+    ['The blacksmith god', 'god_hephaestus'],
+    ['Women who sing to sailors', 'creature_sirens'],
+    ['Half man half bull', 'creature_minotaur'],
+  ])('answers "%s" with %s', (question, id) => {
+    expect(answerMessage(question, 'learning').citation?.entryId).toBe(id);
+  });
+
+  it('needs the whole phrase: "love" alone is not Aphrodite (guard)', () => {
+    expect(answerMessage('I love the sea', 'learning').kind).toBe('notFound');
+    expect(answerMessage('Tell me about the Cretan Bull', 'learning').citation?.entryId).toBe(
+      'creature_cretan_bull',
+    );
+  });
+});
