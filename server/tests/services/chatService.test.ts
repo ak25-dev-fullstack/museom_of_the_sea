@@ -52,12 +52,14 @@ describe('answerMessage', () => {
     const immersion = answerMessage('How do I bake a cake?', 'immersion');
     expect(learning).toEqual({
       mode: 'learning',
+      kind: 'notFound',
       text: FALLBACK_TEXT.learning,
       matched: false,
       citation: null,
     });
     expect(immersion).toEqual({
       mode: 'immersion',
+      kind: 'notFound',
       text: FALLBACK_TEXT.immersion,
       matched: false,
       citation: null,
@@ -197,6 +199,7 @@ describe('answerMessage: small talk', () => {
     for (const mode of ['learning', 'immersion'] as const) {
       expect(answerMessage(text, mode)).toEqual({
         mode,
+        kind: 'smallTalk',
         text: SMALL_TALK_REPLIES[group][mode],
         matched: false,
         citation: null,
@@ -210,6 +213,7 @@ describe('answerMessage: small talk before a question', () => {
   it('thanks, then answers "who are you" with his entry', () => {
     expect(answerMessage('Thank you, who are you?', 'learning')).toEqual({
       mode: 'learning',
+      kind: 'answer',
       text: `${leads.thanks.learning} ${poseidon.historicalContext}`,
       matched: true,
       citation: {
@@ -251,6 +255,7 @@ describe('answerMessage: small talk before a question', () => {
   it('greets, then gives the "not found" line when the rest is off-topic', () => {
     expect(answerMessage('Hello, how do I bake a cake?', 'learning')).toEqual({
       mode: 'learning',
+      kind: 'notFound',
       text: `${leads.greeting.learning} ${FALLBACK_TEXT.learning}`,
       matched: false,
       citation: null,
@@ -267,6 +272,7 @@ describe('answerMessage: replies about Poseidon himself', () => {
   ] as const)('answers "%s" with the %s reply', (text, topic) => {
     expect(answerMessage(text, 'learning')).toEqual({
       mode: 'learning',
+      kind: 'answer',
       text: SELF_REPLIES[topic].learning,
       matched: true,
       citation: {
@@ -278,6 +284,7 @@ describe('answerMessage: replies about Poseidon himself', () => {
     });
     expect(answerMessage(text, 'immersion')).toEqual({
       mode: 'immersion',
+      kind: 'answer',
       text: SELF_REPLIES[topic].immersion,
       matched: true,
       citation: null,
@@ -332,6 +339,29 @@ describe('selfReplies lines', () => {
   it('only uses topic words that count as general words about Poseidon', () => {
     for (const topic of SELF_TOPICS) {
       for (const word of SELF_TOPIC_WORDS[topic]) expect(ABOUT_SELF_WORDS.has(word)).toBe(true);
+    }
+  });
+});
+
+describe('answerMessage: reply kinds', () => {
+  it.each([
+    ['Tell me about the Titanic', 'answer'],
+    ['How old are you?', 'answer'],
+    ['Who are you?', 'answer'],
+    ['Thank you', 'smallTalk'],
+    ['Hello', 'smallTalk'],
+    ['How do I bake a cake?', 'notFound'],
+    ['Thank you, who are you?', 'answer'],
+    ['Hello, how do I bake a cake?', 'notFound'],
+  ] as const)('gives "%s" the kind %s in both modes', (text, kind) => {
+    expect(answerMessage(text, 'learning').kind).toBe(kind);
+    expect(answerMessage(text, 'immersion').kind).toBe(kind);
+  });
+
+  it('sets matched to true only for museum answers (guard)', () => {
+    for (const text of ['Tell me about the Titanic', 'Thank you', 'How do I bake a cake?']) {
+      const reply = answerMessage(text, 'learning');
+      expect(reply.matched).toBe(reply.kind === 'answer');
     }
   });
 });

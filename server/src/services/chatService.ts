@@ -230,6 +230,7 @@ export function answerMessage(
     if (smallTalk.rest === '' || !lead) {
       return {
         mode,
+        kind: 'smallTalk',
         text: SMALL_TALK_REPLIES[smallTalk.group][mode],
         matched: false,
         citation: null,
@@ -244,6 +245,7 @@ export function answerMessage(
   if (topic && poseidon) {
     return {
       mode,
+      kind: 'answer',
       text: SELF_REPLIES[topic][mode],
       matched: true,
       citation: mode === 'learning' ? toCitation(poseidon) : null,
@@ -253,17 +255,18 @@ export function answerMessage(
   const entry = findEntry(text, index);
 
   if (!entry) {
-    return { mode, text: FALLBACK_TEXT[mode], matched: false, citation: null };
+    return { mode, kind: 'notFound', text: FALLBACK_TEXT[mode], matched: false, citation: null };
   }
 
   if (mode === 'learning') {
     return {
       mode,
+      kind: 'answer',
       text: entry.historicalContext,
       matched: true,
       citation: toCitation(entry),
     };
   }
 
-  return { mode, text: entry.poseidonDialogue, matched: true, citation: null };
+  return { mode, kind: 'answer', text: entry.poseidonDialogue, matched: true, citation: null };
 }
