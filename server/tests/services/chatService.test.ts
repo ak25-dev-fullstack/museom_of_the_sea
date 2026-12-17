@@ -5,11 +5,14 @@ import {
   asksAboutPoseidonHimself,
   dropTrailingThanks,
   FALLBACK_TEXT,
+  familyEntryId,
+  namesPoseidon,
   refersToPoseidon,
   selfTopic,
   splitSmallTalk,
 } from '../../src/services/chatService.js';
 import {
+  FAMILY_ENTRIES,
   SELF_REPLIES,
   SELF_TOPIC_WORDS,
   SELF_TOPICS,
@@ -484,5 +487,57 @@ describe('dropTrailingThanks', () => {
 
   it('lets answerMessage answer the question before the thanks', () => {
     expect(answerMessage('Who are you? Thanks', 'learning').citation?.entryId).toBe('god_poseidon');
+  });
+});
+
+describe('Poseidon in the third person', () => {
+  it('spots his Greek and Roman names', () => {
+    expect(namesPoseidon('How old is Poseidon?')).toBe(true);
+    expect(namesPoseidon("Neptune's trident")).toBe(true);
+    expect(namesPoseidon('How old is the Titanic?')).toBe(false);
+  });
+
+  it.each([
+    ['How old is Poseidon?', 'age'],
+    ['What is Poseidon the god of?', 'domain'],
+    ['Where does Poseidon live?', 'home'],
+  ] as const)('gives "%s" the %s reply', (text, topic) => {
+    expect(selfTopic(text)).toBe(topic);
+    expect(answerMessage(text, 'immersion').text).toBe(SELF_REPLIES[topic].immersion);
+  });
+
+  it('still gives "Tell me about Poseidon" his whole entry (guard)', () => {
+    expect(answerMessage('Tell me about Poseidon', 'learning').text).toBe(
+      poseidon.historicalContext,
+    );
+    expect(selfTopic('How old is the Titanic?')).toBeNull();
+  });
+});
+
+describe("Poseidon's family", () => {
+  it.each([
+    ['Who is your father?', 'god_kronos'],
+    ['whos ur dad', 'god_kronos'],
+    ['Who is your mother?', 'god_rhea'],
+    ["Who is Poseidon's mother?", 'god_rhea'],
+    ['Who are your brothers?', 'god_zeus'],
+    ['Who are your children?', 'god_triton'],
+    ['What is your favourite animal?', 'creature_first_horse'],
+  ])('answers "%s" with %s', (question, id) => {
+    expect(familyEntryId(question)).toBe(id);
+    expect(answerMessage(question, 'learning').citation?.entryId).toBe(id);
+  });
+
+  it('leaves questions that name someone else to the search (guard)', () => {
+    expect(familyEntryId('Who is your brother Hades?')).toBeNull();
+    expect(answerMessage('Who is your brother Hades?', 'learning').citation?.entryId).toBe(
+      'god_hades',
+    );
+    expect(familyEntryId("Who is Zeus's father?")).toBeNull();
+  });
+
+  it('only names entries that exist', () => {
+    const ids = new Set(loadAllContent().entries.map((entry) => entry.id));
+    for (const id of Object.values(FAMILY_ENTRIES)) expect(ids.has(id)).toBe(true);
   });
 });

@@ -13,6 +13,8 @@
  * "you" or "your" in it also searches for "poseidon" (see refersToPoseidon).
  * "Thank you" is thanks, not a question about him. A "you" question with only
  * general words left ("How old are you?") gets his own entry (ABOUT_SELF_WORDS).
+ * Naming him works the same way: "How old is Poseidon?" is "How old are you?".
+ * "Who is your father?" (or "Poseidon's father") gets that family entry.
  *
  * Small talk is checked first. A whole message that is thanks, a greeting, a
  * goodbye, "how are you", an apology, a short reply like "ok", or an
@@ -29,6 +31,7 @@ import { tokenise } from '../engine/tokenise.js';
 import { correctSpelling } from '../engine/spelling.js';
 import {
   ADDRESS_WORDS,
+  FAMILY_ENTRIES,
   SELF_REPLIES,
   SELF_TOPIC_WORDS,
   SELF_TOPICS,
@@ -174,6 +177,40 @@ export const ABOUT_SELF_WORDS: ReadonlySet<string> = new Set([
 /** Entry used when a question is only about Poseidon himself. */
 export const POSEIDON_ENTRY_ID = 'god_poseidon';
 
+/** His names, as `tokenise` leaves them: "How old is Poseidon?" is about him too. */
+export const POSEIDON_NAMES: ReadonlySet<string> = new Set(['poseidon', 'neptune']);
+
+/** Whether the question names Poseidon ("How old is Poseidon?", "Neptune's wife"). */
+export function namesPoseidon(text: string): boolean {
+  return tokenise(text).some((token) => POSEIDON_NAMES.has(token));
+}
+
+/** Words that may stand next to a family word: "whos ur dad", "your favourite animal". */
+const FAMILY_FILLER_WORDS: ReadonlySet<string> = new Set([
+  ...YOU_WORDS,
+  ...POSEIDON_NAMES,
+  'whos',
+  'whats',
+  'favourite',
+  'favorite',
+]);
+
+/**
+ * The entry for a question about Poseidon's family or animals ("Who is your
+ * father?" -> 'god_kronos'), or null. Every word must be a family word or
+ * filler, so "Who is your brother Hades?" is left to the search.
+ */
+export function familyEntryId(text: string): string | null {
+  if (!refersToPoseidon(text) && !namesPoseidon(text)) return null;
+  let found: string | null = null;
+  for (const token of tokenise(text)) {
+    const id = FAMILY_ENTRIES[token];
+    if (id !== undefined && (found === null || found === id)) found = id;
+    else if (!FAMILY_FILLER_WORDS.has(token)) return null;
+  }
+  return found;
+}
+
 /**
  * Whether the visitor is asking about Poseidon himself ("Who are you?",
  * "What is your trident?"). "Thank you" does not count.
@@ -185,20 +222,22 @@ export function refersToPoseidon(text: string): boolean {
 
 /**
  * Whether a question about Poseidon asks about him in general: every search
- * word left is in ABOUT_SELF_WORDS ("How old are you?", "Who are you?").
- * Questions that name something ("Who is your wife?") return false.
+ * word left is in ABOUT_SELF_WORDS or is his name ("How old are you?", "Who
+ * is Poseidon?"). Questions that name something ("Who is your wife?") return
+ * false.
  */
 export function asksAboutPoseidonHimself(text: string): boolean {
-  return tokenise(text).every((token) => ABOUT_SELF_WORDS.has(token));
+  return tokenise(text).every((token) => ABOUT_SELF_WORDS.has(token) || POSEIDON_NAMES.has(token));
 }
 
 /**
- * The topic of a general question about Poseidon ("How old are you?" ->
- * 'age'), from its first topic word. Null for other questions and for
- * "Who are you?", which has no topic word.
+ * The topic of a general question about Poseidon ("How old are you?" or
+ * "How old is Poseidon?" -> 'age'), from its first topic word. Null for
+ * other questions and for "Who are you?", which has no topic word.
  */
 export function selfTopic(text: string): SelfTopic | null {
-  if (!refersToPoseidon(text) || !asksAboutPoseidonHimself(text)) return null;
+  if (!refersToPoseidon(text) && !namesPoseidon(text)) return null;
+  if (!asksAboutPoseidonHimself(text)) return null;
   for (const token of tokenise(text)) {
     const topic = SELF_TOPICS.find((name) => SELF_TOPIC_WORDS[name].includes(token));
     if (topic) return topic;
@@ -208,7 +247,7 @@ export function selfTopic(text: string): SelfTopic | null {
 
 /** Poseidon's own entry, or null when the index doesn't have it. */
 function poseidonEntry(index: SearchIndex): ContentEntry | null {
-  return index.entries.find((item) => item.entry.id === POSEIDON_ENTRY_ID)?.entry ?? null;
+  return entryById(index, POSEIDON_ENTRY_ID);
 }
 
 /**
@@ -251,6 +290,25 @@ function toCitation(entry: ContentEntry): ChatCitation {
     topic: entry.topic,
     sources: entry.citations,
   };
+}
+
+/** A museum entry as a reply: facts and a citation in Learning, Poseidon's voice in Immersion. */
+function entryReply(entry: ContentEntry, mode: ChatMode): ChatReply {
+  if (mode === 'learning') {
+    return {
+      mode,
+      kind: 'answer',
+      text: entry.historicalContext,
+      matched: true,
+      citation: toCitation(entry),
+    };
+  }
+  return { mode, kind: 'answer', text: entry.poseidonDialogue, matched: true, citation: null };
+}
+
+/** The entry with this id, or null when the index doesn't have it. */
+function entryById(index: SearchIndex, id: string): ContentEntry | null {
+  return index.entries.find((item) => item.entry.id === id)?.entry ?? null;
 }
 
 /**
@@ -296,21 +354,15 @@ export function answerMessage(
     };
   }
 
+  const familyId = familyEntryId(text);
+  const family = familyId ? entryById(index, familyId) : null;
+  if (family) return entryReply(family, mode);
+
   const entry = findEntry(text, index);
 
   if (!entry) {
     return { mode, kind: 'notFound', text: FALLBACK_TEXT[mode], matched: false, citation: null };
   }
 
-  if (mode === 'learning') {
-    return {
-      mode,
-      kind: 'answer',
-      text: entry.historicalContext,
-      matched: true,
-      citation: toCitation(entry),
-    };
-  }
-
-  return { mode, kind: 'answer', text: entry.poseidonDialogue, matched: true, citation: null };
+  return entryReply(entry, mode);
 }
