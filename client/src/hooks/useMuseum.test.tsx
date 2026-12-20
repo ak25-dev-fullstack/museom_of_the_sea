@@ -3,26 +3,33 @@
 import '@testing-library/jest-dom/vitest';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ChatMode, ChatResponse } from '@museum/shared';
-import { sendChatMessage } from '../api/client';
+import type { ChatMode, ChatResponse, Mood, ReplyKind } from '@museum/shared';
+import { ApiError, sendChatMessage } from '../api/client';
 import { useMuseumChat } from './useMuseum';
 
-vi.mock('../api/client', () => ({ sendChatMessage: vi.fn() }));
+vi.mock('../api/client', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../api/client')>()),
+  sendChatMessage: vi.fn(),
+}));
 
 let replyCount = 0;
 
-function makeResponse(sessionId: string): ChatResponse {
+function makeResponse(
+  sessionId: string,
+  mood: Mood = 'calm',
+  kind: ReplyKind = 'answer',
+): ChatResponse {
   return {
     reply: {
       mode: 'immersion',
-      kind: 'answer',
-      text: 'The sea remembers.',
-      matched: true,
+      kind,
+      text: kind === 'insult' ? 'Careful, mortal.' : 'The sea remembers.',
+      matched: kind === 'answer',
       citation: null,
     },
     suggestions: [],
     sessionId,
-    state: { patience: 100, mood: 'calm', lockedUntil: null },
+    state: { patience: 100, mood, lockedUntil: null },
   };
 }
 
@@ -121,5 +128,129 @@ describe('useMuseumChat sessionId', () => {
     });
 
     expect(sentSessionIds()).toEqual([undefined, 'session-1', 'session-1']);
+  });
+});
+
+describe('useMuseumChat mood', () => {
+  let moods: Mood[];
+
+  beforeEach(() => {
+    replyCount = 0;
+    moods = ['agitated', 'furious'];
+    vi.mocked(sendChatMessage).mockReset();
+    vi.mocked(sendChatMessage).mockImplementation(async (_text: string, _mode: ChatMode) =>
+      makeResponse(`session-${++replyCount}`, moods.shift() ?? 'calm'),
+    );
+  });
+
+  afterEach(cleanup);
+
+  it('starts calm and follows the mood of every reply', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+    expect(result.current.mood).toBe('calm');
+
+    await act(async () => {
+      await result.current.sendMessage('You are stupid');
+    });
+    expect(result.current.mood).toBe('agitated');
+
+    await act(async () => {
+      await result.current.sendMessage('Say that again');
+    });
+    expect(result.current.mood).toBe('furious');
+  });
+
+  it('keeps the mood when the visitor switches mode', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('You are stupid');
+    });
+    act(() => {
+      result.current.switchMode('learning');
+    });
+
+    expect(result.current.mood).toBe('agitated');
+  });
+
+  it('returns to calm after resetChat', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('You are stupid');
+    });
+    act(() => {
+      result.current.resetChat();
+    });
+
+    expect(result.current.mood).toBe('calm');
+  });
+
+  it('keeps the previous mood when a reply fails', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('You are stupid');
+    });
+    vi.mocked(sendChatMessage).mockRejectedValueOnce(new Error('offline'));
+    await act(async () => {
+      await result.current.sendMessage('And again?');
+    });
+
+    expect(result.current.mood).toBe('agitated');
+  });
+});
+
+describe('useMuseumChat insult replies', () => {
+  beforeEach(() => {
+    replyCount = 0;
+    vi.mocked(sendChatMessage).mockReset();
+    vi.mocked(sendChatMessage).mockImplementation(async (_text: string, _mode: ChatMode) =>
+      makeResponse(`session-${++replyCount}`, 'calm', 'insult'),
+    );
+  });
+
+  afterEach(cleanup);
+
+  const lastPoseidon = (messages: ReturnType<typeof useMuseumChat>['messages']) => {
+    const replies = messages.filter((m) => m.sender === 'poseidon');
+    return replies[replies.length - 1];
+  };
+
+  it('marks a Learning Mode insult so the switch button can show', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+    act(() => {
+      result.current.switchMode('learning');
+    });
+    await act(async () => {
+      await result.current.sendMessage('You are stupid');
+    });
+
+    expect(lastPoseidon(result.current.messages)?.isFourthWall).toBe(true);
+  });
+
+  it('leaves an Immersion Mode insult in character', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('You are stupid');
+    });
+
+    expect(lastPoseidon(result.current.messages)?.isFourthWall).toBeFalsy();
+  });
+
+  it('shows the rate limit message instead of the generic error line', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+    vi.mocked(sendChatMessage).mockRejectedValueOnce(
+      new ApiError(429, 'RATE_LIMITED', 'Too many messages. Wait a minute and try again.'),
+    );
+
+    await act(async () => {
+      await result.current.sendMessage('You are stupid');
+    });
+
+    expect(result.current.messages[result.current.messages.length - 1]?.text).toBe(
+      'Too many messages. Wait a minute and try again.',
+    );
   });
 });
