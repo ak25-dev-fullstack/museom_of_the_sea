@@ -25,6 +25,8 @@
  *
  * Insults are checked before anything else (see insults.ts): Learning Mode
  * says insults have no effect there, Immersion Mode answers with his temper.
+ * Help messages ("What can I ask?", "Tell me more", "gods") come after small
+ * talk and get kind "help" (see help.ts).
  */
 import type { ChatCitation, ChatMode, ChatReply } from '@museum/shared';
 import type { ContentEntry } from '../content/schema.js';
@@ -33,6 +35,7 @@ import { buildIndex, search, type SearchIndex } from '../engine/bm25.js';
 import { tokenise } from '../engine/tokenise.js';
 import { correctSpelling } from '../engine/spelling.js';
 import { INSULT_TEXT, isInsult } from './insults.js';
+import { HELP_TEXT, broadWordText, helpTopic } from './help.js';
 import {
   ADDRESS_WORDS,
   FAMILY_ENTRIES,
@@ -349,6 +352,13 @@ export function answerMessage(
 
   const withoutThanks = dropTrailingThanks(text);
   if (withoutThanks !== null) return answerMessage(withoutThanks, mode, index);
+
+  const help = helpTopic(text);
+  const broad = help ? null : broadWordText(text, mode, index);
+  if (help || broad) {
+    const helpText = help ? HELP_TEXT[help][mode] : broad!;
+    return { mode, kind: 'help', text: helpText, matched: false, citation: null };
+  }
 
   const topic = selfTopic(text);
   const poseidon = topic ? poseidonEntry(index) : null;
