@@ -126,3 +126,50 @@ describe('POST /api/chat sessions', () => {
     expect(res.body.sessionId).not.toBe('abcdefgh-unknown');
   });
 });
+
+describe('POST /api/chat patience', () => {
+  it('starts calm and locks after three Immersion insults', async () => {
+    const post = (body: object) => request(app).post('/api/chat').send(body);
+
+    const first = await post({ text: 'Who is Medusa?', mode: 'immersion' });
+    expect(first.body.state).toEqual({ patience: 100, mood: 'calm', lockedUntil: null });
+    const { sessionId } = first.body as { sessionId: string };
+
+    for (let i = 0; i < 3; i++)
+      await post({ text: 'You are stupid', mode: 'immersion', sessionId });
+    const locked = await post({ text: 'Who is Zeus?', mode: 'immersion', sessionId });
+    expect(locked.body.reply.kind).toBe('locked');
+    expect(locked.body.state.mood).toBe('furious');
+    expect(locked.body.state.lockedUntil).toBeGreaterThan(Date.now());
+    expect(locked.body.suggestions).toEqual([]);
+
+    const other = await post({ text: 'Who is Zeus?', mode: 'immersion' });
+    expect(other.body.reply.kind).toBe('answer');
+  });
+
+  it('keeps an insult sent while Claude is still answering', async () => {
+    let finishClaude = (): void => {};
+    let claudeAsked = (): void => {};
+    const asked = new Promise<void>((resolve) => (claudeAsked = resolve));
+    const slowApp = createApp({
+      askClaude: () => {
+        claudeAsked();
+        return new Promise((resolve) => (finishClaude = () => resolve(null)));
+      },
+    });
+    const post = (body: object) => request(slowApp).post('/api/chat').send(body);
+
+    const first = await post({ text: 'Who is Medusa?', mode: 'immersion' });
+    const { sessionId } = first.body as { sessionId: string };
+    const slow = post({ text: 'How do I bake a cake?', mode: 'immersion', sessionId }).then(
+      (res) => res,
+    );
+    await asked;
+    await post({ text: 'You are stupid', mode: 'immersion', sessionId });
+    finishClaude();
+    await slow;
+
+    const next = await post({ text: 'Who is Medusa?', mode: 'learning', sessionId });
+    expect(next.body.state.patience).toBe(66);
+  });
+});
