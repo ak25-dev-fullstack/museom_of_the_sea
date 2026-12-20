@@ -22,6 +22,7 @@ import {
 } from '../../src/services/selfReplies.js';
 import { loadAllContent } from '../../src/content/loadContent.js';
 import { INSULT_TEXT } from '../../src/services/insults.js';
+import { HELP_TEXT } from '../../src/services/help.js';
 
 const titanic = loadAllContent().entries.find((e) => e.id === 'rms_titanic_solas_1912')!;
 const poseidon = loadAllContent().entries.find((e) => e.id === 'god_poseidon')!;
@@ -562,5 +563,29 @@ describe('answerMessage: insults', () => {
 
   it('still answers a question that mentions a stupid king (guard)', () => {
     expect(answerMessage('Why was King Minos so stupid?', 'learning').kind).not.toBe('insult');
+  });
+});
+
+describe('answerMessage: help', () => {
+  it('answers "What can I ask?" with kind help', () => {
+    expect(answerMessage('What can I ask?', 'learning')).toEqual({
+      mode: 'learning',
+      kind: 'help',
+      text: HELP_TEXT.whatCanIAsk.learning,
+      matched: false,
+      citation: null,
+    });
+  });
+
+  it('answers a broad word with a choice of entries', () => {
+    const reply = answerMessage('pollution', 'immersion');
+    expect(reply.kind).toBe('help');
+    expect(reply.text).toContain('The Exxon Valdez Oil Spill (1989)');
+  });
+
+  it('still answers "Tell me more about Medusa" (guard)', () => {
+    expect(answerMessage('Tell me more about Medusa', 'learning').citation?.entryId).toBe(
+      'creature_medusa',
+    );
   });
 });
