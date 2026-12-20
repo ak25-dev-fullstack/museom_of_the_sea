@@ -3,6 +3,7 @@ import { loadAllContent } from '../../src/content/loadContent.js';
 import { buildIndex } from '../../src/engine/bm25.js';
 import {
   BROAD_CHOICES,
+  BROAD_ENTRY_IDS,
   BROAD_TOPICS,
   HELP_PHRASES,
   HELP_TOPICS,
@@ -70,6 +71,19 @@ describe('broadWordText', () => {
 
   it('does not crash on a word JavaScript objects already have (guard)', () => {
     expect(broadWordText('constructor', 'learning', index)).toBeNull();
+  });
+
+  it.each(['goddess', 'goddesses'])('lists only goddesses for "%s"', (word) => {
+    const text = broadWordText(word, 'learning', index);
+    expect(text).toContain('Amphitrite (Salacia); Athena (Minerva); Demeter (Ceres); Aphrodite');
+    expect(text).not.toContain('Zeus');
+  });
+
+  it('only names entries that exist', () => {
+    const ids = new Set(index.entries.map((item) => item.entry.id));
+    for (const list of Object.values(BROAD_ENTRY_IDS)) {
+      for (const id of list) expect(ids.has(id)).toBe(true);
+    }
   });
 
   it('only names topics that have entries', () => {

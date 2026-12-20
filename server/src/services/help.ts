@@ -96,7 +96,6 @@ export const BROAD_TOPICS: Readonly<Record<string, readonly string[]>> = {
   ocean: ['Sea Deities', 'Sea Monsters', 'Climate & Warming Ocean'],
   god: ['Olympian Gods', 'Sea Deities'],
   gods: ['Olympian Gods', 'Sea Deities'],
-  goddess: ['Olympian Gods', 'Sea Deities'],
   titans: ['Titans & Primordials'],
   monster: ['Sea Monsters', 'Mythic Hybrids & Monsters'],
   monsters: ['Sea Monsters', 'Mythic Hybrids & Monsters'],
@@ -110,6 +109,15 @@ export const BROAD_TOPICS: Readonly<Record<string, readonly string[]>> = {
   'climate change': ['Climate & Warming Ocean'],
   'global warming': ['Climate & Warming Ocean'],
   disasters: ['Catastrophic Sea Events', 'Marine Pollution & Disasters'],
+};
+
+/**
+ * Broad words answered by entry id, because no topic fits: the museum's
+ * topics hold gods and goddesses together.
+ */
+export const BROAD_ENTRY_IDS: Readonly<Record<string, readonly string[]>> = {
+  goddess: ['god_amphitrite', 'god_athena', 'god_demeter', 'god_aphrodite'],
+  goddesses: ['god_amphitrite', 'god_athena', 'god_demeter', 'god_aphrodite'],
 };
 
 /** How many entry titles a broad-word reply lists, split by semicolons (titles have commas). */
@@ -148,19 +156,24 @@ export function helpTopic(text: string): HelpTopic | null {
   return HELP_TOPICS.find((topic) => HELP_PHRASES[topic].includes(words)) ?? null;
 }
 
+/** The titles a broad word can list, or none when it isn't a broad word. */
+function broadTitles(word: string, index: SearchIndex): string[] {
+  const entries = index.entries.map((item) => item.entry);
+  // hasOwn: a plain lookup of "constructor" would find JavaScript's built-in one.
+  const ids = Object.hasOwn(BROAD_ENTRY_IDS, word) ? (BROAD_ENTRY_IDS[word] ?? []) : [];
+  const topics = Object.hasOwn(BROAD_TOPICS, word) ? (BROAD_TOPICS[word] ?? []) : [];
+  return [
+    ...ids.flatMap((id) => entries.filter((entry) => entry.id === id)),
+    ...topics.flatMap((topic) => entries.filter((entry) => entry.topic === topic)),
+  ].map((entry) => entry.title);
+}
+
 /**
  * A reply listing a few entries for a single broad word ("gods"), or null
  * when the message is not one broad word.
  */
 export function broadWordText(text: string, mode: ChatMode, index: SearchIndex): string | null {
-  const word = wholeMessage(text);
-  // hasOwn: a plain lookup of "constructor" would find JavaScript's built-in one.
-  const topics = Object.hasOwn(BROAD_TOPICS, word) ? BROAD_TOPICS[word] : undefined;
-  if (!topics) return null;
-  const titles = topics
-    .flatMap((topic) => index.entries.filter((item) => item.entry.topic === topic))
-    .map((item) => item.entry.title)
-    .slice(0, BROAD_CHOICES);
+  const titles = broadTitles(wholeMessage(text), index).slice(0, BROAD_CHOICES);
   if (titles.length === 0) return null;
   const list = titles.join('; ');
   return mode === 'learning'
