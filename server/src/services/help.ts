@@ -126,6 +126,9 @@ export const BROAD_CHOICES = 4;
 /** Words that may surround a help phrase without changing it. */
 const POLITE_WORDS = ['please', 'poseidon', 'lord poseidon', 'great poseidon', 'ok', 'so'];
 
+/** Openers that may come before a broad word: "Tell me about the gods". */
+const BROAD_OPENERS = ['tell me about', 'show me', 'what are', 'the'];
+
 /** "Help, please!" -> "help": lowercase words, polite words dropped from both ends. */
 export function wholeMessage(text: string): string {
   let words = text
@@ -156,6 +159,12 @@ export function helpTopic(text: string): HelpTopic | null {
   return HELP_TOPICS.find((topic) => HELP_PHRASES[topic].includes(words)) ?? null;
 }
 
+/** "tell me about the gods" -> "gods": openers dropped from the start. */
+function dropOpeners(words: string): string {
+  const opener = BROAD_OPENERS.find((phrase) => words.startsWith(`${phrase} `));
+  return opener ? dropOpeners(words.slice(opener.length + 1)) : words;
+}
+
 /** The titles a broad word can list, or none when it isn't a broad word. */
 function broadTitles(word: string, index: SearchIndex): string[] {
   const entries = index.entries.map((item) => item.entry);
@@ -170,10 +179,10 @@ function broadTitles(word: string, index: SearchIndex): string[] {
 
 /**
  * A reply listing a few entries for a single broad word ("gods"), or null
- * when the message is not one broad word.
+ * when the message is not one broad word. Openers are fine ("Tell me about the gods").
  */
 export function broadWordText(text: string, mode: ChatMode, index: SearchIndex): string | null {
-  const titles = broadTitles(wholeMessage(text), index).slice(0, BROAD_CHOICES);
+  const titles = broadTitles(dropOpeners(wholeMessage(text)), index).slice(0, BROAD_CHOICES);
   if (titles.length === 0) return null;
   const list = titles.join('; ');
   return mode === 'learning'

@@ -64,7 +64,16 @@ describe('broadWordText', () => {
     expect(titles.filter((title) => text!.includes(title))).toHaveLength(BROAD_CHOICES);
   });
 
+  it.each(['the gods', 'Tell me about the gods', 'What are the gods?', 'Show me gods, please'])(
+    'treats "%s" like "gods"',
+    (text) => {
+      expect(broadWordText(text, 'learning', index)).toBe(broadWordText('gods', 'learning', index));
+    },
+  );
+
   it('is null for anything but one broad word (guard)', () => {
+    expect(broadWordText('Tell me about the gods of the sea', 'learning', index)).toBeNull();
+    expect(broadWordText('Tell me about Medusa', 'learning', index)).toBeNull();
     expect(broadWordText('Who is Zeus?', 'learning', index)).toBeNull();
     expect(broadWordText('gods of the sea', 'learning', index)).toBeNull();
   });
