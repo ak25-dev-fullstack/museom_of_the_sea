@@ -34,6 +34,18 @@
   --text-primary: #f8fafc;
   --text-muted: #94a3b8;
   --border-subtle: rgba(148, 163, 184, 0.16);
+
+  /* Poseidon mood wash */
+  --mood-calm-wash: rgba(45, 212, 191, 0.1);
+  --mood-agitated-wash: rgba(245, 158, 11, 0.1);
+  --mood-furious-wash: rgba(239, 68, 68, 0.12);
+  --mood-transition-ms: 600ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mood-transition-ms: 0ms;
+  }
 }
 
 *,
