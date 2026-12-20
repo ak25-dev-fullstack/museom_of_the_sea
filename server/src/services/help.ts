@@ -39,6 +39,7 @@ export const HELP_PHRASES: Readonly<Record<HelpTopic, readonly string[]>> = {
   ],
   aboutGuide: [
     'are you an ai', 'are you ai', 'are you a robot', 'are you a bot', 'are you chatgpt',
+    'are you a real ai', 'are you a real person', 'are you human', 'am i talking to an ai',
     'are you claude', 'is this ai', 'who made you', 'who created you',
     'who built you', 'who programmed you', 'how do you work', 'how do you know this',
   ],
