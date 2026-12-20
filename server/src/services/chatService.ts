@@ -35,8 +35,8 @@ import { buildIndex, search, type SearchIndex } from '../engine/bm25.js';
 import { tokenise } from '../engine/tokenise.js';
 import { correctSpelling } from '../engine/spelling.js';
 import { INSULT_TEXT, isInsult } from './insults.js';
-import { HELP_TEXT, broadWordText, helpTopic } from './help.js';
-import { answeredEntryId, suggestNext } from './suggestions.js';
+import { HELP_TEXT, broadWordText, helpTopic, wholeMessage } from './help.js';
+import { shortTitle, suggestNext } from './suggestions.js';
 import {
   ADDRESS_WORDS,
   FAMILY_ENTRIES,
@@ -386,17 +386,103 @@ export function answerMessage(
   return entryReply(entry, mode);
 }
 
+/** Words that point back at the last answer: "Who killed her?". */
+export const FOLLOW_UP_PRONOUNS: ReadonlySet<string> = new Set([
+  'he', 'him', 'his', 'she', 'her', 'hers', 'they', 'them', 'their', 'it', 'its',
+]); // prettier-ignore
+
+/** Follow-ups that ask for more of the same, not a new fact: "Tell me more". */
+export const MORE_PHRASES: readonly string[] = [
+  'tell me more', 'more', 'go on', 'continue', 'another one', 'another',
+]; // prettier-ignore
+
+/** General words a follow-up may use about any entry: "When did it happen?". */
+const FOLLOW_UP_WORDS: ReadonlySet<string> = new Set([
+  'happen', 'happened', 'die', 'died', 'dead', 'death', 'kill', 'killed', 'born', 'live', 'lived',
+  'look', 'looked', 'like', 'name', 'called', 'old', 'big', 'famous', 'important', 'real', 'people',
+  'many', 'much', 'long', 'first', 'end', 'ended', 'start', 'started', 'cause', 'caused', 'found',
+  'child', 'children', 'parents', 'family',
+  'then', 'after', 'before', 'now', 'today', 'still', 'so', 'but', 'ok', 'thank', 'thanks',
+]); // prettier-ignore
+
+/** Whether two words are the same or one starts the other: "sink" and "sinking". */
+function sameStart(a: string, b: string): boolean {
+  if (a === b) return true;
+  return Math.min(a.length, b.length) >= 4 && (a.startsWith(b) || b.startsWith(a));
+}
+
 /**
- * The reply and what to ask next: the whole `POST /api/chat` body.
+ * Whether a message points back at the last answer. With a pronoun, every
+ * other word must fit the last entry or be a general follow-up word, so "When
+ * did it sink?" is about the Titanic but "Is it raining?" is not.
+ */
+export function isFollowUp(text: string, last: ContentEntry): boolean {
+  if (helpTopic(text) === 'followUp') return true;
+  const hasPronoun = normalise(text)
+    .split(' ')
+    .some((word) => FOLLOW_UP_PRONOUNS.has(word));
+  if (!hasPronoun) return false;
+  const entryWords = tokenise(`${last.title} ${last.keywords.join(' ')} ${last.historicalContext}`);
+  return tokenise(text).every(
+    (word) =>
+      FOLLOW_UP_PRONOUNS.has(word) ||
+      FOLLOW_UP_WORDS.has(word) ||
+      entryWords.some((entryWord) => sameStart(word, entryWord)),
+  );
+}
+
+/**
+ * Answers a message with the last answer's entry in mind. A follow-up that
+ * found nothing on its own ("Who killed her?") is asked again with the last
+ * entry's name added ("who killed her medusa"). "Tell me more" lists what to
+ * ask next (see suggestNext).
+ */
+function answerInContext(
+  text: string,
+  mode: ChatMode,
+  index: SearchIndex,
+  lastEntryId: string | null,
+): ChatReply {
+  const reply = answerMessage(text, mode, index);
+  const last = lastEntryId ? entryById(index, lastEntryId) : null;
+  if (!last || (reply.kind !== 'notFound' && reply.kind !== 'help') || !isFollowUp(text, last)) {
+    return reply;
+  }
+  if (MORE_PHRASES.includes(wholeMessage(text))) {
+    const more = suggestNext(reply, last.id, index).map((s) => s.replace(/^Tell me about /, ''));
+    const name = shortTitle(last.title);
+    const list = more.length > 0 ? more.join('; ') : 'another name';
+    const moreText =
+      mode === 'learning'
+        ? `That is all the museum holds on ${name}. You could ask about: ${list}.`
+        : `Of ${name} I have said all, mortal. Ask instead of ${list}.`;
+    return { mode, kind: 'help', text: moreText, matched: false, citation: null };
+  }
+  const retry = answerMessage(`${text} ${shortTitle(last.title)}`, mode, index);
+  return retry.kind === 'answer' ? retry : reply;
+}
+
+/** The reply and suggestions of the chat body, plus the entry the reply came from. */
+export interface ChatAnswer extends Pick<ChatResponse, 'reply' | 'suggestions'> {
+  /** The entry the reply came from, in either mode. Null when it wasn't an entry. */
+  entryId: string | null;
+}
+
+/**
+ * The reply, what to ask next, and the entry it came from.
  * In Immersion Mode the reply has no citation, so the entry is found by
  * answering the same text in Learning Mode (the mode never changes the entry).
+ *
+ * @param lastEntryId - The entry of the visitor's last answer, for follow-ups.
  */
 export function respond(
   text: string,
   mode: ChatMode,
   index: SearchIndex = getSearchIndex(),
-): ChatResponse {
-  const reply = answerMessage(text, mode, index);
-  const learning = mode === 'learning' ? reply : answerMessage(text, 'learning', index);
-  return { reply, suggestions: suggestNext(reply, answeredEntryId(learning, mode, reply), index) };
+  lastEntryId: string | null = null,
+): ChatAnswer {
+  const learning = answerInContext(text, 'learning', index, lastEntryId);
+  const reply = mode === 'learning' ? learning : answerInContext(text, mode, index, lastEntryId);
+  const entryId = reply.kind === 'answer' ? (learning.citation?.entryId ?? null) : null;
+  return { reply, suggestions: suggestNext(reply, entryId, index), entryId };
 }
