@@ -13,7 +13,7 @@
  * title ("Aphrodite (Venus)" -> "Aphrodite"). A test checks that each such
  * question is answered by its own entry.
  */
-import type { ChatMode, ChatReply } from '@museum/shared';
+import type { ChatReply } from '@museum/shared';
 import type { ContentEntry } from '../content/schema.js';
 import type { SearchIndex } from '../engine/bm25.js';
 
@@ -61,14 +61,4 @@ export function suggestNext(
     picks = [...others, ...starters.filter((entry) => !sameTopic.includes(entry))];
   }
   return picks.slice(0, SUGGESTION_COUNT).map(suggestionFor);
-}
-
-/** The entry a reply answered with, in either mode: the mode never changes which entry is found. */
-export function answeredEntryId(
-  learningReply: ChatReply,
-  mode: ChatMode,
-  reply: ChatReply,
-): string | null {
-  if (reply.kind !== 'answer') return null;
-  return (mode === 'learning' ? reply : learningReply).citation?.entryId ?? null;
 }

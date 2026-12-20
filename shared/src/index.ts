@@ -31,6 +31,12 @@ export type ChatMode = 'learning' | 'immersion';
 
 /** Request body of `POST /api/chat`. */
 export interface ChatRequest {
+  /**
+   * The `sessionId` from the last response, so follow-ups like "Who killed
+   * her?" know what the visitor was asking about. Leave it out on the first
+   * message; the server starts a new session.
+   */
+  sessionId?: string;
   /** What the visitor typed (1 to 500 characters after trimming). */
   text: string;
   mode: ChatMode;
@@ -86,4 +92,6 @@ export interface ChatResponse {
    * The client can show them as buttons that send the text as a message.
    */
   suggestions: string[];
+  /** Send this back as `sessionId` with the next message. */
+  sessionId: string;
 }

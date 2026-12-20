@@ -1,0 +1,63 @@
+/**
+ * @module services/sessions
+ *
+ * Remembers each visitor's conversation for a while, so follow-ups work:
+ * after "Who is Medusa?", "Who killed her?" knows "her" is Medusa.
+ *
+ * Sessions live in memory only. They end after SESSION_TTL_MS without a
+ * message, and the oldest go first when there are more than MAX_SESSIONS.
+ * A server restart forgets them all, which is fine for a museum visit.
+ */
+import { randomUUID } from 'node:crypto';
+
+/** What the server remembers about one visitor. */
+export interface Session {
+  id: string;
+  /** The entry the last answer came from, or null. */
+  lastEntryId: string | null;
+  /** When the visitor last sent a message (ms since 1970). */
+  updatedAt: number;
+}
+
+/** A session ends after 30 minutes without a message. */
+export const SESSION_TTL_MS = 30 * 60_000;
+
+/** At most this many sessions are kept. */
+export const MAX_SESSIONS = 1000;
+
+/** What a session id may look like: letters, digits and dashes, 8 to 64 long. */
+export const SESSION_ID_PATTERN = /^[A-Za-z0-9-]{8,64}$/;
+
+/** Holds the sessions. One store per app, so tests get their own. */
+export class SessionStore {
+  private readonly sessions = new Map<string, Session>();
+
+  /** @param now - The clock. Tests pass a fake one. */
+  constructor(private readonly now: () => number = Date.now) {}
+
+  /**
+   * The session with this id, or a new one when the id is missing, unknown
+   * or expired. A new session gets a new random id.
+   */
+  get(id: string | undefined): Session {
+    const found = id === undefined ? undefined : this.sessions.get(id);
+    if (found && this.now() - found.updatedAt <= SESSION_TTL_MS) return found;
+    if (found) this.sessions.delete(found.id);
+    return { id: randomUUID(), lastEntryId: null, updatedAt: this.now() };
+  }
+
+  /** Saves the session as the most recent one, dropping the oldest past MAX_SESSIONS. */
+  save(session: Session): void {
+    this.sessions.delete(session.id);
+    this.sessions.set(session.id, { ...session, updatedAt: this.now() });
+    while (this.sessions.size > MAX_SESSIONS) {
+      const oldest = this.sessions.keys().next().value as string;
+      this.sessions.delete(oldest);
+    }
+  }
+
+  /** How many sessions are kept. */
+  get size(): number {
+    return this.sessions.size;
+  }
+}
