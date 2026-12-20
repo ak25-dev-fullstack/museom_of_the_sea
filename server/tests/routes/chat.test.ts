@@ -81,7 +81,7 @@ describe('POST /api/chat', () => {
       .post('/api/chat')
       .send({ text: 'Tell me about the Exxon Valdez oil spill', mode: 'learning', patience: 99 });
     expect(res.status).toBe(200);
-    expect(Object.keys(res.body)).toEqual(['reply', 'suggestions', 'sessionId']);
+    expect(Object.keys(res.body)).toEqual(['reply', 'suggestions', 'sessionId', 'state']);
   });
 });
 

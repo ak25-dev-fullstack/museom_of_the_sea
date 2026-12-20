@@ -3,7 +3,8 @@
  *
  * `POST /api/chat`: the visitor sends a message and gets Poseidon's reply.
  * When no entry answers, the AI fallback may (see ai/aiFallback.ts).
- * Each visitor has a session (see services/sessions.ts) for follow-ups.
+ * Each visitor has a session (see services/sessions.ts) for follow-ups and
+ * for Poseidon's patience (see services/patience.ts).
  */
 import { Router } from 'express';
 import type { ChatMode, ChatRequest, ChatResponse } from '@museum/shared';
@@ -11,6 +12,7 @@ import { HttpError } from '../errors.js';
 import { respond } from '../services/chatService.js';
 import { withAiFallback, type AskClaude } from '../ai/aiFallback.js';
 import { SESSION_ID_PATTERN, SessionStore } from '../services/sessions.js';
+import { applyPatience, toState } from '../services/patience.js';
 
 const MAX_TEXT_LENGTH = 500;
 
@@ -81,9 +83,26 @@ export function createChatRouter(
     const { text, mode, sessionId } = parseChatRequest(req.body);
     const session = sessions.get(sessionId);
     const answer = respond(text, mode, undefined, session.lastEntryId);
-    const { reply, suggestions } = await withAiFallback(answer, { text, mode }, askClaude);
-    sessions.save({ ...session, lastEntryId: answer.entryId ?? session.lastEntryId });
-    const body: ChatResponse = { reply, suggestions, sessionId: session.id };
+    const result = applyPatience(session.patience, answer.reply, mode, Date.now());
+    const locked = result.reply.kind === 'locked';
+    // Saved before Claude is asked, so a message sent meanwhile is not overwritten.
+    sessions.save({
+      ...session,
+      lastEntryId: locked ? session.lastEntryId : (answer.entryId ?? session.lastEntryId),
+      patience: result.patience,
+    });
+    // A locked reply is never "not found", so it never reaches Claude.
+    const { reply, suggestions } = await withAiFallback(
+      { reply: result.reply, suggestions: locked ? [] : answer.suggestions },
+      { text, mode },
+      askClaude,
+    );
+    const body: ChatResponse = {
+      reply,
+      suggestions,
+      sessionId: session.id,
+      state: toState(result.patience),
+    };
     res.json(body);
   });
   return router;

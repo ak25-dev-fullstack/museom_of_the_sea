@@ -96,18 +96,20 @@ export interface ChatReply {
 }
 
 /**
- * Response body of `POST /api/chat`. The reply is wrapped in an object so a
- * `state` field (patience, mood, offerings, lockout) can be added next to it
- * later without breaking the client.
+ * Response body of `POST /api/chat`: the reply, what to ask next, and
+ * Poseidon's patience with this visitor.
  */
 export interface ChatResponse {
   reply: ChatReply;
   /**
    * Up to 3 questions the visitor could ask next, such as "Tell me about
-   * Triton". Each one is answered by a museum entry. Empty after an insult.
+   * Triton". Each one is answered by a museum entry. Empty after an insult
+   * and while Poseidon refuses to answer (kind "locked").
    * The client can show them as buttons that send the text as a message.
    */
   suggestions: string[];
   /** Send this back as `sessionId` with the next message. */
   sessionId: string;
+  /** Poseidon's patience and mood after this message, for the mood indicator. */
+  state: ChatState;
 }
