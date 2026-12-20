@@ -51,12 +51,14 @@ export const AIMED_AT_POSEIDON: readonly string[] = [
   'you', 'your', 'yours', 'yourself', 'u', 'ur', 'poseidon is', 'poseidon s', 'neptune is',
 ]; // prettier-ignore
 
-/** Poseidon's reply to an insult. */
+/**
+ * Poseidon's reply to an insult. In Immersion Mode the route swaps in the
+ * line for his mood (see patience.ts); this one is the calm line.
+ */
 export const INSULT_TEXT: { learning: string; immersion: string } = {
   learning:
     "Learning Mode keeps Poseidon calm, so insults have no effect here. Switch to Immersion Mode if you wish to test the Sea God's temper.",
-  immersion:
-    'Careful, mortal. I have drowned cities for less. Speak again with respect, or not at all.',
+  immersion: 'Careful, mortal. I have drowned cities for less. Speak again with respect.',
 };
 
 /** " you re stupid " from "You're STUPID!": spaces at both ends, so " fool " matches whole words. */

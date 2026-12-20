@@ -62,8 +62,24 @@ export interface ChatCitation {
  * - insult: the visitor was rude (Learning Mode: a fourth-wall notice)
  * - notFound: nothing in the museum matched
  * - ai: written by the AI fallback, not from the museum. Show it as "AI, unverified".
+ * - locked: Poseidon has lost patience and won't answer until `state.lockedUntil`
  */
-export type ReplyKind = 'answer' | 'smallTalk' | 'help' | 'insult' | 'notFound' | 'ai';
+export type ReplyKind = 'answer' | 'smallTalk' | 'help' | 'insult' | 'notFound' | 'ai' | 'locked';
+
+/** Poseidon's mood, from his patience: calm above 66, agitated above 33, furious below. */
+export type Mood = 'calm' | 'agitated' | 'furious';
+
+/** Poseidon's patience with this visitor. Learning Mode never changes it. */
+export interface ChatState {
+  /** 0 to 100. In Immersion Mode an insult costs 34 and any other message gives back 5. */
+  patience: number;
+  mood: Mood;
+  /**
+   * While set (ms since 1970), Poseidon refuses to answer: every reply has
+   * kind "locked". Null when he is talking.
+   */
+  lockedUntil: number | null;
+}
 
 /** Poseidon's answer to one visitor message. */
 export interface ChatReply {
@@ -80,18 +96,20 @@ export interface ChatReply {
 }
 
 /**
- * Response body of `POST /api/chat`. The reply is wrapped in an object so a
- * `state` field (patience, mood, offerings, lockout) can be added next to it
- * later without breaking the client.
+ * Response body of `POST /api/chat`: the reply, what to ask next, and
+ * Poseidon's patience with this visitor.
  */
 export interface ChatResponse {
   reply: ChatReply;
   /**
    * Up to 3 questions the visitor could ask next, such as "Tell me about
-   * Triton". Each one is answered by a museum entry. Empty after an insult.
+   * Triton". Each one is answered by a museum entry. Empty after an insult
+   * and while Poseidon refuses to answer (kind "locked").
    * The client can show them as buttons that send the text as a message.
    */
   suggestions: string[];
   /** Send this back as `sessionId` with the next message. */
   sessionId: string;
+  /** Poseidon's patience and mood after this message, for the mood indicator. */
+  state: ChatState;
 }

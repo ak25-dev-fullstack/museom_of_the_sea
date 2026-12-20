@@ -9,12 +9,15 @@
  * A server restart forgets them all, which is fine for a museum visit.
  */
 import { randomUUID } from 'node:crypto';
+import { START_PATIENCE, type Patience } from './patience.js';
 
 /** What the server remembers about one visitor. */
 export interface Session {
   id: string;
   /** The entry the last answer came from, or null. */
   lastEntryId: string | null;
+  /** Poseidon's patience with this visitor. */
+  patience: Patience;
   /** When the visitor last sent a message (ms since 1970). */
   updatedAt: number;
 }
@@ -43,7 +46,12 @@ export class SessionStore {
     const found = id === undefined ? undefined : this.sessions.get(id);
     if (found && this.now() - found.updatedAt <= SESSION_TTL_MS) return found;
     if (found) this.sessions.delete(found.id);
-    return { id: randomUUID(), lastEntryId: null, updatedAt: this.now() };
+    return {
+      id: randomUUID(),
+      lastEntryId: null,
+      patience: START_PATIENCE,
+      updatedAt: this.now(),
+    };
   }
 
   /** Saves the session as the most recent one, dropping the oldest past MAX_SESSIONS. */
