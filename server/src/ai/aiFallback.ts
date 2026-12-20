@@ -1,0 +1,77 @@
+/**
+ * @module ai/aiFallback
+ *
+ * The AI fallback: when no museum entry answers a question, Claude may.
+ *
+ * Rules:
+ * - It runs only for "not found" replies. Answers, small talk, help and
+ *   insults never reach it.
+ * - Claude says whether the question is on topic (the sea, its creatures,
+ *   Greek myth, the ocean today). Off-topic questions keep the "not found"
+ *   line, so the guide doesn't become a homework helper.
+ * - Its replies have kind "ai". The client labels them "AI, unverified".
+ * - Any failure (no key, network, timeout, refusal, a bad answer) keeps the
+ *   "not found" reply. The visitor never sees an error from it.
+ *
+ * Claude is reached through an `AskClaude` function (see claudeClient.ts),
+ * so tests pass a fake one and never call the real API.
+ */
+import type { ChatMode, ChatReply } from '@museum/shared';
+
+/** What Claude is asked. */
+export interface AiQuestion {
+  /** What the visitor typed (1-500 characters, already checked). */
+  text: string;
+  mode: ChatMode;
+}
+
+/** What Claude answers: whether the question is on topic, and the answer. */
+export interface AiAnswer {
+  onTopic: boolean;
+  answer: string;
+}
+
+/** Asks Claude. Resolves to null when there is no answer to give. */
+export type AskClaude = (question: AiQuestion) => Promise<AiAnswer | null>;
+
+/** Longest answer shown. Longer ones are not used (the prompt asks for 2-4 sentences). */
+export const MAX_AI_ANSWER_LENGTH = 800;
+
+/**
+ * Checks Claude's answer by hand. Null unless it is an object with a true or
+ * false `onTopic` and a string `answer`.
+ */
+export function parseAiAnswer(value: unknown): AiAnswer | null {
+  if (typeof value !== 'object' || value === null) return null;
+  const { onTopic, answer } = value as { onTopic?: unknown; answer?: unknown };
+  if (typeof onTopic !== 'boolean' || typeof answer !== 'string') return null;
+  return { onTopic, answer: answer.trim() };
+}
+
+/** The reply for Claude's answer, or null when it should not be shown. */
+export function aiReply(answer: AiAnswer | null, mode: ChatMode): ChatReply | null {
+  if (!answer || !answer.onTopic) return null;
+  if (answer.answer === '' || answer.answer.length > MAX_AI_ANSWER_LENGTH) return null;
+  return { mode, kind: 'ai', text: answer.answer, matched: false, citation: null };
+}
+
+/**
+ * Replaces a "not found" reply with Claude's answer when there is one.
+ * Every other response comes back unchanged, and so do the suggestions.
+ *
+ * @param askClaude - Null when the fallback is off (the default, and in tests).
+ */
+export async function withAiFallback<T extends { reply: ChatReply }>(
+  response: T,
+  question: AiQuestion,
+  askClaude: AskClaude | null,
+): Promise<T> {
+  if (askClaude === null || response.reply.kind !== 'notFound') return response;
+  try {
+    const reply = aiReply(await askClaude(question), question.mode);
+    return reply ? { ...response, reply } : response;
+  } catch (error) {
+    console.error('AI fallback failed:', error);
+    return response;
+  }
+}

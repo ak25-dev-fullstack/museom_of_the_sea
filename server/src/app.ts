@@ -13,7 +13,8 @@ import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
 import { env } from './config/env.js';
 import { healthRouter } from './routes/health.js';
-import { chatRouter } from './routes/chat.js';
+import { createChatRouter } from './routes/chat.js';
+import type { AskClaude } from './ai/aiFallback.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { HttpError } from './errors.js';
@@ -25,6 +26,8 @@ export const CHAT_LIMIT_PER_MINUTE = 30;
 export interface AppOptions {
   /** Chat messages allowed per IP address per minute. */
   chatLimitPerMinute?: number;
+  /** Asks Claude when no entry answers. Left out or null: the AI fallback is off. */
+  askClaude?: AskClaude | null;
 }
 
 /**
@@ -52,7 +55,7 @@ export function createApp(options: AppOptions = {}): Express {
   app.use(express.json({ limit: '10kb' }));
 
   app.use('/api/health', healthRouter);
-  app.use('/api/chat', chatLimiter, chatRouter);
+  app.use('/api/chat', chatLimiter, createChatRouter(options.askClaude ?? null));
 
   app.use(notFound);
   app.use(errorHandler);
