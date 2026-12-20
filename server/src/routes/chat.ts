@@ -6,7 +6,7 @@
 import { Router } from 'express';
 import type { ChatMode, ChatRequest, ChatResponse } from '@museum/shared';
 import { HttpError } from '../errors.js';
-import { answerMessage } from '../services/chatService.js';
+import { respond } from '../services/chatService.js';
 
 const MAX_TEXT_LENGTH = 500;
 
@@ -58,6 +58,6 @@ export const chatRouter = Router();
 
 chatRouter.post('/', (req, res) => {
   const { text, mode } = parseChatRequest(req.body);
-  const body: ChatResponse = { reply: answerMessage(text, mode) };
+  const body: ChatResponse = respond(text, mode);
   res.json(body);
 });

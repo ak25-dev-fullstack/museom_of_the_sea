@@ -81,6 +81,17 @@ describe('POST /api/chat', () => {
       .post('/api/chat')
       .send({ text: 'Tell me about the Exxon Valdez oil spill', mode: 'learning', patience: 99 });
     expect(res.status).toBe(200);
-    expect(Object.keys(res.body)).toEqual(['reply']);
+    expect(Object.keys(res.body)).toEqual(['reply', 'suggestions']);
+  });
+});
+
+describe('POST /api/chat suggestions', () => {
+  it('sends up to 3 suggestions next to the reply', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'Who is Triton?', mode: 'immersion' });
+    expect(res.status).toBe(200);
+    expect(res.body.suggestions).toHaveLength(3);
+    expect(res.body.suggestions[0]).toMatch(/^Tell me about /);
   });
 });
