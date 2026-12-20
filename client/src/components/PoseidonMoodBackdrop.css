@@ -1,0 +1,32 @@
+.poseidon-mood-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.poseidon-mood-wash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--mood-transition-ms) ease-in-out;
+}
+
+.poseidon-mood-wash-calm {
+  background: radial-gradient(circle at 50% 35%, var(--mood-calm-wash) 0%, transparent 70%);
+}
+
+.poseidon-mood-wash-agitated {
+  background: radial-gradient(circle at 50% 35%, var(--mood-agitated-wash) 0%, transparent 70%);
+}
+
+.poseidon-mood-wash-furious {
+  background: radial-gradient(circle at 50% 35%, var(--mood-furious-wash) 0%, transparent 70%);
+}
+
+.poseidon-mood-backdrop[data-mood='calm'] .poseidon-mood-wash-calm,
+.poseidon-mood-backdrop[data-mood='agitated'] .poseidon-mood-wash-agitated,
+.poseidon-mood-backdrop[data-mood='furious'] .poseidon-mood-wash-furious {
+  opacity: 1;
+}

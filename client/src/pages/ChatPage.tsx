@@ -10,6 +10,7 @@ import ChatFeed from '../components/ChatFeed';
 import CommandDock from '../components/CommandDock';
 import ModeSwitchModal, { MODE_SWITCH_SKIP_KEY } from '../components/ModeSwitchModal';
 import Nav from '../components/Header';
+import { PoseidonMoodBackdrop } from '../components/PoseidonMoodBackdrop';
 import StarterChips from '../components/StarterChips';
 import ThinkingIndicator from '../components/ThinkingIndicator';
 import { useMuseumChat } from '../hooks/useMuseum';
@@ -33,7 +34,7 @@ const STARTER_PROMPTS = [
 ];
 
 export function ChatPage() {
-  const { mode, messages, isThinking, sendMessage, editMessage, deleteMessage, switchMode } =
+  const { mode, messages, isThinking, mood, sendMessage, editMessage, deleteMessage, switchMode } =
     useMuseumChat();
   const [pendingMode, setPendingMode] = useState<ChatMode | null>(null);
 
@@ -63,6 +64,7 @@ export function ChatPage() {
   return (
     <div className="ocean-bg visit">
       <div className="ocean-glow" aria-hidden="true" />
+      <PoseidonMoodBackdrop mood={mood} />
       <Nav />
       <div className="visit__scroll">
         <ChatFeed
