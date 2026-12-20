@@ -2,11 +2,13 @@
  * @module routes/chat
  *
  * `POST /api/chat`: the visitor sends a message and gets Poseidon's reply.
+ * When no entry answers, the AI fallback may (see ai/aiFallback.ts).
  */
 import { Router } from 'express';
 import type { ChatMode, ChatRequest, ChatResponse } from '@museum/shared';
 import { HttpError } from '../errors.js';
 import { respond } from '../services/chatService.js';
+import { withAiFallback, type AskClaude } from '../ai/aiFallback.js';
 
 const MAX_TEXT_LENGTH = 500;
 
@@ -54,10 +56,17 @@ export function parseChatRequest(body: unknown): ChatRequest {
   };
 }
 
-export const chatRouter = Router();
-
-chatRouter.post('/', (req, res) => {
-  const { text, mode } = parseChatRequest(req.body);
-  const body: ChatResponse = respond(text, mode);
-  res.json(body);
-});
+/**
+ * Builds the chat router.
+ *
+ * @param askClaude - Asks Claude when no entry answers. Null turns the AI fallback off.
+ */
+export function createChatRouter(askClaude: AskClaude | null = null): Router {
+  const router = Router();
+  router.post('/', async (req, res) => {
+    const { text, mode } = parseChatRequest(req.body);
+    const body: ChatResponse = await withAiFallback(respond(text, mode), { text, mode }, askClaude);
+    res.json(body);
+  });
+  return router;
+}
