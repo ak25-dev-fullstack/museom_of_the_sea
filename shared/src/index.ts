@@ -80,4 +80,10 @@ export interface ChatReply {
  */
 export interface ChatResponse {
   reply: ChatReply;
+  /**
+   * Up to 3 questions the visitor could ask next, such as "Tell me about
+   * Triton". Each one is answered by a museum entry. Empty after an insult.
+   * The client can show them as buttons that send the text as a message.
+   */
+  suggestions: string[];
 }

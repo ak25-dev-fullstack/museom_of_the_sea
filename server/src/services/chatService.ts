@@ -28,7 +28,7 @@
  * Help messages ("What can I ask?", "Tell me more", "gods") come after small
  * talk and get kind "help" (see help.ts).
  */
-import type { ChatCitation, ChatMode, ChatReply } from '@museum/shared';
+import type { ChatCitation, ChatMode, ChatReply, ChatResponse } from '@museum/shared';
 import type { ContentEntry } from '../content/schema.js';
 import { getContent } from '../content/loadContent.js';
 import { buildIndex, search, type SearchIndex } from '../engine/bm25.js';
@@ -36,6 +36,7 @@ import { tokenise } from '../engine/tokenise.js';
 import { correctSpelling } from '../engine/spelling.js';
 import { INSULT_TEXT, isInsult } from './insults.js';
 import { HELP_TEXT, broadWordText, helpTopic } from './help.js';
+import { answeredEntryId, suggestNext } from './suggestions.js';
 import {
   ADDRESS_WORDS,
   FAMILY_ENTRIES,
@@ -383,4 +384,19 @@ export function answerMessage(
   }
 
   return entryReply(entry, mode);
+}
+
+/**
+ * The reply and what to ask next: the whole `POST /api/chat` body.
+ * In Immersion Mode the reply has no citation, so the entry is found by
+ * answering the same text in Learning Mode (the mode never changes the entry).
+ */
+export function respond(
+  text: string,
+  mode: ChatMode,
+  index: SearchIndex = getSearchIndex(),
+): ChatResponse {
+  const reply = answerMessage(text, mode, index);
+  const learning = mode === 'learning' ? reply : answerMessage(text, 'learning', index);
+  return { reply, suggestions: suggestNext(reply, answeredEntryId(learning, mode, reply), index) };
 }
