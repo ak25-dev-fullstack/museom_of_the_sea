@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+// The client has no shared test setup, so this file sets up its own DOM.
 import '@testing-library/jest-dom/vitest';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
