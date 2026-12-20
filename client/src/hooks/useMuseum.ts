@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { ChatCitation as ApiCitation } from '@museum/shared';
-import { sendChatMessage } from '../api/client';
+import type { ChatCitation as ApiCitation, Mood } from '@museum/shared';
+import { ApiError, sendChatMessage } from '../api/client';
 import type { ChatCitation, ChatMessage, ChatMode } from '../types/museumOfTheSea';
 
 export const OPENING_GREETING = 'Speak, mortal. The ocean listens.';
@@ -43,6 +43,7 @@ export function useMuseumChat() {
   const [messages, setMessages] = useState<ChatMessage[]>(() => createOpeningMessages('immersion'));
   const [isThinking, setIsThinking] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [mood, setMood] = useState<Mood>('calm');
 
   async function fetchPoseidonReply(userText: string, activeMode: ChatMode) {
     setIsThinking(true);
@@ -51,6 +52,7 @@ export function useMuseumChat() {
       const response = await sendChatMessage(userText, activeMode, sessionId ?? undefined);
       const { reply } = response;
       setSessionId(response.sessionId);
+      setMood(response.state.mood);
 
       const poseidonMsg: ChatMessage = {
         id: `msg-pos-${Date.now()}`,
@@ -59,14 +61,18 @@ export function useMuseumChat() {
         timestamp: Date.now(),
         mode: activeMode,
         citations: mapReplyCitations(reply.citation, activeMode),
+        isFourthWall: activeMode === 'learning' && reply.kind === 'insult',
       };
 
       setMessages((prev) => [...prev, poseidonMsg]);
-    } catch {
+    } catch (error) {
       const errorMsg: ChatMessage = {
         id: `msg-err-${Date.now()}`,
         sender: 'poseidon',
-        text: ERROR_REPLY[activeMode],
+        text:
+          error instanceof ApiError && error.status === 429
+            ? error.message
+            : ERROR_REPLY[activeMode],
         timestamp: Date.now(),
         mode: activeMode,
       };
@@ -124,6 +130,7 @@ export function useMuseumChat() {
   function resetChat() {
     setIsThinking(false);
     setSessionId(null);
+    setMood('calm');
     setMessages(createOpeningMessages(mode));
   }
 
@@ -131,6 +138,7 @@ export function useMuseumChat() {
     mode,
     messages,
     isThinking,
+    mood,
     sendMessage,
     editMessage,
     deleteMessage,
