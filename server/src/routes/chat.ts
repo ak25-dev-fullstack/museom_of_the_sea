@@ -3,12 +3,14 @@
  *
  * `POST /api/chat`: the visitor sends a message and gets Poseidon's reply.
  * When no entry answers, the AI fallback may (see ai/aiFallback.ts).
+ * Each visitor has a session (see services/sessions.ts) for follow-ups.
  */
 import { Router } from 'express';
 import type { ChatMode, ChatRequest, ChatResponse } from '@museum/shared';
 import { HttpError } from '../errors.js';
 import { respond } from '../services/chatService.js';
 import { withAiFallback, type AskClaude } from '../ai/aiFallback.js';
+import { SESSION_ID_PATTERN, SessionStore } from '../services/sessions.js';
 
 const MAX_TEXT_LENGTH = 500;
 
@@ -27,7 +29,7 @@ export function parseChatRequest(body: unknown): ChatRequest {
     ]);
   }
 
-  const raw = body as { text?: unknown; mode?: unknown };
+  const raw = body as { text?: unknown; mode?: unknown; sessionId?: unknown };
   const details: string[] = [];
 
   let trimmedText = '';
@@ -46,6 +48,13 @@ export function parseChatRequest(body: unknown): ChatRequest {
     details.push('mode must be "learning" or "immersion"');
   }
 
+  if (
+    raw.sessionId !== undefined &&
+    (typeof raw.sessionId !== 'string' || !SESSION_ID_PATTERN.test(raw.sessionId))
+  ) {
+    details.push('sessionId must be 8-64 letters, digits or dashes');
+  }
+
   if (details.length > 0) {
     throw new HttpError(400, 'VALIDATION_ERROR', 'Invalid chat request', details);
   }
@@ -53,6 +62,7 @@ export function parseChatRequest(body: unknown): ChatRequest {
   return {
     text: trimmedText,
     mode: raw.mode as ChatMode,
+    ...(raw.sessionId === undefined ? {} : { sessionId: raw.sessionId as string }),
   };
 }
 
@@ -60,12 +70,20 @@ export function parseChatRequest(body: unknown): ChatRequest {
  * Builds the chat router.
  *
  * @param askClaude - Asks Claude when no entry answers. Null turns the AI fallback off.
+ * @param sessions - Where conversations are remembered. Tests pass their own.
  */
-export function createChatRouter(askClaude: AskClaude | null = null): Router {
+export function createChatRouter(
+  askClaude: AskClaude | null = null,
+  sessions: SessionStore = new SessionStore(),
+): Router {
   const router = Router();
   router.post('/', async (req, res) => {
-    const { text, mode } = parseChatRequest(req.body);
-    const body: ChatResponse = await withAiFallback(respond(text, mode), { text, mode }, askClaude);
+    const { text, mode, sessionId } = parseChatRequest(req.body);
+    const session = sessions.get(sessionId);
+    const answer = respond(text, mode, undefined, session.lastEntryId);
+    const { reply, suggestions } = await withAiFallback(answer, { text, mode }, askClaude);
+    sessions.save({ ...session, lastEntryId: answer.entryId ?? session.lastEntryId });
+    const body: ChatResponse = { reply, suggestions, sessionId: session.id };
     res.json(body);
   });
   return router;

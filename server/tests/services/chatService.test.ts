@@ -8,6 +8,7 @@ import {
   familyEntryId,
   namesPoseidon,
   refersToPoseidon,
+  respond,
   selfTopic,
   splitSmallTalk,
 } from '../../src/services/chatService.js';
@@ -586,6 +587,54 @@ describe('answerMessage: help', () => {
   it('still answers "Tell me more about Medusa" (guard)', () => {
     expect(answerMessage('Tell me more about Medusa', 'learning').citation?.entryId).toBe(
       'creature_medusa',
+    );
+  });
+});
+
+describe('respond: follow-ups', () => {
+  it('answers "Who killed her?" with the last entry in mind', () => {
+    const first = respond('Who is Medusa?', 'learning');
+    expect(first.entryId).toBe('creature_medusa');
+    const next = respond('Who killed her?', 'learning', undefined, first.entryId);
+    expect(next.reply.kind).toBe('answer');
+  });
+
+  it('lists related entries for "Tell me more"', () => {
+    const reply = respond('Tell me more', 'learning', undefined, 'creature_medusa').reply;
+    expect(reply.kind).toBe('help');
+    expect(reply.text).toBe(
+      'That is all the museum holds on Medusa, the Mortal Gorgon. You could ask about: The Sirens; The Minotaur; Poseidon.',
+    );
+  });
+
+  it('matches a follow-up to words in the last entry', () => {
+    const titanicId = 'rms_titanic_solas_1912';
+    expect(respond('When did it sink?', 'learning', undefined, titanicId).entryId).toBe(titanicId);
+    expect(respond('Who are his children?', 'learning', undefined, 'god_poseidon').entryId).toBe(
+      'god_poseidon',
+    );
+  });
+
+  it.each([
+    'Is it raining today?',
+    'How do I bake it?',
+    'Why is the sea salty, is it the rivers?',
+    'Can they help me with my homework?',
+  ])('does not answer "%s" with the last entry (guard)', (text) => {
+    expect(respond(text, 'learning', undefined, 'creature_medusa').reply.kind).toBe('notFound');
+  });
+
+  it('gives the same entry id in Immersion Mode', () => {
+    expect(respond('Who is Medusa?', 'immersion').entryId).toBe('creature_medusa');
+  });
+
+  it('asks for a name when there is no last entry (guard)', () => {
+    expect(respond('Who killed her?', 'learning').reply.text).toBe(HELP_TEXT.followUp.learning);
+  });
+
+  it('does not change a question that names something (guard)', () => {
+    expect(respond('Who is Zeus?', 'learning', undefined, 'creature_medusa').reply).toEqual(
+      answerMessage('Who is Zeus?', 'learning'),
     );
   });
 });

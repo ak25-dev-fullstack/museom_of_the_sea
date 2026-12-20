@@ -81,7 +81,7 @@ describe('POST /api/chat', () => {
       .post('/api/chat')
       .send({ text: 'Tell me about the Exxon Valdez oil spill', mode: 'learning', patience: 99 });
     expect(res.status).toBe(200);
-    expect(Object.keys(res.body)).toEqual(['reply', 'suggestions']);
+    expect(Object.keys(res.body)).toEqual(['reply', 'suggestions', 'sessionId']);
   });
 });
 
@@ -93,5 +93,36 @@ describe('POST /api/chat suggestions', () => {
     expect(res.status).toBe(200);
     expect(res.body.suggestions).toHaveLength(3);
     expect(res.body.suggestions[0]).toMatch(/^Tell me about /);
+  });
+});
+
+describe('POST /api/chat sessions', () => {
+  it('sends a session id, and uses it for a follow-up', async () => {
+    const first = await request(app)
+      .post('/api/chat')
+      .send({ text: 'Who is Medusa?', mode: 'learning' });
+    const { sessionId } = first.body as { sessionId: string };
+    expect(typeof sessionId).toBe('string');
+
+    const next = await request(app)
+      .post('/api/chat')
+      .send({ text: 'Tell me more', mode: 'learning', sessionId });
+    expect(next.body.sessionId).toBe(sessionId);
+    expect(next.body.reply.text).toContain('That is all the museum holds on Medusa');
+  });
+
+  it('rejects a malformed session id with 400', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'Hello', mode: 'learning', sessionId: '<script>' });
+    expect(res.status).toBe(400);
+  });
+
+  it('starts a new session for an unknown id (guard)', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ text: 'Tell me more', mode: 'learning', sessionId: 'abcdefgh-unknown' });
+    expect(res.status).toBe(200);
+    expect(res.body.sessionId).not.toBe('abcdefgh-unknown');
   });
 });
