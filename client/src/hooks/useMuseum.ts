@@ -42,13 +42,15 @@ export function useMuseumChat() {
   const [mode, setMode] = useState<ChatMode>('immersion');
   const [messages, setMessages] = useState<ChatMessage[]>(() => createOpeningMessages('immersion'));
   const [isThinking, setIsThinking] = useState(false);
+  const [sessionId, setSessionId] = useState<string | null>(null);
 
   async function fetchPoseidonReply(userText: string, activeMode: ChatMode) {
     setIsThinking(true);
 
     try {
-      const response = await sendChatMessage(userText, activeMode);
+      const response = await sendChatMessage(userText, activeMode, sessionId ?? undefined);
       const { reply } = response;
+      setSessionId(response.sessionId);
 
       const poseidonMsg: ChatMessage = {
         id: `msg-pos-${Date.now()}`,
@@ -121,6 +123,7 @@ export function useMuseumChat() {
 
   function resetChat() {
     setIsThinking(false);
+    setSessionId(null);
     setMessages(createOpeningMessages(mode));
   }
 
