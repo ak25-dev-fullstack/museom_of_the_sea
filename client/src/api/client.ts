@@ -65,13 +65,18 @@ export function getHealth(): Promise<HealthResponse> {
 
 /**
  * Sends a visitor message to Poseidon and returns his reply.
- * Called by the chat hook in hooks/useMuseum.ts.
  *
  * @param text - What the visitor typed.
  * @param mode - 'learning' or 'immersion'.
+ * @param sessionId - The id from the last reply, so follow-ups keep their
+ * context. Omit it on the first message and the server starts a new session.
  */
-export function sendChatMessage(text: string, mode: ChatMode): Promise<ChatResponse> {
-  const body: ChatRequest = { text, mode };
+export function sendChatMessage(
+  text: string,
+  mode: ChatMode,
+  sessionId?: string,
+): Promise<ChatResponse> {
+  const body: ChatRequest = { text, mode, ...(sessionId ? { sessionId } : {}) };
   return request<ChatResponse>('/chat', {
     method: 'POST',
     body: JSON.stringify(body),
