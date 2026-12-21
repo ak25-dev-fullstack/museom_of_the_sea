@@ -38,7 +38,18 @@ import { correctSpelling } from '../engine/spelling.js';
 import { CARE_TEXT, careTopic } from './care.js';
 import { INSULT_TEXT, isInsult } from './insults.js';
 import { HELP_TEXT, broadWordText, helpTopic, wholeMessage } from './help.js';
-import { shortTitle, suggestNext } from './suggestions.js';
+import {
+  ABOUT_ANSWER,
+  ABOUT_ANSWER_PHRASES,
+  aboutAnswerText,
+  bestSentence,
+  entryText,
+  nothingMoreText,
+  factsInLearningText,
+  sameStart,
+  shortName,
+} from './followUps.js';
+import { suggestNext } from './suggestions.js';
 import {
   ADDRESS_WORDS,
   FAMILY_ENTRIES,
@@ -400,7 +411,8 @@ export const FOLLOW_UP_PRONOUNS: ReadonlySet<string> = new Set([
 
 /** Follow-ups that ask for more of the same, not a new fact: "Tell me more". */
 export const MORE_PHRASES: readonly string[] = [
-  'tell me more', 'more', 'go on', 'continue', 'another one', 'another',
+  'tell me more', 'more', 'go on', 'continue', 'another one', 'another', 'next', 'anything else',
+  'what else', 'who else', 'what else do you know', 'something else',
 ]; // prettier-ignore
 
 /** General words a follow-up may use about any entry: "When did it happen?". */
@@ -408,27 +420,30 @@ const FOLLOW_UP_WORDS: ReadonlySet<string> = new Set([
   'happen', 'happened', 'die', 'died', 'dead', 'death', 'kill', 'killed', 'born', 'live', 'lived',
   'look', 'looked', 'like', 'name', 'called', 'old', 'big', 'famous', 'important', 'real', 'people',
   'many', 'much', 'long', 'first', 'end', 'ended', 'start', 'started', 'cause', 'caused', 'found',
-  'child', 'children', 'parents', 'family',
+  'child', 'children', 'parents', 'family', 'kids', 'son', 'daughter', 'brother', 'sister', 'father',
+  'mother', 'wife', 'husband', 'married', 'power', 'powers', 'age', 'home', 'love', 'hate', 'strong',
+  'stronger', 'weak', 'beautiful', 'ugly', 'alive', 'dangerous', 'worse', 'worst', 'better', 'best',
+  'getting', 'fixed', 'fix', 'left', 'built', 'made', 'become', 'became', 'king', 'again', 'enemy',
+  'dying', 'sink', 'blinded',
   'then', 'after', 'before', 'now', 'today', 'still', 'so', 'but', 'ok', 'thank', 'thanks',
 ]); // prettier-ignore
 
-/** Whether two words are the same or one starts the other: "sink" and "sinking". */
-function sameStart(a: string, b: string): boolean {
-  if (a === b) return true;
-  return Math.min(a.length, b.length) >= 4 && (a.startsWith(b) || b.startsWith(a));
+/** Whether the message has a word that points back ("him", "it"). */
+export function hasPronoun(text: string): boolean {
+  return normalise(text)
+    .split(' ')
+    .some((word) => FOLLOW_UP_PRONOUNS.has(word));
 }
 
 /**
- * Whether a message points back at the last answer. With a pronoun, every
- * other word must fit the last entry or be a general follow-up word, so "When
- * did it sink?" is about the Titanic but "Is it raining?" is not.
+ * Whether a message points back at the last answer: every word is a pronoun,
+ * fits the last entry or is a general follow-up word. So "When did it sink?"
+ * is about the Titanic but "Is it raining?" is not. Without a pronoun ("How
+ * many people died?") the caller only uses this when nothing else answered.
  */
 export function isFollowUp(text: string, last: ContentEntry): boolean {
-  if (helpTopic(text) === 'followUp') return true;
-  const hasPronoun = normalise(text)
-    .split(' ')
-    .some((word) => FOLLOW_UP_PRONOUNS.has(word));
-  if (!hasPronoun) return false;
+  if (helpTopic(text) === 'followUp' || MORE_PHRASES.includes(wholeMessage(text))) return true;
+  if (!hasPronoun(text) && (refersToPoseidon(text) || tokenise(text).length === 0)) return false;
   const entryWords = tokenise(`${last.title} ${last.keywords.join(' ')} ${last.historicalContext}`);
   return tokenise(text).every(
     (word) =>
@@ -438,11 +453,61 @@ export function isFollowUp(text: string, last: ContentEntry): boolean {
   );
 }
 
+/** Words that ask about the whole entry, not one fact: "What happened to her?". */
+const WHOLE_ENTRY_WORDS: ReadonlySet<string> = new Set(['happen', 'happened', 'again']);
+
+/** Whether a follow-up asks about the whole entry: "Who is he?", "Tell me about him". */
+function asksForWholeEntry(text: string): boolean {
+  return tokenise(text).every(
+    (word) => FOLLOW_UP_PRONOUNS.has(word) || WHOLE_ENTRY_WORDS.has(word),
+  );
+}
+
+/** The names of what to ask next: "Triton, Herald of the Sea; Hera". */
+function othersAfter(reply: ChatReply, entryId: string, index: SearchIndex): string {
+  const names = suggestNext(reply, entryId, index).map((s) =>
+    shortName(s.replace(/^Tell me about /, '')),
+  );
+  return names.length > 0 ? names.join('; ') : 'another name';
+}
+
 /**
- * Answers a message with the last answer's entry in mind. A follow-up that
- * found nothing on its own ("Who killed her?") is asked again with the last
- * entry's name added ("who killed her medusa"). "Tell me more" lists what to
- * ask next (see suggestNext).
+ * A follow-up question about the last entry ("When did it sink?"). Poseidon's
+ * family and age have their own replies. Anything else gets the one sentence
+ * that fits, the whole entry when no single fact is asked ("Who is he?"), or the "does not say" line (kind "notFound", so the AI fallback
+ * may answer it).
+ */
+function answerFollowUp(
+  text: string,
+  mode: ChatMode,
+  index: SearchIndex,
+  last: ContentEntry,
+): ChatReply {
+  if (last.id === POSEIDON_ENTRY_ID) {
+    const words = normalise(text).split(' ');
+    const named = words.filter((word) => !FOLLOW_UP_PRONOUNS.has(word)).join(' ');
+    const reply = answerMessage(`${named} poseidon`, mode, index);
+    if (reply.kind === 'answer' && reply.text !== entryText(last, mode)) return reply;
+  }
+  const sentence = bestSentence(text, entryText(last, mode), last.title);
+  if (sentence !== null) return { ...entryReply(last, mode), text: sentence };
+  if (asksForWholeEntry(text)) return entryReply(last, mode);
+  const reply: ChatReply = { mode, kind: 'notFound', text: '', matched: false, citation: null };
+  const name = shortName(last.title);
+  if (bestSentence(text, last.historicalContext, last.title) !== null) {
+    return { ...reply, text: factsInLearningText(name) };
+  }
+  return { ...reply, text: nothingMoreText(name, othersAfter(reply, last.id, index), mode) };
+}
+
+/**
+ * Answers a message with the last answer's entry in mind.
+ *
+ * - "What is your source?", "Say that again", "Explain that": about the answer itself.
+ * - "Tell me more": lists what to ask next.
+ * - A message with a pronoun whose words fit the last entry is about that
+ *   entry, even when the search finds another one ("Where did she live?").
+ * - The same words without a pronoun only count when nothing else answered.
  */
 function answerInContext(
   text: string,
@@ -452,21 +517,24 @@ function answerInContext(
 ): ChatReply {
   const reply = answerMessage(text, mode, index);
   const last = lastEntryId ? entryById(index, lastEntryId) : null;
-  if (!last || (reply.kind !== 'notFound' && reply.kind !== 'help') || !isFollowUp(text, last)) {
+  if (!last || (reply.kind !== 'answer' && reply.kind !== 'notFound' && reply.kind !== 'help')) {
     return reply;
   }
-  if (MORE_PHRASES.includes(wholeMessage(text))) {
-    const more = suggestNext(reply, last.id, index).map((s) => s.replace(/^Tell me about /, ''));
-    const name = shortTitle(last.title);
-    const list = more.length > 0 ? more.join('; ') : 'another name';
+  const words = wholeMessage(text);
+  const about = ABOUT_ANSWER.find((name) => ABOUT_ANSWER_PHRASES[name].includes(words));
+  if (about) return { ...entryReply(last, mode), text: aboutAnswerText(about, last, mode) };
+  if (reply.kind === 'answer' && !hasPronoun(text)) return reply;
+  if (!isFollowUp(text, last)) return reply;
+  if (MORE_PHRASES.includes(words)) {
+    const name = shortName(last.title);
+    const list = othersAfter(reply, last.id, index);
     const moreText =
       mode === 'learning'
         ? `That is all the museum holds on ${name}. You could ask about: ${list}.`
         : `Of ${name} I have said all, mortal. Ask instead of ${list}.`;
     return { mode, kind: 'help', text: moreText, matched: false, citation: null };
   }
-  const retry = answerMessage(`${text} ${shortTitle(last.title)}`, mode, index);
-  return retry.kind === 'answer' ? retry : reply;
+  return answerFollowUp(text, mode, index, last);
 }
 
 /** The reply and suggestions of the chat body, plus the entry the reply came from. */
