@@ -11,11 +11,31 @@
 import { randomUUID } from 'node:crypto';
 import { START_PATIENCE, type Patience } from './patience.js';
 
+/** One message in the conversation. */
+export interface Turn {
+  role: 'user' | 'assistant';
+  text: string;
+}
+
+/** How many messages are remembered: the last 3 questions and their replies. */
+export const HISTORY_TURNS = 6;
+
+/** Adds a question and its reply, dropping the oldest past HISTORY_TURNS. */
+export function addTurns(history: readonly Turn[], question: string, reply: string): Turn[] {
+  const added: Turn[] = [
+    { role: 'user', text: question },
+    { role: 'assistant', text: reply },
+  ];
+  return [...history, ...added].slice(-HISTORY_TURNS);
+}
+
 /** What the server remembers about one visitor. */
 export interface Session {
   id: string;
   /** The entry the last answer came from, or null. */
   lastEntryId: string | null;
+  /** The last few messages, oldest first. Only the server writes them. */
+  history: Turn[];
   /** Poseidon's patience with this visitor. */
   patience: Patience;
   /** When the visitor last sent a message (ms since 1970). */
@@ -49,6 +69,7 @@ export class SessionStore {
     return {
       id: randomUUID(),
       lastEntryId: null,
+      history: [],
       patience: START_PATIENCE,
       updatedAt: this.now(),
     };

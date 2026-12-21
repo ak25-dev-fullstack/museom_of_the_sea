@@ -4,6 +4,9 @@ import {
   SESSION_ID_PATTERN,
   SESSION_TTL_MS,
   SessionStore,
+  HISTORY_TURNS,
+  addTurns,
+  type Turn,
 } from '../../src/services/sessions.js';
 
 describe('SessionStore', () => {
@@ -42,5 +45,14 @@ describe('SessionStore', () => {
 
   it('starts a new session for an unknown id (guard)', () => {
     expect(new SessionStore().get('not-a-real-session').id).not.toBe('not-a-real-session');
+  });
+});
+
+describe('addTurns', () => {
+  it('keeps only the newest messages', () => {
+    let history: Turn[] = [];
+    for (let i = 1; i <= 5; i++) history = addTurns(history, `question ${i}`, `reply ${i}`);
+    expect(history).toHaveLength(HISTORY_TURNS);
+    expect(history[0]).toEqual({ role: 'user', text: 'question 3' });
   });
 });
