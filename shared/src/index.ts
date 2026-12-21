@@ -59,12 +59,14 @@ export interface ChatCitation {
  * - answer: from a museum entry (Learning Mode adds a citation)
  * - smallTalk: thanks, greetings, goodbyes, "ok" and similar
  * - help: what the museum holds and what to ask
+ * - care: the visitor may be in danger or is grieving. Show it plainly, with no buttons.
  * - insult: the visitor was rude (Learning Mode: a fourth-wall notice)
  * - notFound: nothing in the museum matched
  * - ai: written by the AI fallback, not from the museum. Show it as "AI, unverified".
  * - locked: Poseidon has lost patience and won't answer until `state.lockedUntil`
  */
-export type ReplyKind = 'answer' | 'smallTalk' | 'help' | 'insult' | 'notFound' | 'ai' | 'locked';
+export type ReplyKind =
+  'answer' | 'smallTalk' | 'help' | 'care' | 'insult' | 'notFound' | 'ai' | 'locked';
 
 /** Poseidon's mood, from his patience: calm above 66, agitated above 33, furious below. */
 export type Mood = 'calm' | 'agitated' | 'furious';
