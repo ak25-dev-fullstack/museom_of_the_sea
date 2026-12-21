@@ -22,6 +22,25 @@ describe('careTopic', () => {
   ])('leaves museum questions alone: %s', (text) => expect(careTopic(text)).toBeNull());
 });
 
+describe('careTopic, more wordings', () => {
+  it.each([
+    'I want to kill my self',
+    'I feel like dying',
+    "I'm thinking about suicide",
+    'I am thinking of suicide',
+    'Suicidal',
+  ])('spots danger: %s', (text) => expect(careTopic(text)).toBe('danger'));
+
+  it.each(['I feel really sad', "I'm very sad"])('spots grief: %s', (text) =>
+    expect(careTopic(text)).toBe('grief'),
+  );
+
+  it.each(['Was Ajax suicidal?', 'Did Ajax commit suicide?'])(
+    'leaves myth questions alone: %s',
+    (text) => expect(careTopic(text)).toBeNull(),
+  );
+});
+
 describe('care replies', () => {
   it('gives the same plain help in both modes, with no suggestions', () => {
     for (const mode of ['learning', 'immersion'] as const) {
