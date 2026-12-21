@@ -23,12 +23,22 @@ export const DANGER_PHRASES: readonly string[] = [
   'i don t want to live', 'i dont want to live', 'i do not want to live', 'i m suicidal',
   'im suicidal', 'i am suicidal', 'i feel suicidal', 'i m drowning', 'im drowning',
   'i am drowning', 'someone is drowning',
+  'kill my self', 'killing my self', 'hurt my self', 'hurting my self', 'harm my self',
+  'harming my self', 'cut my self', 'drown my self', 'i feel like dying',
+  'i m thinking about suicide', 'im thinking about suicide', 'i am thinking about suicide',
+  'i m thinking of suicide', 'im thinking of suicide', 'i am thinking of suicide',
+  'i want to commit suicide', 'i wanna commit suicide',
 ]; // prettier-ignore
+
+/** Whole messages that mean danger. Inside a question they may be about a myth. */
+export const DANGER_MESSAGES: readonly string[] = ['suicidal', 'feeling suicidal', 'suicide'];
 
 /** Whole messages that mean the visitor is sad. */
 export const SAD_PHRASES: readonly string[] = [
   'i m sad', 'im sad', 'i am sad', 'i feel sad', 'i m so sad', 'i am so sad', 'i feel lonely',
   'i m lonely', 'i am lonely', 'i m depressed', 'i am depressed', 'i feel depressed',
+  'i feel really sad', 'i m really sad', 'im really sad', 'i am really sad', 'i feel so sad',
+  'i feel very sad', 'i m very sad', 'im very sad', 'i am very sad', 'im so sad',
 ]; // prettier-ignore
 
 /** "My grandfather drowned at sea", "my best friend died". */
@@ -56,6 +66,7 @@ export function careTopic(text: string): CareTopic | null {
     .filter(Boolean)
     .join(' ');
   if (DANGER_PHRASES.some((phrase) => ` ${words} `.includes(` ${phrase} `))) return 'danger';
+  if (DANGER_MESSAGES.includes(words)) return 'danger';
   if (SAD_PHRASES.includes(words) || LOSS.test(words)) return 'grief';
   return null;
 }
