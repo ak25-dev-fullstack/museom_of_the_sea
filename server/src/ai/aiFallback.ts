@@ -23,6 +23,10 @@ export interface AiQuestion {
   /** What the visitor typed (1-500 characters, already checked). */
   text: string;
   mode: ChatMode;
+  /** The last few messages, oldest first, so "Do you like him?" makes sense. */
+  history?: readonly { role: 'user' | 'assistant'; text: string }[];
+  /** The museum entry the visitor was last told about. */
+  lastEntry?: { title: string; facts: string } | null;
 }
 
 /** What Claude answers: whether the question is on topic, and the answer. */
