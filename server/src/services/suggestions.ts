@@ -7,7 +7,7 @@
  *   content order, starting after the one just answered. A small topic is
  *   filled up with starters (Poseidon is the only entry in his).
  * - After anything else: three starter entries, one from each hall.
- * - After an insult: none.
+ * - After an insult or a care reply: none.
  *
  * Every suggestion is "Tell me about <title>", with brackets dropped from the
  * title ("Aphrodite (Venus)" -> "Aphrodite"). A test checks that each such
@@ -49,7 +49,7 @@ export function suggestNext(
   entryId: string | null,
   index: SearchIndex,
 ): string[] {
-  if (reply.kind === 'insult') return [];
+  if (reply.kind === 'insult' || reply.kind === 'care') return [];
   const entries = index.entries.map((item) => item.entry);
   const current = entryId ? entries.find((entry) => entry.id === entryId) : undefined;
   const starters = STARTER_ENTRY_IDS.flatMap((id) => entries.filter((entry) => entry.id === id));

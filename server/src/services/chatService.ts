@@ -23,7 +23,8 @@
  * gets a short lead-in (or none, after "ok"), then the answer to the rest.
  * Thanks at the end ("Who are you? Thanks") is dropped.
  *
- * Insults are checked before anything else (see insults.ts): Learning Mode
+ * Messages from someone in danger or grieving come first (see care.ts).
+ * Insults are checked next (see insults.ts): Learning Mode
  * says insults have no effect there, Immersion Mode answers with his temper.
  * Help messages ("What can I ask?", "Tell me more", "gods") come after small
  * talk and get kind "help" (see help.ts).
@@ -34,6 +35,7 @@ import { getContent } from '../content/loadContent.js';
 import { buildIndex, search, type SearchIndex } from '../engine/bm25.js';
 import { tokenise } from '../engine/tokenise.js';
 import { correctSpelling } from '../engine/spelling.js';
+import { CARE_TEXT, careTopic } from './care.js';
 import { INSULT_TEXT, isInsult } from './insults.js';
 import { HELP_TEXT, broadWordText, helpTopic, wholeMessage } from './help.js';
 import { shortTitle, suggestNext } from './suggestions.js';
@@ -331,6 +333,11 @@ export function answerMessage(
   mode: ChatMode,
   index: SearchIndex = getSearchIndex(),
 ): ChatReply {
+  const care = careTopic(text);
+  if (care) {
+    return { mode, kind: 'care', text: CARE_TEXT[care][mode], matched: false, citation: null };
+  }
+
   if (isInsult(text)) {
     return { mode, kind: 'insult', text: INSULT_TEXT[mode], matched: false, citation: null };
   }
