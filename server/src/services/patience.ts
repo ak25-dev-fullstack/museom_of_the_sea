@@ -64,6 +64,7 @@ export function toState({ patience, lockedUntil }: Patience): ChatState {
 /**
  * Updates patience for one message and adjusts the reply to match.
  *
+ * - Care reply: shown as it is, patience unchanged, lockout or not.
  * - Locked: the reply becomes the locked line, patience unchanged.
  * - Lockout over: patience restarts at PATIENCE_AFTER_LOCKOUT.
  * - Learning Mode: nothing else changes.
@@ -79,6 +80,8 @@ export function applyPatience(
   mode: ChatMode,
   now: number,
 ): { reply: ChatReply; patience: Patience } {
+  // Someone in danger is always answered, even during a lockout.
+  if (reply.kind === 'care') return { reply, patience: current };
   let { patience, lockedUntil } = current;
   if (lockedUntil !== null && now < lockedUntil) {
     const locked: ChatReply = {
