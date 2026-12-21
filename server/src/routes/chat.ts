@@ -9,9 +9,9 @@
 import { Router } from 'express';
 import type { ChatMode, ChatRequest, ChatResponse } from '@museum/shared';
 import { HttpError } from '../errors.js';
-import { respond } from '../services/chatService.js';
+import { lastEntryFacts, respond } from '../services/chatService.js';
 import { withAiFallback, type AskClaude } from '../ai/aiFallback.js';
-import { SESSION_ID_PATTERN, SessionStore } from '../services/sessions.js';
+import { addTurns, SESSION_ID_PATTERN, SessionStore } from '../services/sessions.js';
 import { applyPatience, toState } from '../services/patience.js';
 
 const MAX_TEXT_LENGTH = 500;
@@ -94,9 +94,15 @@ export function createChatRouter(
     // A locked reply is never "not found", so it never reaches Claude.
     const { reply, suggestions } = await withAiFallback(
       { reply: result.reply, suggestions: locked ? [] : answer.suggestions },
-      { text, mode },
+      { text, mode, history: session.history, lastEntry: lastEntryFacts(session.lastEntryId) },
       askClaude,
     );
+    // Care messages are never kept: they are private and must not reach Claude.
+    // Read the session again: another message may have changed it meanwhile.
+    if (reply.kind !== 'care') {
+      const latest = sessions.get(session.id);
+      sessions.save({ ...latest, history: addTurns(latest.history, text, reply.text) });
+    }
     const body: ChatResponse = {
       reply,
       suggestions,
