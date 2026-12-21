@@ -537,6 +537,15 @@ function answerInContext(
   return answerFollowUp(text, mode, index, last);
 }
 
+/** The entry's title and facts, for the AI fallback. Null when there is no such entry. */
+export function lastEntryFacts(
+  entryId: string | null,
+  index: SearchIndex = getSearchIndex(),
+): { title: string; facts: string } | null {
+  const entry = entryId ? entryById(index, entryId) : null;
+  return entry ? { title: entry.title, facts: entry.historicalContext } : null;
+}
+
 /** The reply and suggestions of the chat body, plus the entry the reply came from. */
 export interface ChatAnswer extends Pick<ChatResponse, 'reply' | 'suggestions'> {
   /** The entry the reply came from, in either mode. Null when it wasn't an entry. */

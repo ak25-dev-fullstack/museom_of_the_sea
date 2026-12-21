@@ -63,3 +63,25 @@ describe('createAskClaude', () => {
     error.mockRestore();
   });
 });
+
+describe('conversation context', () => {
+  it('sends earlier messages first and the last entry in the system prompt', async () => {
+    const { client, create } = fakeClient({ stop_reason: 'refusal', content: [] });
+    await createAskClaude(client)({
+      text: 'Do you like him?',
+      mode: 'immersion',
+      history: [
+        { role: 'user', text: 'Who is Zeus?' },
+        { role: 'assistant', text: 'My brother.' },
+      ],
+      lastEntry: { title: 'Zeus (Jupiter)', facts: 'He drew the sky.' },
+    });
+    const params = create.mock.calls[0]![0] as { system: string; messages: unknown[] };
+    expect(params.messages).toEqual([
+      { role: 'user', content: 'Who is Zeus?' },
+      { role: 'assistant', content: 'My brother.' },
+      { role: 'user', content: 'Do you like him?' },
+    ]);
+    expect(params.system).toContain('He drew the sky.');
+  });
+});
