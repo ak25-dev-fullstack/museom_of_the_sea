@@ -603,7 +603,7 @@ describe('respond: follow-ups', () => {
     const reply = respond('Tell me more', 'learning', undefined, 'creature_medusa').reply;
     expect(reply.kind).toBe('help');
     expect(reply.text).toBe(
-      'That is all the museum holds on Medusa, the Mortal Gorgon. You could ask about: The Sirens; The Minotaur; Poseidon.',
+      'That is all the museum holds on Medusa. You could ask about: The Sirens; The Minotaur; Poseidon.',
     );
   });
 
@@ -611,7 +611,7 @@ describe('respond: follow-ups', () => {
     const titanicId = 'rms_titanic_solas_1912';
     expect(respond('When did it sink?', 'learning', undefined, titanicId).entryId).toBe(titanicId);
     expect(respond('Who are his children?', 'learning', undefined, 'god_poseidon').entryId).toBe(
-      'god_poseidon',
+      'god_triton',
     );
   });
 
