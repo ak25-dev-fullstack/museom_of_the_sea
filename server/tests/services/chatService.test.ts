@@ -591,6 +591,19 @@ describe('answerMessage: help', () => {
   });
 });
 
+describe('kind words', () => {
+  it.each(['I love you', "You're amazing!", 'You are the best, Poseidon'])(
+    'answers "%s" as small talk',
+    (text) => expect(answerMessage(text, 'immersion').kind).toBe('smallTalk'),
+  );
+
+  it('still answers a question about love (guard)', () => {
+    expect(answerMessage('Who is the goddess of love?', 'learning').citation?.entryId).toBe(
+      'god_aphrodite',
+    );
+  });
+});
+
 describe('respond: follow-ups', () => {
   it('answers "Who killed her?" with the last entry in mind', () => {
     const first = respond('Who is Medusa?', 'learning');
