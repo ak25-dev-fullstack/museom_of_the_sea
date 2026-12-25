@@ -28,6 +28,8 @@ export interface AppOptions {
   chatLimitPerMinute?: number;
   /** Asks Claude when no entry answers. Left out or null: the AI fallback is off. */
   askClaude?: AskClaude | null;
+  /** Folder of the built client. Left out or null: the server only answers /api. */
+  clientDir?: string | null;
 }
 
 /**
@@ -50,12 +52,26 @@ export function createApp(options: AppOptions = {}): Express {
   });
 
   app.disable('x-powered-by');
-  app.use(helmet());
+  // Behind a hosting proxy every visitor has the proxy's address. Trusting it
+  // gives each visitor their own rate limit instead of one for everybody.
+  app.set('trust proxy', env.TRUST_PROXY);
+  // The museum may be shown over plain http (a laptop in a room), so don't force https.
+  app.use(helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }));
   app.use(cors({ origin: env.CLIENT_ORIGIN }));
   app.use(express.json({ limit: '10kb' }));
 
   app.use('/api/health', healthRouter);
   app.use('/api/chat', chatLimiter, createChatRouter(options.askClaude ?? null));
+
+  const { clientDir } = options;
+  if (clientDir) {
+    app.use(express.static(clientDir));
+    // Any other page address is the client's: send its index.html.
+    app.use((req, res, next) => {
+      if (req.method !== 'GET' || req.path.startsWith('/api') || !req.accepts('html')) next();
+      else res.sendFile('index.html', { root: clientDir });
+    });
+  }
 
   app.use(notFound);
   app.use(errorHandler);

@@ -25,6 +25,8 @@ export interface Env {
   AI_FALLBACK: boolean;
   /** Most questions sent to Claude per UTC day. */
   AI_DAILY_LIMIT: number;
+  /** How many proxies are in front of the server. 0 on a laptop, usually 1 when hosted. */
+  TRUST_PROXY: number;
 }
 
 function isNodeEnvironment(value: string): value is Env['NODE_ENV'] {
@@ -51,6 +53,8 @@ const aiDailyLimit =
     ? DEFAULT_AI_DAILY_LIMIT
     : Number(process.env.AI_DAILY_LIMIT);
 
+const trustProxy = process.env.TRUST_PROXY === undefined ? 0 : Number(process.env.TRUST_PROXY);
+
 if (isNodeEnvironment(nodeEnvValue)) {
   nodeEnv = nodeEnvValue;
 } else {
@@ -69,6 +73,10 @@ if (!Number.isInteger(aiDailyLimit) || aiDailyLimit < 0) {
   errors.AI_DAILY_LIMIT = ['Expected a whole number, 0 or more'];
 }
 
+if (!Number.isInteger(trustProxy) || trustProxy < 0) {
+  errors.TRUST_PROXY = ['Expected a whole number, 0 or more'];
+}
+
 if (Object.keys(errors).length > 0) {
   console.error('Invalid environment variables:', errors);
   throw new Error('Invalid environment configuration. See server/.env.example.');
@@ -80,4 +88,5 @@ export const env: Env = {
   CLIENT_ORIGIN: clientOrigin,
   AI_FALLBACK: aiFallbackValue === 'true',
   AI_DAILY_LIMIT: aiDailyLimit,
+  TRUST_PROXY: trustProxy,
 };
