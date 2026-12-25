@@ -1,0 +1,294 @@
+.instream-ritual-shelf {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0.5rem 0 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ritual-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  max-width: 600px;
+  user-select: none;
+}
+
+.ritual-kicker-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(245, 158, 11, 0.3), transparent);
+}
+
+.ritual-wrath-mode .ritual-kicker-line {
+  background: linear-gradient(to right, transparent, rgba(239, 68, 68, 0.4), transparent);
+}
+
+.ritual-kicker-text {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold-dark, #d97706);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ritual-wrath-mode .ritual-kicker-text {
+  color: #ef4444;
+}
+
+.ritual-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.ritual-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem 0.55rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(16, 40, 71, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition-property: background-color, border-color, box-shadow, transform;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+@media (hover: hover) {
+  .ritual-chip-btn:hover {
+    background-color: rgba(22, 59, 107, 0.85);
+    border-color: rgba(251, 191, 36, 0.42);
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.45),
+      0 0 16px rgba(245, 158, 11, 0.2);
+    color: #ffffff;
+  }
+}
+
+.ritual-chip-btn:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.ritual-chip-btn:focus-visible {
+  outline: 2px solid var(--gold-base, #f59e0b);
+  outline-offset: 2px;
+}
+
+.ritual-chip-btn.tier-forbidden {
+  background-color: rgba(69, 10, 10, 0.78);
+  border-color: rgba(239, 68, 68, 0.62);
+  color: #fecaca;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.4),
+    0 0 18px rgba(239, 68, 68, 0.16);
+}
+
+.ritual-chip-btn.tier-forbidden .ritual-chip-icon {
+  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.55));
+}
+
+@media (hover: hover) {
+  .ritual-chip-btn.tier-forbidden:hover {
+    background-color: rgba(127, 29, 29, 0.92);
+    border-color: #ef4444;
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.5),
+      0 0 22px rgba(239, 68, 68, 0.35);
+  }
+}
+
+.ritual-chip-btn.tier-forbidden:focus-visible {
+  outline-color: #ef4444;
+}
+
+.ritual-chip-icon {
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ritual-chip-name {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.consecration-shelf {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem 0 0.25rem;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: 50% 0%;
+  animation: consecration-shelf-collapse 650ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both;
+}
+
+.consecration-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem 0.55rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(69, 26, 3, 0.72);
+  border: 1px solid rgba(251, 191, 36, 0.7);
+  color: #fef3c7;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.18);
+  will-change: transform, opacity, filter;
+  animation: consecration-dissolve 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.consecration-chip-icon {
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.consecration-chip-name {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+@keyframes consecration-dissolve {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.94);
+    filter: blur(0);
+    box-shadow: 0 0 0 rgba(251, 191, 36, 0);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 24px rgba(251, 191, 36, 0.45);
+  }
+  55% {
+    opacity: 0.9;
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 0 30px rgba(251, 191, 36, 0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(1.16);
+    filter: blur(7px);
+    box-shadow: 0 0 42px rgba(251, 191, 36, 0.7);
+  }
+}
+
+@keyframes consecration-shelf-collapse {
+  0% {
+    max-height: 140px;
+    opacity: 1;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+  55% {
+    opacity: 0.5;
+  }
+  100% {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+    margin-bottom: -2.25rem;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+.wrath-blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(127, 29, 29, 0.82) 0%, rgba(4, 11, 20, 0.94) 58%),
+    radial-gradient(circle at 50% 100%, rgba(245, 158, 11, 0.22) 0%, transparent 62%);
+  animation: wrath-blackout-in 240ms ease-out both;
+}
+
+.wrath-blackout:focus {
+  outline: none;
+}
+
+.wrath-blackout-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.02em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.1rem, 13vw, 8.5rem);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #fecaca;
+  text-shadow:
+    0 0 34px rgba(239, 68, 68, 0.85),
+    0 6px 0 rgba(127, 29, 29, 0.9),
+    0 12px 42px rgba(0, 0, 0, 0.85);
+}
+
+.wrath-blackout-headline span:last-child {
+  font-size: 0.58em;
+  letter-spacing: 0.1em;
+  color: #fca5a5;
+  text-shadow:
+    0 0 26px rgba(239, 68, 68, 0.7),
+    0 5px 0 rgba(127, 29, 29, 0.85),
+    0 10px 34px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes wrath-blackout-in {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrath-blackout,
+  .consecration-shelf,
+  .consecration-chip {
+    animation: none;
+    transition-duration: 1ms;
+  }
+
+  .consecration-shelf {
+    display: none;
+  }
+}
