@@ -3,6 +3,8 @@
  *
  * Server entry point: builds the app and starts listening.
  */
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { createApp } from './app.js';
 import { env } from './config/env.js';
 import { getSearchIndex } from './services/chatService.js';
@@ -20,6 +22,13 @@ console.info(
   askClaude ? `AI fallback on (up to ${env.AI_DAILY_LIMIT} questions a day).` : 'AI fallback off.',
 );
 
-createApp({ askClaude }).listen(env.PORT, () => {
+// In production one server gives visitors the page and the API.
+const builtClient = fileURLToPath(new URL('../../client/dist', import.meta.url));
+const serveClient = env.NODE_ENV === 'production' && existsSync(`${builtClient}/index.html`);
+if (env.NODE_ENV === 'production' && !serveClient) {
+  console.warn('No built client found. Run `npm run build` first to serve the page.');
+}
+
+createApp({ askClaude, clientDir: serveClient ? builtClient : null }).listen(env.PORT, () => {
   console.info(`Museum of the Sea API listening on http://localhost:${env.PORT}`);
 });
