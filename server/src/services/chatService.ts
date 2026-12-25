@@ -368,16 +368,17 @@ export function answerMessage(
     ? { group: 'apology', rest: '' }
     : splitSmallTalk(text);
   if (smallTalk) {
-    if (smallTalk.rest === '') {
-      return {
-        mode,
-        kind: 'smallTalk',
-        text: SMALL_TALK_REPLIES[smallTalk.group][mode],
-        matched: false,
-        citation: null,
-      };
-    }
+    const reply: ChatReply = {
+      mode,
+      kind: 'smallTalk',
+      text: SMALL_TALK_REPLIES[smallTalk.group][mode],
+      matched: false,
+      citation: null,
+    };
+    if (smallTalk.rest === '') return reply;
     const answer = answerMessage(smallTalk.rest, mode, index);
+    // "Sorry for not listening": the rest is part of the apology, not a question.
+    if (smallTalk.group === 'apology' && answer.kind === 'notFound') return reply;
     const lead = SMALL_TALK_LEADS[smallTalk.group];
     return lead ? { ...answer, text: `${lead[mode]} ${answer.text}` } : answer;
   }

@@ -62,6 +62,17 @@ describe('apologies and patience', () => {
     }
   });
 
+  it('ends a lockout with the pardon line when the rest of the apology is not a question', () => {
+    const reply = answerMessage('Sorry for not listening', 'immersion');
+    expect(reply.kind).toBe('smallTalk');
+    const result = applyPatience(locked, reply, 'immersion', 0, true);
+    expect(result.reply.text).toBe(PARDON_TEXT.immersion);
+  });
+
+  it('still answers a question after an apology (guard)', () => {
+    expect(answerMessage('Sorry, who is Zeus?', 'immersion').kind).toBe('answer');
+  });
+
   it('does not end a second lockout (guard)', () => {
     const again = { ...locked, pardoned: true };
     const result = applyPatience(again, sorry, 'immersion', 0, true);
