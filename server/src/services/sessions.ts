@@ -36,6 +36,8 @@ export interface Session {
   lastEntryId: string | null;
   /** The last few messages, oldest first. Only the server writes them. */
   history: Turn[];
+  /** The small-talk and "not found" lines shown lately, so they don't repeat. */
+  recentLines: string[];
   /** Poseidon's patience with this visitor. */
   patience: Patience;
   /** When the visitor last sent a message (ms since 1970). */
@@ -70,6 +72,7 @@ export class SessionStore {
       id: randomUUID(),
       lastEntryId: null,
       history: [],
+      recentLines: [],
       patience: START_PATIENCE,
       updatedAt: this.now(),
     };
