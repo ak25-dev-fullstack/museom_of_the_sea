@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { ChatReply } from '@museum/shared';
 import {
+  APOLOGY_HINT,
   CALM_GAIN,
   INSULT_COST,
   INSULT_LINES,
@@ -72,7 +73,7 @@ describe('applyPatience', () => {
     expect(locked.reply).toEqual({
       mode,
       kind: 'locked',
-      text: LOCKED_TEXT[mode],
+      text: `${LOCKED_TEXT[mode]} ${APOLOGY_HINT[mode]}`,
       matched: false,
       citation: null,
     });
