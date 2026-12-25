@@ -11,6 +11,7 @@ import CommandDock from '../components/CommandDock';
 import ModeSwitchModal, { MODE_SWITCH_SKIP_KEY } from '../components/ModeSwitchModal';
 import Nav from '../components/Header';
 import { PoseidonMoodBackdrop } from '../components/PoseidonMoodBackdrop';
+import { WrathBlackout } from '../components/PoseidonRitual';
 import StarterChips from '../components/StarterChips';
 import ThinkingIndicator from '../components/ThinkingIndicator';
 import { useMuseumChat } from '../hooks/useMuseum';
@@ -34,8 +35,24 @@ const STARTER_PROMPTS = [
 ];
 
 export function ChatPage() {
-  const { mode, messages, isThinking, mood, sendMessage, editMessage, deleteMessage, switchMode } =
-    useMuseumChat();
+  const {
+    mode,
+    messages,
+    isThinking,
+    mood,
+    isLocked,
+    offerings,
+    wrathMode,
+    isWrathBlackout,
+    voicePhase,
+    consecratingOffering,
+    sendMessage,
+    selectOffering,
+    editMessage,
+    deleteMessage,
+    switchMode,
+    resetChat,
+  } = useMuseumChat();
   const [pendingMode, setPendingMode] = useState<ChatMode | null>(null);
 
   //CommandDock's mode toggle calls this. Ask for confirmation first, unless the
@@ -61,11 +78,27 @@ export function ChatPage() {
     });
   }
 
+  const dockSubmerged = isLocked || voicePhase === 'consecrating';
+
   return (
-    <div className="ocean-bg visit">
+    <div
+      className="ocean-bg visit poseidon-page"
+      data-mode={mode}
+      data-mood={mood}
+      data-locked={isLocked ? 'true' : 'false'}
+      data-wrath={wrathMode ? 'true' : 'false'}
+      data-voice-ripped={dockSubmerged ? 'true' : 'false'}
+      data-voice-phase={voicePhase}
+      data-wrath-blackout={isWrathBlackout ? 'true' : 'false'}
+    >
       <div className="ocean-glow" aria-hidden="true" />
-      <PoseidonMoodBackdrop mood={mood} />
-      <Nav />
+      <PoseidonMoodBackdrop
+        mood={mood}
+        isLocked={isLocked}
+        isWrathMode={wrathMode}
+        isWrathBlackout={isWrathBlackout}
+      />
+      <Nav onNewAudience={resetChat} />
       <div className="visit__scroll">
         <ChatFeed
           messages={messages}
@@ -73,6 +106,12 @@ export function ChatPage() {
           onEdit={editMessage}
           onDelete={deleteMessage}
           onSwitchToImmersion={() => handleRequestModeChange('immersion')}
+          isLocked={isLocked}
+          isWrathBlackout={isWrathBlackout}
+          wrathMode={wrathMode}
+          offerings={offerings}
+          onSelectOffering={selectOffering}
+          consecratingOffering={consecratingOffering}
         />
         {isThinking && (
           <div className="visit__thinking">
@@ -81,18 +120,26 @@ export function ChatPage() {
         )}
       </div>
       <footer className="visit-dock">
-        <StarterChips
-          prompts={STARTER_PROMPTS}
-          onSelectPrompt={sendMessage}
-          disabled={isThinking}
-        />
+        {!isLocked && !isWrathBlackout && voicePhase === 'idle' && (
+          <StarterChips
+            prompts={STARTER_PROMPTS}
+            onSelectPrompt={sendMessage}
+            disabled={isThinking}
+          />
+        )}
         <CommandDock
           mode={mode}
           isThinking={isThinking}
+          isLocked={isLocked}
+          mood={mood}
+          voicePhase={voicePhase}
+          isWrathMode={wrathMode}
+          isWrathBlackout={isWrathBlackout}
           onSend={sendMessage}
           onRequestModeChange={handleRequestModeChange}
         />
       </footer>
+      {isWrathBlackout && <WrathBlackout />}
       <ModeSwitchModal
         isOpen={pendingMode !== null}
         targetMode={pendingMode ?? 'learning'}
