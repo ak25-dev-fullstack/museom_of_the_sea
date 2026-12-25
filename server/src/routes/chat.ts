@@ -3,22 +3,34 @@
  *
  * `POST /api/chat`: the visitor sends a message and gets Poseidon's reply.
  * When no entry answers, the AI fallback may (see ai/aiFallback.ts).
+ * `POST /api/chat/offering`: the visitor picks an offering, which ends a lockout.
  * Each visitor has a session (see services/sessions.ts) for follow-ups and
  * for Poseidon's patience (see services/patience.ts).
  */
 import { Router } from 'express';
-import type { ChatMode, ChatRequest, ChatResponse } from '@museum/shared';
+import type {
+  ChatMode,
+  ChatRequest,
+  ChatResponse,
+  OfferingRequest,
+  OfferingResponse,
+  OfferingTier,
+} from '@museum/shared';
 import { HttpError } from '../errors.js';
 import { isApology, lastEntryFacts, respond } from '../services/chatService.js';
 import { withAiFallback, type AskClaude } from '../ai/aiFallback.js';
 import { addTurns, SESSION_ID_PATTERN, SessionStore } from '../services/sessions.js';
 import { RECENT_LINES, varyLine } from '../services/lineVariants.js';
-import { applyPatience, toState } from '../services/patience.js';
+import { applyOffering, applyPatience, toState } from '../services/patience.js';
 
 const MAX_TEXT_LENGTH = 500;
 
 function isChatMode(value: unknown): value is ChatMode {
   return value === 'learning' || value === 'immersion';
+}
+
+function isOfferingTier(value: unknown): value is OfferingTier {
+  return value === 'minor' || value === 'medium' || value === 'grand';
 }
 
 /**
@@ -66,6 +78,36 @@ export function parseChatRequest(body: unknown): ChatRequest {
     text: trimmedText,
     mode: raw.mode as ChatMode,
     ...(raw.sessionId === undefined ? {} : { sessionId: raw.sessionId as string }),
+  };
+}
+
+/** Checks the body of `POST /api/chat/offering` by hand, like parseChatRequest. */
+export function parseOfferingRequest(body: unknown): OfferingRequest {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+    throw new HttpError(400, 'VALIDATION_ERROR', 'Invalid offering request', [
+      'Request body must be a JSON object',
+    ]);
+  }
+
+  const raw = body as { sessionId?: unknown; mode?: unknown; tier?: unknown };
+  const details: string[] = [];
+  if (typeof raw.sessionId !== 'string' || !SESSION_ID_PATTERN.test(raw.sessionId)) {
+    details.push('sessionId must be 8-64 letters, digits or dashes');
+  }
+  if (!isChatMode(raw.mode)) {
+    details.push('mode must be "learning" or "immersion"');
+  }
+  if (!isOfferingTier(raw.tier)) {
+    details.push('tier must be "minor", "medium" or "grand"');
+  }
+  if (details.length > 0) {
+    throw new HttpError(400, 'VALIDATION_ERROR', 'Invalid offering request', details);
+  }
+
+  return {
+    sessionId: raw.sessionId as string,
+    mode: raw.mode as ChatMode,
+    tier: raw.tier as OfferingTier,
   };
 }
 
@@ -119,6 +161,17 @@ export function createChatRouter(
       sessionId: session.id,
       state: toState(result.patience),
     };
+    res.json(body);
+  });
+
+  // An offering ends a lockout, every time. It is not part of the conversation,
+  // so the history and the last answer stay as they were.
+  router.post('/offering', (req, res) => {
+    const { sessionId } = parseOfferingRequest(req.body);
+    const session = sessions.get(sessionId);
+    const patience = applyOffering(session.patience);
+    if (patience !== session.patience) sessions.save({ ...session, patience });
+    const body: OfferingResponse = { sessionId: session.id, state: toState(patience) };
     res.json(body);
   });
   return router;

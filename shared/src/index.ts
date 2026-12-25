@@ -115,3 +115,25 @@ export interface ChatResponse {
   /** Poseidon's patience and mood after this message, for the mood indicator. */
   state: ChatState;
 }
+
+/** The genuine offerings on the shelf. The rotten anchovy never reaches the server. */
+export type OfferingTier = 'minor' | 'medium' | 'grand';
+
+/** Request body of `POST /api/chat/offering`: the visitor picks an offering. */
+export interface OfferingRequest {
+  /** The `sessionId` from the last chat response. */
+  sessionId: string;
+  mode: ChatMode;
+  /** Every tier ends the lockout the same way for now. */
+  tier: OfferingTier;
+}
+
+/**
+ * Response body of `POST /api/chat/offering`. During a lockout the offering
+ * ends it, every time: `state.lockedUntil` is null and he is agitated.
+ * Otherwise nothing changes. There is no reply text: the client shows its own.
+ */
+export interface OfferingResponse {
+  sessionId: string;
+  state: ChatState;
+}
