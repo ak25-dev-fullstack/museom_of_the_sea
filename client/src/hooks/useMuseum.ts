@@ -9,46 +9,22 @@ import {
 } from '../content/tributes';
 import type { ChatCitation, ChatMessage, ChatMode } from '../types/museumOfTheSea';
 
+/** First message shown at the top of a fresh conversation. */
 export const OPENING_GREETING = 'Speak, mortal. The ocean listens.';
 
+/** Fallback error lines shown when the API cannot be reached. */
 export const ERROR_REPLY: { learning: string; immersion: string } = {
   learning: 'The deep archive could not be reached just now. Ask your question again in a moment.',
   immersion: 'The rough tides swallowed your words, mortal. Speak again once the waters calm.',
 };
 
+/** Stages of the dock animation after Poseidon accepts a genuine offering. */
 export type VoiceReturnPhase = 'idle' | 'consecrating' | 'surfacing';
 
 const VOICE_RETURN_SURFACE_MS = 750;
 const VOICE_RETURN_SETTLE_MS = 1400;
 const WRATH_BLACKOUT_DURATION_MS = 5000;
-
-/**
- * FRONTEND-ONLY TRIBUTE WORKAROUND (backend TODO):
- * There is no /api/tribute endpoint yet, so accepting a genuine offering is
- * handled entirely in client state for now. The client clears the lockout,
- * starts a fresh server session so the old session's lockout cannot re-lock
- * the dock on the next question, resets Poseidon to calm, and keeps a small
- * patience buffer so one insult right after an offering does not immediately
- * turn the room yellow again. Remove this local reset/buffer once the server
- * restores patience on tribute.
- */
-const TRIBUTE_CALM_BUFFER = 34;
-const PATIENCE_MAX = 100;
-const CALM_ABOVE = 66;
-const AGITATED_ABOVE = 33;
-
-function moodWithTributeBuffer(
-  stateMood: Mood,
-  patience: number,
-  locked: boolean,
-  hasBuffer: boolean,
-): Mood {
-  if (!hasBuffer || locked) return stateMood;
-  const boosted = Math.min(PATIENCE_MAX, patience + TRIBUTE_CALM_BUFFER);
-  if (boosted > CALM_ABOVE) return 'calm';
-  if (boosted > AGITATED_ABOVE) return 'agitated';
-  return 'furious';
-}
+const OFFERING_APOLOGY_TEXT = 'Please forgive me';
 
 function createOpeningMessages(mode: ChatMode): ChatMessage[] {
   return [
@@ -62,6 +38,10 @@ function createOpeningMessages(mode: ChatMode): ChatMessage[] {
   ];
 }
 
+/**
+ * Maps a backend citation object into the list shape rendered by `CitationBox`.
+ * Returns `undefined` outside Learning Mode or when the reply has no citation.
+ */
 export function mapReplyCitations(
   citation: ApiCitation | null | undefined,
   activeMode: ChatMode,
@@ -78,6 +58,11 @@ export function mapReplyCitations(
   }));
 }
 
+/**
+ * Manages the Museum of the Sea conversation: message list, active mode,
+ * server session id, Poseidon's mood, lockout timer, offerings and tide-turn
+ * ritual state.
+ */
 export function useMuseumChat() {
   const [mode, setMode] = useState<ChatMode>('immersion');
   const [messages, setMessages] = useState<ChatMessage[]>(() => createOpeningMessages('immersion'));
@@ -91,7 +76,6 @@ export function useMuseumChat() {
   const [wrathMode, setWrathMode] = useState(false);
   const [forbiddenOfferingUsed, setForbiddenOfferingUsed] = useState(false);
   const [wrathBlackoutUntil, setWrathBlackoutUntil] = useState<number | null>(null);
-  const [hasTributeCalmBuffer, setHasTributeCalmBuffer] = useState(false);
   const [voicePhase, setVoicePhase] = useState<VoiceReturnPhase>('idle');
   const [consecratingOffering, setConsecratingOffering] = useState<OfferingItem | null>(null);
   const voiceTimersRef = useRef<number[]>([]);
@@ -148,18 +132,11 @@ export function useMuseumChat() {
       const { reply } = response;
       const now = Date.now();
       const nextLockedUntil = response.state.lockedUntil;
-      const startedLockout =
-        nextLockedUntil !== null && nextLockedUntil > now && !(isLocked && lockedUntil !== null);
+      const nextIsLocked = nextLockedUntil !== null && nextLockedUntil > now;
+      const startedLockout = nextIsLocked && !(isLocked && lockedUntil !== null);
 
       setSessionId(response.sessionId);
-      setMood(
-        moodWithTributeBuffer(
-          response.state.mood,
-          response.state.patience,
-          nextLockedUntil !== null && nextLockedUntil > now,
-          hasTributeCalmBuffer,
-        ),
-      );
+      setMood(response.state.mood);
       setLockedUntil(nextLockedUntil);
       setNowMs(now);
 
@@ -168,7 +145,10 @@ export function useMuseumChat() {
         setLockoutCount(nextLockoutCount);
         setWrathMode(nextLockoutCount >= 3);
         setOfferings(getRandomOfferings(forbiddenOfferingUsed));
-        setHasTributeCalmBuffer(false);
+      } else if (!nextIsLocked) {
+        setOfferings([]);
+        setWrathMode(false);
+        setWrathBlackoutUntil(null);
       }
 
       const poseidonMsg: ChatMessage = {
@@ -202,7 +182,7 @@ export function useMuseumChat() {
 
   async function sendMessage(text: string) {
     const trimmed = text.trim();
-    if (!trimmed || isThinking || isLocked || isWrathBlackout || voicePhase !== 'idle') {
+    if (!trimmed || isThinking || isWrathBlackout || voicePhase !== 'idle') {
       return;
     }
 
@@ -218,8 +198,8 @@ export function useMuseumChat() {
     await fetchPoseidonReply(trimmed, mode);
   }
 
-  function selectOffering(offering: OfferingItem) {
-    if (!isLocked || isWrathBlackout || voicePhase !== 'idle') return;
+  async function selectOffering(offering: OfferingItem) {
+    if (!isLocked || isThinking || isWrathBlackout || voicePhase !== 'idle') return;
 
     if (offering.tier === 'forbidden') {
       setForbiddenOfferingUsed(true);
@@ -239,45 +219,76 @@ export function useMuseumChat() {
     }
 
     const tier = offering.tier;
-    // The server still has the old session locked until its own timer ends.
-    // Starting a fresh server session lets the next question through without
-    // a backend tribute endpoint; follow-up context on the server resets here.
-    setSessionId(null);
-    setMood('calm');
-    setHasTributeCalmBuffer(true);
-    setLockedUntil(null);
-    setNowMs(Date.now());
-    setOfferings([]);
-    setWrathMode(false);
-    setWrathBlackoutUntil(null);
-    setConsecratingOffering(offering);
-    setVoicePhase('consecrating');
+    setIsThinking(true);
 
-    clearVoiceTimers();
-    voiceTimersRef.current = [
-      window.setTimeout(() => setVoicePhase('surfacing'), VOICE_RETURN_SURFACE_MS),
-      window.setTimeout(() => {
-        setVoicePhase('idle');
-        setConsecratingOffering(null);
-      }, VOICE_RETURN_SETTLE_MS),
-    ];
+    try {
+      const response = await sendChatMessage(OFFERING_APOLOGY_TEXT, mode, sessionId ?? undefined);
+      const now = Date.now();
+      const nextLockedUntil = response.state.lockedUntil;
+      const unlocked = nextLockedUntil === null || nextLockedUntil <= now;
 
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: `msg-pos-${Date.now()}`,
+      setSessionId(response.sessionId);
+      setMood(response.state.mood);
+      setLockedUntil(nextLockedUntil);
+      setNowMs(now);
+
+      if (unlocked) {
+        setOfferings([]);
+        setWrathMode(false);
+        setWrathBlackoutUntil(null);
+        setConsecratingOffering(offering);
+        setVoicePhase('consecrating');
+
+        clearVoiceTimers();
+        voiceTimersRef.current = [
+          window.setTimeout(() => setVoicePhase('surfacing'), VOICE_RETURN_SURFACE_MS),
+          window.setTimeout(() => {
+            setVoicePhase('idle');
+            setConsecratingOffering(null);
+          }, VOICE_RETURN_SETTLE_MS),
+        ];
+
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `msg-pos-${Date.now()}`,
+            sender: 'poseidon',
+            text: TRIBUTE_ACCEPTANCE_TEXT[tier],
+            timestamp: Date.now(),
+            mode,
+            isTributeAcceptance: true,
+          },
+        ]);
+      } else {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `msg-pos-${Date.now()}`,
+            sender: 'poseidon',
+            text: response.reply.text,
+            timestamp: Date.now(),
+            mode,
+          },
+        ]);
+      }
+    } catch (error) {
+      const errorMsg: ChatMessage = {
+        id: `msg-err-${Date.now()}`,
         sender: 'poseidon',
-        text: TRIBUTE_ACCEPTANCE_TEXT[tier],
+        text: error instanceof ApiError && error.status === 429 ? error.message : ERROR_REPLY[mode],
         timestamp: Date.now(),
         mode,
-        isTributeAcceptance: true,
-      },
-    ]);
+      };
+
+      setMessages((prev) => [...prev, errorMsg]);
+    } finally {
+      setIsThinking(false);
+    }
   }
 
   async function editMessage(messageId: string, newText: string) {
     const trimmed = newText.trim();
-    if (!trimmed || isThinking || isLocked || isWrathBlackout || voicePhase !== 'idle') return;
+    if (!trimmed || isThinking || isWrathBlackout || voicePhase !== 'idle') return;
 
     const index = messages.findIndex((m) => m.id === messageId);
     if (index === -1 || messages[index]?.sender !== 'user') return;
@@ -314,7 +325,6 @@ export function useMuseumChat() {
     setWrathMode(false);
     setForbiddenOfferingUsed(false);
     setWrathBlackoutUntil(null);
-    setHasTributeCalmBuffer(false);
     setVoicePhase('idle');
     setConsecratingOffering(null);
     setMessages(createOpeningMessages(mode));
