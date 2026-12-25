@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { CSSProperties, KeyboardEvent } from 'react';
+import type { Mood } from '@museum/shared';
+import type { VoiceReturnPhase } from '../hooks/useMuseum';
 import type { ChatMode } from '../types/museumOfTheSea';
 import Book from './icons/Book';
 import Trident from './icons/Trident';
@@ -9,6 +11,16 @@ import './CommandDock.css';
 interface CommandDockProps {
   mode: ChatMode;
   isThinking: boolean;
+  /** True while `state.lockedUntil` is still in the future. */
+  isLocked?: boolean;
+  /** Poseidon's mood, used for the dock's boiling water layer. */
+  mood?: Mood;
+  /** The tide-turn phase while an offering is being consecrated. */
+  voicePhase?: VoiceReturnPhase;
+  /** True on the third and later lockouts, when the wrath is at its fullest. */
+  isWrathMode?: boolean;
+  /** True during the five second wrath blackout. */
+  isWrathBlackout?: boolean;
   onSend: (text: string) => void;
   onRequestModeChange: (mode: ChatMode) => void;
 }
@@ -16,18 +28,56 @@ interface CommandDockProps {
 const MIN_TEXTAREA_HEIGHT = 36;
 const MAX_TEXTAREA_HEIGHT = 180;
 
+interface DockBubbleSpec {
+  id: string;
+  left: number;
+  size: number;
+  dur: number;
+  delay: number;
+  drift: number;
+  travel: number;
+  tier: 'simmer' | 'violent';
+}
+
+const DOCK_BUBBLES: readonly DockBubbleSpec[] = Array.from({ length: 24 }, (_, i) => ({
+  id: `dock-bubble-${i}`,
+  left: Number((2 + ((i * 19 + 5) % 94)).toFixed(1)),
+  size: 7 + ((i * 5) % 12),
+  dur: Number((1.75 + (i % 5) * 0.28).toFixed(2)),
+  delay: Number((-((i * 0.31) % 2.1)).toFixed(2)),
+  drift: (i % 2 === 0 ? 1 : -1) * (5 + (i % 4) * 3),
+  travel: -(74 + (i % 4) * 6),
+  tier: i % 2 === 0 ? 'simmer' : 'violent',
+}));
+
 export default function CommandDock({
   mode,
   isThinking,
+  isLocked = false,
+  mood = 'calm',
+  voicePhase = 'idle',
+  isWrathMode = false,
+  isWrathBlackout = false,
   onSend,
   onRequestModeChange,
 }: CommandDockProps) {
   const [inputText, setInputText] = useState<string>('');
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const dockCardRef = useRef<HTMLDivElement | null>(null);
 
   const isLearning = mode === 'learning';
   const hasText = inputText.trim().length > 0;
-  const canSend = hasText && !isThinking;
+  const dockUnavailable = isLocked || voicePhase !== 'idle';
+  const dockSubmerged = isLocked || voicePhase === 'consecrating';
+  const isVoiceBlocked = isThinking || dockUnavailable;
+  const canSend = hasText && !isVoiceBlocked;
+  const sealCopy = isLocked
+    ? 'The abyss has swallowed your voice'
+    : voicePhase === 'consecrating'
+      ? 'The abyss receives your offering'
+      : voicePhase === 'surfacing'
+        ? 'The abyss returns your voice'
+        : '';
 
   useEffect(() => {
     const el = textareaRef.current;
@@ -40,9 +90,25 @@ export default function CommandDock({
     el.style.height = `${nextHeight}px`;
   }, [inputText]);
 
+  useEffect(() => {
+    const card = dockCardRef.current;
+    if (!card) return;
+    if (dockUnavailable) {
+      card.setAttribute('inert', '');
+      card.setAttribute('aria-hidden', 'true');
+    } else {
+      card.removeAttribute('inert');
+      card.removeAttribute('aria-hidden');
+    }
+  }, [dockUnavailable]);
+
+  useEffect(() => {
+    if (!isVoiceBlocked) textareaRef.current?.focus();
+  }, [isVoiceBlocked]);
+
   function handleSendMessage() {
     const trimmed = inputText.trim();
-    if (!trimmed || isThinking) return;
+    if (!trimmed || isVoiceBlocked) return;
 
     onSend(trimmed);
     setInputText('');
@@ -61,22 +127,57 @@ export default function CommandDock({
   }
 
   function handleModeClick() {
-    if (isThinking) return;
+    if (isVoiceBlocked) return;
     const nextMode: ChatMode = isLearning ? 'immersion' : 'learning';
     onRequestModeChange(nextMode);
   }
 
   return (
-    <div className="floating-dock-outer">
+    <div
+      className="floating-dock-outer"
+      data-locked={isLocked ? 'true' : 'false'}
+      data-mode={mode}
+      data-mood={mood}
+      data-wrath={isWrathMode ? 'true' : 'false'}
+      data-voice-ripped={dockSubmerged ? 'true' : 'false'}
+      data-voice-phase={voicePhase}
+      data-wrath-blackout={isWrathBlackout ? 'true' : 'false'}
+    >
       <div className="floating-dock-wrapper">
-        <div className="command-dock-card">
+        <div className="dock-boil-layer" aria-hidden="true">
+          <div className="dock-boil-underglow" />
+          {DOCK_BUBBLES.map((bubble) => (
+            <span
+              key={bubble.id}
+              className={`dock-bubble dock-bubble-${bubble.tier}`}
+              style={
+                {
+                  '--bubble-left': `${bubble.left}%`,
+                  '--bubble-size': `${bubble.size}px`,
+                  '--bubble-dur': `${bubble.dur}s`,
+                  '--bubble-delay': `${bubble.delay}s`,
+                  '--bubble-drift': `${bubble.drift}px`,
+                  '--bubble-travel': `${bubble.travel}px`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+
+        {sealCopy && (
+          <p className="voice-swallow-seal" role="status" aria-live="polite" aria-atomic="true">
+            {sealCopy}
+          </p>
+        )}
+
+        <div className="command-dock-card" ref={dockCardRef}>
           <div className="command-dock-slots">
             {/* Left Slot: Mode Switch Button */}
             <div className="dock-slot-left">
               <button
                 type="button"
                 className={`dock-mode-btn mode-${mode}`}
-                disabled={isThinking}
+                disabled={isVoiceBlocked}
                 onClick={handleModeClick}
                 title={
                   isLearning
@@ -103,9 +204,16 @@ export default function CommandDock({
                 onChange={(e) => setInputText(e.target.value)}
                 onKeyDown={handleTextareaKeyDown}
                 placeholder={
-                  isLearning ? 'Ask about Greek myth or marine science...' : 'Speak to Poseidon...'
+                  dockUnavailable
+                    ? voicePhase === 'surfacing'
+                      ? 'The abyss returns your voice...'
+                      : 'The abyss has swallowed your voice...'
+                    : isLearning
+                      ? 'Ask about Greek myth or marine science...'
+                      : 'Speak to Poseidon...'
                 }
                 readOnly={isThinking}
+                disabled={dockUnavailable}
                 aria-label="Message Poseidon"
               />
             </div>

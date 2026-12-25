@@ -6,8 +6,10 @@
 
 import { useEffect, useRef } from 'react';
 import { GUIDE_NAME } from '../content/guide';
+import type { OfferingItem } from '../content/tributes';
 import type { ChatMessage } from '../types/museumOfTheSea';
 import MessageBubble from './MessageBubble';
+import { ConsecrationShelf, OfferingShelf } from './PoseidonRitual';
 import './ChatFeed.css';
 
 /** Whether the visitor has asked the OS to reduce motion. */
@@ -25,6 +27,18 @@ interface ChatFeedProps {
   onDelete?: (messageId: string) => void;
   /** Passed down to each message so the Learning Mode reply can switch back to Immersion. */
   onSwitchToImmersion?: () => void;
+  /** True while Poseidon has swallowed the visitor's voice. */
+  isLocked?: boolean;
+  /** Lighting from the wrath blackout; hides the shelf while it plays. */
+  isWrathBlackout?: boolean;
+  /** True on the third and later lockouts. */
+  wrathMode?: boolean;
+  /** Genuine offerings and the cursed fourth chip for this lockout. */
+  offerings?: OfferingItem[];
+  /** Called when the visitor picks an offering from the shelf. */
+  onSelectOffering?: (offering: OfferingItem) => void;
+  /** The gift being consecrated in the tide turn, if any. */
+  consecratingOffering?: OfferingItem | null;
 }
 
 export default function ChatFeed({
@@ -33,6 +47,12 @@ export default function ChatFeed({
   onEdit,
   onDelete,
   onSwitchToImmersion,
+  isLocked = false,
+  isWrathBlackout = false,
+  wrathMode = false,
+  offerings = [],
+  onSelectOffering,
+  consecratingOffering = null,
 }: ChatFeedProps) {
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -42,7 +62,7 @@ export default function ChatFeed({
       behavior: reducedMotion() ? 'auto' : 'smooth',
       block: 'end',
     });
-  }, [messages.length]);
+  }, [messages.length, isLocked, consecratingOffering]);
 
   return (
     <main className="chat-feed-wrapper">
@@ -62,6 +82,18 @@ export default function ChatFeed({
             onSwitchToImmersion={onSwitchToImmersion}
           />
         ))}
+
+        {isLocked && !isWrathBlackout && offerings.length > 0 && (
+          <OfferingShelf
+            offerings={offerings}
+            wrathMode={wrathMode}
+            onSelectOffering={onSelectOffering ?? (() => undefined)}
+          />
+        )}
+
+        {consecratingOffering && !isWrathBlackout && (
+          <ConsecrationShelf offering={consecratingOffering} />
+        )}
       </div>
       <div ref={endRef} />
     </main>

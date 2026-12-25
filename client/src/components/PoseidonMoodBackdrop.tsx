@@ -1,9 +1,9 @@
 /**
  * @module PoseidonMoodBackdrop
  *
- * Decorative colour wash behind the chat feed that follows Poseidon's mood.
- * The wash is hidden from assistive technology, so a live region speaks the
- * mood change instead.
+ * Layered amber and crimson atmosphere behind the chat feed that follows
+ * Poseidon's mood and lockout. The layers are hidden from assistive
+ * technology, so a live region speaks the mood change instead.
  */
 import { useEffect, useRef, useState } from 'react';
 import type { Mood } from '@museum/shared';
@@ -18,9 +18,20 @@ const MOOD_ANNOUNCEMENTS: Record<Mood, string> = {
 export interface PoseidonMoodBackdropProps {
   /** Poseidon's mood for this session, from the latest reply. */
   mood: Mood;
+  /** True while the lockout is active, deepening the crimson glow. */
+  isLocked?: boolean;
+  /** True on the third and later lockouts, when wrath is at its fullest. */
+  isWrathMode?: boolean;
+  /** True during the five second wrath blackout. */
+  isWrathBlackout?: boolean;
 }
 
-export function PoseidonMoodBackdrop({ mood }: PoseidonMoodBackdropProps) {
+export function PoseidonMoodBackdrop({
+  mood,
+  isLocked = false,
+  isWrathMode = false,
+  isWrathBlackout = false,
+}: PoseidonMoodBackdropProps) {
   const previousMood = useRef<Mood>(mood);
   const [announcement, setAnnouncement] = useState('');
 
@@ -33,10 +44,16 @@ export function PoseidonMoodBackdrop({ mood }: PoseidonMoodBackdropProps) {
 
   return (
     <>
-      <div className="poseidon-mood-backdrop" data-mood={mood} aria-hidden="true">
-        <div className="poseidon-mood-wash poseidon-mood-wash-calm" />
-        <div className="poseidon-mood-wash poseidon-mood-wash-agitated" />
-        <div className="poseidon-mood-wash poseidon-mood-wash-furious" />
+      <div
+        className="poseidon-mood-backdrop"
+        data-mood={mood}
+        data-locked={isLocked ? 'true' : 'false'}
+        data-wrath={isWrathMode ? 'true' : 'false'}
+        data-wrath-blackout={isWrathBlackout ? 'true' : 'false'}
+        aria-hidden="true"
+      >
+        <div className="atmosphere-warm" />
+        <div className="atmosphere-wrath" />
       </div>
 
       <span className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">

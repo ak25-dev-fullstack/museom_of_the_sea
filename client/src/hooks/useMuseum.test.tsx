@@ -18,6 +18,8 @@ function makeResponse(
   sessionId: string,
   mood: Mood = 'calm',
   kind: ReplyKind = 'answer',
+  lockedUntil: number | null = null,
+  patience: number = kind === 'locked' ? 0 : 100,
 ): ChatResponse {
   return {
     reply: {
@@ -29,7 +31,7 @@ function makeResponse(
     },
     suggestions: [],
     sessionId,
-    state: { patience: 100, mood, lockedUntil: null },
+    state: { patience, mood, lockedUntil },
   };
 }
 
@@ -252,5 +254,248 @@ describe('useMuseumChat insult replies', () => {
     expect(result.current.messages[result.current.messages.length - 1]?.text).toBe(
       'Too many messages. Wait a minute and try again.',
     );
+  });
+});
+
+describe('useMuseumChat lockout', () => {
+  const lockedReply = (until: number) =>
+    makeResponse(`session-${++replyCount}`, 'furious', 'locked', until);
+
+  beforeEach(() => {
+    replyCount = 0;
+    vi.mocked(sendChatMessage).mockReset();
+    vi.mocked(sendChatMessage).mockImplementation(async (_text: string, _mode: ChatMode) =>
+      lockedReply(Date.now() + 60_000),
+    );
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
+
+  it('locks when the reply carries a future lockedUntil', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+    expect(result.current.isLocked).toBe(false);
+    expect(result.current.remainingLockoutSeconds).toBe(0);
+
+    await act(async () => {
+      await result.current.sendMessage('Shut up');
+    });
+
+    expect(result.current.isLocked).toBe(true);
+    expect(result.current.remainingLockoutSeconds).toBeGreaterThan(55);
+    expect(result.current.remainingLockoutSeconds).toBeLessThanOrEqual(60);
+  });
+
+  it('stays unlocked after an ordinary reply', async () => {
+    vi.mocked(sendChatMessage).mockImplementation(async (_text: string, _mode: ChatMode) =>
+      makeResponse(`session-${++replyCount}`),
+    );
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('Hello');
+    });
+
+    expect(result.current.isLocked).toBe(false);
+    expect(result.current.remainingLockoutSeconds).toBe(0);
+  });
+
+  it('counts down and unlocks itself', async () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'],
+    });
+    vi.setSystemTime(new Date('2026-12-21T12:00:00.000Z'));
+    vi.mocked(sendChatMessage).mockImplementation(async (_text: string, _mode: ChatMode) =>
+      lockedReply(Date.now() + 3_000),
+    );
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('Shut up');
+    });
+    expect(result.current.isLocked).toBe(true);
+    expect(result.current.remainingLockoutSeconds).toBe(3);
+
+    act(() => {
+      vi.advanceTimersByTime(1_000);
+    });
+    expect(result.current.remainingLockoutSeconds).toBe(2);
+
+    act(() => {
+      vi.advanceTimersByTime(3_000);
+    });
+    expect(result.current.isLocked).toBe(false);
+    expect(result.current.remainingLockoutSeconds).toBe(0);
+  });
+
+  it('clears the lockout on resetChat', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('Shut up');
+    });
+    expect(result.current.isLocked).toBe(true);
+
+    act(() => {
+      result.current.resetChat();
+    });
+
+    expect(result.current.isLocked).toBe(false);
+    expect(result.current.remainingLockoutSeconds).toBe(0);
+  });
+
+  it('sends nothing while locked', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('Shut up');
+    });
+    expect(result.current.isLocked).toBe(true);
+
+    const messagesBefore = result.current.messages.length;
+    await act(async () => {
+      await result.current.sendMessage('Let me in');
+    });
+
+    expect(result.current.messages.length).toBe(messagesBefore);
+    expect(vi.mocked(sendChatMessage)).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('useMuseumChat offerings', () => {
+  const lockedReply = (until: number) =>
+    makeResponse(`session-${++replyCount}`, 'furious', 'locked', until);
+
+  beforeEach(() => {
+    replyCount = 0;
+    vi.mocked(sendChatMessage).mockReset();
+    vi.mocked(sendChatMessage).mockImplementation(async (_text: string, _mode: ChatMode) =>
+      lockedReply(Date.now() + 60_000),
+    );
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
+
+  it('draws three genuine offerings plus the cursed fourth on lockout', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('Shut up');
+    });
+
+    expect(result.current.offerings).toHaveLength(4);
+    expect(result.current.offerings.map((item) => item.tier)).toEqual([
+      'minor',
+      'medium',
+      'grand',
+      'forbidden',
+    ]);
+    expect(result.current.wrathMode).toBe(false);
+  });
+
+  it('accepts a genuine offering, unlocks the dock and runs the tide turn', async () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'],
+    });
+    vi.setSystemTime(new Date('2026-12-21T12:00:00.000Z'));
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('Shut up');
+    });
+    const medium = result.current.offerings.find((item) => item.tier === 'medium');
+    expect(medium).toBeDefined();
+
+    act(() => {
+      result.current.selectOffering(medium!);
+    });
+
+    expect(result.current.isLocked).toBe(false);
+    expect(result.current.offerings).toEqual([]);
+    expect(result.current.mood).toBe('calm');
+    expect(result.current.voicePhase).toBe('consecrating');
+    expect(result.current.consecratingOffering?.id).toBe(medium!.id);
+    const last = result.current.messages[result.current.messages.length - 1];
+    expect(last?.isTributeAcceptance).toBe(true);
+
+    act(() => {
+      vi.advanceTimersByTime(750);
+    });
+    expect(result.current.voicePhase).toBe('surfacing');
+
+    act(() => {
+      vi.advanceTimersByTime(650);
+    });
+    expect(result.current.voicePhase).toBe('idle');
+    expect(result.current.consecratingOffering).toBeNull();
+
+    // The next question starts a fresh server session so the old locked
+    // session's countdown cannot re-lock the dock.
+    vi.mocked(sendChatMessage).mockImplementationOnce(async () =>
+      makeResponse('session-2', 'agitated', 'insult', null, 66),
+    );
+    await act(async () => {
+      await result.current.sendMessage('You are stupid');
+    });
+    expect(sentSessionIds()).toEqual([undefined, undefined]);
+    // The local tribute buffer keeps one post-offering insult calm rather than
+    // dropping straight back to the yellow atmosphere.
+    expect(result.current.mood).toBe('calm');
+
+    vi.mocked(sendChatMessage).mockImplementationOnce(async () =>
+      makeResponse('session-3', 'furious', 'insult', null, 32),
+    );
+    await act(async () => {
+      await result.current.sendMessage('You are stupid');
+    });
+    expect(sentSessionIds()).toEqual([undefined, undefined, 'session-2']);
+    expect(result.current.mood).toBe('agitated');
+  });
+
+  it('punishes the cursed anchovy with the blackout and then gives three offerings', async () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'],
+    });
+    vi.setSystemTime(new Date('2026-12-21T12:00:00.000Z'));
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('Shut up');
+    });
+    const forbidden = result.current.offerings.find((item) => item.tier === 'forbidden');
+    expect(forbidden).toBeDefined();
+
+    act(() => {
+      result.current.selectOffering(forbidden!);
+    });
+
+    expect(result.current.isLocked).toBe(true);
+    expect(result.current.isWrathBlackout).toBe(true);
+    expect(result.current.offerings).toEqual([]);
+    const rebuke = result.current.messages[result.current.messages.length - 1];
+    expect(rebuke?.text).toMatch(/filth upon my altar/i);
+
+    act(() => {
+      vi.advanceTimersByTime(5_000);
+    });
+
+    expect(result.current.isWrathBlackout).toBe(false);
+    expect(result.current.offerings).toHaveLength(3);
+    expect(result.current.offerings.some((item) => item.tier === 'forbidden')).toBe(false);
+
+    act(() => {
+      vi.advanceTimersByTime(60_000);
+    });
+    act(() => {
+      result.current.resetChat();
+    });
+    expect(result.current.isLocked).toBe(false);
+    expect(result.current.offerings).toEqual([]);
+    expect(result.current.isWrathBlackout).toBe(false);
   });
 });
