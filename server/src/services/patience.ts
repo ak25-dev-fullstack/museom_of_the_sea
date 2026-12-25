@@ -7,7 +7,8 @@
  * answer for a minute (the lockout), then comes back agitated.
  *
  * An apology makes up for one insult. It also ends a lockout, but only once
- * per conversation, so nobody can insult and apologise forever.
+ * per conversation, so nobody can insult and apologise forever. An offering
+ * from the shelf ends a lockout every time (see applyOffering).
  *
  * Learning Mode never changes patience: insults there get the fourth-wall
  * notice instead. A lockout still holds there, so switching modes is no way out.
@@ -146,4 +147,16 @@ export function applyPatience(
   }
   patience = Math.min(PATIENCE_MAX, patience + (apology ? INSULT_COST : CALM_GAIN));
   return { reply, patience: { ...current, patience, lockedUntil } };
+}
+
+/**
+ * An offering from the shelf. During a lockout it ends it at
+ * PATIENCE_AFTER_LOCKOUT, every time, so he comes back agitated. A lockout
+ * that has already run out ends the same way. Otherwise nothing changes.
+ *
+ * It does not use up the apology: a typed one still works once.
+ */
+export function applyOffering(current: Patience): Patience {
+  if (current.lockedUntil === null) return current;
+  return { ...current, patience: PATIENCE_AFTER_LOCKOUT, lockedUntil: null };
 }
