@@ -6,6 +6,9 @@
  * his mood, the angrier his reply to the next insult. At 0 he refuses to
  * answer for a minute (the lockout), then comes back agitated.
  *
+ * An apology makes up for one insult. It also ends a lockout, but only once
+ * per conversation, so nobody can insult and apologise forever.
+ *
  * Learning Mode never changes patience: insults there get the fourth-wall
  * notice instead. A lockout still holds there, so switching modes is no way out.
  */
@@ -40,6 +43,26 @@ export const LOCKED_TEXT: { learning: string; immersion: string } = {
   immersion: 'The sea is silent. Poseidon will not answer you yet.',
 };
 
+/** Added to the locked line while an apology can still end the lockout. */
+export const APOLOGY_HINT: { learning: string; immersion: string } = {
+  learning: 'An apology may bring him back sooner.',
+  immersion: 'Perhaps an apology would reach him.',
+};
+
+/** Said when an apology ends the lockout. */
+export const PARDON_TEXT: { learning: string; immersion: string } = {
+  learning:
+    'Poseidon accepts your apology and is ready to talk again. What would you like to know?',
+  immersion:
+    'Hm. The waves tell me you mean it. Very well, mortal, I am listening again. Once. Do not make me regret it.',
+};
+
+/** Said when he has already accepted one apology during a lockout. */
+export const NO_PARDON_TEXT: { learning: string; immersion: string } = {
+  learning: 'Poseidon already accepted one apology. This time, wait a minute and then try again.',
+  immersion: 'You wore out that word the last time, mortal. Now you wait for the tide to turn.',
+};
+
 /** The mood for a patience level. */
 export function moodFor(patience: number): Mood {
   if (patience > 66) return 'calm';
@@ -51,6 +74,8 @@ export function moodFor(patience: number): Mood {
 export interface Patience {
   patience: number;
   lockedUntil: number | null;
+  /** True once an apology has ended a lockout. It works only once. */
+  pardoned?: boolean;
 }
 
 /** A new visitor starts with full patience. */
@@ -71,23 +96,37 @@ export function toState({ patience, lockedUntil }: Patience): ChatState {
  * - Immersion insult: costs INSULT_COST; the reply becomes the line for his
  *   mood before it. At 0 the lockout starts, always with the furious line.
  * - Any other Immersion message: gives back CALM_GAIN, up to PATIENCE_MAX.
+ * - Apology: gives back INSULT_COST instead. The first one during a lockout
+ *   ends it, in either mode, at PATIENCE_AFTER_LOCKOUT.
  *
  * @param now - The time in ms since 1970.
+ * @param apology - Whether the message apologises (see isApology).
  */
 export function applyPatience(
   current: Patience,
   reply: ChatReply,
   mode: ChatMode,
   now: number,
+  apology = false,
 ): { reply: ChatReply; patience: Patience } {
   // Someone in danger is always answered, even during a lockout.
   if (reply.kind === 'care') return { reply, patience: current };
   let { patience, lockedUntil } = current;
   if (lockedUntil !== null && now < lockedUntil) {
+    if (apology && !current.pardoned) {
+      const text = reply.kind === 'smallTalk' ? PARDON_TEXT[mode] : reply.text;
+      return {
+        reply: { ...reply, text },
+        patience: { patience: PATIENCE_AFTER_LOCKOUT, lockedUntil: null, pardoned: true },
+      };
+    }
+    let text = LOCKED_TEXT[mode];
+    if (apology) text = NO_PARDON_TEXT[mode];
+    else if (!current.pardoned) text = `${text} ${APOLOGY_HINT[mode]}`;
     const locked: ChatReply = {
       mode,
       kind: 'locked',
-      text: LOCKED_TEXT[mode],
+      text,
       matched: false,
       citation: null,
     };
@@ -97,14 +136,14 @@ export function applyPatience(
     patience = PATIENCE_AFTER_LOCKOUT;
     lockedUntil = null;
   }
-  if (mode === 'learning') return { reply, patience: { patience, lockedUntil } };
+  if (mode === 'learning') return { reply, patience: { ...current, patience, lockedUntil } };
   if (reply.kind === 'insult') {
     const moodBefore = moodFor(patience);
     patience = Math.max(0, patience - INSULT_COST);
     if (patience === 0) lockedUntil = now + LOCKOUT_MS;
     const text = INSULT_LINES[patience === 0 ? 'furious' : moodBefore];
-    return { reply: { ...reply, text }, patience: { patience, lockedUntil } };
+    return { reply: { ...reply, text }, patience: { ...current, patience, lockedUntil } };
   }
-  patience = Math.min(PATIENCE_MAX, patience + CALM_GAIN);
-  return { reply, patience: { patience, lockedUntil } };
+  patience = Math.min(PATIENCE_MAX, patience + (apology ? INSULT_COST : CALM_GAIN));
+  return { reply, patience: { ...current, patience, lockedUntil } };
 }

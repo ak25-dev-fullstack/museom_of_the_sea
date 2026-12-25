@@ -73,7 +73,7 @@ export type Mood = 'calm' | 'agitated' | 'furious';
 
 /** Poseidon's patience with this visitor. Learning Mode never changes it. */
 export interface ChatState {
-  /** 0 to 100. In Immersion Mode an insult costs 34 and any other message gives back 5. */
+  /** 0 to 100. In Immersion Mode an insult costs 34, an apology gives back 34 and any other message 5. */
   patience: number;
   mood: Mood;
   /**
