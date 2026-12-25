@@ -549,6 +549,17 @@
   filter: blur(9px);
 }
 
+/* T-25: while locked (and not in blackout or tide-turn), keep the dock card
+   usable with a submerged tint and sit the seal cleanly above the input. */
+.floating-dock-outer[data-locked='true'][data-voice-ripped='false'] .voice-swallow-seal {
+  position: relative;
+  bottom: auto;
+}
+
+.floating-dock-outer[data-locked='true'][data-voice-ripped='false'] .command-dock-card {
+  background: rgba(8, 20, 38, 0.94);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .floating-dock-outer .command-dock-card,
   .voice-swallow-seal,

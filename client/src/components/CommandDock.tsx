@@ -8,8 +8,11 @@ import Trident from './icons/Trident';
 import SendPlane from './icons/SendPlane';
 import './CommandDock.css';
 
+/** Props for the floating message composer at the bottom of the chat page. */
 interface CommandDockProps {
+  /** Current conversation mode ('learning' or 'immersion'). */
   mode: ChatMode;
+  /** True while waiting for Poseidon's reply from the server. */
   isThinking: boolean;
   /** True while `state.lockedUntil` is still in the future. */
   isLocked?: boolean;
@@ -21,7 +24,9 @@ interface CommandDockProps {
   isWrathMode?: boolean;
   /** True during the five second wrath blackout. */
   isWrathBlackout?: boolean;
+  /** Called with the trimmed text when the visitor submits a message. */
   onSend: (text: string) => void;
+  /** Called when the visitor clicks the mode toggle button. */
   onRequestModeChange: (mode: ChatMode) => void;
 }
 
@@ -50,6 +55,12 @@ const DOCK_BUBBLES: readonly DockBubbleSpec[] = Array.from({ length: 24 }, (_, i
   tier: i % 2 === 0 ? 'simmer' : 'violent',
 }));
 
+/**
+ * Floating message composer with mode toggle, auto-expanding textarea,
+ * boiling water layer and lockout seal. Stays usable during a lockout so
+ * visitors can apologise or reach care replies; only sinks and goes inert
+ * during the wrath blackout or offering tide turn.
+ */
 export default function CommandDock({
   mode,
   isThinking,
@@ -67,8 +78,8 @@ export default function CommandDock({
 
   const isLearning = mode === 'learning';
   const hasText = inputText.trim().length > 0;
-  const dockUnavailable = isLocked || voicePhase !== 'idle';
-  const dockSubmerged = isLocked || voicePhase === 'consecrating';
+  const dockUnavailable = isWrathBlackout || voicePhase !== 'idle';
+  const dockSubmerged = isWrathBlackout || voicePhase === 'consecrating';
   const isVoiceBlocked = isThinking || dockUnavailable;
   const canSend = hasText && !isVoiceBlocked;
   const sealCopy = isLocked
@@ -208,9 +219,11 @@ export default function CommandDock({
                     ? voicePhase === 'surfacing'
                       ? 'The abyss returns your voice...'
                       : 'The abyss has swallowed your voice...'
-                    : isLearning
-                      ? 'Ask about Greek myth or marine science...'
-                      : 'Speak to Poseidon...'
+                    : isLocked
+                      ? 'Offer an apology, or speak if you need help...'
+                      : isLearning
+                        ? 'Ask about Greek myth or marine science...'
+                        : 'Speak to Poseidon...'
                 }
                 readOnly={isThinking}
                 disabled={dockUnavailable}

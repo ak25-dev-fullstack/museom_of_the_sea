@@ -346,7 +346,32 @@ describe('useMuseumChat lockout', () => {
     expect(result.current.remainingLockoutSeconds).toBe(0);
   });
 
-  it('sends nothing while locked', async () => {
+  it('sends messages while locked until the server clears lockedUntil', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('Shut up');
+    });
+    expect(result.current.isLocked).toBe(true);
+    expect(result.current.offerings).toHaveLength(4);
+
+    const messagesBefore = result.current.messages.length;
+    await act(async () => {
+      await result.current.sendMessage('Who is Zeus?');
+    });
+
+    expect(vi.mocked(sendChatMessage)).toHaveBeenCalledTimes(2);
+    expect(vi.mocked(sendChatMessage)).toHaveBeenLastCalledWith(
+      'Who is Zeus?',
+      'immersion',
+      'session-1',
+    );
+    expect(result.current.messages.length).toBe(messagesBefore + 2);
+    expect(result.current.isLocked).toBe(true);
+    expect(result.current.offerings).toHaveLength(4);
+  });
+
+  it('unlocks straight away when a typed apology clears lockedUntil', async () => {
     const { result } = renderHook(() => useMuseumChat());
 
     await act(async () => {
@@ -354,13 +379,17 @@ describe('useMuseumChat lockout', () => {
     });
     expect(result.current.isLocked).toBe(true);
 
-    const messagesBefore = result.current.messages.length;
+    vi.mocked(sendChatMessage).mockImplementationOnce(async () =>
+      makeResponse('session-1', 'agitated', 'smallTalk', null, 50),
+    );
     await act(async () => {
-      await result.current.sendMessage('Let me in');
+      await result.current.sendMessage('sorry for calling you stupid');
     });
 
-    expect(result.current.messages.length).toBe(messagesBefore);
-    expect(vi.mocked(sendChatMessage)).toHaveBeenCalledTimes(1);
+    expect(result.current.isLocked).toBe(false);
+    expect(result.current.mood).toBe('agitated');
+    expect(result.current.offerings).toEqual([]);
+    expect(sentSessionIds()).toEqual([undefined, 'session-1']);
   });
 });
 
@@ -398,7 +427,7 @@ describe('useMuseumChat offerings', () => {
     expect(result.current.wrathMode).toBe(false);
   });
 
-  it('accepts a genuine offering, unlocks the dock and runs the tide turn', async () => {
+  it('accepts an offering on the same session and follows server mood', async () => {
     vi.useFakeTimers({
       toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'],
     });
@@ -411,13 +440,22 @@ describe('useMuseumChat offerings', () => {
     const medium = result.current.offerings.find((item) => item.tier === 'medium');
     expect(medium).toBeDefined();
 
-    act(() => {
-      result.current.selectOffering(medium!);
+    vi.mocked(sendChatMessage).mockImplementationOnce(async () =>
+      makeResponse('session-1', 'agitated', 'smallTalk', null, 50),
+    );
+    await act(async () => {
+      await result.current.selectOffering(medium!);
     });
 
+    expect(vi.mocked(sendChatMessage)).toHaveBeenLastCalledWith(
+      'Please forgive me',
+      'immersion',
+      'session-1',
+    );
+    expect(result.current.messages.some((m) => m.text === 'Please forgive me')).toBe(false);
     expect(result.current.isLocked).toBe(false);
     expect(result.current.offerings).toEqual([]);
-    expect(result.current.mood).toBe('calm');
+    expect(result.current.mood).toBe('agitated');
     expect(result.current.voicePhase).toBe('consecrating');
     expect(result.current.consecratingOffering?.id).toBe(medium!.id);
     const last = result.current.messages[result.current.messages.length - 1];
@@ -434,27 +472,50 @@ describe('useMuseumChat offerings', () => {
     expect(result.current.voicePhase).toBe('idle');
     expect(result.current.consecratingOffering).toBeNull();
 
-    // The next question starts a fresh server session so the old locked
-    // session's countdown cannot re-lock the dock.
+    // The next message stays on the same session and uses state.mood directly.
     vi.mocked(sendChatMessage).mockImplementationOnce(async () =>
-      makeResponse('session-2', 'agitated', 'insult', null, 66),
+      makeResponse('session-1', 'furious', 'insult', null, 16),
     );
     await act(async () => {
       await result.current.sendMessage('You are stupid');
     });
-    expect(sentSessionIds()).toEqual([undefined, undefined]);
-    // The local tribute buffer keeps one post-offering insult calm rather than
-    // dropping straight back to the yellow atmosphere.
-    expect(result.current.mood).toBe('calm');
+    expect(sentSessionIds()).toEqual([undefined, 'session-1', 'session-1']);
+    expect(result.current.mood).toBe('furious');
+  });
 
-    vi.mocked(sendChatMessage).mockImplementationOnce(async () =>
-      makeResponse('session-3', 'furious', 'insult', null, 32),
-    );
+  it('shows the server reply and keeps the shelf when an offering is refused', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+
     await act(async () => {
-      await result.current.sendMessage('You are stupid');
+      await result.current.sendMessage('Shut up');
     });
-    expect(sentSessionIds()).toEqual([undefined, undefined, 'session-2']);
-    expect(result.current.mood).toBe('agitated');
+    const minor = result.current.offerings.find((item) => item.tier === 'minor');
+    expect(minor).toBeDefined();
+
+    const refusalUntil = Date.now() + 50_000;
+    vi.mocked(sendChatMessage).mockImplementationOnce(async () => ({
+      reply: {
+        mode: 'immersion',
+        kind: 'locked',
+        text: 'You wore out that word the last time, mortal. Now you wait for the tide to turn.',
+        matched: false,
+        citation: null,
+      },
+      suggestions: [],
+      sessionId: 'session-1',
+      state: { patience: 0, mood: 'furious', lockedUntil: refusalUntil },
+    }));
+
+    await act(async () => {
+      await result.current.selectOffering(minor!);
+    });
+
+    expect(result.current.isLocked).toBe(true);
+    expect(result.current.offerings).toHaveLength(4);
+    expect(result.current.voicePhase).toBe('idle');
+    const last = result.current.messages[result.current.messages.length - 1];
+    expect(last?.text).toMatch(/wore out that word/i);
+    expect(last?.isTributeAcceptance).toBeFalsy();
   });
 
   it('punishes the cursed anchovy with the blackout and then gives three offerings', async () => {
@@ -470,8 +531,8 @@ describe('useMuseumChat offerings', () => {
     const forbidden = result.current.offerings.find((item) => item.tier === 'forbidden');
     expect(forbidden).toBeDefined();
 
-    act(() => {
-      result.current.selectOffering(forbidden!);
+    await act(async () => {
+      await result.current.selectOffering(forbidden!);
     });
 
     expect(result.current.isLocked).toBe(true);

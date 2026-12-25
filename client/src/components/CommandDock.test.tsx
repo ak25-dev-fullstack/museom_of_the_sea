@@ -26,25 +26,29 @@ describe('CommandDock lockout', () => {
     expect(card()).not.toHaveAttribute('inert');
   });
 
-  it('sinks the dock behind the abyss seal while locked', () => {
+  it('shows the seal and boiling state while keeping the dock usable during a lockout', () => {
     render(<CommandDock {...baseProps} isLocked mood="furious" />);
 
     const seal = screen.getByRole('status');
     expect(seal).toHaveTextContent('The abyss has swallowed your voice');
     expect(seal).toBeVisible();
-    expect(screen.getByRole('textbox', { hidden: true })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Send message', hidden: true })).toBeDisabled();
+    expect(screen.getByRole('textbox')).not.toBeDisabled();
+    expect(card()).not.toHaveAttribute('inert');
+    expect(card()).not.toHaveAttribute('aria-hidden');
+    const outer = document.querySelector('.floating-dock-outer');
+    expect(outer).toHaveAttribute('data-locked', 'true');
+    expect(outer).toHaveAttribute('data-voice-ripped', 'false');
+  });
+
+  it('shows the offering and release copy during the tide turn', () => {
+    const { rerender } = render(<CommandDock {...baseProps} voicePhase="consecrating" />);
+    expect(screen.getByRole('status')).toHaveTextContent('The abyss receives your offering');
     expect(card()).toHaveAttribute('inert');
     expect(card()).toHaveAttribute('aria-hidden', 'true');
     expect(document.querySelector('.floating-dock-outer')).toHaveAttribute(
       'data-voice-ripped',
       'true',
     );
-  });
-
-  it('shows the offering and release copy during the tide turn', () => {
-    const { rerender } = render(<CommandDock {...baseProps} voicePhase="consecrating" />);
-    expect(screen.getByRole('status')).toHaveTextContent('The abyss receives your offering');
 
     rerender(<CommandDock {...baseProps} voicePhase="surfacing" />);
     expect(screen.getByRole('status')).toHaveTextContent('The abyss returns your voice');
@@ -64,29 +68,46 @@ describe('CommandDock lockout', () => {
     expect(onSend).toHaveBeenCalledWith('Who are you?');
   });
 
-  it('ignores Enter and the send button while locked', () => {
+  it('sends on Enter and via the send button while locked', () => {
     const onSend = vi.fn();
-    const { rerender } = render(<CommandDock {...baseProps} onSend={onSend} />);
+    render(<CommandDock {...baseProps} onSend={onSend} isLocked />);
+    const textarea = screen.getByRole('textbox');
+
+    fireEvent.change(textarea, { target: { value: 'Sorry for calling you stupid' } });
+    fireEvent.keyDown(textarea, { key: 'Enter' });
+    expect(onSend).toHaveBeenCalledWith('Sorry for calling you stupid');
+
+    fireEvent.change(textarea, { target: { value: 'Who is Zeus?' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
+    expect(onSend).toHaveBeenCalledWith('Who is Zeus?');
+    expect(onSend).toHaveBeenCalledTimes(2);
+  });
+
+  it('ignores Enter and the send button during the wrath blackout', () => {
+    const onSend = vi.fn();
+    const { rerender } = render(<CommandDock {...baseProps} onSend={onSend} isLocked />);
     const textarea = screen.getByRole('textbox');
     fireEvent.change(textarea, { target: { value: 'Let me in' } });
 
-    rerender(<CommandDock {...baseProps} onSend={onSend} isLocked />);
+    rerender(<CommandDock {...baseProps} onSend={onSend} isLocked isWrathBlackout />);
     fireEvent.keyDown(textarea, { key: 'Enter' });
     fireEvent.click(screen.getByRole('button', { name: 'Send message', hidden: true }));
 
     expect(onSend).not.toHaveBeenCalled();
+    expect(card()).toHaveAttribute('inert');
   });
 
-  it('takes the dock out of the tab order while locked and restores focus on unlock', () => {
-    const { rerender } = render(<CommandDock {...baseProps} />);
+  it('keeps the dock in the tab order while locked and restores focus after the tide turn', () => {
+    const { rerender } = render(<CommandDock {...baseProps} isLocked />);
     const textarea = screen.getByRole('textbox');
     textarea.focus();
     expect(document.activeElement).toBe(textarea);
+    expect(card()).not.toHaveAttribute('inert');
 
-    rerender(<CommandDock {...baseProps} isLocked />);
+    rerender(<CommandDock {...baseProps} voicePhase="consecrating" />);
     expect(card()).toHaveAttribute('inert');
 
-    rerender(<CommandDock {...baseProps} />);
+    rerender(<CommandDock {...baseProps} voicePhase="idle" />);
     expect(card()).not.toHaveAttribute('inert');
     expect(document.activeElement).toBe(screen.getByRole('textbox'));
   });
