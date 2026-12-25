@@ -10,6 +10,7 @@ import {
   PATIENCE_AFTER_LOCKOUT,
   PATIENCE_MAX,
   START_PATIENCE,
+  applyOffering,
   applyPatience,
   moodFor,
   toState,
@@ -120,5 +121,27 @@ describe('toState', () => {
       mood: 'agitated',
       lockedUntil: null,
     });
+  });
+});
+
+describe('applyOffering', () => {
+  it('ends a lockout at PATIENCE_AFTER_LOCKOUT', () => {
+    expect(applyOffering({ patience: 0, lockedUntil: LOCKOUT_MS })).toEqual({
+      patience: PATIENCE_AFTER_LOCKOUT,
+      lockedUntil: null,
+    });
+  });
+
+  it('ends a lockout even after the apology was used, and keeps it used', () => {
+    expect(applyOffering({ patience: 0, lockedUntil: LOCKOUT_MS, pardoned: true })).toEqual({
+      patience: PATIENCE_AFTER_LOCKOUT,
+      lockedUntil: null,
+      pardoned: true,
+    });
+  });
+
+  it('changes nothing when he is not locked (guard)', () => {
+    const current = { patience: 66, lockedUntil: null };
+    expect(applyOffering(current)).toBe(current);
   });
 });
