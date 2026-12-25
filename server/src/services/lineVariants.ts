@@ -89,6 +89,17 @@ export const MORE_SMALL_TALK: Readonly<Record<SmallTalkGroup, ExtraLines>> = {
       'Good to meet you. Ask about a god, a creature or an ocean event.',
     ],
   },
+  kindness: {
+    immersion: [
+      'Sailors once brought me bulls to say as much. Your words will do.',
+      'The tide just rose a little. Think nothing of it.',
+      'Careful, mortal. Amphitrite hears everything down here.',
+    ],
+    learning: [
+      'Thank you! Which god, creature or ocean event is next?',
+      'Glad you are enjoying it. Ask me anything about the sea.',
+    ],
+  },
 };
 
 /** More "not found" lines. */

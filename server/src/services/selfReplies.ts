@@ -102,6 +102,7 @@ export const SMALL_TALK_GROUPS = [
   'greeting',
   'ack',
   'introduction',
+  'kindness',
 ] as const;
 
 /** One of SMALL_TALK_GROUPS. */
@@ -143,6 +144,14 @@ export const SMALL_TALK: Readonly<Record<SmallTalkGroup, readonly string[]>> = {
     'fair enough', 'amazing', 'awesome',
   ],
   introduction: ['my name is', 'my name s', 'i am called', 'i m called', 'call me'],
+  kindness: [
+    'i love you', 'love you', 'i like you', 'you are cool', 'you re cool', 'you are amazing',
+    'you re amazing', 'you are awesome', 'you re awesome', 'you are the best', 'you re the best',
+    'you are great', 'you re great', 'you are funny', 'you re funny', 'you are beautiful',
+    'you re beautiful', 'you are strong', 'well done', 'good job', 'good answer', 'great answer',
+    'this is cool', 'this is fun', 'i love this', 'i love this museum', 'will you marry me',
+    'i pray to you', 'i worship you', 'bless me',
+  ],
 }; // prettier-ignore
 
 /**
@@ -195,6 +204,10 @@ export const SMALL_TALK_REPLIES: Readonly<Record<SmallTalkGroup, ModeLines>> = {
   introduction: {
     immersion: 'Mortals come and go like foam on the waves. Still, I will hear you. Ask.',
     learning: 'Nice to meet you! Ask about Poseidon, sea creatures or the changing ocean.',
+  },
+  kindness: {
+    immersion: 'Flattery, mortal. I am a god, so I shall allow it.',
+    learning: 'That is kind, thank you. What would you like to ask next?',
   },
 };
 

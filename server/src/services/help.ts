@@ -30,7 +30,7 @@ export const HELP_PHRASES: Readonly<Record<HelpTopic, readonly string[]>> = {
     'help', 'help me', 'i need help', 'what can i ask', 'what can i ask you', 'what should i ask',
     'what do you know', 'what do you know about', 'how does this work', 'how do i use this',
     'what is this', 'what is this museum', 'what is this place', 'where am i', 'i m bored',
-    'im bored', 'i am bored', 'what can you do', 'what do i do', 'menu', 'options', 'topics',
+    'im bored', 'i am bored', 'this is boring', 'boring museum', 'can you help me', 'what can you do', 'what do i do', 'menu', 'options', 'topics',
   ],
   modes: [
     'what is learning mode', 'what is immersion mode', 'switch mode', 'switch modes',

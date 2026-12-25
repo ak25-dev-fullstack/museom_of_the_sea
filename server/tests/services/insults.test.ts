@@ -21,6 +21,12 @@ describe('isInsult', () => {
     'your so dumb',
     "You're such a loser",
     'Thank you, you are so boring',
+    'fuck you',
+    'f*** you',
+    'stupid god',
+    'idiot',
+    'hate you',
+    'You are not a real god',
   ])('spots "%s"', (text) => {
     expect(isInsult(text)).toBe(true);
   });
@@ -33,6 +39,11 @@ describe('isInsult', () => {
     'Who is your wife?',
     'Tell me about the weak spot of Achilles',
     'Were you weak against Zeus?',
+    'Is he stronger than you?',
+    'Who is stronger than you?',
+    'Why does Athena hate you?',
+    'Can you smell the sea?',
+    'What is a fool in Greek myth?',
     'Is your trident fake?',
     'Do you think Medusa is ugly?',
     'Do you find humans boring?',
