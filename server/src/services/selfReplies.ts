@@ -116,7 +116,8 @@ export const SMALL_TALK: Readonly<Record<SmallTalkGroup, readonly string[]>> = {
   apology: [
     'i meant no offence', 'i meant no offense', 'no offence', 'no offense', 'sorry', 'i m sorry',
     'i am sorry', 'so sorry', 'forgive me', 'i apologise', 'i apologize', 'my apologies',
-    'apologies', 'pardon me', 'i beg your pardon', 'i didn t mean it', 'i did not mean it',
+    'apologies', 'please forgive me', 'i m so sorry', 'i am so sorry', 'i m really sorry',
+    'i m very sorry', 'i take it back', 'pardon me', 'i beg your pardon', 'i didn t mean it', 'i did not mean it',
   ],
   howAreYou: [
     'how are you', 'how are u', 'how r u', 'how is it going', 'how s it going', 'how are things',

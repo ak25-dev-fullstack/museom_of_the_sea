@@ -9,7 +9,7 @@
 import { Router } from 'express';
 import type { ChatMode, ChatRequest, ChatResponse } from '@museum/shared';
 import { HttpError } from '../errors.js';
-import { lastEntryFacts, respond } from '../services/chatService.js';
+import { isApology, lastEntryFacts, respond } from '../services/chatService.js';
 import { withAiFallback, type AskClaude } from '../ai/aiFallback.js';
 import { addTurns, SESSION_ID_PATTERN, SessionStore } from '../services/sessions.js';
 import { RECENT_LINES, varyLine } from '../services/lineVariants.js';
@@ -86,7 +86,7 @@ export function createChatRouter(
     const { text, mode, sessionId } = parseChatRequest(req.body);
     const session = sessions.get(sessionId);
     const answer = respond(text, mode, undefined, session.lastEntryId);
-    const result = applyPatience(session.patience, answer.reply, mode, Date.now());
+    const result = applyPatience(session.patience, answer.reply, mode, Date.now(), isApology(text));
     const locked = result.reply.kind === 'locked';
     // Saved before Claude is asked, so a message sent meanwhile is not overwritten.
     sessions.save({

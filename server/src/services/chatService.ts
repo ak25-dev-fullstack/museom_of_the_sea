@@ -35,6 +35,7 @@ import { getContent } from '../content/loadContent.js';
 import { buildIndex, search, type SearchIndex } from '../engine/bm25.js';
 import { tokenise } from '../engine/tokenise.js';
 import { correctSpelling } from '../engine/spelling.js';
+import { isExplainedApology } from './apologies.js';
 import { CARE_TEXT, careTopic } from './care.js';
 import { INSULT_TEXT, isInsult } from './insults.js';
 import { HELP_TEXT, broadWordText, helpTopic, wholeMessage } from './help.js';
@@ -333,6 +334,15 @@ function entryById(index: SearchIndex, id: string): ContentEntry | null {
 }
 
 /**
+ * Whether the visitor apologises: "Sorry", "Sorry for calling you stupid" or
+ * "Sorry, who is Zeus?". An insult that starts with "sorry" is not one.
+ */
+export function isApology(text: string): boolean {
+  if (isExplainedApology(text)) return true;
+  return !isInsult(text) && splitSmallTalk(text)?.group === 'apology';
+}
+
+/**
  * Works out Poseidon's reply.
  *
  * @param text - The visitor's message (already validated and trimmed).
@@ -349,22 +359,26 @@ export function answerMessage(
     return { mode, kind: 'care', text: CARE_TEXT[care][mode], matched: false, citation: null };
   }
 
-  if (isInsult(text)) {
+  const explained = isExplainedApology(text);
+  if (!explained && isInsult(text)) {
     return { mode, kind: 'insult', text: INSULT_TEXT[mode], matched: false, citation: null };
   }
 
-  const smallTalk = splitSmallTalk(text);
+  const smallTalk: SmallTalk | null = explained
+    ? { group: 'apology', rest: '' }
+    : splitSmallTalk(text);
   if (smallTalk) {
-    if (smallTalk.rest === '') {
-      return {
-        mode,
-        kind: 'smallTalk',
-        text: SMALL_TALK_REPLIES[smallTalk.group][mode],
-        matched: false,
-        citation: null,
-      };
-    }
+    const reply: ChatReply = {
+      mode,
+      kind: 'smallTalk',
+      text: SMALL_TALK_REPLIES[smallTalk.group][mode],
+      matched: false,
+      citation: null,
+    };
+    if (smallTalk.rest === '') return reply;
     const answer = answerMessage(smallTalk.rest, mode, index);
+    // "Sorry for not listening": the rest is part of the apology, not a question.
+    if (smallTalk.group === 'apology' && answer.kind === 'notFound') return reply;
     const lead = SMALL_TALK_LEADS[smallTalk.group];
     return lead ? { ...answer, text: `${lead[mode]} ${answer.text}` } : answer;
   }
