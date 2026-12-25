@@ -229,25 +229,78 @@ export default function MessageBubble({
   const citationBoxId = `citations-${message.id}`;
 
   return (
-    <div className="message-row message-row-poseidon">
-      <div className="poseidon-avatar">
-        <Trident className="poseidon-avatar-icon" size={18} />
+    <div
+      className={`message-row message-row-poseidon poseidon-node poseidon-node-message${
+        message.isTributeAcceptance ? ' poseidon-node-acceptance' : ''
+      }`}
+    >
+      <div className="poseidon-node-header">
+        <div className="poseidon-node-avatar" aria-hidden="true">
+          <Trident size={14} />
+        </div>
+        <span className="poseidon-node-name">{GUIDE_NAME}</span>
       </div>
 
-      <div className="poseidon-body">
-        <p className="message-text">{message.text}</p>
+      <div className="poseidon-node-body">
+        <p className="poseidon-node-text">{message.text}</p>
 
-        <div className="poseidon-actions">
+        {hasCitations && showCitations && message.citations && (
+          <CitationBox id={citationBoxId} citations={message.citations} />
+        )}
+
+        {showImmersionSwitch && (
+          <div className="easter-egg-action-row">
+            <button
+              type="button"
+              className="switch-immersion-btn easter-egg-switch-btn"
+              onClick={onSwitchToImmersion}
+            >
+              <Trident size={14} />
+              <span>Switch to Immersion Mode</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div className="poseidon-node-actions" role="toolbar" aria-label="Poseidon message actions">
+        <button
+          type="button"
+          className="copy-icon-btn node-action-btn"
+          onClick={() => onCopy?.(message.text)}
+          aria-label={`Copy ${GUIDE_NAME}'s reply`}
+          title="Copy reply"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+        </button>
+
+        {hasCitations && (
           <button
             type="button"
-            className="copy-icon-btn"
-            onClick={() => onCopy?.(message.text)}
-            aria-label={`Copy ${GUIDE_NAME}'s reply`}
-            title="Copy reply"
+            className={`citation-toggle-btn node-action-btn ${
+              showCitations ? 'node-action-active' : ''
+            }`}
+            onClick={() => setShowCitations((prev) => !prev)}
+            aria-expanded={showCitations}
+            aria-controls={citationBoxId}
+            aria-label={showCitations ? 'Hide source citations' : 'Show source citations'}
+            title={showCitations ? 'Hide sources' : 'View sources'}
           >
             <svg
-              width="16"
-              height="16"
+              width="14"
+              height="14"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -256,47 +309,9 @@ export default function MessageBubble({
               strokeLinejoin="round"
               aria-hidden="true"
             >
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
             </svg>
-          </button>
-
-          {hasCitations && (
-            <button
-              type="button"
-              className={`citation-toggle-btn ${showCitations ? 'citation-toggle-active' : ''}`}
-              onClick={() => setShowCitations((prev) => !prev)}
-              aria-expanded={showCitations}
-              aria-controls={citationBoxId}
-              aria-label={showCitations ? 'Hide source citations' : 'Show source citations'}
-              title={showCitations ? 'Hide sources' : 'View sources'}
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-              </svg>
-            </button>
-          )}
-        </div>
-
-        {hasCitations && showCitations && message.citations && (
-          <CitationBox id={citationBoxId} citations={message.citations} />
-        )}
-
-        {showImmersionSwitch && (
-          <button type="button" className="switch-immersion-btn" onClick={onSwitchToImmersion}>
-            <Trident size={16} />
-            <span>Switch to Immersion Mode</span>
           </button>
         )}
       </div>

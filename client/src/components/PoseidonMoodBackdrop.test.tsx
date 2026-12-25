@@ -8,13 +8,15 @@ import { PoseidonMoodBackdrop } from './PoseidonMoodBackdrop';
 describe('PoseidonMoodBackdrop', () => {
   afterEach(cleanup);
 
-  it('marks the wash decorative and ties it to the mood', () => {
+  it('marks the wash decorative and renders the warm and wrath layers', () => {
     const { container } = render(<PoseidonMoodBackdrop mood="calm" />);
     const backdrop = container.querySelector('.poseidon-mood-backdrop');
 
     expect(backdrop).toHaveAttribute('aria-hidden', 'true');
     expect(backdrop).toHaveAttribute('data-mood', 'calm');
-    expect(container.querySelectorAll('.poseidon-mood-wash')).toHaveLength(3);
+    expect(backdrop).toHaveAttribute('data-wrath', 'false');
+    expect(container.querySelectorAll('.atmosphere-warm')).toHaveLength(1);
+    expect(container.querySelectorAll('.atmosphere-wrath')).toHaveLength(1);
   });
 
   it('stays silent on mount and announces mood changes', () => {
@@ -30,5 +32,17 @@ describe('PoseidonMoodBackdrop', () => {
 
     rerender(<PoseidonMoodBackdrop mood="calm" />);
     expect(status).toHaveTextContent("Poseidon's mood calms.");
+  });
+
+  it('deepens the wash for lockout, full wrath and the blackout', () => {
+    const { container, rerender } = render(<PoseidonMoodBackdrop mood="furious" isLocked />);
+    const backdrop = container.querySelector('.poseidon-mood-backdrop');
+    expect(backdrop).toHaveAttribute('data-locked', 'true');
+
+    rerender(<PoseidonMoodBackdrop mood="furious" isLocked isWrathMode />);
+    expect(backdrop).toHaveAttribute('data-wrath', 'true');
+
+    rerender(<PoseidonMoodBackdrop mood="furious" isLocked isWrathMode isWrathBlackout />);
+    expect(backdrop).toHaveAttribute('data-wrath-blackout', 'true');
   });
 });
