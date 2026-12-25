@@ -12,6 +12,7 @@ import { HttpError } from '../errors.js';
 import { lastEntryFacts, respond } from '../services/chatService.js';
 import { withAiFallback, type AskClaude } from '../ai/aiFallback.js';
 import { addTurns, SESSION_ID_PATTERN, SessionStore } from '../services/sessions.js';
+import { RECENT_LINES, varyLine } from '../services/lineVariants.js';
 import { applyPatience, toState } from '../services/patience.js';
 
 const MAX_TEXT_LENGTH = 500;
@@ -73,10 +74,12 @@ export function parseChatRequest(body: unknown): ChatRequest {
  *
  * @param askClaude - Asks Claude when no entry answers. Null turns the AI fallback off.
  * @param sessions - Where conversations are remembered. Tests pass their own.
+ * @param random - Picks between lines that mean the same. Tests pass their own.
  */
 export function createChatRouter(
   askClaude: AskClaude | null = null,
   sessions: SessionStore = new SessionStore(),
+  random: () => number = Math.random,
 ): Router {
   const router = Router();
   router.post('/', async (req, res) => {
@@ -99,12 +102,19 @@ export function createChatRouter(
     );
     // Care messages are never kept: they are private and must not reach Claude.
     // Read the session again: another message may have changed it meanwhile.
+    const varied = varyLine(reply.text, session.recentLines, random);
     if (reply.kind !== 'care') {
       const latest = sessions.get(session.id);
-      sessions.save({ ...latest, history: addTurns(latest.history, text, reply.text) });
+      sessions.save({
+        ...latest,
+        history: addTurns(latest.history, text, varied.text),
+        recentLines: varied.line
+          ? [...latest.recentLines, varied.line].slice(-RECENT_LINES)
+          : latest.recentLines,
+      });
     }
     const body: ChatResponse = {
-      reply,
+      reply: { ...reply, text: varied.text },
       suggestions,
       sessionId: session.id,
       state: toState(result.patience),

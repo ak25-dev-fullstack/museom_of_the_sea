@@ -118,11 +118,14 @@ export function aboutAnswerText(about: AboutAnswer, last: ContentEntry, mode: Ch
     : `You doubt a god? Then ask my witnesses on ${name}: ${sources}.`;
 }
 
+/** Starts the Immersion line below. lineVariants.ts has other ways to say it. */
+export const SILENT_LINE = 'My halls are silent on that, mortal.';
+
 /** Said when nothing fits a follow-up question. `others` are names to ask about. */
 export function nothingMoreText(name: string, others: string, mode: ChatMode): string {
   return mode === 'learning'
     ? `I could not find that in the museum's entry on ${name}. You could ask about: ${others}.`
-    : `My halls are silent on that, mortal. Ask instead of ${others}.`;
+    : `${SILENT_LINE} Ask instead of ${others}.`;
 }
 
 /** Said in Immersion Mode when only the Learning Mode text has the answer. */

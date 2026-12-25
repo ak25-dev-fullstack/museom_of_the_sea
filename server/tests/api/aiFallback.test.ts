@@ -1,7 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../../src/app.js';
-import { FALLBACK_TEXT } from '../../src/services/chatService.js';
 import type { AskClaude } from '../../src/ai/aiFallback.js';
 
 describe('POST /api/chat with the AI fallback', () => {
@@ -61,6 +60,5 @@ describe('POST /api/chat with the AI fallback', () => {
       .post('/api/chat')
       .send({ text: 'Why is the sea salty?', mode: 'learning' });
     expect(res.body.reply.kind).toBe('notFound');
-    expect(res.body.reply.text).toBe(FALLBACK_TEXT.learning);
   });
 });
