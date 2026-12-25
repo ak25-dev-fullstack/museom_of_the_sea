@@ -4,7 +4,8 @@
  * Spots a message that insults Poseidon ("You are stupid", "Shut up") and
  * holds his replies to one.
  *
- * Rule: a rude phrase ("shut up") always counts. An insult word ("stupid")
+ * Rule: a rude phrase ("shut up") or a swear word always counts, and so does a
+ * message that is only an insult ("stupid god"). An insult word ("stupid")
  * counts only when it comes right after "you", "your" or "Poseidon is",
  * with only small words between ("you are SO stupid", "you're a fake god").
  * So "Why was King Minos so stupid?", "Is your trident fake?" and "You are
@@ -15,9 +16,29 @@
 
 /** Phrases that are rude on their own, whoever they are aimed at. */
 export const RUDE_PHRASES: readonly string[] = [
-  'shut up', 'go away', 'get lost', 'i hate you', 'you suck', 'nobody cares',
-  'better than you', 'stronger than you', 'shut it',
+  'shut up', 'go away', 'get lost', 'i hate you', 'you suck', 'nobody cares', 'shut it',
 ]; // prettier-ignore
+
+/** Rude in a statement ("Zeus is better than you"), fair in a question ("Is he stronger than you?"). */
+export const COMPARING_PHRASES: readonly string[] = ['better than you', 'stronger than you'];
+
+/** Rude only when they are the whole message: "Why does Athena hate you?" is a fair question. */
+export const RUDE_MESSAGES: readonly string[] = [
+  'hate you', 'you smell', 'you stink', 'you are nothing', 'you re nothing', 'f you',
+  'you are not a real god', 'you re not a real god', 'i will kill you', 'i ll kill you',
+]; // prettier-ignore
+
+/** Swear words. They always count, whoever they are aimed at. */
+export const SWEAR_WORDS: readonly string[] = [
+  'fuck', 'fucking', 'fucker', 'shit', 'shitty', 'bullshit', 'bitch', 'bastard', 'asshole',
+  'arsehole', 'cunt', 'dickhead', 'twat', 'wanker', 'wtf', 'stfu',
+]; // prettier-ignore
+
+/** Words that may stand next to an insult word when that is the whole message: "stupid god". */
+const ALONE_WORDS: readonly string[] = ['god', 'poseidon', 'neptune', 'old', 'lol', 'haha', 'a'];
+
+/** Words that start a question about someone else: "WHO is stronger than you?". */
+const ASKING_WORDS: readonly string[] = ['who', 'what', 'which', 'why', 'how'];
 
 /** Insult words. They only count when the message is aimed at Poseidon. */
 export const INSULT_WORDS: readonly string[] = [
@@ -100,6 +121,16 @@ function insultAimedAtHim(words: readonly string[]): boolean {
 export function isInsult(text: string): boolean {
   const words = toWordString(text);
   const has = (phrase: string): boolean => words.includes(` ${phrase} `);
-  if (RUDE_PHRASES.some(has)) return true;
-  return insultAimedAtHim(words.trim().split(' '));
+  if (RUDE_PHRASES.some(has) || SWEAR_WORDS.some(has)) return true;
+  if (RUDE_MESSAGES.includes(words.trim())) return true;
+  const list = words.trim().split(' ');
+  const asks = [...QUESTION_WORDS, ...ASKING_WORDS].includes(list[0] ?? '');
+  if (!asks && COMPARING_PHRASES.some(has)) return true;
+  if (
+    list.some((word) => INSULT_WORDS.includes(word)) &&
+    list.every((word) => INSULT_WORDS.includes(word) || ALONE_WORDS.includes(word))
+  ) {
+    return true;
+  }
+  return insultAimedAtHim(list);
 }
