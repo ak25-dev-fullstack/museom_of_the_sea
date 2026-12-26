@@ -203,8 +203,8 @@ describe('BM25 anchor rule', () => {
     'What time is it?',
     'What is the hottest day of 2020?',
     'Who won the football world cup?',
-    'Tell me about the Odyssey',
-    'Why do ocean tides happen?',
+    'Tell me about the Kraken',
+    'Why is ocean water cold?',
     'sea',
   ])('finds nothing for "%s"', (question) => {
     expect(search(allIndex, question)).toEqual([]);

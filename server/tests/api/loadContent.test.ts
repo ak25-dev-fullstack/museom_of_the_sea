@@ -42,9 +42,9 @@ function validFile() {
 }
 
 describe('loadContent', () => {
-  it('loads the real the-changing-sea.json with all 31 entries', () => {
+  it('loads the real the-changing-sea.json with all 34 entries', () => {
     const content = loadContent();
-    expect(content.entries).toHaveLength(31);
+    expect(content.entries).toHaveLength(34);
     expect(content.metadata.version).toBe('2.0.0');
   });
 

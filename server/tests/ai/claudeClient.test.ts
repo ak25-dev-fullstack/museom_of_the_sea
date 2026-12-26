@@ -15,7 +15,7 @@ function fakeClient(response: unknown) {
   return { client: { beta: { messages: { create } } } as unknown as MessagesClient, create };
 }
 
-const question = { text: 'Why is the sea salty?', mode: 'immersion' as const };
+const question = { text: 'Why is the ocean blue?', mode: 'immersion' as const };
 
 describe('createAskClaude', () => {
   it('reads the JSON answer from the text block', async () => {
@@ -42,7 +42,7 @@ describe('createAskClaude', () => {
     expect(params.betas).toEqual(['server-side-fallback-2026-07-01']);
     expect(params.fallbacks).toBe('default');
     expect(params.system).toContain(MODE_NOTES.immersion);
-    expect(params.messages).toEqual([{ role: 'user', content: 'Why is the sea salty?' }]);
+    expect(params.messages).toEqual([{ role: 'user', content: 'Why is the ocean blue?' }]);
     vi.restoreAllMocks();
   });
 

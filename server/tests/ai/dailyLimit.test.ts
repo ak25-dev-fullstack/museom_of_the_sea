@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import type { AskClaude } from '../../src/ai/aiFallback.js';
 import { limitPerDay } from '../../src/ai/dailyLimit.js';
 
-const question = { text: 'Why is the sea salty?', mode: 'learning' as const };
+const question = { text: 'Why is the ocean blue?', mode: 'learning' as const };
 
 describe('limitPerDay', () => {
   it('answers up to the limit, then null until the next UTC day', async () => {
