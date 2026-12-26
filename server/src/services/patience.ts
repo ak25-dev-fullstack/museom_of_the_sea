@@ -14,6 +14,7 @@
  * notice instead. A lockout still holds there, so switching modes is no way out.
  */
 import type { ChatMode, ChatReply, ChatState, Mood } from '@museum/shared';
+import { INTRODUCTION_LEAD, SMALL_TALK_LEADS } from './selfReplies.js';
 import { INSULT_TEXT } from './insults.js';
 
 export const PATIENCE_MAX = 100;
@@ -63,6 +64,7 @@ export const NO_PARDON_TEXT: { learning: string; immersion: string } = {
   learning: 'Poseidon already accepted one apology. This time, wait a minute and then try again.',
   immersion: 'You wore out that word the last time, mortal. Now you wait for the tide to turn.',
 };
+
 /**
  * Said before a museum answer while he is not calm. The line
  * changes as patience comes back, so it doesn't repeat.
@@ -79,12 +81,24 @@ export const MOOD_LEADS: Readonly<Record<Exclude<Mood, 'calm'>, readonly string[
   ],
 };
 
-/** A museum answer in his current mood: a sharp line first, unless he is calm. */
+/** Friendly opening lines ("Greetings, mortal."). A sharp line takes their place. */
+const FRIENDLY_LEADS: readonly string[] = [
+  SMALL_TALK_LEADS.greeting,
+  SMALL_TALK_LEADS.thanks,
+  INTRODUCTION_LEAD,
+].flatMap((lead) => (lead ? [lead.immersion] : []));
+
+/**
+ * A museum answer in his current mood: a sharp line first, unless he is calm.
+ * It replaces a friendly opening line, so he never snaps and then says hello.
+ */
 export function answerInMood(text: string, patience: number): string {
   const mood = moodFor(patience);
   if (mood === 'calm') return text;
   const leads = MOOD_LEADS[mood];
-  return `${leads[Math.floor(patience / CALM_GAIN) % leads.length]} ${text}`;
+  const friendly = FRIENDLY_LEADS.find((lead) => text.startsWith(`${lead} `));
+  const answer = friendly ? text.slice(friendly.length + 1) : text;
+  return `${leads[Math.floor(patience / CALM_GAIN) % leads.length]} ${answer}`;
 }
 
 /** The mood for a patience level. */

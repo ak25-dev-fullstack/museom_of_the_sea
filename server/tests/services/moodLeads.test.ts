@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ChatReply } from '@museum/shared';
+import { answerMessage } from '../../src/services/chatService.js';
 import { answerInMood, applyPatience, CALM_GAIN } from '../../src/services/patience.js';
 
 const reply: ChatReply = {
@@ -22,6 +23,17 @@ describe('mood in Immersion Mode answers', () => {
   it('uses a different line on the next answer', () => {
     expect(answerInMood('x', 40)).not.toBe(answerInMood('x', 40 + CALM_GAIN));
   });
+
+  it.each(['Hi, who is Hades?', 'Thanks, who is Hades?', 'My name is Sam, who is Hades?'])(
+    '"%s" gets the sharp line instead of the friendly one',
+    (text) => {
+      const plain = answerMessage('Who is Hades?', 'immersion').text;
+      const friendly = answerMessage(text, 'immersion').text;
+      expect(friendly).not.toBe(plain);
+      expect(answerInMood(friendly, 40)).toBe(answerInMood(plain, 40));
+      expect(answerInMood(friendly, 100)).toBe(friendly);
+    },
+  );
 
   it('changes nothing when calm, in Learning Mode or for "not found" (guard)', () => {
     const low = { patience: 40, lockedUntil: null };
