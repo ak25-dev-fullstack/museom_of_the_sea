@@ -212,6 +212,12 @@ export const SMALL_TALK_REPLIES: Readonly<Record<SmallTalkGroup, ModeLines>> = {
   },
 };
 
+/** Put in front of the answer to "My name is Sam, who is Zeus?". */
+export const INTRODUCTION_LEAD: ModeLines = {
+  immersion: 'Well met, mortal.',
+  learning: 'Nice to meet you!',
+};
+
 /**
  * Short lines put in front of an answer when small talk starts a question
  * ("Thank you, who are you?"). A group with a lead-in can start a question;

@@ -38,6 +38,7 @@ import { correctSpelling } from '../engine/spelling.js';
 import { isExplainedApology } from './apologies.js';
 import { CARE_TEXT, careTopic } from './care.js';
 import { INSULT_TEXT, isInsult } from './insults.js';
+import { afterIntroduction } from './introductions.js';
 import { HELP_TEXT, broadWordText, helpTopic, wholeMessage } from './help.js';
 import {
   ABOUT_ANSWER,
@@ -54,6 +55,7 @@ import { suggestNext } from './suggestions.js';
 import {
   ADDRESS_WORDS,
   FAMILY_ENTRIES,
+  INTRODUCTION_LEAD,
   SELF_REPLIES,
   SELF_TOPIC_WORDS,
   SELF_TOPICS,
@@ -364,9 +366,15 @@ export function answerMessage(
     return { mode, kind: 'insult', text: INSULT_TEXT[mode], matched: false, citation: null };
   }
 
-  const smallTalk: SmallTalk | null = explained
-    ? { group: 'apology', rest: '' }
-    : splitSmallTalk(text);
+  const afterName = afterIntroduction(text);
+  if (afterName) {
+    const answer = answerMessage(afterName, mode, index);
+    return { ...answer, text: `${INTRODUCTION_LEAD[mode]} ${answer.text}` };
+  }
+
+  let smallTalk: SmallTalk | null = splitSmallTalk(text);
+  if (explained) smallTalk = { group: 'apology', rest: '' };
+  else if (afterName === '') smallTalk = { group: 'introduction', rest: '' };
   if (smallTalk) {
     const reply: ChatReply = {
       mode,
