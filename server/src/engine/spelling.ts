@@ -43,6 +43,31 @@ export function editDistance(a: string, b: string): number {
  */
 export const MAX_EDITS = 1;
 
+/** Common misspellings that are more than one letter away from the name. */
+export const MISSPELLINGS: Readonly<Record<string, string>> = {
+  posiden: 'poseidon',
+  posideon: 'poseidon',
+  posidan: 'poseidon',
+  poseidan: 'poseidon',
+  afrodite: 'aphrodite',
+  afrodity: 'aphrodite',
+  minotor: 'minotaur',
+  minitor: 'minotaur',
+  tsunamy: 'tsunami',
+  sunami: 'tsunami',
+  dionisus: 'dionysus',
+  hefestus: 'hephaestus',
+  cronos: 'kronos',
+  pegasis: 'pegasus',
+};
+
+/** Real words one letter away from a name ("boring" and "boxing"). They are never corrected. */
+export const REAL_WORDS: ReadonlySet<string> = new Set([
+  'boring', 'worse', 'live', 'lives', 'like', 'house', 'hours', 'wives', 'wave', 'here', 'hero',
+  'heroes', 'giants', 'seven', 'thing', 'rules', 'lose', 'loses', 'side', 'mind', 'wing', 'sing',
+  'steps', 'horror', 'bigger', 'time', 'mine', 'sorry', 'story', 'laws', 'late', 'rice', 'race',
+]); // prettier-ignore
+
 /** Every word in every entry title, except broad words: the names a visitor may misspell. */
 export function titleWords(index: SearchIndex): Set<string> {
   const words = new Set<string>();
@@ -60,6 +85,8 @@ export function titleWords(index: SearchIndex): Set<string> {
  */
 export function correctWord(word: string, index: SearchIndex, names: Set<string>): string | null {
   if (word.length < MIN_WORD_LENGTH || index.docFrequency.has(word)) return null;
+  if (Object.hasOwn(MISSPELLINGS, word)) return MISSPELLINGS[word] ?? null;
+  if (REAL_WORDS.has(word)) return null;
   let best: string | null = null;
   let bestDistance = MAX_EDITS + 1;
   let tie = false;

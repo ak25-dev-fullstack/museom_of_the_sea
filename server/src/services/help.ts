@@ -65,9 +65,9 @@ export const HELP_TEXT: Readonly<Record<HelpTopic, { learning: string; immersion
   },
   modes: {
     learning:
-      'Learning Mode gives the museum facts with their sources. Immersion Mode lets Poseidon answer in his own voice, and he has a temper. Use the mode switch at the top of the page to change.',
+      'Learning Mode gives the museum facts with their sources. Immersion Mode lets Poseidon answer in his own voice, and he has a temper. Use the mode switch below the chat to change.',
     immersion:
-      'In Immersion Mode you speak to me, the god, as I am. Learning Mode gives the dry facts and the ancient sources. The switch at the top of the page changes it.',
+      'In Immersion Mode you speak to me, the god, as I am. Learning Mode gives the dry facts and the ancient sources. The switch below the chat changes it.',
   },
   aboutGuide: {
     learning:
@@ -97,6 +97,20 @@ export const BROAD_TOPICS: Readonly<Record<string, readonly string[]>> = {
   ocean: ['Sea Deities', 'Sea Monsters', 'Climate & Warming Ocean'],
   god: ['Olympian Gods', 'Sea Deities'],
   gods: ['Olympian Gods', 'Sea Deities'],
+  'greek gods': ['Olympian Gods', 'Sea Deities'],
+  'greek god': ['Olympian Gods', 'Sea Deities'],
+  olympians: ['Olympian Gods'],
+  'sea gods': ['Sea Deities'],
+  'sea monsters': ['Sea Monsters'],
+  'sea creatures': ['Sea Monsters', 'Divine Steeds & Animals'],
+  'greek myths': ['Olympian Gods', 'Sea Monsters'],
+  'greek mythology': ['Olympian Gods', 'Sea Monsters'],
+  mythology: ['Olympian Gods', 'Sea Monsters'],
+  giants: ['Giants & Cyclopes'],
+  heroes: ['Minor Deities & Heroes'],
+  'deep sea': ['Deep-Sea Exploration'],
+  shipwrecks: ['Catastrophic Sea Events'],
+  ships: ['Catastrophic Sea Events', 'Marine Pollution & Disasters'],
   titans: ['Titans & Primordials'],
   monster: ['Sea Monsters', 'Mythic Hybrids & Monsters'],
   monsters: ['Sea Monsters', 'Mythic Hybrids & Monsters'],
@@ -128,7 +142,13 @@ export const BROAD_CHOICES = 4;
 const POLITE_WORDS = ['please', 'poseidon', 'lord poseidon', 'great poseidon', 'ok', 'so'];
 
 /** Openers that may come before a broad word: "Tell me about the gods". */
-const BROAD_OPENERS = ['tell me about', 'show me', 'what are', 'the'];
+const BROAD_OPENERS = [
+  'tell me about', 'show me', 'what are', 'who are', 'the', 'all', 'list', 'name', 'how many',
+  'what', 'which',
+]; // prettier-ignore
+
+/** Endings that may come after a broad word: "What monsters do you have?". */
+const BROAD_ENDINGS = ['do you have', 'do you know', 'are there', 'are here'];
 
 /** "Help, please!" -> "help": lowercase words, polite words dropped from both ends. */
 export function wholeMessage(text: string): string {
@@ -160,10 +180,26 @@ export function helpTopic(text: string): HelpTopic | null {
   return HELP_TOPICS.find((topic) => HELP_PHRASES[topic].includes(words)) ?? null;
 }
 
-/** "tell me about the gods" -> "gods": openers dropped from the start. */
+/** Whole messages that ask for anything at all. They get a random entry. */
+export const SURPRISE_PHRASES: readonly string[] = [
+  'surprise me', 'tell me a story', 'tell me a tale', 'tell me something', 'tell me something interesting',
+  'tell me a fact', 'tell me a fun fact', 'fun fact', 'random fact', 'give me a random fact',
+  'give me a fact', 'what should i see first', 'where should i start', 'where do i start',
+  'tell me anything', 'anything', 'you choose', 'you decide', 'pick one', 'i don t know', 'i dont know',
+  'i don t know what to ask', 'idk',
+]; // prettier-ignore
+
+/** Whether the visitor wants Poseidon to choose. */
+export function wantsSurprise(text: string): boolean {
+  return SURPRISE_PHRASES.includes(wholeMessage(text));
+}
+
+/** "tell me about the gods" -> "gods": openers dropped from the start, endings from the end. */
 function dropOpeners(words: string): string {
   const opener = BROAD_OPENERS.find((phrase) => words.startsWith(`${phrase} `));
-  return opener ? dropOpeners(words.slice(opener.length + 1)) : words;
+  if (opener) return dropOpeners(words.slice(opener.length + 1));
+  const ending = BROAD_ENDINGS.find((phrase) => words.endsWith(` ${phrase}`));
+  return ending ? words.slice(0, -(ending.length + 1)) : words;
 }
 
 /** The titles a broad word can list, or none when it isn't a broad word. */

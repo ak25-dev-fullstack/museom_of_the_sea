@@ -39,7 +39,7 @@ import { isExplainedApology } from './apologies.js';
 import { CARE_TEXT, careTopic } from './care.js';
 import { INSULT_TEXT, isInsult } from './insults.js';
 import { afterIntroduction } from './introductions.js';
-import { HELP_TEXT, broadWordText, helpTopic, wholeMessage } from './help.js';
+import { HELP_TEXT, broadWordText, helpTopic, wantsSurprise, wholeMessage } from './help.js';
 import {
   ABOUT_ANSWER,
   ABOUT_ANSWER_PHRASES,
@@ -581,18 +581,45 @@ export interface ChatAnswer extends Pick<ChatResponse, 'reply' | 'suggestions'> 
 }
 
 /**
+ * The opening line for a message that asks for a surprise: '' for "Surprise me",
+ * "Hello!" for "Hi, surprise me". Null when it doesn't ask for a surprise.
+ */
+function surpriseLead(text: string, mode: ChatMode): string | null {
+  if (wantsSurprise(text)) return '';
+  const afterName = afterIntroduction(text);
+  if (afterName && wantsSurprise(afterName)) return INTRODUCTION_LEAD[mode];
+  const smallTalk = splitSmallTalk(text);
+  if (smallTalk && wantsSurprise(smallTalk.rest)) {
+    return SMALL_TALK_LEADS[smallTalk.group]?.[mode] ?? '';
+  }
+  return null;
+}
+
+/**
  * The reply, what to ask next, and the entry it came from.
  * In Immersion Mode the reply has no citation, so the entry is found by
  * answering the same text in Learning Mode (the mode never changes the entry).
  *
+ * "Surprise me" gets a random entry, never the one just shown.
+ *
  * @param lastEntryId - The entry of the visitor's last answer, for follow-ups.
+ * @param random - Picks the surprise. Tests pass their own.
  */
 export function respond(
   text: string,
   mode: ChatMode,
   index: SearchIndex = getSearchIndex(),
   lastEntryId: string | null = null,
+  random: () => number = Math.random,
 ): ChatAnswer {
+  const lead = surpriseLead(text, mode);
+  if (lead !== null && index.entries.length > 0) {
+    const others = index.entries.filter(({ entry }) => entry.id !== lastEntryId);
+    const { entry } = others[Math.floor(random() * others.length)] ?? index.entries[0]!;
+    const answer = entryReply(entry, mode);
+    const reply = lead ? { ...answer, text: `${lead} ${answer.text}` } : answer;
+    return { reply, suggestions: suggestNext(reply, entry.id, index), entryId: entry.id };
+  }
   const learning = answerInContext(text, 'learning', index, lastEntryId);
   const reply = mode === 'learning' ? learning : answerInContext(text, mode, index, lastEntryId);
   const entryId = reply.kind === 'answer' ? (learning.citation?.entryId ?? null) : null;
