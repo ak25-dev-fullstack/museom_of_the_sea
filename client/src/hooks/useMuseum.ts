@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ChatCitation as ApiCitation, Mood } from '@museum/shared';
-import { ApiError, sendChatMessage } from '../api/client';
+import { ApiError, sendChatMessage, sendOffering } from '../api/client';
 import {
   FORBIDDEN_OFFERING_REBUKE_TEXT,
   TRIBUTE_ACCEPTANCE_TEXT,
@@ -24,7 +24,6 @@ export type VoiceReturnPhase = 'idle' | 'consecrating' | 'surfacing';
 const VOICE_RETURN_SURFACE_MS = 750;
 const VOICE_RETURN_SETTLE_MS = 1400;
 const WRATH_BLACKOUT_DURATION_MS = 5000;
-const OFFERING_APOLOGY_TEXT = 'Please forgive me';
 
 function createOpeningMessages(mode: ChatMode): ChatMessage[] {
   return [
@@ -218,11 +217,13 @@ export function useMuseumChat() {
       return;
     }
 
+    if (!sessionId) return;
+
     const tier = offering.tier;
     setIsThinking(true);
 
     try {
-      const response = await sendChatMessage(OFFERING_APOLOGY_TEXT, mode, sessionId ?? undefined);
+      const response = await sendOffering(sessionId, mode, tier);
       const now = Date.now();
       const nextLockedUntil = response.state.lockedUntil;
       const unlocked = nextLockedUntil === null || nextLockedUntil <= now;
@@ -257,17 +258,6 @@ export function useMuseumChat() {
             timestamp: Date.now(),
             mode,
             isTributeAcceptance: true,
-          },
-        ]);
-      } else {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `msg-pos-${Date.now()}`,
-            sender: 'poseidon',
-            text: response.reply.text,
-            timestamp: Date.now(),
-            mode,
           },
         ]);
       }

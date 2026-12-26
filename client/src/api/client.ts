@@ -9,6 +9,8 @@ import type {
   ChatRequest,
   ChatResponse,
   HealthResponse,
+  OfferingRequest,
+  OfferingResponse,
 } from '@museum/shared';
 
 export class ApiError extends Error {
@@ -61,6 +63,18 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export function getHealth(): Promise<HealthResponse> {
   return request<HealthResponse>('/health');
+}
+
+export function sendOffering(
+  sessionId: string,
+  mode: ChatMode,
+  tier: OfferingRequest['tier'],
+): Promise<OfferingResponse> {
+  const body: OfferingRequest = { sessionId, mode, tier };
+  return request<OfferingResponse>('/chat/offering', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
 }
 
 /**

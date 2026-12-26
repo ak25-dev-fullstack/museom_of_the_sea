@@ -4,12 +4,13 @@ import '@testing-library/jest-dom/vitest';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ChatMode, ChatResponse, Mood, ReplyKind } from '@museum/shared';
-import { ApiError, sendChatMessage } from '../api/client';
+import { ApiError, sendChatMessage, sendOffering } from '../api/client';
 import { useMuseumChat } from './useMuseum';
 
 vi.mock('../api/client', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api/client')>()),
   sendChatMessage: vi.fn(),
+  sendOffering: vi.fn(),
 }));
 
 let replyCount = 0;
@@ -398,6 +399,12 @@ describe('useMuseumChat offerings', () => {
     makeResponse(`session-${++replyCount}`, 'furious', 'locked', until);
 
   beforeEach(() => {
+    vi.mocked(sendOffering)
+      .mockReset()
+      .mockResolvedValue({
+        sessionId: 'session-1',
+        state: { patience: 50, mood: 'agitated', lockedUntil: null },
+      });
     replyCount = 0;
     vi.mocked(sendChatMessage).mockReset();
     vi.mocked(sendChatMessage).mockImplementation(async (_text: string, _mode: ChatMode) =>
@@ -440,19 +447,12 @@ describe('useMuseumChat offerings', () => {
     const medium = result.current.offerings.find((item) => item.tier === 'medium');
     expect(medium).toBeDefined();
 
-    vi.mocked(sendChatMessage).mockImplementationOnce(async () =>
-      makeResponse('session-1', 'agitated', 'smallTalk', null, 50),
-    );
     await act(async () => {
       await result.current.selectOffering(medium!);
     });
 
-    expect(vi.mocked(sendChatMessage)).toHaveBeenLastCalledWith(
-      'Please forgive me',
-      'immersion',
-      'session-1',
-    );
-    expect(result.current.messages.some((m) => m.text === 'Please forgive me')).toBe(false);
+    expect(sendOffering).toHaveBeenCalledWith('session-1', 'immersion', 'medium');
+    expect(sendChatMessage).toHaveBeenCalledTimes(1);
     expect(result.current.isLocked).toBe(false);
     expect(result.current.offerings).toEqual([]);
     expect(result.current.mood).toBe('agitated');
@@ -479,11 +479,11 @@ describe('useMuseumChat offerings', () => {
     await act(async () => {
       await result.current.sendMessage('You are stupid');
     });
-    expect(sentSessionIds()).toEqual([undefined, 'session-1', 'session-1']);
+    expect(sentSessionIds()).toEqual([undefined, 'session-1']);
     expect(result.current.mood).toBe('furious');
   });
 
-  it('shows the server reply and keeps the shelf when an offering is refused', async () => {
+  it('keeps the shelf available when the offering request fails', async () => {
     const { result } = renderHook(() => useMuseumChat());
 
     await act(async () => {
@@ -492,20 +492,9 @@ describe('useMuseumChat offerings', () => {
     const minor = result.current.offerings.find((item) => item.tier === 'minor');
     expect(minor).toBeDefined();
 
-    const refusalUntil = Date.now() + 50_000;
-    vi.mocked(sendChatMessage).mockImplementationOnce(async () => ({
-      reply: {
-        mode: 'immersion',
-        kind: 'locked',
-        text: 'You wore out that word the last time, mortal. Now you wait for the tide to turn.',
-        matched: false,
-        citation: null,
-      },
-      suggestions: [],
-      sessionId: 'session-1',
-      state: { patience: 0, mood: 'furious', lockedUntil: refusalUntil },
-    }));
-
+    vi.mocked(sendOffering).mockRejectedValueOnce(
+      new ApiError(429, 'RATE_LIMITED', 'Try again later.'),
+    );
     await act(async () => {
       await result.current.selectOffering(minor!);
     });
@@ -514,7 +503,7 @@ describe('useMuseumChat offerings', () => {
     expect(result.current.offerings).toHaveLength(4);
     expect(result.current.voicePhase).toBe('idle');
     const last = result.current.messages[result.current.messages.length - 1];
-    expect(last?.text).toMatch(/wore out that word/i);
+    expect(last?.text).toBe('Try again later.');
     expect(last?.isTributeAcceptance).toBeFalsy();
   });
 
@@ -536,6 +525,7 @@ describe('useMuseumChat offerings', () => {
     });
 
     expect(result.current.isLocked).toBe(true);
+    expect(sendOffering).not.toHaveBeenCalled();
     expect(result.current.isWrathBlackout).toBe(true);
     expect(result.current.offerings).toEqual([]);
     const rebuke = result.current.messages[result.current.messages.length - 1];
