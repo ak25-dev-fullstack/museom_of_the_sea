@@ -3,12 +3,13 @@
  *
  * The conversation with the guide. Chat state comes from `useMuseumChat`,
  * which sends questions to `/api/chat`. Switching mode asks for confirmation
- * first (ModeSwitchModal) unless the visitor chose "Don't ask again".
+ * first (ModeSwitchModal) unless the visitor chose "Don't ask again" for
+ * that direction this visit.
  */
 import { useState } from 'react';
 import ChatFeed from '../components/ChatFeed';
 import CommandDock from '../components/CommandDock';
-import ModeSwitchModal, { MODE_SWITCH_SKIP_KEY } from '../components/ModeSwitchModal';
+import ModeSwitchModal from '../components/ModeSwitchModal';
 import Nav from '../components/Header';
 import { PoseidonMoodBackdrop } from '../components/PoseidonMoodBackdrop';
 import { WrathBlackout } from '../components/PoseidonRitual';
@@ -16,16 +17,8 @@ import StarterChips from '../components/StarterChips';
 import ThinkingIndicator from '../components/ThinkingIndicator';
 import { useMuseumChat } from '../hooks/useMuseum';
 import type { ChatMode } from '../types/museumOfTheSea';
+import { clearSkipModeSwitchWarning, shouldSkipModeSwitchWarning } from '../utils/modeSwitchChoice';
 import './ChatPage.css';
-
-/**True when the visitor ticked "Don't ask again". Storage errors count as "not skipped".  */
-function shouldSkipModeSwitchWarning(): boolean {
-  try {
-    return window.localStorage.getItem(MODE_SWITCH_SKIP_KEY) === 'true';
-  } catch {
-    return false;
-  }
-}
 
 const STARTER_PROMPTS = [
   'Who are you, Poseidon?',
@@ -56,9 +49,9 @@ export function ChatPage() {
   const [pendingMode, setPendingMode] = useState<ChatMode | null>(null);
 
   //CommandDock's mode toggle calls this. Ask for confirmation first, unless the
-  // visitor has ticked "Don't ask again" earlier.
+  // visitor has ticked "Don't ask again" for this direction.
   function handleRequestModeChange(newMode: ChatMode) {
-    if (shouldSkipModeSwitchWarning()) {
+    if (shouldSkipModeSwitchWarning(newMode)) {
       switchMode(newMode);
       return;
     }
@@ -70,6 +63,11 @@ export function ChatPage() {
       switchMode(pendingMode);
     }
     setPendingMode(null);
+  }
+
+  function handleNewAudience() {
+    clearSkipModeSwitchWarning();
+    resetChat();
   }
 
   function handleCopy(text: string) {
@@ -98,7 +96,7 @@ export function ChatPage() {
         isWrathMode={wrathMode}
         isWrathBlackout={isWrathBlackout}
       />
-      <Nav onNewAudience={resetChat} />
+      <Nav onNewAudience={handleNewAudience} />
       <div className="visit__scroll">
         <ChatFeed
           messages={messages}

@@ -1,21 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { MouseEvent, SyntheticEvent } from 'react';
 import type { ChatMode } from '../types/museumOfTheSea';
+import { saveSkipModeSwitchWarning } from '../utils/modeSwitchChoice';
 import Book from './icons/Book';
 import Trident from './icons/Trident';
 import './ModeSwitchModal.css';
-
-/** localStorage key that remembers the visitor ticked "Don't ask again". */
-export const MODE_SWITCH_SKIP_KEY = 'museum_skip_mode_switch_warning';
-
-/** Saves the "Don't ask again" choice, ignoring storage errors. */
-function saveSkipModeSwitchWarning(): void {
-  try {
-    window.localStorage.setItem(MODE_SWITCH_SKIP_KEY, 'true');
-  } catch {
-    // Storage can be blocked (private browsing or kiosk browsers); carry on without saving.
-  }
-}
 
 /** Props for {@link ModeSwitchModal}. */
 export interface ModeSwitchModalProps {
@@ -67,7 +56,7 @@ export default function ModeSwitchModal({
 
   function handleConfirm() {
     if (dontAskAgain) {
-      saveSkipModeSwitchWarning();
+      saveSkipModeSwitchWarning(targetMode);
     }
     onConfirm();
   }
