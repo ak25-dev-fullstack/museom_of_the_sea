@@ -120,7 +120,10 @@ export default function MessageBubble({
       <div className="message-row message-row-user">
         <div className="user-message-group">
           <div className="user-bubble">
-            <p className="message-text">{message.text}</p>
+            <p className="message-text">
+              <span className="visually-hidden">Visitor: </span>
+              {message.text}
+            </p>
           </div>
 
           <div className="user-actions" role="group" aria-label="Message actions">

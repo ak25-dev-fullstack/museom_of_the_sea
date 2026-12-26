@@ -10,6 +10,7 @@ import type { OfferingItem } from '../content/tributes';
 import type { ChatMessage } from '../types/museumOfTheSea';
 import MessageBubble from './MessageBubble';
 import { ConsecrationShelf, OfferingShelf } from './PoseidonRitual';
+import ThinkingIndicator from './ThinkingIndicator';
 import './ChatFeed.css';
 
 /** Whether the visitor has asked the OS to reduce motion. */
@@ -39,6 +40,8 @@ interface ChatFeedProps {
   onSelectOffering?: (offering: OfferingItem) => void;
   /** The gift being consecrated in the tide turn, if any. */
   consecratingOffering?: OfferingItem | null;
+  /** True while a reply is on its way, so the live region can announce it. */
+  isThinking?: boolean;
 }
 
 export default function ChatFeed({
@@ -53,6 +56,7 @@ export default function ChatFeed({
   offerings = [],
   onSelectOffering,
   consecratingOffering = null,
+  isThinking = false,
 }: ChatFeedProps) {
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -62,7 +66,7 @@ export default function ChatFeed({
       behavior: reducedMotion() ? 'auto' : 'smooth',
       block: 'end',
     });
-  }, [messages.length, isLocked, consecratingOffering]);
+  }, [messages.length, isLocked, consecratingOffering, isThinking]);
 
   return (
     <main className="chat-feed-wrapper">
@@ -94,6 +98,8 @@ export default function ChatFeed({
         {consecratingOffering && !isWrathBlackout && (
           <ConsecrationShelf offering={consecratingOffering} />
         )}
+
+        {isThinking && <ThinkingIndicator />}
       </div>
       <div ref={endRef} />
     </main>

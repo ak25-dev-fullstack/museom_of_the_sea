@@ -14,7 +14,6 @@ import Nav from '../components/Header';
 import { PoseidonMoodBackdrop } from '../components/PoseidonMoodBackdrop';
 import { WrathBlackout } from '../components/PoseidonRitual';
 import StarterChips from '../components/StarterChips';
-import ThinkingIndicator from '../components/ThinkingIndicator';
 import { useMuseumChat } from '../hooks/useMuseum';
 import type { ChatMode } from '../types/museumOfTheSea';
 import { clearSkipModeSwitchWarning, shouldSkipModeSwitchWarning } from '../utils/modeSwitchChoice';
@@ -110,12 +109,8 @@ export function ChatPage() {
           offerings={offerings}
           onSelectOffering={selectOffering}
           consecratingOffering={consecratingOffering}
+          isThinking={isThinking}
         />
-        {isThinking && (
-          <div className="visit__thinking">
-            <ThinkingIndicator />
-          </div>
-        )}
       </div>
       <footer className="visit-dock">
         {!isLocked && !isWrathBlackout && voicePhase === 'idle' && (
