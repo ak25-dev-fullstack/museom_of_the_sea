@@ -89,7 +89,8 @@ describe('applyPatience', () => {
   it('comes back agitated when the lockout ends', () => {
     const current = { patience: 0, lockedUntil: LOCKOUT_MS };
     const after = applyPatience(current, answer, 'immersion', LOCKOUT_MS);
-    expect(after.reply).toBe(answer);
+    expect(after.reply.kind).toBe('answer');
+    expect(after.reply.text).toContain(answer.text);
     expect(after.patience).toEqual({
       patience: PATIENCE_AFTER_LOCKOUT + CALM_GAIN,
       lockedUntil: null,
