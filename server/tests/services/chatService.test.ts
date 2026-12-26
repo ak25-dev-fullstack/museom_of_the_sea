@@ -621,7 +621,7 @@ describe('questions about Poseidon himself', () => {
   it.each([
     ['How did Medusa die?', 'creature_medusa'],
     ['Who is your brother Hades?', 'god_hades'],
-    ['Do you hate Odysseus?', 'creature_polyphemus'],
+    ['Do you hate Odysseus?', 'god_odysseus'],
   ])('"%s" is still about %s (guard)', (text, id) => {
     expect(answerMessage(text, 'learning').citation?.entryId).toBe(id);
   });
@@ -667,7 +667,7 @@ describe('respond: follow-ups', () => {
   it.each([
     'Is it raining today?',
     'How do I bake it?',
-    'Why is the sea salty, is it the rivers?',
+    'Why is the ocean blue, is it the light?',
     'Can they help me with my homework?',
   ])('does not answer "%s" with the last entry (guard)', (text) => {
     expect(respond(text, 'learning', undefined, 'creature_medusa').reply.kind).toBe('notFound');

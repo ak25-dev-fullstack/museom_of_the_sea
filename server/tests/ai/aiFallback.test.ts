@@ -8,8 +8,8 @@ import {
 } from '../../src/ai/aiFallback.js';
 import { respond } from '../../src/services/chatService.js';
 
-const notFound = respond('Why is the sea salty?', 'learning');
-const question = { text: 'Why is the sea salty?', mode: 'learning' as const };
+const notFound = respond('Why is the ocean blue?', 'learning');
+const question = { text: 'Why is the ocean blue?', mode: 'learning' as const };
 
 describe('parseAiAnswer', () => {
   it('accepts an object with onTopic and answer, and trims the answer', () => {

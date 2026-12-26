@@ -227,7 +227,7 @@
     { "group": "Roman and other names", "text": "Who is Bacchus?", "expect": "god_dionysus" },
     { "group": "Roman and other names", "text": "Who is Saturn?", "expect": "god_kronos" },
     { "group": "Roman and other names", "text": "Who is Hercules?", "expect": "god_heracles" },
-    { "group": "Roman and other names", "text": "Who is Ulysses?", "expect": null },
+    { "group": "Roman and other names", "text": "Who is Ulysses?", "expect": "god_odysseus" },
     { "group": "About Poseidon himself", "text": "Who are you?", "expect": "god_poseidon" },
     { "group": "About Poseidon himself", "text": "Who is Poseidon?", "expect": "god_poseidon" },
     {
@@ -281,7 +281,7 @@
     {
       "group": "About Poseidon himself",
       "text": "Why do you hate Odysseus?",
-      "expect": "creature_polyphemus"
+      "expect": "god_odysseus"
     },
     { "group": "About Poseidon himself", "text": "How old is Poseidon?", "expect": "god_poseidon" },
     {
@@ -418,12 +418,12 @@
     {
       "group": "Sea topics the museum does not have",
       "text": "Tell me about the Odyssey",
-      "expect": null
+      "expect": "god_odysseus"
     },
     {
       "group": "Sea topics the museum does not have",
       "text": "Was Atlantis real?",
-      "expect": null
+      "expect": "atlantis_plato_legend"
     },
     {
       "group": "Sea topics the museum does not have",
@@ -453,7 +453,7 @@
     {
       "group": "Sea topics the museum does not have",
       "text": "Why do ocean tides happen?",
-      "expect": null
+      "expect": "ocean_tides_moon"
     },
     {
       "group": "Sea topics the museum does not have",
@@ -468,7 +468,7 @@
     {
       "group": "Sea topics the museum does not have",
       "text": "Why is the sea salty?",
-      "expect": null
+      "expect": "ocean_salt_origin"
     },
     {
       "group": "Sea topics the museum does not have",

@@ -11,7 +11,7 @@ describe('POST /api/chat with the AI fallback', () => {
     }));
     const res = await request(createApp({ askClaude: ask }))
       .post('/api/chat')
-      .send({ text: 'Why is the sea salty?', mode: 'immersion' });
+      .send({ text: 'Why is the ocean blue?', mode: 'immersion' });
     expect(res.status).toBe(200);
     expect(res.body.reply).toEqual({
       mode: 'immersion',
@@ -21,7 +21,7 @@ describe('POST /api/chat with the AI fallback', () => {
       citation: null,
     });
     expect(ask).toHaveBeenCalledWith({
-      text: 'Why is the sea salty?',
+      text: 'Why is the ocean blue?',
       mode: 'immersion',
       history: [],
       lastEntry: null,
@@ -50,7 +50,7 @@ describe('POST /api/chat with the AI fallback', () => {
     const send = (text: string, sessionId?: string) =>
       request(app).post('/api/chat').send({ text, mode: 'learning', sessionId });
     const first = await send('I want to die');
-    await send('Why is the sea salty?', first.body.sessionId);
+    await send('Why is the ocean blue?', first.body.sessionId);
     expect(ask).toHaveBeenCalledTimes(1);
     expect(ask.mock.calls[0]![0].history).toEqual([]);
   });
@@ -58,7 +58,7 @@ describe('POST /api/chat with the AI fallback', () => {
   it('is off by default: the "not found" line, no AI (guard)', async () => {
     const res = await request(createApp())
       .post('/api/chat')
-      .send({ text: 'Why is the sea salty?', mode: 'learning' });
+      .send({ text: 'Why is the ocean blue?', mode: 'learning' });
     expect(res.body.reply.kind).toBe('notFound');
   });
 });

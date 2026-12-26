@@ -50,8 +50,8 @@
     { "text": "Can you help me with my maths homework?", "expect": null },
     { "text": "What is the best smartphone?", "expect": null },
     { "text": "Tell me a joke", "expect": null },
-    { "text": "Why do ocean tides happen?", "expect": null },
-    { "text": "Tell me about the Odyssey", "expect": null },
+    { "text": "Why do ocean tides happen?", "expect": "ocean_tides_moon" },
+    { "text": "Tell me about the Odyssey", "expect": "god_odysseus" },
     { "text": "What is the Kraken?", "expect": null }
   ]
 }

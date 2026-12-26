@@ -219,7 +219,7 @@ export const BROAD_WORDS: ReadonlySet<string> = new Set([
  * "Three-Bodied Giant"). They never make a match on their own.
  */
 export const EVERYDAY_WORDS: ReadonlySet<string> = new Set([
-  'first', 'old', 'man', 'life', 'one', 'three', 'six', 'fifty', 'order', 'boxing', 'waves', 'large',
+  'first', 'old', 'man', 'life', 'one', 'three', 'six', 'fifty', 'order', 'boxing', 'large',
   'fine', 'net', 'mast', 'present', 'record', 'turned', 'stone', 'cave',
 ]); // prettier-ignore
 
