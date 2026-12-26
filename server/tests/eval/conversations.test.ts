@@ -64,7 +64,8 @@ const CONVERSATIONS: Readonly<Record<string, { mode: ChatMode; lines: readonly L
     mode: 'learning',
     lines: [
       ['help', 'help'],
-      ['gods', 'help', 'Zeus'],
+      ['list all the gods', 'help', 'Zeus'],
+      ['surprise me', 'answer'],
       ['what is quantum physics', 'notFound'],
     ],
   },
