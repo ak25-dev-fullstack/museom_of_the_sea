@@ -581,6 +581,21 @@ export interface ChatAnswer extends Pick<ChatResponse, 'reply' | 'suggestions'> 
 }
 
 /**
+ * The opening line for a message that asks for a surprise: '' for "Surprise me",
+ * "Hello!" for "Hi, surprise me". Null when it doesn't ask for a surprise.
+ */
+function surpriseLead(text: string, mode: ChatMode): string | null {
+  if (wantsSurprise(text)) return '';
+  const afterName = afterIntroduction(text);
+  if (afterName && wantsSurprise(afterName)) return INTRODUCTION_LEAD[mode];
+  const smallTalk = splitSmallTalk(text);
+  if (smallTalk && wantsSurprise(smallTalk.rest)) {
+    return SMALL_TALK_LEADS[smallTalk.group]?.[mode] ?? '';
+  }
+  return null;
+}
+
+/**
  * The reply, what to ask next, and the entry it came from.
  * In Immersion Mode the reply has no citation, so the entry is found by
  * answering the same text in Learning Mode (the mode never changes the entry).
@@ -597,10 +612,12 @@ export function respond(
   lastEntryId: string | null = null,
   random: () => number = Math.random,
 ): ChatAnswer {
-  if (wantsSurprise(text) && index.entries.length > 0) {
+  const lead = surpriseLead(text, mode);
+  if (lead !== null && index.entries.length > 0) {
     const others = index.entries.filter(({ entry }) => entry.id !== lastEntryId);
     const { entry } = others[Math.floor(random() * others.length)] ?? index.entries[0]!;
-    const reply = entryReply(entry, mode);
+    const answer = entryReply(entry, mode);
+    const reply = lead ? { ...answer, text: `${lead} ${answer.text}` } : answer;
     return { reply, suggestions: suggestNext(reply, entry.id, index), entryId: entry.id };
   }
   const learning = answerInContext(text, 'learning', index, lastEntryId);
