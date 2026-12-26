@@ -157,10 +157,12 @@ export function singularForms(term: string): string[] {
 /**
  * The form of a question word that the museum uses. A word the index
  * already has is kept, so "Charybdis" and "Thetis" never lose their "s".
- * A plural the museum only has as a singular becomes that singular.
+ * A plural the museum only has as a singular becomes that singular, and the
+ * other way round ("shark" -> "sharks").
  */
 export function indexedForm(index: SearchIndex, term: string): string {
   if (index.docFrequency.has(term)) return term;
+  if (term.length > 3 && index.docFrequency.has(`${term}s`)) return `${term}s`;
   return singularForms(term).find((form) => index.docFrequency.has(form)) ?? term;
 }
 
@@ -213,13 +215,26 @@ export const BROAD_WORDS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * True when the question has all the words of one of the entry's anchors,
- * and that anchor is not made only of broad words.
+ * Everyday words that happen to be in a title or keyword ("The FIRST Horse",
+ * "Three-Bodied Giant"). They never make a match on their own.
+ */
+export const EVERYDAY_WORDS: ReadonlySet<string> = new Set([
+  'first', 'old', 'man', 'life', 'one', 'three', 'six', 'fifty', 'order', 'boxing', 'waves', 'large',
+  'fine', 'net', 'mast', 'present', 'record', 'turned', 'stone', 'cave',
+]); // prettier-ignore
+
+/**
+ * True when the question has all the words of one of the entry's anchors.
+ * An anchor of only broad words, or a single everyday word, doesn't count.
+ * "Old man of the sea" does: it takes all its words.
  */
 export function hasAnchor(item: IndexedEntry, queryTerms: string[]): boolean {
   const asked = new Set(queryTerms);
   return item.anchors.some(
-    (words) => words.every((word) => asked.has(word)) && words.some((w) => !BROAD_WORDS.has(w)),
+    (words) =>
+      words.every((word) => asked.has(word)) &&
+      words.some((w) => !BROAD_WORDS.has(w)) &&
+      !(words.length === 1 && EVERYDAY_WORDS.has(words[0]!)),
   );
 }
 

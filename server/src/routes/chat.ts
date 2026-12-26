@@ -127,7 +127,7 @@ export function createChatRouter(
   router.post('/', async (req, res) => {
     const { text, mode, sessionId } = parseChatRequest(req.body);
     const session = sessions.get(sessionId);
-    const answer = respond(text, mode, undefined, session.lastEntryId);
+    const answer = respond(text, mode, undefined, session.lastEntryId, random);
     const result = applyPatience(session.patience, answer.reply, mode, Date.now(), isApology(text));
     const locked = result.reply.kind === 'locked';
     // Saved before Claude is asked, so a message sent meanwhile is not overwritten.
