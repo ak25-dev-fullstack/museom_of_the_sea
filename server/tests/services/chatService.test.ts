@@ -591,6 +591,42 @@ describe('answerMessage: help', () => {
   });
 });
 
+describe('questions about Poseidon himself', () => {
+  it.each([
+    ['What is your favourite colour?', 'favourite'],
+    ['What do you eat?', 'food'],
+    ['Who are your enemies?', 'enemies'],
+    ['Why are you so angry all the time?', 'temper'],
+    ['Can you die?', 'immortal'],
+    ['What do you look like?', 'looks'],
+    ['Do you like humans?', 'humans'],
+  ] as const)('"%s" gets the %s reply', (text, topic) => {
+    expect(selfTopic(text)).toBe(topic);
+    expect(answerMessage(text, 'immersion').text).toBe(SELF_REPLIES[topic].immersion);
+  });
+
+  it('"What do you mean?" is not about his temper', () => {
+    expect(selfTopic('What do you mean?')).toBeNull();
+  });
+
+  it.each([
+    ['Who is your favourite sibling?', 'god_rhea'],
+    ['Which brother do you like most?', 'god_zeus'],
+    ['How many children do you have?', 'god_triton'],
+    ['Are you married?', 'god_amphitrite'],
+  ])('"%s" is about his family: %s', (text, id) => {
+    expect(answerMessage(text, 'learning').citation?.entryId).toBe(id);
+  });
+
+  it.each([
+    ['How did Medusa die?', 'creature_medusa'],
+    ['Who is your brother Hades?', 'god_hades'],
+    ['Do you hate Odysseus?', 'creature_polyphemus'],
+  ])('"%s" is still about %s (guard)', (text, id) => {
+    expect(answerMessage(text, 'learning').citation?.entryId).toBe(id);
+  });
+});
+
 describe('kind words', () => {
   it.each(['I love you', "You're amazing!", 'You are the best, Poseidon'])(
     'answers "%s" as small talk',

@@ -298,7 +298,7 @@
     {
       "group": "About Poseidon himself",
       "text": "What do you think of humans?",
-      "expect": null
+      "expect": "god_poseidon"
     },
     { "group": "About Poseidon himself", "text": "Are you angry?", "expect": "smallTalk" },
     {

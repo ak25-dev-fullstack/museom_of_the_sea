@@ -22,7 +22,21 @@ import type { ChatMode } from '@museum/shared';
 export type ModeLines = Readonly<Record<ChatMode, string>>;
 
 /** What a general question about Poseidon can ask after. */
-export const SELF_TOPICS = ['age', 'domain', 'home', 'names'] as const;
+export const SELF_TOPICS = [
+  'favourite',
+  'food',
+  'sleep',
+  'friends',
+  'enemies',
+  'looks',
+  'temper',
+  'immortal',
+  'humans',
+  'age',
+  'domain',
+  'home',
+  'names',
+] as const;
 
 /** One of SELF_TOPICS. */
 export type SelfTopic = (typeof SELF_TOPICS)[number];
@@ -32,6 +46,15 @@ export type SelfTopic = (typeof SELF_TOPICS)[number];
  * word must also be in ABOUT_SELF_WORDS (chatService.ts). A test checks this.
  */
 export const SELF_TOPIC_WORDS: Readonly<Record<SelfTopic, readonly string[]>> = {
+  favourite: ['favourite', 'favorite', 'favourites', 'favorites'],
+  food: ['eat', 'food', 'drink', 'hungry'],
+  sleep: ['sleep', 'dream', 'tired'],
+  friends: ['friend', 'friends'],
+  enemies: ['enemy', 'enemies', 'rival', 'rivals'],
+  looks: ['look', 'looks', 'beard', 'hair', 'tall'],
+  temper: ['angry', 'mad', 'anger', 'temper', 'evil', 'cruel', 'grumpy'],
+  immortal: ['immortal', 'die', 'dead', 'alive', 'mortal'],
+  humans: ['humans', 'human', 'mortals', 'people'],
   age: ['old', 'age'],
   domain: ['god', 'deity', 'power', 'powers'],
   home: ['live', 'home', 'dwell'],
@@ -40,6 +63,60 @@ export const SELF_TOPIC_WORDS: Readonly<Record<SelfTopic, readonly string[]>> = 
 
 /** Poseidon's reply for each topic. Awaiting content owner approval. */
 export const SELF_REPLIES: Readonly<Record<SelfTopic, ModeLines>> = {
+  favourite: {
+    immersion:
+      'A god with favourites makes enemies, mortal. But the first horse sprang from my own trident, and nothing on Olympus runs like it. Draw your own conclusions.',
+    learning:
+      'The ancient sources name no favourite. They do link Poseidon most closely with horses: Greeks worshipped him as Hippios, Lord of horses.',
+  },
+  food: {
+    immersion:
+      'Ambrosia on Olympus, and the smoke of bulls burned on the shore for me. I do not eat the fish. They are my subjects.',
+    learning:
+      'In Homer the gods eat ambrosia and drink nectar, not human food. People honoured Poseidon with sacrifices, often bulls.',
+  },
+  sleep: {
+    immersion:
+      'The sea never lies still, so why should I? Once I looked away to visit the Ethiopians, and Odysseus slipped onto the waves. I have been careful since.',
+    learning:
+      'Homer shows gods sleeping, but no well-known myth is about Poseidon asleep. In the Odyssey he is away with the Ethiopians when the other gods agree to let Odysseus go home.',
+  },
+  friends: {
+    immersion:
+      'Friends? I have tides, horses and a very large family. Delphin the dolphin once pleaded for me and won me a queen. That is friendship. I set him among the stars.',
+    learning:
+      'Myths speak of allies rather than friends. The dolphin Delphin persuaded Amphitrite to marry Poseidon and was made a constellation. At Troy Poseidon sided with the Greeks, as Hera and Athena did.',
+  },
+  enemies: {
+    immersion:
+      'Odysseus, who blinded my son and then boasted of it. Laomedon, who cheated me of my wages at Troy. I have a long memory and a great deal of water.',
+    learning:
+      "Poseidon's best-known enemy is Odysseus, who blinded his son Polyphemus. He also punished King Laomedon of Troy for refusing to pay for the city walls, and lost Athens to Athena in a contest.",
+  },
+  looks: {
+    immersion:
+      'Dark-haired and bearded, with a trident in my hand and bronze-hoofed horses before me. Look at the sea in a storm. That is close enough.',
+    learning:
+      'Greek art shows Poseidon as a strong, bearded man holding a trident. Homer calls him the dark-haired god.',
+  },
+  temper: {
+    immersion:
+      'I am the sea, mortal. Calm for a hundred days, and remembered for the one storm. Give me respect and you will find me gentle enough.',
+    learning:
+      'Greeks explained storms and earthquakes as the anger of Poseidon. The same god was thanked for calm seas and safe voyages, so he was feared and honoured at once.',
+  },
+  immortal: {
+    immersion:
+      'Gods do not die. I have been swallowed whole by my own father and walked out again. What is a century to me?',
+    learning:
+      'In Greek myth the gods are immortal: they can be hurt or imprisoned, but they do not die or grow old. Kronos swallowed Poseidon at birth, and he still came back.',
+  },
+  humans: {
+    immersion:
+      'You build ships of tin and call them unsinkable. You fill my waters with plastic, then weep for the turtles. And yet you keep coming back to the shore to stare at me. I am fond of that.',
+    learning:
+      'In myth Poseidon both helps and punishes humans: he gave them the horse and safe voyages, and sent floods and monsters when they offended him.',
+  },
   age: {
     immersion:
       'I was old before Olympus had a king. Kronos swallowed me at birth, and I waited in his belly until Zeus set me free. Count my years in tides, mortal, not candles.',
@@ -78,11 +155,19 @@ export const FAMILY_ENTRIES: Readonly<Record<string, string>> = {
   mom: 'god_rhea',
   parents: 'god_rhea',
   siblings: 'god_rhea',
+  sibling: 'god_rhea',
+  family: 'god_rhea',
+  grandmother: 'god_gaia',
+  uncle: 'god_oceanus',
   brother: 'god_zeus',
   brothers: 'god_zeus',
   sister: 'god_hera',
   sisters: 'god_hera',
   wife: 'god_amphitrite',
+  married: 'god_amphitrite',
+  queen: 'god_amphitrite',
+  daughter: 'god_amphitrite',
+  daughters: 'god_amphitrite',
   son: 'god_triton',
   sons: 'god_triton',
   child: 'god_triton',

@@ -196,6 +196,10 @@ export const ABOUT_SELF_WORDS: ReadonlySet<string> = new Set([
   'real',
   'really',
   'more',
+  // The topics above "age" in SELF_TOPICS, and words around them ("What do you like to eat?").
+  ...Object.values(SELF_TOPIC_WORDS).flat(),
+  ...['colour', 'color', 'like', 'love', 'hate', 'think', 'feel', 'so', 'always', 'all', 'time'],
+  ...['ever', 'any', 'many', 'much', 'best', 'worst', 'get', 'become', 'still', 'whats', 'whos'],
 ]);
 
 /** Entry used when a question is only about Poseidon himself. */
@@ -217,6 +221,7 @@ const FAMILY_FILLER_WORDS: ReadonlySet<string> = new Set([
   'whats',
   'favourite',
   'favorite',
+  ...['best', 'most', 'like', 'love', 'closest', 'many', 'all', 'called', 'names', 'name'],
 ]);
 
 /**
@@ -401,6 +406,11 @@ export function answerMessage(
     return { mode, kind: 'help', text: helpText, matched: false, citation: null };
   }
 
+  // Family first: "How many children do you have?" is about them, not his favourites.
+  const familyId = familyEntryId(text);
+  const family = familyId ? entryById(index, familyId) : null;
+  if (family) return entryReply(family, mode);
+
   const topic = selfTopic(text);
   const poseidon = topic ? poseidonEntry(index) : null;
   if (topic && poseidon) {
@@ -412,10 +422,6 @@ export function answerMessage(
       citation: mode === 'learning' ? toCitation(poseidon) : null,
     };
   }
-
-  const familyId = familyEntryId(text);
-  const family = familyId ? entryById(index, familyId) : null;
-  if (family) return entryReply(family, mode);
 
   const entry = findEntry(text, index);
 

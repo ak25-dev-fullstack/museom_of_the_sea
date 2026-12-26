@@ -34,6 +34,7 @@ const CONVERSATIONS: Readonly<Record<string, { mode: ChatMode; lines: readonly L
     lines: [
       ['hi my name is Anna, how are you?', 'smallTalk', 'Well met'],
       ['who is your father?', 'answer'],
+      ['who are your enemies?', 'answer', 'Odysseus'],
       ['I love you', 'smallTalk'],
       ['bye', 'smallTalk'],
     ],
