@@ -14,6 +14,7 @@
  * notice instead. A lockout still holds there, so switching modes is no way out.
  */
 import type { ChatMode, ChatReply, ChatState, Mood } from '@museum/shared';
+import { INTRODUCTION_LEAD, SMALL_TALK_LEADS } from './selfReplies.js';
 import { INSULT_TEXT } from './insults.js';
 
 export const PATIENCE_MAX = 100;
@@ -63,6 +64,42 @@ export const NO_PARDON_TEXT: { learning: string; immersion: string } = {
   learning: 'Poseidon already accepted one apology. This time, wait a minute and then try again.',
   immersion: 'You wore out that word the last time, mortal. Now you wait for the tide to turn.',
 };
+
+/**
+ * Said before a museum answer while he is not calm. The line
+ * changes as patience comes back, so it doesn't repeat.
+ */
+export const MOOD_LEADS: Readonly<Record<Exclude<Mood, 'calm'>, readonly string[]>> = {
+  agitated: [
+    'My patience is thin, mortal, but hear this.',
+    'The waves have not settled. Listen, and choose your next words well.',
+    'I answer because I choose to, not because you earned it.',
+  ],
+  furious: [
+    'You dare ask me for tales now? Then listen, and be quick to leave.',
+    'I should let the tide take that question. Hear it once.',
+  ],
+};
+
+/** Friendly opening lines ("Greetings, mortal."). A sharp line takes their place. */
+const FRIENDLY_LEADS: readonly string[] = [
+  SMALL_TALK_LEADS.greeting,
+  SMALL_TALK_LEADS.thanks,
+  INTRODUCTION_LEAD,
+].flatMap((lead) => (lead ? [lead.immersion] : []));
+
+/**
+ * A museum answer in his current mood: a sharp line first, unless he is calm.
+ * It replaces a friendly opening line, so he never snaps and then says hello.
+ */
+export function answerInMood(text: string, patience: number): string {
+  const mood = moodFor(patience);
+  if (mood === 'calm') return text;
+  const leads = MOOD_LEADS[mood];
+  const friendly = FRIENDLY_LEADS.find((lead) => text.startsWith(`${lead} `));
+  const answer = friendly ? text.slice(friendly.length + 1) : text;
+  return `${leads[Math.floor(patience / CALM_GAIN) % leads.length]} ${answer}`;
+}
 
 /** The mood for a patience level. */
 export function moodFor(patience: number): Mood {
@@ -145,8 +182,15 @@ export function applyPatience(
     const text = INSULT_LINES[patience === 0 ? 'furious' : moodBefore];
     return { reply: { ...reply, text }, patience: { ...current, patience, lockedUntil } };
   }
-  patience = Math.min(PATIENCE_MAX, patience + (apology ? INSULT_COST : CALM_GAIN));
-  return { reply, patience: { ...current, patience, lockedUntil } };
+  const gain = apology ? INSULT_COST : CALM_GAIN;
+  const after = Math.min(PATIENCE_MAX, patience + gain);
+  // An apology calms him before he answers. Otherwise he answers in the mood he was in.
+  const moodText =
+    reply.kind === 'answer' ? answerInMood(reply.text, apology ? after : patience) : reply.text;
+  return {
+    reply: { ...reply, text: moodText },
+    patience: { ...current, patience: after, lockedUntil },
+  };
 }
 
 /**
