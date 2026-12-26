@@ -11,6 +11,9 @@ vi.mock('../api/client', async (importOriginal) => ({
   sendChatMessage: vi.fn(),
 }));
 
+// Drawn on a canvas, which jsdom does not have. It has its own tests.
+vi.mock('../components/PoseidonShadow', () => ({ PoseidonShadow: () => null }));
+
 const toLearning = () =>
   fireEvent.click(screen.getByRole('button', { name: /switch to learning mode/i }));
 const toImmersion = () =>

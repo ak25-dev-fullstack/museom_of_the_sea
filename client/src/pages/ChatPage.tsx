@@ -13,6 +13,8 @@ import ModeSwitchModal from '../components/ModeSwitchModal';
 import Nav from '../components/Header';
 import { PoseidonMoodBackdrop } from '../components/PoseidonMoodBackdrop';
 import { WrathBlackout } from '../components/PoseidonRitual';
+import { PoseidonShadow } from '../components/PoseidonShadow';
+import { chooseShadowLook } from '../components/poseidonShadowLooks';
 import StarterChips from '../components/StarterChips';
 import ThinkingIndicator from '../components/ThinkingIndicator';
 import { useMuseumChat } from '../hooks/useMuseum';
@@ -95,6 +97,10 @@ export function ChatPage() {
         isLocked={isLocked}
         isWrathMode={wrathMode}
         isWrathBlackout={isWrathBlackout}
+      />
+      <PoseidonShadow
+        look={chooseShadowLook({ mood, mode, isLocked, isWrathBlackout })}
+        isThinking={isThinking}
       />
       <Nav onNewAudience={handleNewAudience} />
       <div className="visit__scroll">
