@@ -9,6 +9,7 @@ import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/museumOfTheSea';
 import { MAX_MESSAGE_LENGTH } from '../utils/messageLimit';
 import CitationBox from './CitationBox';
+import CopyButton from './CopyButton';
 import Trident from './icons/Trident';
 import SpokenText from './SpokenText';
 import './MessageBubble.css';
@@ -169,28 +170,14 @@ export default function MessageBubble({
               </svg>
             </button>
 
-            <button
-              type="button"
-              className="user-action-btn"
-              onClick={() => onCopy?.(message.text)}
-              aria-label="Copy message"
+            <CopyButton
+              text={message.text}
+              onCopy={onCopy}
+              label="Copy message"
               title="Copy"
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-              </svg>
-            </button>
+              className="user-action-btn"
+              iconSize={16}
+            />
 
             <button
               type="button"
@@ -309,28 +296,14 @@ export default function MessageBubble({
       </div>
 
       <div className="poseidon-node-actions" role="toolbar" aria-label="Poseidon message actions">
-        <button
-          type="button"
-          className="copy-icon-btn node-action-btn"
-          onClick={() => onCopy?.(message.text)}
-          aria-label={`Copy ${GUIDE_NAME}'s reply`}
+        <CopyButton
+          text={message.text}
+          onCopy={onCopy}
+          label={`Copy ${GUIDE_NAME}'s reply`}
           title="Copy reply"
-        >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-          </svg>
-        </button>
+          className="copy-icon-btn node-action-btn"
+          iconSize={14}
+        />
 
         {hasCitations && (
           <button
