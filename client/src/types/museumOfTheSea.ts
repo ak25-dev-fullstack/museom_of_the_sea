@@ -13,8 +13,9 @@ export type TributeLevel = 'minor' | 'medium' | 'grand';
 export interface ChatCitation {
   id: string;
   title: string;
+  /** The entry's exhibit topic, e.g. `Deep-Sea Exploration`. Not a quote from the source. */
+  topic: string;
   source: string;
-  snippet: string;
 }
 
 export interface ChatMessage {

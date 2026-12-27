@@ -17,7 +17,7 @@ export default function CitationBox({ id, citations }: CitationBoxProps) {
               <strong className="citation-title">{citation.title}</strong>
               <span className="citation-source">{citation.source}</span>
             </div>
-            <p className="citation-snippet">"{citation.snippet}"</p>
+            <p className="citation-snippet">"{citation.topic}"</p>
           </li>
         ))}
       </ul>
