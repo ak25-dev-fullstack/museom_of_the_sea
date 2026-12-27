@@ -13,24 +13,35 @@
 /** Overall volume when sound is on (0–1). Kept low so the guide's voice is heard over it. */
 const MASTER_VOLUME = 0.35;
 
+/** How long the end of a noise loop blends into its start, in seconds. */
+const LOOP_BLEND_SECONDS = 0.5;
+
 /**
- * Fills a buffer with noise.
+ * Fills a buffer with noise that loops without a seam. Deep noise drifts, so its last sample is
+ * far from its first, and the jump between them would be heard as a thump on every loop. Some
+ * extra noise is made past the end and blended into the start, so the end carries on into it.
  *
  * @param ctx - Audio context that will play the buffer.
  * @param seconds - Length of the buffer.
  * @param brown - `true` for deep "brown" noise (rumble), `false` for white noise (hiss).
  */
 function createNoiseBuffer(ctx: AudioContext, seconds: number, brown: boolean): AudioBuffer {
-  const buffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * seconds), ctx.sampleRate);
+  const length = Math.floor(ctx.sampleRate * seconds);
+  const blend = Math.floor(ctx.sampleRate * LOOP_BLEND_SECONDS);
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
   const data = buffer.getChannelData(0);
   let last = 0;
-  for (let i = 0; i < data.length; i++) {
+  for (let i = 0; i < length + blend; i++) {
     const white = Math.random() * 2 - 1;
-    if (brown) {
-      last = (last + 0.02 * white) / 1.02;
-      data[i] = last * 3.5;
+    last = (last + 0.02 * white) / 1.02;
+    const sample = brown ? last * 3.5 : white;
+    if (i < length) {
+      data[i] = sample;
     } else {
-      data[i] = white;
+      // Sine and cosine keep the loudness even through the blend.
+      const angle = (((i - length) / blend) * Math.PI) / 2;
+      const start = data[i - length] ?? 0;
+      data[i - length] = sample * Math.cos(angle) + start * Math.sin(angle);
     }
   }
   return buffer;
@@ -60,7 +71,7 @@ export class StormAudio {
 
     this.ctx = ctx;
     this.master = master;
-    this.brownNoise = createNoiseBuffer(ctx, 8, true);
+    this.brownNoise = createNoiseBuffer(ctx, 16, true);
     this.whiteNoise = createNoiseBuffer(ctx, 4, false);
 
     this.startSea();
