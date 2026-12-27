@@ -25,7 +25,8 @@ describe('suggestionFor', () => {
     ['creature_medusa', 'Tell me about Medusa'],
     ['god_aphrodite', 'Tell me about Aphrodite'],
     ['creature_sirens', 'Tell me about the Sirens'],
-  ])('uses the short name of %s', (id, question) => {
+    ['ocean_salt_origin', 'Why is the sea salty?'],
+  ])('asks for %s in a few words', (id, question) => {
     expect(suggestionFor(entries.find((entry) => entry.id === id)!)).toBe(question);
   });
 
@@ -35,6 +36,25 @@ describe('suggestionFor', () => {
       expect(answerMessage(suggestionFor(entry), 'learning', index).citation?.entryId).toBe(id);
     },
   );
+
+  // A chip is clicked right after another answer, so it must not read as a follow-up to it.
+  it.each(['learning', 'immersion'] as const)(
+    'is answered by its own entry after any other answer in %s mode',
+    (mode) => {
+      const wrong = entries.flatMap((entry) =>
+        entries
+          .filter(
+            (last) => respond(suggestionFor(entry), mode, index, last.id).entryId !== entry.id,
+          )
+          .map((last) => `${suggestionFor(entry)} (after ${last.id})`),
+      );
+      expect(wrong).toEqual([]);
+    },
+  );
+
+  it('fits on a chip', () => {
+    expect(entries.map(suggestionFor).filter((question) => question.length > 45)).toEqual([]);
+  });
 });
 
 describe('respond', () => {
@@ -66,7 +86,7 @@ describe('respond', () => {
   it('fills up a small topic with starters, never the entry just answered', () => {
     expect(respond('Who are you?', 'immersion', index).suggestions).toEqual([
       'Tell me about Medusa',
-      'Tell me about the Sinking of RMS Titanic and the SOLAS Treaty',
+      'What happened to the Titanic?',
     ]);
   });
 
