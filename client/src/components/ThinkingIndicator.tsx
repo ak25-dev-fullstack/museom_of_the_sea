@@ -10,7 +10,7 @@ import './ThinkingIndicator.css';
 /** The guide's avatar with three bouncing dots. */
 export default function ThinkingIndicator() {
   return (
-    <div className="thinking-row" role="status" aria-live="polite">
+    <div className="thinking-row">
       <div className="thinking-avatar">
         <Trident size={18} className="thinking-avatar-icon" />
       </div>
