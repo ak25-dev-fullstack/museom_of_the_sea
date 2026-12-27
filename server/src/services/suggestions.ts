@@ -38,17 +38,17 @@ export function suggestionFor(entry: ContentEntry): string {
 }
 
 /**
- * Suggestions after a reply.
+ * The entries to suggest after a reply.
  *
  * @param reply - The reply just given.
  * @param entryId - The entry it answered with, or null. In Immersion Mode the
  *   reply has no citation, so the caller passes the id it found.
  */
-export function suggestNext(
+export function entriesNext(
   reply: ChatReply,
   entryId: string | null,
   index: SearchIndex,
-): string[] {
+): ContentEntry[] {
   if (reply.kind === 'insult' || reply.kind === 'care') return [];
   const entries = index.entries.map((item) => item.entry);
   const current = entryId ? entries.find((entry) => entry.id === entryId) : undefined;
@@ -60,5 +60,14 @@ export function suggestNext(
     const others = [...sameTopic.slice(at + 1), ...sameTopic.slice(0, at)];
     picks = [...others, ...starters.filter((entry) => !sameTopic.includes(entry))];
   }
-  return picks.slice(0, SUGGESTION_COUNT).map(suggestionFor);
+  return picks.slice(0, SUGGESTION_COUNT);
+}
+
+/** The same entries as questions, for the `suggestions` of a reply. */
+export function suggestNext(
+  reply: ChatReply,
+  entryId: string | null,
+  index: SearchIndex,
+): string[] {
+  return entriesNext(reply, entryId, index).map(suggestionFor);
 }
