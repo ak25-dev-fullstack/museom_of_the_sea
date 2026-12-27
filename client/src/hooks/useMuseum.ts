@@ -70,6 +70,8 @@ export function useMuseumChat() {
   const [mode, setMode] = useState<ChatMode>('immersion');
   const [messages, setMessages] = useState<ChatMessage[]>(() => createOpeningMessages('immersion'));
   const [isThinking, setIsThinking] = useState(false);
+  /** Questions to ask next, from the latest reply. Null until the first reply arrives. */
+  const [suggestions, setSuggestions] = useState<string[] | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [mood, setMood] = useState<Mood>('calm');
   const [lockedUntil, setLockedUntil] = useState<number | null>(null);
@@ -149,6 +151,7 @@ export function useMuseumChat() {
       const startedLockout = nextIsLocked && !(isLocked && lockedUntil !== null);
 
       setSessionId(response.sessionId);
+      setSuggestions(response.suggestions);
       setMood(response.state.mood);
       setLockedUntil(nextLockedUntil);
       setNowMs(now);
@@ -334,6 +337,7 @@ export function useMuseumChat() {
     clearVoiceTimers();
     setIsThinking(false);
     setSessionId(null);
+    setSuggestions(null);
     setMood('calm');
     setLockedUntil(null);
     setOfferings([]);
@@ -350,6 +354,7 @@ export function useMuseumChat() {
     mode,
     messages,
     isThinking,
+    suggestions,
     mood,
     isLocked,
     remainingLockoutSeconds,
