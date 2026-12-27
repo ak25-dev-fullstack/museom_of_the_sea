@@ -65,6 +65,7 @@ async function send<T>(path: string, signal: AbortSignal, init?: RequestInit): P
   try {
     payload = await response.json();
   } catch {
+    if (signal.aborted) throw timeoutError();
     payload = null;
   }
 

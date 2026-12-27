@@ -122,6 +122,27 @@ describe('the time limit', () => {
     expect(onError).toHaveBeenCalledWith(expect.objectContaining({ status: 0, code: 'TIMEOUT' }));
   });
 
+  it('stops a reply that starts but never finishes', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init: RequestInit) => {
+        const body = new ReadableStream({
+          start(stream) {
+            stream.enqueue(new TextEncoder().encode('{"sessionId":'));
+            init.signal?.addEventListener('abort', () => stream.error(init.signal?.reason));
+          },
+        });
+        return new Response(body, { status: 200 });
+      }),
+    );
+    const onError = vi.fn();
+    void sendChatMessage('Who is Medusa?', 'learning').catch(onError);
+
+    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+
+    expect(onError).toHaveBeenCalledWith(expect.objectContaining({ status: 0, code: 'TIMEOUT' }));
+  });
+
   it('still returns a slow reply that arrives in time', async () => {
     const reply = { sessionId: 'session-1' };
     vi.stubGlobal(
