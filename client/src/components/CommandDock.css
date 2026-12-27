@@ -151,7 +151,7 @@
   color: var(--text-primary, #f8fafc);
   font-family: inherit;
   font-size: 1rem;
-  line-height: 22px;
+  line-height: 1.375;
   outline: none;
   resize: none;
   padding: 7px 4px;
