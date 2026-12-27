@@ -107,6 +107,11 @@
   word-break: break-word;
 }
 
+/* Keeps the hidden copy of a reply out of text that the visitor selects and copies. */
+.spoken-text-full {
+  user-select: none;
+}
+
 .poseidon-node-actions {
   display: flex;
   align-items: center;

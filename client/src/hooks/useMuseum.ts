@@ -8,6 +8,7 @@ import {
   type OfferingItem,
 } from '../content/tributes';
 import type { ChatCitation, ChatMessage, ChatMode } from '../types/museumOfTheSea';
+import { wait } from '../utils/wait';
 
 /** First message shown at the top of a fresh conversation. */
 export const OPENING_GREETING = 'Speak, mortal. The ocean listens.';
@@ -20,6 +21,9 @@ export const ERROR_REPLY: { learning: string; immersion: string } = {
 
 /** Stages of the dock animation after Poseidon accepts a genuine offering. */
 export type VoiceReturnPhase = 'idle' | 'consecrating' | 'surfacing';
+
+/** Poseidon is seen thinking for at least this long before a reply. Slow replies wait no longer. */
+export const MIN_THINKING_MS = 1000;
 
 const VOICE_RETURN_SURFACE_MS = 750;
 const VOICE_RETURN_SETTLE_MS = 1400;
@@ -78,6 +82,8 @@ export function useMuseumChat() {
   const [voicePhase, setVoicePhase] = useState<VoiceReturnPhase>('idle');
   const [consecratingOffering, setConsecratingOffering] = useState<OfferingItem | null>(null);
   const voiceTimersRef = useRef<number[]>([]);
+  /** Goes up with every New Audience, so a reply to the old conversation can be dropped. */
+  const audienceRef = useRef(0);
 
   const remainingLockoutSeconds =
     lockedUntil === null ? 0 : Math.max(0, Math.ceil((lockedUntil - nowMs) / 1000));
@@ -124,11 +130,19 @@ export function useMuseumChat() {
   }, [wrathBlackoutUntil]);
 
   async function fetchPoseidonReply(userText: string, activeMode: ChatMode) {
+    const audience = audienceRef.current;
+    const askedAt = Date.now();
     setIsThinking(true);
 
     try {
       const response = await sendChatMessage(userText, activeMode, sessionId ?? undefined);
       const { reply } = response;
+      // Someone may need help quickly, so care replies never wait or appear word by word.
+      const isCare = reply.kind === 'care';
+      const thinkingLeft = MIN_THINKING_MS - (Date.now() - askedAt);
+      if (!isCare && thinkingLeft > 0) await wait(thinkingLeft);
+      if (audience !== audienceRef.current) return;
+
       const now = Date.now();
       const nextLockedUntil = response.state.lockedUntil;
       const nextIsLocked = nextLockedUntil !== null && nextLockedUntil > now;
@@ -158,10 +172,13 @@ export function useMuseumChat() {
         mode: activeMode,
         citations: mapReplyCitations(reply.citation, activeMode),
         isFourthWall: activeMode === 'learning' && reply.kind === 'insult',
+        isSpoken: !isCare,
       };
 
       setMessages((prev) => [...prev, poseidonMsg]);
     } catch (error) {
+      if (audience !== audienceRef.current) return;
+
       const errorMsg: ChatMessage = {
         id: `msg-err-${Date.now()}`,
         sender: 'poseidon',
@@ -175,7 +192,7 @@ export function useMuseumChat() {
 
       setMessages((prev) => [...prev, errorMsg]);
     } finally {
-      setIsThinking(false);
+      if (audience === audienceRef.current) setIsThinking(false);
     }
   }
 
@@ -212,6 +229,7 @@ export function useMuseumChat() {
           text: FORBIDDEN_OFFERING_REBUKE_TEXT,
           timestamp: Date.now(),
           mode,
+          isSpoken: true,
         },
       ]);
       return;
@@ -258,6 +276,7 @@ export function useMuseumChat() {
             timestamp: Date.now(),
             mode,
             isTributeAcceptance: true,
+            isSpoken: true,
           },
         ]);
       }
@@ -305,6 +324,7 @@ export function useMuseumChat() {
   }
 
   function resetChat() {
+    audienceRef.current += 1;
     clearVoiceTimers();
     setIsThinking(false);
     setSessionId(null);

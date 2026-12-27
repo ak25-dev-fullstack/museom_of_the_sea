@@ -9,6 +9,7 @@ import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/museumOfTheSea';
 import CitationBox from './CitationBox';
 import Trident from './icons/Trident';
+import SpokenText from './SpokenText';
 import './MessageBubble.css';
 
 interface MessageBubbleProps {
@@ -22,6 +23,8 @@ interface MessageBubbleProps {
   onDelete?: (messageId: string) => void;
   /** Called when the visitor clicks "Switch to Immersion Mode" on a fourth-wall reply in Learning Mode. */
   onSwitchToImmersion?: () => void;
+  /** Called as a new reply appears word by word, so the feed can keep it in view. */
+  onGrow?: () => void;
 }
 
 /**
@@ -38,6 +41,7 @@ export default function MessageBubble({
   onEdit,
   onDelete,
   onSwitchToImmersion,
+  onGrow,
 }: MessageBubbleProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [showCitations, setShowCitations] = useState(false);
@@ -245,7 +249,11 @@ export default function MessageBubble({
       </div>
 
       <div className="poseidon-node-body">
-        <p className="poseidon-node-text">{message.text}</p>
+        {message.isSpoken ? (
+          <SpokenText text={message.text} onGrow={onGrow} />
+        ) : (
+          <p className="poseidon-node-text">{message.text}</p>
+        )}
 
         {hasCitations && showCitations && message.citations && (
           <CitationBox id={citationBoxId} citations={message.citations} />
