@@ -40,11 +40,15 @@
   position: relative;
   z-index: 1;
   flex: 1;
+  /* Starts below the title and the New Audience button. Messages fade out before they reach them. */
+  margin-top: 3.25rem;
   overflow-y: auto;
   overscroll-behavior: contain;
+  mask-image: linear-gradient(to bottom, transparent, #000 1.25rem);
 }
 
 .visit .chat-feed-wrapper {
+  padding-top: 2.25rem;
   padding-bottom: 2rem;
   animation: visit-arrive 0.9s ease-out both;
 }
