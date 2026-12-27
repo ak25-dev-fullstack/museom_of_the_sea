@@ -13,6 +13,9 @@
  * - Any failure (no key, network, timeout, refusal, a bad answer) keeps the
  *   "not found" reply. The visitor never sees an error from it.
  *
+ * The visitor can also ask for a better answer to a question the museum got
+ * wrong (askAgain). The same checks apply, and any failure keeps the old answer.
+ *
  * Claude is reached through an `AskClaude` function (see claudeClient.ts),
  * so tests pass a fake one and never call the real API.
  */
@@ -27,6 +30,14 @@ export interface AiQuestion {
   history?: readonly { role: 'user' | 'assistant'; text: string }[];
   /** The museum entry the visitor was last told about. */
   lastEntry?: { title: string; facts: string } | null;
+  /** Set when the visitor said the museum's answer was not what they asked. */
+  missed?: MissedAnswer;
+}
+
+/** An answer that missed the question, and the museum entry it came from. */
+export interface MissedAnswer {
+  answer: string;
+  entry: { title: string; facts: string } | null;
 }
 
 /** What Claude answers: whether the question is on topic, and the answer. */
@@ -59,6 +70,19 @@ export function aiReply(answer: AiAnswer | null, mode: ChatMode): ChatReply | nu
   return { mode, kind: 'ai', text: answer.answer, matched: false, citation: null };
 }
 
+/** Claude's reply to the question, or null when there is none to show. Never throws. */
+export async function askAgain(
+  question: AiQuestion,
+  askClaude: AskClaude,
+): Promise<ChatReply | null> {
+  try {
+    return aiReply(await askClaude(question), question.mode);
+  } catch (error) {
+    console.error('AI fallback failed:', error);
+    return null;
+  }
+}
+
 /**
  * Replaces a "not found" reply with Claude's answer when there is one.
  * Every other response comes back unchanged, and so do the suggestions.
@@ -71,11 +95,6 @@ export async function withAiFallback<T extends { reply: ChatReply }>(
   askClaude: AskClaude | null,
 ): Promise<T> {
   if (askClaude === null || response.reply.kind !== 'notFound') return response;
-  try {
-    const reply = aiReply(await askClaude(question), question.mode);
-    return reply ? { ...response, reply } : response;
-  } catch (error) {
-    console.error('AI fallback failed:', error);
-    return response;
-  }
+  const reply = await askAgain(question, askClaude);
+  return reply ? { ...response, reply } : response;
 }

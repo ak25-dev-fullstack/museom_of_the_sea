@@ -14,7 +14,13 @@
  */
 import Anthropic from '@anthropic-ai/sdk';
 import type { ChatMode } from '@museum/shared';
-import { parseAiAnswer, type AiAnswer, type AiQuestion, type AskClaude } from './aiFallback.js';
+import {
+  parseAiAnswer,
+  type AiAnswer,
+  type AiQuestion,
+  type AskClaude,
+  type MissedAnswer,
+} from './aiFallback.js';
 
 /** The model the fallback asks. */
 export const AI_MODEL = 'claude-opus-5-5';
@@ -66,12 +72,21 @@ export const MODE_NOTES: Readonly<Record<ChatMode, string>> = {
     'The visitor is in Immersion Mode: answer in the first person as Poseidon, grand and a little proud. Call the visitor "mortal" at most once.',
 };
 
-/** The system prompt: the rules, how to speak, and the entry the visitor was reading. */
-export function systemPrompt({ mode, lastEntry }: AiQuestion): string {
+/** Said when the visitor asks for a better answer: what they were told, and why it may be wrong. */
+function missedNote({ answer, entry }: MissedAnswer): string {
+  const from = entry ? ` It came from the entry "${entry.title}". Its facts: ${entry.facts}` : '';
+  return `\n\nThe museum already answered this question, and the visitor said it was not what they \
+asked. That answer was: "${answer}"${from}
+Work out from the earlier messages what they meant, and answer that. Use the entry only if it \
+fits the question. Do not repeat the answer that missed, and do not apologise for it.`;
+}
+
+/** The system prompt: the rules, how to speak, the entry they were reading, and any answer that missed. */
+export function systemPrompt({ mode, lastEntry, missed }: AiQuestion): string {
   const entry = lastEntry
     ? `\n\nThe visitor was last told about "${lastEntry.title}". The museum's facts: ${lastEntry.facts}`
     : '';
-  return `${SYSTEM_PROMPT}\n\n${MODE_NOTES[mode]}${entry}`;
+  return `${SYSTEM_PROMPT}\n\n${MODE_NOTES[mode]}${entry}${missed ? missedNote(missed) : ''}`;
 }
 
 /** The part of the Anthropic client this file uses. Tests pass a fake one. */

@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import {
+  askAgain,
   MAX_AI_ANSWER_LENGTH,
   aiReply,
   parseAiAnswer,
@@ -88,5 +89,22 @@ describe('withAiFallback', () => {
 
   it('does nothing when the fallback is off (guard)', async () => {
     expect(await withAiFallback(notFound, question, null)).toBe(notFound);
+  });
+});
+
+describe('askAgain', () => {
+  const question = { text: 'What storm?', mode: 'learning' as const };
+
+  it("gives Claude's answer as an AI reply", async () => {
+    const reply = await askAgain(question, async () => ({ onTopic: true, answer: 'The storm.' }));
+    expect(reply).toMatchObject({ kind: 'ai', text: 'The storm.', citation: null });
+  });
+
+  it('gives null when Claude has no answer, is off topic or fails (guard)', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(await askAgain(question, async () => null)).toBeNull();
+    expect(await askAgain(question, async () => ({ onTopic: false, answer: 'No.' }))).toBeNull();
+    expect(await askAgain(question, () => Promise.reject(new Error('timeout')))).toBeNull();
+    error.mockRestore();
   });
 });
