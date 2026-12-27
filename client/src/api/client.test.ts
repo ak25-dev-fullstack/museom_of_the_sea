@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError, sendChatMessage, sendOffering } from './client';
+import { ApiError, REQUEST_TIMEOUT_MS, sendChatMessage, sendOffering } from './client';
 
 function lastBody(): Record<string, unknown> {
   const call = vi.mocked(fetch).mock.calls.at(-1);
@@ -89,4 +89,55 @@ it('posts an offering to the dedicated endpoint without chat text', async () => 
   } finally {
     fetchSpy.mockRestore();
   }
+});
+
+describe('the time limit', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('stops a request that never gets an answer', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        (_url: string, init: RequestInit) =>
+          new Promise((_resolve, reject) => {
+            init.signal?.addEventListener('abort', () => reject(init.signal?.reason));
+          }),
+      ),
+    );
+    const onError = vi.fn();
+    void sendChatMessage('Who is Medusa?', 'learning').catch(onError);
+
+    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS - 1);
+    expect(onError).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(1);
+    expect(onError).toHaveBeenCalledWith(expect.any(ApiError));
+    expect(onError).toHaveBeenCalledWith(expect.objectContaining({ status: 0, code: 'TIMEOUT' }));
+  });
+
+  it('still returns a slow reply that arrives in time', async () => {
+    const reply = { sessionId: 'session-1' };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        () =>
+          new Promise((resolve) => {
+            setTimeout(() => resolve(Response.json(reply)), REQUEST_TIMEOUT_MS - 1);
+          }),
+      ),
+    );
+    const result = sendChatMessage('Who is Medusa?', 'learning');
+
+    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS - 1);
+
+    expect(await result).toEqual(reply);
+    expect(vi.getTimerCount()).toBe(0);
+  });
 });

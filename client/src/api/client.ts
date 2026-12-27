@@ -27,17 +27,37 @@ export class ApiError extends Error {
   }
 }
 
+/** A request is stopped after this long. The server alone may wait 10 seconds for the AI. */
+export const REQUEST_TIMEOUT_MS = 20_000;
+
+function timeoutError(): ApiError {
+  return new ApiError(0, 'TIMEOUT', 'The server took too long to answer.');
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    return await send<T>(path, controller.signal, init);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function send<T>(path: string, signal: AbortSignal, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
       ...init,
+      signal,
       headers: {
         'Content-Type': 'application/json',
         ...init?.headers,
       },
     });
   } catch {
+    if (signal.aborted) throw timeoutError();
     throw new ApiError(0, 'NETWORK_ERROR', 'Could not reach the server.');
   }
 
