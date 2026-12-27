@@ -14,8 +14,11 @@ import { ConsecrationShelf, OfferingShelf } from './PoseidonRitual';
 import ThinkingIndicator from './ThinkingIndicator';
 import './ChatFeed.css';
 
-/** Closer to the end than this (in px) counts as reading the newest message. */
-const NEAR_END = 60;
+/** Closer to the end than this (in px) counts as being at the end. */
+const NEAR_END = 4;
+
+/** The page scrolls the feed, so this is the scrolling element around it. */
+const scrollerOf = (feed: HTMLElement | null) => feed?.closest('.visit__scroll') ?? null;
 
 interface ChatFeedProps {
   /** The messages to display, in order. */
@@ -42,6 +45,10 @@ interface ChatFeedProps {
   consecratingOffering?: OfferingItem | null;
   /** True while a reply is on its way, so the live region can announce it. */
   isThinking?: boolean;
+  /** True while a reply is still appearing word by word. */
+  isSpeaking?: boolean;
+  /** Called with a message id once the whole reply is showing. */
+  onSpoken?: (messageId: string) => void;
 }
 
 export default function ChatFeed({
@@ -57,15 +64,16 @@ export default function ChatFeed({
   onSelectOffering,
   consecratingOffering = null,
   isThinking = false,
+  isSpeaking = false,
+  onSpoken,
 }: ChatFeedProps) {
-  const endRef = useRef<HTMLDivElement>(null);
+  const feedRef = useRef<HTMLElement>(null);
 
   // False once the visitor scrolls up, so a reply that is still appearing does not pull them back.
   const isFollowing = useRef(true);
 
   useEffect(() => {
-    // The page scrolls the feed, so listen on the scrolling element around it.
-    const scroller = endRef.current?.closest('.visit__scroll');
+    const scroller = scrollerOf(feedRef.current);
     if (!scroller) return undefined;
     let lastTop = scroller.scrollTop;
     const handleScroll = () => {
@@ -79,20 +87,25 @@ export default function ChatFeed({
   }, []);
 
   const keepInView = useCallback(() => {
-    if (isFollowing.current) endRef.current?.scrollIntoView?.({ behavior: 'auto', block: 'end' });
+    const scroller = scrollerOf(feedRef.current);
+    if (!scroller || !isFollowing.current) return;
+    const end = scroller.scrollHeight - scroller.clientHeight;
+    // Only ever down, so a new word never pulls the page back up.
+    if (scroller.scrollTop < end) scroller.scrollTop = end;
   }, []);
 
   // Keep the newest message in view.
   useEffect(() => {
     isFollowing.current = true;
-    endRef.current?.scrollIntoView?.({
+    const scroller = scrollerOf(feedRef.current);
+    scroller?.scrollTo?.({
+      top: scroller.scrollHeight,
       behavior: reducedMotion() ? 'auto' : 'smooth',
-      block: 'end',
     });
   }, [messages.length, isLocked, consecratingOffering, isThinking]);
 
   return (
-    <main className="chat-feed-wrapper">
+    <main className="chat-feed-wrapper" ref={feedRef}>
       <div
         className="chat-feed"
         role="log"
@@ -108,6 +121,8 @@ export default function ChatFeed({
             onDelete={onDelete}
             onSwitchToImmersion={onSwitchToImmersion}
             onGrow={keepInView}
+            onSpoken={onSpoken}
+            isBusy={isThinking || isSpeaking}
           />
         ))}
 
@@ -125,7 +140,6 @@ export default function ChatFeed({
 
         {isThinking && <ThinkingIndicator />}
       </div>
-      <div ref={endRef} />
     </main>
   );
 }

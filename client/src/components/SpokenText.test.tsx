@@ -45,6 +45,15 @@ describe('SpokenText', () => {
     expect(visible(container)).toBe(LONG_TEXT);
   });
 
+  it('says when the whole reply is showing', () => {
+    const onDone = vi.fn();
+    render(<SpokenText text={LONG_TEXT} onDone={onDone} />);
+    pass(3000);
+    expect(onDone).not.toHaveBeenCalled();
+    pass(3040);
+    expect(onDone).toHaveBeenCalledOnce();
+  });
+
   it('shows everything at once with reduced motion', () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }));
     const { container } = render(<SpokenText text={LONG_TEXT} />);

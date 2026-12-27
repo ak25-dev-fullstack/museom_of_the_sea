@@ -4,7 +4,7 @@
  * A single row in the chat feed: either a visitor's message or Poseidon's reply.
  */
 
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useRef, useState, type KeyboardEvent } from 'react';
 import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/museumOfTheSea';
 import { MAX_MESSAGE_LENGTH } from '../utils/messageLimit';
@@ -26,6 +26,10 @@ interface MessageBubbleProps {
   onSwitchToImmersion?: () => void;
   /** Called as a new reply appears word by word, so the feed can keep it in view. */
   onGrow?: () => void;
+  /** Called with the message id once the whole reply is showing. */
+  onSpoken?: (messageId: string) => void;
+  /** True until Poseidon has finished answering, so an edit cannot be sent yet. */
+  isBusy?: boolean;
 }
 
 /** A phone number in a care reply, such as "999" or "116 123". */
@@ -47,11 +51,16 @@ export default function MessageBubble({
   onDelete,
   onSwitchToImmersion,
   onGrow,
+  onSpoken,
+  isBusy = false,
 }: MessageBubbleProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [showCitations, setShowCitations] = useState(false);
   const [draftText, setDraftText] = useState(message.text);
   const deleteDialogRef = useRef<HTMLDialogElement>(null);
+
+  const messageId = message.id;
+  const handleSpoken = useCallback(() => onSpoken?.(messageId), [onSpoken, messageId]);
 
   function handleStartEdit() {
     setDraftText(message.text);
@@ -87,7 +96,7 @@ export default function MessageBubble({
 
   if (message.sender === 'user') {
     if (isEditing) {
-      const canSave = draftText.trim().length > 0;
+      const canSave = draftText.trim().length > 0 && !isBusy;
 
       return (
         <div className="message-row message-row-user">
@@ -276,7 +285,7 @@ export default function MessageBubble({
 
       <div className="poseidon-node-body">
         {message.isSpoken ? (
-          <SpokenText text={message.text} onGrow={onGrow} />
+          <SpokenText text={message.text} onGrow={onGrow} onDone={handleSpoken} />
         ) : (
           <p className="poseidon-node-text">{message.text}</p>
         )}

@@ -15,6 +15,8 @@ interface CommandDockProps {
   mode: ChatMode;
   /** True while waiting for Poseidon's reply from the server. */
   isThinking: boolean;
+  /** True while his reply is still appearing. The visitor can type, but not send yet. */
+  isSpeaking?: boolean;
   /** True while `state.lockedUntil` is still in the future. */
   isLocked?: boolean;
   /** Poseidon's mood, used for the dock's boiling water layer. */
@@ -65,6 +67,7 @@ const DOCK_BUBBLES: readonly DockBubbleSpec[] = Array.from({ length: 24 }, (_, i
 export default function CommandDock({
   mode,
   isThinking,
+  isSpeaking = false,
   isLocked = false,
   mood = 'calm',
   voicePhase = 'idle',
@@ -82,7 +85,7 @@ export default function CommandDock({
   const dockUnavailable = isWrathBlackout || voicePhase !== 'idle';
   const dockSubmerged = isWrathBlackout || voicePhase === 'consecrating';
   const isVoiceBlocked = isThinking || dockUnavailable;
-  const canSend = hasText && !isVoiceBlocked;
+  const canSend = hasText && !isVoiceBlocked && !isSpeaking;
   const sealCopy = isLocked
     ? 'The abyss has swallowed your voice'
     : voicePhase === 'consecrating'
@@ -119,10 +122,9 @@ export default function CommandDock({
   }, [isVoiceBlocked]);
 
   function handleSendMessage() {
-    const trimmed = inputText.trim();
-    if (!trimmed || isVoiceBlocked) return;
+    if (!canSend) return;
 
-    onSend(trimmed);
+    onSend(inputText.trim());
     setInputText('');
 
     if (textareaRef.current) {

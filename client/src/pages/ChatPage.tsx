@@ -6,7 +6,7 @@
  * first (ModeSwitchModal) unless the visitor chose "Don't ask again" for
  * that direction this visit.
  */
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import ChatFeed from '../components/ChatFeed';
 import CommandDock from '../components/CommandDock';
 import ModeSwitchModal from '../components/ModeSwitchModal';
@@ -53,6 +53,14 @@ export function ChatPage() {
     resetChat,
   } = useMuseumChat();
   const [pendingMode, setPendingMode] = useState<ChatMode | null>(null);
+
+  /** Ids of the replies that have finished appearing word by word. */
+  const [spokenIds, setSpokenIds] = useState<ReadonlySet<string>>(new Set());
+  const handleSpoken = useCallback((id: string) => {
+    setSpokenIds((ids) => (ids.has(id) ? ids : new Set(ids).add(id)));
+  }, []);
+  // The next question waits until the whole answer is showing.
+  const isSpeaking = messages.some((m) => m.isSpoken && !spokenIds.has(m.id));
 
   //CommandDock's mode toggle calls this. Ask for confirmation first, unless the
   // visitor has ticked "Don't ask again" for this direction.
@@ -136,15 +144,22 @@ export function ChatPage() {
           onSelectOffering={selectOffering}
           consecratingOffering={consecratingOffering}
           isThinking={isThinking}
+          isSpeaking={isSpeaking}
+          onSpoken={handleSpoken}
         />
       </div>
       <footer className="visit-dock">
         {!isLocked && !isCare && !isWrathBlackout && voicePhase === 'idle' && (
-          <StarterChips prompts={prompts} onSelectPrompt={sendMessage} disabled={isThinking} />
+          <StarterChips
+            prompts={prompts}
+            onSelectPrompt={sendMessage}
+            disabled={isThinking || isSpeaking}
+          />
         )}
         <CommandDock
           mode={mode}
           isThinking={isThinking}
+          isSpeaking={isSpeaking}
           isLocked={showLocked}
           mood={shownMood}
           voicePhase={voicePhase}
