@@ -3,6 +3,7 @@ import type { CSSProperties, KeyboardEvent } from 'react';
 import type { Mood } from '@museum/shared';
 import type { VoiceReturnPhase } from '../hooks/useMuseum';
 import type { ChatMode } from '../types/museumOfTheSea';
+import { MAX_MESSAGE_LENGTH } from '../utils/messageLimit';
 import Book from './icons/Book';
 import Trident from './icons/Trident';
 import SendPlane from './icons/SendPlane';
@@ -210,6 +211,7 @@ export default function CommandDock({
               <textarea
                 ref={textareaRef}
                 rows={1}
+                maxLength={MAX_MESSAGE_LENGTH}
                 className="dock-textarea"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
