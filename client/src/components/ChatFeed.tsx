@@ -23,8 +23,8 @@ const scrollerOf = (feed: HTMLElement | null) => feed?.closest('.visit__scroll')
 interface ChatFeedProps {
   /** The messages to display, in order. */
   messages: ChatMessage[];
-  /** Passed down to each message so the Copy button can copy a reply. */
-  onCopy?: (text: string) => void;
+  /** Passed down to each message so the Copy button can copy its text. Resolves to whether it worked. */
+  onCopy?: (text: string) => Promise<boolean>;
   /** Passed down to each message so the Edit action can save a new text. */
   onEdit?: (messageId: string, newText: string) => void;
   /** Passed down to each message so the Delete action can remove it. */

@@ -16,8 +16,8 @@ import './MessageBubble.css';
 interface MessageBubbleProps {
   /** The chat message to display. */
   message: ChatMessage;
-  /** Called with the reply text when the Copy button is clicked. Optional until clipboard copying is wired in. */
-  onCopy?: (text: string) => void;
+  /** Called with the message text when the Copy button is clicked. Resolves to whether it worked. */
+  onCopy?: (text: string) => Promise<boolean>;
   /** Called with the message id and the new text when the visitor saves an edit to their own message. */
   onEdit?: (messageId: string, newText: string) => void;
   /** Called with the message id when the visitor deletes their own message. */
