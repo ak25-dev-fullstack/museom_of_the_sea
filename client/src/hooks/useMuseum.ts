@@ -238,10 +238,13 @@ export function useMuseumChat() {
     if (!sessionId) return;
 
     const tier = offering.tier;
+    const audience = audienceRef.current;
     setIsThinking(true);
 
     try {
       const response = await sendOffering(sessionId, mode, tier);
+      if (audience !== audienceRef.current) return;
+
       const now = Date.now();
       const nextLockedUntil = response.state.lockedUntil;
       const unlocked = nextLockedUntil === null || nextLockedUntil <= now;
@@ -281,6 +284,8 @@ export function useMuseumChat() {
         ]);
       }
     } catch (error) {
+      if (audience !== audienceRef.current) return;
+
       const errorMsg: ChatMessage = {
         id: `msg-err-${Date.now()}`,
         sender: 'poseidon',
@@ -291,7 +296,7 @@ export function useMuseumChat() {
 
       setMessages((prev) => [...prev, errorMsg]);
     } finally {
-      setIsThinking(false);
+      if (audience === audienceRef.current) setIsThinking(false);
     }
   }
 

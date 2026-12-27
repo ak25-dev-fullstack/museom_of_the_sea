@@ -487,6 +487,48 @@ describe('useMuseumChat offerings', () => {
     expect(result.current.mood).toBe('furious');
   });
 
+  it.each(['accepted', 'failed'])(
+    'ignores an offering that is %s after a new audience starts',
+    async (outcome) => {
+      const { result } = renderHook(() => useMuseumChat());
+      await act(async () => {
+        await result.current.sendMessage('Shut up');
+      });
+
+      let finish = () => {};
+      vi.mocked(sendOffering).mockImplementationOnce(
+        () =>
+          new Promise((resolve, reject) => {
+            finish = () =>
+              outcome === 'accepted'
+                ? resolve({
+                    sessionId: 'session-1',
+                    state: { patience: 50, mood: 'agitated', lockedUntil: null },
+                  })
+                : reject(new ApiError(429, 'RATE_LIMITED', 'Try again later.'));
+          }),
+      );
+      act(() => {
+        void result.current.selectOffering(result.current.offerings[0]!);
+      });
+      expect(result.current.isThinking).toBe(true);
+
+      act(() => result.current.resetChat());
+      await act(async () => finish());
+
+      expect(result.current.messages).toHaveLength(1);
+      expect(result.current.mood).toBe('calm');
+      expect(result.current.voicePhase).toBe('idle');
+      expect(result.current.isThinking).toBe(false);
+
+      // The new audience starts its own session.
+      await act(async () => {
+        await result.current.sendMessage('Who is Medusa?');
+      });
+      expect(sentSessionIds()).toEqual([undefined, undefined]);
+    },
+  );
+
   it('keeps the shelf available when the offering request fails', async () => {
     const { result } = renderHook(() => useMuseumChat());
 
