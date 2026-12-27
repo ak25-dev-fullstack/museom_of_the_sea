@@ -84,10 +84,16 @@ export function ChatPage() {
     resetChat();
   }
 
-  function handleCopy(text: string) {
-    navigator.clipboard?.writeText(text).catch((error: unknown) => {
+  /** Resolves to true once the text is on the clipboard, or false if it could not be copied. */
+  async function handleCopy(text: string): Promise<boolean> {
+    try {
+      // Over plain HTTP from another machine there is no `navigator.clipboard`, so this throws.
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (error) {
       console.error('Copy failed:', error);
-    });
+      return false;
+    }
   }
 
   const questions = suggestions ?? STARTER_PROMPTS;

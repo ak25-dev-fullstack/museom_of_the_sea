@@ -269,3 +269,43 @@ describe('ChatPage while he speaks', () => {
     expect(chip()).toBeEnabled();
   });
 });
+
+describe('ChatPage copying a message', () => {
+  beforeEach(() => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  /** Asks a question, copies it, and waits for the message by the button. */
+  async function copyWith(clipboard: { writeText: () => Promise<void> } | undefined) {
+    vi.stubGlobal('navigator', { clipboard });
+    render(<ChatPage />);
+    await ask('answer', 'I am Poseidon.');
+    fireEvent.click(screen.getByRole('button', { name: 'Copy message' }));
+  }
+
+  it('says "Copied" once the text is on the clipboard', async () => {
+    const writeText = vi.fn(async () => undefined);
+    await copyWith({ writeText });
+
+    expect(await screen.findByText('Copied')).toHaveAttribute('role', 'status');
+    expect(writeText).toHaveBeenCalledWith('A message');
+  });
+
+  it('says "Couldn\'t copy" when the browser refuses', async () => {
+    await copyWith({ writeText: () => Promise.reject(new Error('Not allowed')) });
+
+    expect(await screen.findByText("Couldn't copy")).toHaveAttribute('role', 'status');
+  });
+
+  it('says "Couldn\'t copy" when there is no clipboard, as over plain HTTP', async () => {
+    await copyWith(undefined);
+
+    expect(await screen.findByText("Couldn't copy")).toHaveAttribute('role', 'status');
+  });
+});

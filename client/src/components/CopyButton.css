@@ -1,0 +1,21 @@
+.copy-status {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* The message goes at the free end of the row, so the buttons next to it do not move. */
+.user-actions .copy-status {
+  order: -1;
+}
+
+.poseidon-node-actions .copy-status {
+  order: 1;
+}
+
+/* Keeps the row fully visible while there is a message, even when the pointer has left. */
+.user-actions:has(.copy-status:not(:empty)),
+.poseidon-node-actions:has(.copy-status:not(:empty)) {
+  opacity: 1;
+}
