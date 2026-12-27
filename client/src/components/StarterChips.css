@@ -28,6 +28,19 @@
   outline: none;
 }
 
+/* Small screens: smaller chips, so the conversation keeps most of the space. */
+@media (max-width: 640px) {
+  .starter-chips {
+    gap: 0.4rem;
+  }
+
+  .starter-chip {
+    min-height: 32px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.8rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .starter-chip:hover,
   .starter-chip:focus-visible {
