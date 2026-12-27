@@ -56,8 +56,8 @@ export function mapReplyCitations(
   return citation.sources.map((sourceText, index) => ({
     id: `${citation.entryId}-${index}`,
     title: citation.entryName,
+    topic: citation.topic,
     source: sourceText,
-    snippet: citation.topic ?? '',
   }));
 }
 
