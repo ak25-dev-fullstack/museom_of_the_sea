@@ -45,6 +45,10 @@ interface ChatFeedProps {
   consecratingOffering?: OfferingItem | null;
   /** True while a reply is on its way, so the live region can announce it. */
   isThinking?: boolean;
+  /** True while a reply is still appearing word by word. */
+  isSpeaking?: boolean;
+  /** Called with a message id once the whole reply is showing. */
+  onSpoken?: (messageId: string) => void;
 }
 
 export default function ChatFeed({
@@ -60,6 +64,8 @@ export default function ChatFeed({
   onSelectOffering,
   consecratingOffering = null,
   isThinking = false,
+  isSpeaking = false,
+  onSpoken,
 }: ChatFeedProps) {
   const feedRef = useRef<HTMLElement>(null);
 
@@ -115,6 +121,8 @@ export default function ChatFeed({
             onDelete={onDelete}
             onSwitchToImmersion={onSwitchToImmersion}
             onGrow={keepInView}
+            onSpoken={onSpoken}
+            isBusy={isThinking || isSpeaking}
           />
         ))}
 

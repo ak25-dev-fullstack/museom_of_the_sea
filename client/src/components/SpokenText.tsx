@@ -18,9 +18,11 @@ interface SpokenTextProps {
   text: string;
   /** Called each time more words appear, so the feed can keep them in view. */
   onGrow?: () => void;
+  /** Called once the whole reply is showing. */
+  onDone?: () => void;
 }
 
-export default function SpokenText({ text, onGrow }: SpokenTextProps) {
+export default function SpokenText({ text, onGrow, onDone }: SpokenTextProps) {
   // Each word keeps the space after it, so joining them gives back the same text.
   const words = text.match(/\s*\S+\s*/g) ?? [];
   const total = words.length;
@@ -42,6 +44,10 @@ export default function SpokenText({ text, onGrow }: SpokenTextProps) {
   useEffect(() => {
     onGrow?.();
   }, [shown, onGrow]);
+
+  useEffect(() => {
+    if (isDone) onDone?.();
+  }, [isDone, onDone]);
 
   // Both copies stay after the last word: swapping them would make screen readers read it again.
   return (

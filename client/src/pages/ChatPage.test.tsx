@@ -19,6 +19,11 @@ vi.mock('../utils/wait', () => ({ wait: async () => undefined }));
 // Drawn on a canvas, which jsdom does not have. It has its own tests.
 vi.mock('../components/PoseidonShadow', () => ({ PoseidonShadow: () => null }));
 
+// Replies show at once, so the tests stay fast. The "while he speaks" tests turn this off.
+beforeEach(() => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+});
+
 const toLearning = () =>
   fireEvent.click(screen.getByRole('button', { name: /switch to learning mode/i }));
 const toImmersion = () =>
@@ -196,9 +201,11 @@ describe('ChatPage suggested questions', () => {
   it('sends a chip as a message', async () => {
     render(<ChatPage />);
     await ask('answer', 'I am the sea.');
+    const chip = screen.getByRole('button', { name: 'Tell me about Triton' });
+    await waitFor(() => expect(chip).toBeEnabled());
 
     vi.mocked(sendChatMessage).mockRejectedValueOnce(new Error('offline'));
-    fireEvent.click(screen.getByRole('button', { name: 'Tell me about Triton' }));
+    fireEvent.click(chip);
 
     expect(sendChatMessage).toHaveBeenLastCalledWith(
       'Tell me about Triton',
@@ -213,5 +220,52 @@ describe('ChatPage suggested questions', () => {
     render(<ChatPage />);
     await ask('insult', 'Careful, mortal.');
     expect(chips()).not.toBeInTheDocument();
+  });
+});
+
+describe('ChatPage while he speaks', () => {
+  beforeEach(() => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    vi.mocked(sendChatMessage).mockClear();
+  });
+
+  afterEach(cleanup);
+
+  const LONG_REPLY = 'word '.repeat(40).trim();
+  const send = () => screen.getByRole('button', { name: 'Send message' });
+  const chip = () => screen.getByRole('button', { name: 'Tell me about Triton' });
+
+  it('takes the next question only once the whole reply is showing', async () => {
+    const { container } = render(<ChatPage />);
+    await ask('answer', LONG_REPLY);
+
+    // Typing ahead works, but nothing is sent and the text is kept.
+    fireEvent.change(box(), { target: { value: 'Who is Medusa?' } });
+    expect(chip()).toBeDisabled();
+    expect(send()).toBeDisabled();
+    fireEvent.keyDown(box(), { key: 'Enter' });
+    expect(sendChatMessage).toHaveBeenCalledTimes(1);
+    expect(box()).toHaveValue('Who is Medusa?');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Edit message' }));
+    expect(screen.getByRole('button', { name: 'Save and Resend' })).toBeDisabled();
+
+    // A click on the reply shows the rest of it.
+    fireEvent.click(container.querySelector('.spoken-text-full')!.parentElement!);
+    expect(chip()).toBeEnabled();
+    expect(send()).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Save and Resend' })).toBeEnabled();
+  });
+
+  it('does not wait for a reply that was deleted', async () => {
+    HTMLDialogElement.prototype.close = function () {
+      this.removeAttribute('open');
+    };
+    render(<ChatPage />);
+    await ask('answer', LONG_REPLY);
+    expect(chip()).toBeDisabled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'OK', hidden: true }));
+    expect(chip()).toBeEnabled();
   });
 });
