@@ -38,6 +38,7 @@ export function ChatPage() {
     messages,
     isThinking,
     suggestions,
+    regeneration,
     mood,
     isLocked,
     offerings,
@@ -46,6 +47,7 @@ export function ChatPage() {
     voicePhase,
     consecratingOffering,
     sendMessage,
+    regenerate,
     selectOffering,
     editMessage,
     deleteMessage,
@@ -143,6 +145,8 @@ export function ChatPage() {
           onEdit={editMessage}
           onDelete={deleteMessage}
           onSwitchToImmersion={() => handleRequestModeChange('immersion')}
+          regeneration={regeneration}
+          onRegenerate={regenerate}
           isLocked={showLocked}
           isWrathBlackout={isWrathBlackout}
           wrathMode={showWrath}

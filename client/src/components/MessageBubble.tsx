@@ -29,6 +29,10 @@ interface MessageBubbleProps {
   onGrow?: () => void;
   /** Called with the message id once the whole reply is showing. */
   onSpoken?: (messageId: string) => void;
+  /** Called when the visitor says the reply is not what they asked. Left out: no button. */
+  onRegenerate?: () => void;
+  /** True when the visitor asked for a better reply and there was none. */
+  hasNoBetterReply?: boolean;
   /** True until Poseidon has finished answering, so an edit cannot be sent yet. */
   isBusy?: boolean;
 }
@@ -53,6 +57,8 @@ export default function MessageBubble({
   onSwitchToImmersion,
   onGrow,
   onSpoken,
+  onRegenerate,
+  hasNoBetterReply = false,
   isBusy = false,
 }: MessageBubbleProps) {
   const [isEditing, setIsEditing] = useState(false);
@@ -332,6 +338,24 @@ export default function MessageBubble({
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
             </svg>
           </button>
+        )}
+
+        {onRegenerate && (
+          <button
+            type="button"
+            className="node-action-btn regenerate-btn"
+            onClick={onRegenerate}
+            disabled={isBusy}
+          >
+            Not what I asked
+          </button>
+        )}
+
+        {/* There as soon as the button is, because screen readers only announce changes to a status they know. */}
+        {(onRegenerate || hasNoBetterReply) && (
+          <span className="regenerate-status" role="status">
+            {hasNoBetterReply && 'No better answer right now'}
+          </span>
         )}
       </div>
     </div>
