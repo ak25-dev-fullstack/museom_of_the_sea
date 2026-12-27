@@ -187,9 +187,10 @@ describe('ChatPage suggested questions', () => {
   it('swaps the starter questions for those of the latest reply', async () => {
     render(<ChatPage />);
     expect(chipTexts()).toContain('Who are you, Poseidon?');
+    expect(chipTexts().at(-1)).toBe('Surprise me');
 
     await ask('answer', 'I am the sea.', false, ['Tell me about Triton', 'Tell me about Nereus']);
-    expect(chipTexts()).toEqual(['Tell me about Triton', 'Tell me about Nereus']);
+    expect(chipTexts()).toEqual(['Tell me about Triton', 'Tell me about Nereus', 'Surprise me']);
   });
 
   it('sends a chip as a message', async () => {

@@ -29,6 +29,9 @@ const STARTER_PROMPTS = [
   'Why do ocean tides happen?',
 ];
 
+/** Always the last chip. The server answers it with a random museum entry. */
+const SURPRISE_PROMPT = 'Surprise me';
+
 export function ChatPage() {
   const {
     mode,
@@ -78,6 +81,10 @@ export function ChatPage() {
       console.error('Copy failed:', error);
     });
   }
+
+  const questions = suggestions ?? STARTER_PROMPTS;
+  // No questions, as after an insult, means no chips at all.
+  const prompts = questions.length > 0 ? [...questions, SURPRISE_PROMPT] : [];
 
   // After a care reply the page stays calm and quiet, even in a lockout, until his next reply.
   const isCare = messages.findLast((m) => m.sender === 'poseidon')?.kind === 'care';
@@ -133,11 +140,7 @@ export function ChatPage() {
       </div>
       <footer className="visit-dock">
         {!isLocked && !isCare && !isWrathBlackout && voicePhase === 'idle' && (
-          <StarterChips
-            prompts={suggestions ?? STARTER_PROMPTS}
-            onSelectPrompt={sendMessage}
-            disabled={isThinking}
-          />
+          <StarterChips prompts={prompts} onSelectPrompt={sendMessage} disabled={isThinking} />
         )}
         <CommandDock
           mode={mode}
