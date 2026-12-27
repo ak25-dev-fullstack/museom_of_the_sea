@@ -5,13 +5,17 @@ import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ChatMode, ChatResponse, Mood, ReplyKind } from '@museum/shared';
 import { ApiError, sendChatMessage, sendOffering } from '../api/client';
-import { useMuseumChat } from './useMuseum';
+import { wait } from '../utils/wait';
+import { MIN_THINKING_MS, useMuseumChat } from './useMuseum';
 
 vi.mock('../api/client', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api/client')>()),
   sendChatMessage: vi.fn(),
   sendOffering: vi.fn(),
 }));
+
+// Skips the thinking time, so the tests stay fast. Its own tests below check it.
+vi.mock('../utils/wait', () => ({ wait: vi.fn(async () => undefined) }));
 
 let replyCount = 0;
 
@@ -548,5 +552,77 @@ describe('useMuseumChat offerings', () => {
     expect(result.current.isLocked).toBe(false);
     expect(result.current.offerings).toEqual([]);
     expect(result.current.isWrathBlackout).toBe(false);
+  });
+});
+
+describe('useMuseumChat thinking time', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.mocked(sendChatMessage).mockReset();
+    vi.mocked(sendChatMessage).mockImplementation(async () => makeResponse('session-1'));
+    vi.mocked(wait).mockImplementation((ms) => new Promise((done) => setTimeout(done, ms)));
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    vi.mocked(wait).mockImplementation(async () => undefined);
+  });
+
+  /** Sends a message, then lets `ms` pass. */
+  async function askAndWait(
+    result: { current: ReturnType<typeof useMuseumChat> },
+    ms: number,
+  ): Promise<void> {
+    await act(async () => {
+      void result.current.sendMessage('Who is Medusa?');
+      await vi.advanceTimersByTimeAsync(ms);
+    });
+  }
+
+  it('thinks for the whole minimum time before a fast reply', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+
+    await askAndWait(result, MIN_THINKING_MS - 1);
+    expect(result.current.isThinking).toBe(true);
+    expect(result.current.messages).toHaveLength(2);
+
+    await act(() => vi.advanceTimersByTimeAsync(1));
+    expect(result.current.isThinking).toBe(false);
+    expect(result.current.messages.at(-1)).toMatchObject({
+      text: 'The sea remembers.',
+      isSpoken: true,
+    });
+  });
+
+  it('adds no wait to a slow reply', async () => {
+    vi.mocked(sendChatMessage).mockImplementation(
+      () => new Promise((done) => setTimeout(() => done(makeResponse('session-1')), 1500)),
+    );
+    const { result } = renderHook(() => useMuseumChat());
+
+    await askAndWait(result, 1500);
+    expect(result.current.isThinking).toBe(false);
+    expect(result.current.messages).toHaveLength(3);
+  });
+
+  it('shows a care reply at once and all together', async () => {
+    vi.mocked(sendChatMessage).mockResolvedValue(makeResponse('session-1', 'calm', 'care'));
+    const { result } = renderHook(() => useMuseumChat());
+
+    await askAndWait(result, 0);
+    expect(result.current.isThinking).toBe(false);
+    expect(result.current.messages.at(-1)).toMatchObject({ sender: 'poseidon', isSpoken: false });
+  });
+
+  it('drops a reply that was on its way when a new audience starts', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+
+    await askAndWait(result, 500);
+    act(() => result.current.resetChat());
+    await act(() => vi.advanceTimersByTimeAsync(MIN_THINKING_MS));
+
+    expect(result.current.messages).toHaveLength(1);
+    expect(result.current.isThinking).toBe(false);
   });
 });

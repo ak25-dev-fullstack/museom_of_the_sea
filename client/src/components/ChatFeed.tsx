@@ -4,18 +4,18 @@
  * The centred chat column that lists every message in the conversation.
  */
 
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { GUIDE_NAME } from '../content/guide';
 import type { OfferingItem } from '../content/tributes';
 import type { ChatMessage } from '../types/museumOfTheSea';
+import { reducedMotion } from '../utils/reducedMotion';
 import MessageBubble from './MessageBubble';
 import { ConsecrationShelf, OfferingShelf } from './PoseidonRitual';
 import ThinkingIndicator from './ThinkingIndicator';
 import './ChatFeed.css';
 
-/** Whether the visitor has asked the OS to reduce motion. */
-const reducedMotion = () =>
-  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+/** Closer to the end than this (in px) counts as reading the newest message. */
+const NEAR_END = 60;
 
 interface ChatFeedProps {
   /** The messages to display, in order. */
@@ -60,8 +60,31 @@ export default function ChatFeed({
 }: ChatFeedProps) {
   const endRef = useRef<HTMLDivElement>(null);
 
+  // False once the visitor scrolls up, so a reply that is still appearing does not pull them back.
+  const isFollowing = useRef(true);
+
+  useEffect(() => {
+    // The page scrolls the feed, so listen on the scrolling element around it.
+    const scroller = endRef.current?.closest('.visit__scroll');
+    if (!scroller) return undefined;
+    let lastTop = scroller.scrollTop;
+    const handleScroll = () => {
+      const { scrollTop, scrollHeight, clientHeight } = scroller;
+      if (scrollHeight - scrollTop - clientHeight < NEAR_END) isFollowing.current = true;
+      else if (scrollTop < lastTop) isFollowing.current = false;
+      lastTop = scrollTop;
+    };
+    scroller.addEventListener('scroll', handleScroll, { passive: true });
+    return () => scroller.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const keepInView = useCallback(() => {
+    if (isFollowing.current) endRef.current?.scrollIntoView?.({ behavior: 'auto', block: 'end' });
+  }, []);
+
   // Keep the newest message in view.
   useEffect(() => {
+    isFollowing.current = true;
     endRef.current?.scrollIntoView?.({
       behavior: reducedMotion() ? 'auto' : 'smooth',
       block: 'end',
@@ -84,6 +107,7 @@ export default function ChatFeed({
             onEdit={onEdit}
             onDelete={onDelete}
             onSwitchToImmersion={onSwitchToImmersion}
+            onGrow={keepInView}
           />
         ))}
 

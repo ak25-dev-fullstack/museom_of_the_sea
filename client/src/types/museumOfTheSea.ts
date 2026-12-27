@@ -28,6 +28,8 @@ export interface ChatMessage {
   isEasterEgg?: boolean;
   /** True when Poseidon breaks character in Learning Mode; shows the "Switch to Immersion Mode" button. */
   isFourthWall?: boolean;
+  /** True for replies that appear word by word. Care replies, errors and the greeting do not. */
+  isSpoken?: boolean;
 }
 
 export interface TributeOffering {
