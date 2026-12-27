@@ -1,8 +1,8 @@
 /**
  * @module StarterChips
  *
- * Example questions the visitor can tap instead of typing. The server sends
- * suggestions that its matcher understands (`suggestions` in each view).
+ * Questions the visitor can tap instead of typing: fixed ones before the first
+ * reply, then the `suggestions` the server sends with each reply.
  */
 import './StarterChips.css';
 

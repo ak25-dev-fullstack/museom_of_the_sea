@@ -2,7 +2,7 @@
 // The client has no shared test setup, so this file sets up its own DOM.
 import '@testing-library/jest-dom/vitest';
 import type { ChatResponse, ReplyKind } from '@museum/shared';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { sendChatMessage } from '../api/client';
 import { MODE_SWITCH_SKIP_KEY } from '../utils/modeSwitchChoice';
@@ -23,6 +23,32 @@ const toLearning = () =>
   fireEvent.click(screen.getByRole('button', { name: /switch to learning mode/i }));
 const toImmersion = () =>
   fireEvent.click(screen.getByRole('button', { name: /switch to immersion mode/i }));
+
+const box = () => screen.getByRole('textbox', { name: 'Message Poseidon' });
+const chips = () => screen.queryByRole('group', { name: 'Suggested questions' });
+const shelf = () => screen.queryByRole('group', { name: 'Altar Offerings' });
+
+async function ask(
+  kind: ReplyKind,
+  text: string,
+  locked = false,
+  suggestions = ['Tell me about Triton'],
+) {
+  const response: ChatResponse = {
+    reply: { mode: 'immersion', kind, text, matched: false, citation: null },
+    suggestions: kind === 'care' || kind === 'insult' || locked ? [] : suggestions,
+    sessionId: 'session-1',
+    state: {
+      patience: locked ? 0 : 100,
+      mood: locked ? 'furious' : 'calm',
+      lockedUntil: locked ? Date.now() + 60_000 : null,
+    },
+  };
+  vi.mocked(sendChatMessage).mockResolvedValueOnce(response);
+  fireEvent.change(box(), { target: { value: 'A message' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
+  await screen.findAllByText(text);
+}
 
 describe('ChatPage mode switch warning', () => {
   beforeEach(() => {
@@ -110,27 +136,6 @@ describe('ChatPage mode switch warning', () => {
 describe('ChatPage care replies', () => {
   afterEach(cleanup);
 
-  const box = () => screen.getByRole('textbox', { name: 'Message Poseidon' });
-  const chips = () => screen.queryByRole('group', { name: 'Suggested questions' });
-  const shelf = () => screen.queryByRole('group', { name: 'Altar Offerings' });
-
-  async function ask(kind: ReplyKind, text: string, locked = false) {
-    const response: ChatResponse = {
-      reply: { mode: 'immersion', kind, text, matched: false, citation: null },
-      suggestions: [],
-      sessionId: 'session-1',
-      state: {
-        patience: locked ? 0 : 100,
-        mood: locked ? 'furious' : 'calm',
-        lockedUntil: locked ? Date.now() + 60_000 : null,
-      },
-    };
-    vi.mocked(sendChatMessage).mockResolvedValueOnce(response);
-    fireEvent.change(box(), { target: { value: 'A message' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
-    await screen.findAllByText(text);
-  }
-
   it.each(['learning', 'immersion'])(
     'hides the chips until the next reply in %s mode',
     async (mode) => {
@@ -168,5 +173,45 @@ describe('ChatPage care replies', () => {
     await ask('locked', 'Still silence.', true);
     expect(shelf()).toBeInTheDocument();
     expect(page).toHaveAttribute('data-locked', 'true');
+  });
+});
+
+describe('ChatPage suggested questions', () => {
+  afterEach(cleanup);
+
+  const chipTexts = () =>
+    within(screen.getByRole('group', { name: 'Suggested questions' }))
+      .getAllByRole('button')
+      .map((chip) => chip.textContent);
+
+  it('swaps the starter questions for those of the latest reply', async () => {
+    render(<ChatPage />);
+    expect(chipTexts()).toContain('Who are you, Poseidon?');
+    expect(chipTexts().at(-1)).toBe('Surprise me');
+
+    await ask('answer', 'I am the sea.', false, ['Tell me about Triton', 'Tell me about Nereus']);
+    expect(chipTexts()).toEqual(['Tell me about Triton', 'Tell me about Nereus', 'Surprise me']);
+  });
+
+  it('sends a chip as a message', async () => {
+    render(<ChatPage />);
+    await ask('answer', 'I am the sea.');
+
+    vi.mocked(sendChatMessage).mockRejectedValueOnce(new Error('offline'));
+    fireEvent.click(screen.getByRole('button', { name: 'Tell me about Triton' }));
+
+    expect(sendChatMessage).toHaveBeenLastCalledWith(
+      'Tell me about Triton',
+      'immersion',
+      'session-1',
+    );
+    // A failed reply keeps the chips that were there.
+    await waitFor(() => expect(chipTexts()).toContain('Tell me about Triton'));
+  });
+
+  it('shows none after an insult', async () => {
+    render(<ChatPage />);
+    await ask('insult', 'Careful, mortal.');
+    expect(chips()).not.toBeInTheDocument();
   });
 });

@@ -672,3 +672,38 @@ describe('useMuseumChat thinking time', () => {
     expect(result.current.isThinking).toBe(false);
   });
 });
+
+describe('useMuseumChat suggestions', () => {
+  afterEach(cleanup);
+
+  const reply = (suggestions: string[], kind: ReplyKind = 'answer') =>
+    vi
+      .mocked(sendChatMessage)
+      .mockResolvedValueOnce({ ...makeResponse('session-1', 'calm', kind), suggestions });
+
+  it('keeps those of the latest reply, and forgets them on New Audience', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+    expect(result.current.suggestions).toBeNull();
+
+    reply(['Tell me about Triton']);
+    await act(() => result.current.sendMessage('Who is Poseidon?'));
+    expect(result.current.suggestions).toEqual(['Tell me about Triton']);
+
+    reply([], 'insult');
+    await act(() => result.current.sendMessage('You fool'));
+    expect(result.current.suggestions).toEqual([]);
+
+    act(() => result.current.resetChat());
+    expect(result.current.suggestions).toBeNull();
+  });
+
+  it('keeps the previous ones when a reply fails', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+    reply(['Tell me about Triton']);
+    await act(() => result.current.sendMessage('Who is Poseidon?'));
+
+    vi.mocked(sendChatMessage).mockRejectedValueOnce(new Error('offline'));
+    await act(() => result.current.sendMessage('Who is Triton?'));
+    expect(result.current.suggestions).toEqual(['Tell me about Triton']);
+  });
+});
