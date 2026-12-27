@@ -4,9 +4,9 @@ import '@testing-library/jest-dom/vitest';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ChatMode, ChatResponse, Mood, ReplyKind } from '@museum/shared';
-import { ApiError, sendChatMessage, sendOffering } from '../api/client';
+import { ApiError, REQUEST_TIMEOUT_MS, sendChatMessage, sendOffering } from '../api/client';
 import { wait } from '../utils/wait';
-import { MIN_THINKING_MS, useMuseumChat } from './useMuseum';
+import { ERROR_REPLY, MIN_THINKING_MS, useMuseumChat } from './useMuseum';
 
 vi.mock('../api/client', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api/client')>()),
@@ -670,6 +670,48 @@ describe('useMuseumChat thinking time', () => {
 
     expect(result.current.messages).toHaveLength(1);
     expect(result.current.isThinking).toBe(false);
+  });
+});
+
+describe('useMuseumChat time limit', () => {
+  beforeEach(async () => {
+    const client = await vi.importActual<typeof import('../api/client')>('../api/client');
+    vi.mocked(sendChatMessage).mockReset();
+    vi.mocked(sendChatMessage).mockImplementationOnce(client.sendChatMessage);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        (_url: string, init: RequestInit) =>
+          new Promise((_resolve, reject) => {
+            init.signal?.addEventListener('abort', () => reject(init.signal?.reason));
+          }),
+      ),
+    );
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('shows the error reply when no answer comes, then lets the visitor try again', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      void result.current.sendMessage('Who is Medusa?');
+      await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS - 1);
+    });
+    expect(result.current.isThinking).toBe(true);
+
+    await act(() => vi.advanceTimersByTimeAsync(1));
+    expect(result.current.isThinking).toBe(false);
+    expect(result.current.messages.at(-1)?.text).toBe(ERROR_REPLY.immersion);
+
+    vi.mocked(sendChatMessage).mockResolvedValueOnce(makeResponse('session-1'));
+    await act(() => result.current.sendMessage('Who is Medusa?'));
+    expect(result.current.messages.at(-1)?.text).toBe('The sea remembers.');
   });
 });
 
