@@ -654,7 +654,11 @@ describe('useMuseumChat thinking time', () => {
 
     await askAndWait(result, 0);
     expect(result.current.isThinking).toBe(false);
-    expect(result.current.messages.at(-1)).toMatchObject({ sender: 'poseidon', isSpoken: false });
+    expect(result.current.messages.at(-1)).toMatchObject({
+      sender: 'poseidon',
+      kind: 'care',
+      isSpoken: false,
+    });
   });
 
   it('drops a reply that was on its way when a new audience starts', async () => {

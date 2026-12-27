@@ -1,3 +1,5 @@
+import type { ReplyKind } from '@museum/shared';
+
 export type ChatMode = 'learning' | 'immersion';
 
 export type Sender = 'user' | 'poseidon' | 'system';
@@ -24,6 +26,8 @@ export interface ChatMessage {
   modeAtCreation?: ChatMode;
   citations?: ChatCitation[];
   citation?: string;
+  /** What kind of reply the server sent. Missing on visitor messages and on lines the client writes. */
+  kind?: ReplyKind;
   isTributeAcceptance?: boolean;
   isEasterEgg?: boolean;
   /** True when Poseidon breaks character in Learning Mode; shows the "Switch to Immersion Mode" button. */
