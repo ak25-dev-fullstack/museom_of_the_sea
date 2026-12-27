@@ -28,12 +28,16 @@ interface MessageBubbleProps {
   onGrow?: () => void;
 }
 
+/** A phone number in a care reply, such as "999" or "116 123". */
+const PHONE_NUMBER = /(\d[\d ]*\d)/;
+
 /**
  * Renders one chat message.
  *
  * Visitor messages appear as a right-aligned blue pill, with Edit, Copy and
  * Delete buttons underneath. Poseidon's replies appear on the left with a
- * gold trident badge and a Copy button.
+ * gold trident badge and a Copy button. Care replies (help lines, kind words)
+ * are plain text with no buttons and no animation.
  */
 
 export default function MessageBubble({
@@ -228,6 +232,26 @@ export default function MessageBubble({
             </div>
           </dialog>
         </div>
+      </div>
+    );
+  }
+
+  if (message.kind === 'care') {
+    return (
+      <div className="message-row message-row-poseidon care-reply">
+        <span className="care-reply-name">{GUIDE_NAME}</span>
+        <p className="care-reply-text">
+          {/* Splitting on a captured group puts the phone numbers at the odd positions. */}
+          {message.text.split(PHONE_NUMBER).map((part, index) =>
+            index % 2 === 1 ? (
+              <strong key={index} className="care-reply-number">
+                {part}
+              </strong>
+            ) : (
+              part
+            ),
+          )}
+        </p>
       </div>
     );
   }
