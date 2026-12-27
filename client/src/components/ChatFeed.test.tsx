@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { ChatMessage } from '../types/museumOfTheSea';
 import ChatFeed from './ChatFeed';
@@ -19,7 +19,8 @@ describe('ChatFeed announcements', () => {
     const log = screen.getByRole('log');
     expect(log).toHaveAttribute('aria-live', 'polite');
     expect(log).toHaveTextContent('Visitor: Who is Medusa?');
-    expect(log).toHaveTextContent('Poseidon');
+    // An exact match, so "Poseidon is contemplating" does not count as his name.
+    expect(within(log).getByText('Poseidon')).toBeInTheDocument();
     expect(log).toHaveTextContent('Poseidon is contemplating');
   });
 });
