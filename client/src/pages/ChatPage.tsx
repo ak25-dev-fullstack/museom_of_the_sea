@@ -153,6 +153,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           isWrathBlackout,
         })}
         isThinking={isThinking}
+        onStrike={() => storm.strike()}
       />
       <Nav onNewAudience={handleNewAudience} soundOn={soundOn} onToggleSound={toggleSound} />
       <div className="visit__scroll">
