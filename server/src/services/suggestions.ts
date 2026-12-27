@@ -9,9 +9,8 @@
  * - After anything else: three starter entries, one from each hall.
  * - After an insult or a care reply: none.
  *
- * Every suggestion is "Tell me about <title>", with brackets dropped from the
- * title ("Aphrodite (Venus)" -> "Aphrodite"). A test checks that each such
- * question is answered by its own entry.
+ * Every suggestion is "Tell me about <short name>" ("Medusa, the Mortal Gorgon"
+ * -> "Medusa"). A test checks that each such question is answered by its own entry.
  */
 import type { ChatReply } from '@museum/shared';
 import type { ContentEntry } from '../content/schema.js';
@@ -32,9 +31,14 @@ export function shortTitle(title: string): string {
   return title.replace(/\s*\([^)]*\)/g, '').trim();
 }
 
-/** The question that asks for this entry. */
+/** The name to say in a sentence: "Medusa, the Mortal Gorgon" -> "Medusa". */
+export function shortName(title: string): string {
+  return shortTitle(title).split(',')[0] ?? title;
+}
+
+/** The question that asks for this entry: "Tell me about the Sirens". */
 export function suggestionFor(entry: ContentEntry): string {
-  return `Tell me about ${shortTitle(entry.title)}`;
+  return `Tell me about ${shortName(entry.title).replace(/^The /, 'the ')}`;
 }
 
 /**

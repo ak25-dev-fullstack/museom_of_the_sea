@@ -49,9 +49,8 @@ import {
   nothingMoreText,
   factsInLearningText,
   sameStart,
-  shortName,
 } from './followUps.js';
-import { entriesNext, suggestNext } from './suggestions.js';
+import { entriesNext, shortName, suggestNext } from './suggestions.js';
 import {
   ADDRESS_WORDS,
   FAMILY_ENTRIES,

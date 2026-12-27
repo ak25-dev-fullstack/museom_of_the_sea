@@ -21,6 +21,14 @@ describe('shortTitle', () => {
 });
 
 describe('suggestionFor', () => {
+  it.each([
+    ['creature_medusa', 'Tell me about Medusa'],
+    ['god_aphrodite', 'Tell me about Aphrodite'],
+    ['creature_sirens', 'Tell me about the Sirens'],
+  ])('uses the short name of %s', (id, question) => {
+    expect(suggestionFor(entries.find((entry) => entry.id === id)!)).toBe(question);
+  });
+
   it.each(entries.map((entry) => [entry.id, entry] as const))(
     'is answered by its own entry: %s',
     (id, entry) => {
@@ -34,7 +42,7 @@ describe('respond', () => {
     const { reply, suggestions } = respond('Who is Triton?', 'learning', index);
     expect(reply.citation?.entryId).toBe('god_triton');
     expect(suggestions).toHaveLength(SUGGESTION_COUNT);
-    expect(suggestions).not.toContain('Tell me about Triton, Herald of the Sea');
+    expect(suggestions).not.toContain('Tell me about Triton');
     for (const text of suggestions) {
       const next = answerMessage(text, 'learning', index).citation!.entryId;
       expect(entries.find((entry) => entry.id === next)?.topic).toBe('Sea Deities');
@@ -57,8 +65,8 @@ describe('respond', () => {
 
   it('fills up a small topic with starters, never the entry just answered', () => {
     expect(respond('Who are you?', 'immersion', index).suggestions).toEqual([
-      'Tell me about Medusa, the Mortal Gorgon',
-      'Tell me about The Sinking of RMS Titanic and the SOLAS Treaty',
+      'Tell me about Medusa',
+      'Tell me about the Sinking of RMS Titanic and the SOLAS Treaty',
     ]);
   });
 
