@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { bestSentence, sentencesOf, shortName } from '../../src/services/followUps.js';
+import { bestSentence, sentencesOf } from '../../src/services/followUps.js';
 import { respond } from '../../src/services/chatService.js';
+import { shortName } from '../../src/services/suggestions.js';
 
 const TITANIC = 'rms_titanic_solas_1912';
 const ask = (text: string, last: string, mode: 'learning' | 'immersion' = 'learning') =>

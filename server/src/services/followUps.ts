@@ -10,7 +10,7 @@
 import type { ChatMode } from '@museum/shared';
 import type { ContentEntry } from '../content/schema.js';
 import { tokenise } from '../engine/tokenise.js';
-import { shortTitle } from './suggestions.js';
+import { shortName } from './suggestions.js';
 
 /** What a message can want from the last answer. */
 export const ABOUT_ANSWER = ['source', 'repeat', 'simpler'] as const;
@@ -92,11 +92,6 @@ export function bestSentence(question: string, text: string, title: string): str
     }
   }
   return best;
-}
-
-/** The name to say in a sentence: "Medusa, the Mortal Gorgon" -> "Medusa". */
-export function shortName(title: string): string {
-  return shortTitle(title).split(',')[0] ?? title;
 }
 
 /** The entry's text for a mode. */

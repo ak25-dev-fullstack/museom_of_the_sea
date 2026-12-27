@@ -49,9 +49,8 @@ import {
   nothingMoreText,
   factsInLearningText,
   sameStart,
-  shortName,
 } from './followUps.js';
-import { suggestNext } from './suggestions.js';
+import { entriesNext, shortName, suggestNext } from './suggestions.js';
 import {
   ADDRESS_WORDS,
   FAMILY_ENTRIES,
@@ -491,11 +490,9 @@ function asksForWholeEntry(text: string): boolean {
   );
 }
 
-/** The names of what to ask next: "Triton, Herald of the Sea; Hera". */
+/** The names of what to ask next: "Triton; Hera". */
 function othersAfter(reply: ChatReply, entryId: string, index: SearchIndex): string {
-  const names = suggestNext(reply, entryId, index).map((s) =>
-    shortName(s.replace(/^Tell me about /, '')),
-  );
+  const names = entriesNext(reply, entryId, index).map((entry) => shortName(entry.title));
   return names.length > 0 ? names.join('; ') : 'another name';
 }
 
