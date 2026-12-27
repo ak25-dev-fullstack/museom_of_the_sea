@@ -571,6 +571,16 @@ export function lastEntryFacts(
   return entry ? { title: entry.title, facts: entry.historicalContext } : null;
 }
 
+/** Whether the question names this entry: "titanic" is in the Titanic entry's title. */
+export function namesEntry(
+  text: string,
+  entryId: string,
+  index: SearchIndex = getSearchIndex(),
+): boolean {
+  const title = tokenise(entryById(index, entryId)?.title ?? '');
+  return tokenise(text).some((word) => title.some((other) => sameStart(word, other)));
+}
+
 /** The reply and suggestions of the chat body, plus the entry the reply came from. */
 export interface ChatAnswer extends Pick<ChatResponse, 'reply' | 'suggestions'> {
   /** The entry the reply came from, in either mode. Null when it wasn't an entry. */
@@ -581,7 +591,7 @@ export interface ChatAnswer extends Pick<ChatResponse, 'reply' | 'suggestions'> 
  * The opening line for a message that asks for a surprise: '' for "Surprise me",
  * "Hello!" for "Hi, surprise me". Null when it doesn't ask for a surprise.
  */
-function surpriseLead(text: string, mode: ChatMode): string | null {
+export function surpriseLead(text: string, mode: ChatMode): string | null {
   if (wantsSurprise(text)) return '';
   const afterName = afterIntroduction(text);
   if (afterName && wantsSurprise(afterName)) return INTRODUCTION_LEAD[mode];

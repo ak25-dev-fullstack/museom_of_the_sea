@@ -37,6 +37,7 @@ function makeResponse(
     suggestions: [],
     sessionId,
     state: { patience, mood, lockedUntil },
+    canRegenerate: false,
   };
 }
 

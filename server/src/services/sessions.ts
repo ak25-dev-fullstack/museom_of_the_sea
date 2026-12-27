@@ -9,6 +9,7 @@
  * A server restart forgets them all, which is fine for a museum visit.
  */
 import { randomUUID } from 'node:crypto';
+import type { ChatMode } from '@museum/shared';
 import { START_PATIENCE, type Patience } from './patience.js';
 
 /** One message in the conversation. */
@@ -29,6 +30,24 @@ export function addTurns(history: readonly Turn[], question: string, reply: stri
   return [...history, ...added].slice(-HISTORY_TURNS);
 }
 
+/** Puts a better reply in place of the last one that said `oldReply`. */
+export function replaceReply(history: readonly Turn[], oldReply: string, reply: string): Turn[] {
+  const index = history.findLastIndex(
+    (turn) => turn.role === 'assistant' && turn.text === oldReply,
+  );
+  return history.map((turn, i) => (i === index ? { ...turn, text: reply } : turn));
+}
+
+/** The last question, kept so the visitor can ask for a better answer to it. */
+export interface Retry {
+  text: string;
+  mode: ChatMode;
+  /** The entry the answer came from, or null for "not found". */
+  entryId: string | null;
+  /** The entry the visitor was last told about before that. */
+  previousEntryId: string | null;
+}
+
 /** What the server remembers about one visitor. */
 export interface Session {
   id: string;
@@ -40,6 +59,8 @@ export interface Session {
   recentLines: string[];
   /** Poseidon's patience with this visitor. */
   patience: Patience;
+  /** Null when the last reply can't be answered again, or already was. */
+  retry: Retry | null;
   /** When the visitor last sent a message (ms since 1970). */
   updatedAt: number;
 }
@@ -74,6 +95,7 @@ export class SessionStore {
       history: [],
       recentLines: [],
       patience: START_PATIENCE,
+      retry: null,
       updatedAt: this.now(),
     };
   }

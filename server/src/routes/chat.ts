@@ -3,6 +3,8 @@
  *
  * `POST /api/chat`: the visitor sends a message and gets Poseidon's reply.
  * When no entry answers, the AI fallback may (see ai/aiFallback.ts).
+ * `POST /api/chat/regenerate`: the last answer was not what the visitor asked,
+ * so Claude answers that question instead. Only when the AI fallback is on.
  * `POST /api/chat/offering`: the visitor picks an offering, which ends a lockout.
  * Each visitor has a session (see services/sessions.ts) for follow-ups and
  * for Poseidon's patience (see services/patience.ts).
@@ -15,11 +17,19 @@ import type {
   OfferingRequest,
   OfferingResponse,
   OfferingTier,
+  RegenerateRequest,
+  RegenerateResponse,
 } from '@museum/shared';
 import { HttpError } from '../errors.js';
-import { isApology, lastEntryFacts, respond } from '../services/chatService.js';
-import { withAiFallback, type AskClaude } from '../ai/aiFallback.js';
-import { addTurns, SESSION_ID_PATTERN, SessionStore } from '../services/sessions.js';
+import {
+  isApology,
+  lastEntryFacts,
+  namesEntry,
+  respond,
+  surpriseLead,
+} from '../services/chatService.js';
+import { askAgain, withAiFallback, type AskClaude } from '../ai/aiFallback.js';
+import { addTurns, replaceReply, SESSION_ID_PATTERN, SessionStore } from '../services/sessions.js';
 import { RECENT_LINES, varyLine } from '../services/lineVariants.js';
 import { applyOffering, applyPatience, toState } from '../services/patience.js';
 
@@ -111,6 +121,20 @@ export function parseOfferingRequest(body: unknown): OfferingRequest {
   };
 }
 
+/** Checks the body of `POST /api/chat/regenerate` by hand, like parseChatRequest. */
+export function parseRegenerateRequest(body: unknown): RegenerateRequest {
+  const sessionId =
+    typeof body === 'object' && body !== null
+      ? (body as { sessionId?: unknown }).sessionId
+      : undefined;
+  if (typeof sessionId !== 'string' || !SESSION_ID_PATTERN.test(sessionId)) {
+    throw new HttpError(400, 'VALIDATION_ERROR', 'Invalid regenerate request', [
+      'sessionId must be 8-64 letters, digits or dashes',
+    ]);
+  }
+  return { sessionId };
+}
+
 /**
  * Builds the chat router.
  *
@@ -135,6 +159,7 @@ export function createChatRouter(
       ...session,
       lastEntryId: locked ? session.lastEntryId : (answer.entryId ?? session.lastEntryId),
       patience: result.patience,
+      retry: null,
     });
     // A locked reply is never "not found", so it never reaches Claude.
     const { reply, suggestions } = await withAiFallback(
@@ -145,6 +170,11 @@ export function createChatRouter(
     // Care messages are never kept: they are private and must not reach Claude.
     // Read the session again: another message may have changed it meanwhile.
     const varied = varyLine(reply.text, session.recentLines, random);
+    // Museum answers can miss the question. A surprise has no question to miss.
+    const canRegenerate =
+      askClaude !== null &&
+      (reply.kind === 'answer' || reply.kind === 'notFound') &&
+      surpriseLead(text, mode) === null;
     if (reply.kind !== 'care') {
       const latest = sessions.get(session.id);
       sessions.save({
@@ -153,6 +183,9 @@ export function createChatRouter(
         recentLines: varied.line
           ? [...latest.recentLines, varied.line].slice(-RECENT_LINES)
           : latest.recentLines,
+        retry: canRegenerate
+          ? { text, mode, entryId: answer.entryId, previousEntryId: session.lastEntryId }
+          : null,
       });
     }
     const body: ChatResponse = {
@@ -160,8 +193,45 @@ export function createChatRouter(
       suggestions,
       sessionId: session.id,
       state: toState(result.patience),
+      canRegenerate,
     };
     res.json(body);
+  });
+
+  router.post('/regenerate', async (req, res) => {
+    const session = sessions.get(parseRegenerateRequest(req.body).sessionId);
+    const { retry } = session;
+    const missed = session.history.at(-1);
+    if (askClaude === null || retry === null || missed === undefined) {
+      res.json({ reply: null } satisfies RegenerateResponse);
+      return;
+    }
+    // Used up before Claude is asked, so a double click asks only once.
+    sessions.save({ ...session, retry: null });
+    const { text, mode, entryId, previousEntryId } = retry;
+    const reply = await askAgain(
+      {
+        text,
+        mode,
+        history: session.history.slice(0, -2), // without this question and its answer
+        lastEntry: lastEntryFacts(previousEntryId),
+        missed: { answer: missed.text, entry: lastEntryFacts(entryId) },
+      },
+      askClaude,
+    );
+    if (reply) {
+      const latest = sessions.get(session.id);
+      // Follow-ups go back to the entry before, unless the question named this one.
+      const rightEntry = entryId !== null && namesEntry(text, entryId);
+      const isStillLast = latest.lastEntryId === session.lastEntryId;
+      sessions.save({
+        ...latest,
+        lastEntryId:
+          isStillLast && !rightEntry ? (previousEntryId ?? latest.lastEntryId) : latest.lastEntryId,
+        history: replaceReply(latest.history, missed.text, reply.text),
+      });
+    }
+    res.json({ reply } satisfies RegenerateResponse);
   });
 
   // An offering ends a lockout, every time. It is not part of the conversation,

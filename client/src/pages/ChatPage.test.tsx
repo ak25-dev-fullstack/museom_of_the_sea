@@ -48,6 +48,7 @@ async function ask(
       mood: locked ? 'furious' : 'calm',
       lockedUntil: locked ? Date.now() + 60_000 : null,
     },
+    canRegenerate: false,
   };
   vi.mocked(sendChatMessage).mockResolvedValueOnce(response);
   fireEvent.change(box(), { target: { value: 'A message' } });
