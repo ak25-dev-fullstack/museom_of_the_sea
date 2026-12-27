@@ -21,6 +21,7 @@ import type { ChatMode } from '../types/museumOfTheSea';
 import { clearSkipModeSwitchWarning, shouldSkipModeSwitchWarning } from '../utils/modeSwitchChoice';
 import './ChatPage.css';
 
+/** Shown before the first reply. After that, the server suggests what to ask next. */
 const STARTER_PROMPTS = [
   'Who are you, Poseidon?',
   'How deep is the Mariana Trench?',
@@ -33,6 +34,7 @@ export function ChatPage() {
     mode,
     messages,
     isThinking,
+    suggestions,
     mood,
     isLocked,
     offerings,
@@ -132,7 +134,7 @@ export function ChatPage() {
       <footer className="visit-dock">
         {!isLocked && !isCare && !isWrathBlackout && voicePhase === 'idle' && (
           <StarterChips
-            prompts={STARTER_PROMPTS}
+            prompts={suggestions ?? STARTER_PROMPTS}
             onSelectPrompt={sendMessage}
             disabled={isThinking}
           />
