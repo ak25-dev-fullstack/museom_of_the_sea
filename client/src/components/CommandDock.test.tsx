@@ -2,6 +2,7 @@
 // The client has no shared test setup, so this file sets up its own DOM.
 import '@testing-library/jest-dom/vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import CommandDock from './CommandDock';
 
@@ -118,5 +119,20 @@ describe('CommandDock lockout', () => {
     expect(outer).toHaveAttribute('data-wrath', 'true');
     expect(outer).toHaveAttribute('data-wrath-blackout', 'true');
     expect(outer).toHaveAttribute('data-mood', 'furious');
+  });
+});
+
+describe('CommandDock message length', () => {
+  afterEach(cleanup);
+
+  it('stops at the 500 characters the server accepts', async () => {
+    const onSend = vi.fn();
+    render(<CommandDock {...baseProps} onSend={onSend} />);
+
+    await userEvent.click(screen.getByRole('textbox'));
+    await userEvent.paste('a'.repeat(600));
+    await userEvent.keyboard('{Enter}');
+
+    expect(onSend).toHaveBeenCalledWith('a'.repeat(500));
   });
 });

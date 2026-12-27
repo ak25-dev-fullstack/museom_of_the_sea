@@ -7,6 +7,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/museumOfTheSea';
+import { MAX_MESSAGE_LENGTH } from '../utils/messageLimit';
 import CitationBox from './CitationBox';
 import Trident from './icons/Trident';
 import SpokenText from './SpokenText';
@@ -90,6 +91,7 @@ export default function MessageBubble({
             <textarea
               className="user-edit-textarea"
               rows={2}
+              maxLength={MAX_MESSAGE_LENGTH}
               value={draftText}
               aria-label="Edit your message"
               autoFocus
