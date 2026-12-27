@@ -9,7 +9,7 @@
  * saved visit). The visitor can skip straight to the buttons at any time.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { StormAudio } from '../audio/stormAudio';
+import type { StormAudio } from '../audio/stormAudio';
 import { StormScene } from '../components/StormScene';
 import { VoiceCaption } from '../components/VoiceCaption';
 import { INTRO_COPY, INTRO_VOICE, INTRO_VOICE_CAPTIONS } from '../content/intro';
@@ -31,6 +31,8 @@ const STAGE_TIMES: [Stage, number][] = [
 ];
 
 export interface IntroPageProps {
+  /** The storm to play. It carries on after the intro. */
+  storm: StormAudio;
   /** Called when the visitor starts a new visit, with whether they left the sound on. */
   onBegin: (soundOn: boolean) => void;
   /** Called when the visitor continues a saved visit. Omit when there is none. */
@@ -40,17 +42,15 @@ export interface IntroPageProps {
 }
 
 /** Full-screen storm intro that ends with the Begin / Continue choice. */
-export function IntroPage({ onBegin, onContinue, skipToChoices = false }: IntroPageProps) {
+export function IntroPage({ storm, onBegin, onContinue, skipToChoices = false }: IntroPageProps) {
   const [stage, setStage] = useState<Stage>(skipToChoices ? 'choices' : 'gate');
   const [skipped, setSkipped] = useState(skipToChoices);
   const [soundOn, setSoundOn] = useState(false);
-  const audioRef = useRef<StormAudio | null>(null);
   /** The spoken welcome; created on the "Enter" click, when browsers allow sound. */
   const voiceRef = useRef<HTMLAudioElement | null>(null);
   /** The same element, as state, so the captions render once it exists. */
   const [voice, setVoice] = useState<HTMLAudioElement | null>(null);
 
-  const audio = () => (audioRef.current ??= new StormAudio());
   const reached = (s: Stage) => STAGES.indexOf(stage) >= STAGES.indexOf(s);
   /** Moves forward to a stage, never backwards (so skipping is not undone by a timer). */
   const advanceTo = useCallback(
@@ -59,7 +59,7 @@ export function IntroPage({ onBegin, onContinue, skipToChoices = false }: IntroP
     [],
   );
   const started = stage !== 'gate';
-  const strike = useLightning(started, (strength) => audioRef.current?.thunder(strength));
+  const strike = useLightning(started, (strength) => storm.thunder(strength));
 
   // Run the timed sequence once the visitor has entered.
   useEffect(() => {
@@ -76,17 +76,11 @@ export function IntroPage({ onBegin, onContinue, skipToChoices = false }: IntroP
     voiceRef.current?.play().catch(() => undefined);
   }, [titleShown]);
 
-  // Stop the sound when leaving the intro, so the welcome never talks over the room.
-  useEffect(
-    () => () => {
-      audioRef.current?.stop();
-      voiceRef.current?.pause();
-    },
-    [],
-  );
+  // Stop the voice when leaving the intro, so the welcome never talks over the room.
+  useEffect(() => () => voiceRef.current?.pause(), []);
 
   const enter = () => {
-    audio().start();
+    storm.start();
     if (!voiceRef.current) {
       voiceRef.current = new Audio(INTRO_VOICE);
       setVoice(voiceRef.current);
@@ -103,10 +97,10 @@ export function IntroPage({ onBegin, onContinue, skipToChoices = false }: IntroP
 
   const toggleSound = () => {
     if (soundOn) {
-      audio().setMuted(true);
+      storm.setMuted(true);
     } else {
-      audio().start();
-      audio().setMuted(false);
+      storm.start();
+      storm.setMuted(false);
     }
     if (voiceRef.current) voiceRef.current.muted = soundOn;
     setSoundOn(!soundOn);

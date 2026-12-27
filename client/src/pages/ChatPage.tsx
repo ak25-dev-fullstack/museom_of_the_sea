@@ -7,6 +7,8 @@
  * that direction this visit.
  */
 import { useCallback, useState } from 'react';
+import { StormAudio } from '../audio/stormAudio';
+import { chooseStormLevel } from '../audio/stormLevels';
 import ChatFeed from '../components/ChatFeed';
 import CommandDock from '../components/CommandDock';
 import ModeSwitchModal from '../components/ModeSwitchModal';
@@ -17,6 +19,7 @@ import { PoseidonShadow } from '../components/PoseidonShadow';
 import { chooseShadowLook } from '../components/poseidonShadowLooks';
 import StarterChips from '../components/StarterChips';
 import { useMuseumChat } from '../hooks/useMuseum';
+import { useStormSound } from '../hooks/useStormSound';
 import type { ChatMode } from '../types/museumOfTheSea';
 import { clearSkipModeSwitchWarning, shouldSkipModeSwitchWarning } from '../utils/modeSwitchChoice';
 import './ChatPage.css';
@@ -32,7 +35,14 @@ const STARTER_PROMPTS = [
 /** Always the last chip. The server answers it with a random museum entry. */
 const SURPRISE_PROMPT = 'Surprise me';
 
-export function ChatPage() {
+export interface ChatPageProps {
+  /** The storm from the intro. Without one, the page makes its own. */
+  storm?: StormAudio;
+  /** Whether the visitor left the sound on in the intro. */
+  startsWithSound?: boolean;
+}
+
+export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPageProps) {
   const {
     mode,
     messages,
@@ -105,6 +115,15 @@ export function ChatPage() {
   const showLocked = isLocked && !isCare;
   const showWrath = wrathMode && !isCare;
   const shownMood = isCare ? 'calm' : mood;
+  const [storm] = useState(() => introStorm ?? new StormAudio());
+  const stormLevel = chooseStormLevel({
+    mood: shownMood,
+    mode,
+    isLocked: showLocked,
+    isWrathMode: showWrath,
+    isWrathBlackout,
+  });
+  const { soundOn, toggleSound } = useStormSound(storm, stormLevel, startsWithSound);
   const dockSubmerged = showLocked || voicePhase === 'consecrating';
 
   return (
@@ -135,7 +154,7 @@ export function ChatPage() {
         })}
         isThinking={isThinking}
       />
-      <Nav onNewAudience={handleNewAudience} />
+      <Nav onNewAudience={handleNewAudience} soundOn={soundOn} onToggleSound={toggleSound} />
       <div className="visit__scroll">
         <ChatFeed
           messages={messages}
