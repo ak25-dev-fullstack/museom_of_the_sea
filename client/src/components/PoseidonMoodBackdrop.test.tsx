@@ -34,6 +34,14 @@ describe('PoseidonMoodBackdrop', () => {
     expect(status).toHaveTextContent("Poseidon's mood calms.");
   });
 
+  it('shows the calm wash after a care reply without announcing a mood change', () => {
+    const { container, rerender } = render(<PoseidonMoodBackdrop mood="furious" />);
+    rerender(<PoseidonMoodBackdrop mood="furious" isCare />);
+
+    expect(container.querySelector('.poseidon-mood-backdrop')).toHaveAttribute('data-mood', 'calm');
+    expect(screen.getByRole('status')).toHaveTextContent('');
+  });
+
   it('deepens the wash for lockout, full wrath and the blackout', () => {
     const { container, rerender } = render(<PoseidonMoodBackdrop mood="furious" isLocked />);
     const backdrop = container.querySelector('.poseidon-mood-backdrop');

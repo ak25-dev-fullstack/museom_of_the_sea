@@ -170,6 +170,7 @@ export function useMuseumChat() {
         text: reply.text,
         timestamp: Date.now(),
         mode: activeMode,
+        kind: reply.kind,
         citations: mapReplyCitations(reply.citation, activeMode),
         isFourthWall: activeMode === 'learning' && reply.kind === 'insult',
         isSpoken: !isCare,

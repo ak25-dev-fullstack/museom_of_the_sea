@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
 // The client has no shared test setup, so this file sets up its own DOM.
 import '@testing-library/jest-dom/vitest';
+import type { ChatResponse, ReplyKind } from '@museum/shared';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { sendChatMessage } from '../api/client';
 import { MODE_SWITCH_SKIP_KEY } from '../utils/modeSwitchChoice';
 import { ChatPage } from './ChatPage';
 
@@ -10,6 +12,9 @@ vi.mock('../api/client', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api/client')>()),
   sendChatMessage: vi.fn(),
 }));
+
+// Skips the thinking time, so the tests stay fast.
+vi.mock('../utils/wait', () => ({ wait: async () => undefined }));
 
 // Drawn on a canvas, which jsdom does not have. It has its own tests.
 vi.mock('../components/PoseidonShadow', () => ({ PoseidonShadow: () => null }));
@@ -99,5 +104,69 @@ describe('ChatPage mode switch warning', () => {
 
     toLearning();
     expect(screen.getByRole('dialog', { name: 'Switch to Learning Mode?' })).toBeInTheDocument();
+  });
+});
+
+describe('ChatPage care replies', () => {
+  afterEach(cleanup);
+
+  const box = () => screen.getByRole('textbox', { name: 'Message Poseidon' });
+  const chips = () => screen.queryByRole('group', { name: 'Suggested questions' });
+  const shelf = () => screen.queryByRole('group', { name: 'Altar Offerings' });
+
+  async function ask(kind: ReplyKind, text: string, locked = false) {
+    const response: ChatResponse = {
+      reply: { mode: 'immersion', kind, text, matched: false, citation: null },
+      suggestions: [],
+      sessionId: 'session-1',
+      state: {
+        patience: locked ? 0 : 100,
+        mood: locked ? 'furious' : 'calm',
+        lockedUntil: locked ? Date.now() + 60_000 : null,
+      },
+    };
+    vi.mocked(sendChatMessage).mockResolvedValueOnce(response);
+    fireEvent.change(box(), { target: { value: 'A message' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
+    await screen.findAllByText(text);
+  }
+
+  it.each(['learning', 'immersion'])(
+    'hides the chips until the next reply in %s mode',
+    async (mode) => {
+      render(<ChatPage />);
+      if (mode === 'learning') {
+        toLearning();
+        fireEvent.click(screen.getByRole('button', { name: 'Enter Learning Mode' }));
+      }
+      expect(chips()).toBeInTheDocument();
+
+      await ask('care', 'Please talk to someone.');
+      expect(chips()).not.toBeInTheDocument();
+      expect(box()).toBeEnabled();
+
+      await ask('smallTalk', 'You are welcome.');
+      expect(chips()).toBeInTheDocument();
+    },
+  );
+
+  it('puts the lockout and its offerings away, then brings them back', async () => {
+    const { container } = render(<ChatPage />);
+    const page = container.querySelector('.poseidon-page');
+
+    await ask('locked', 'Silence.', true);
+    expect(shelf()).toBeInTheDocument();
+
+    await ask('care', 'Please talk to someone.', true);
+    expect(shelf()).not.toBeInTheDocument();
+    expect(chips()).not.toBeInTheDocument();
+    expect(screen.queryByText('The abyss has swallowed your voice')).not.toBeInTheDocument();
+    expect(page).toHaveAttribute('data-locked', 'false');
+    expect(page).toHaveAttribute('data-mood', 'calm');
+    expect(box()).toBeEnabled();
+
+    await ask('locked', 'Still silence.', true);
+    expect(shelf()).toBeInTheDocument();
+    expect(page).toHaveAttribute('data-locked', 'true');
   });
 });

@@ -107,6 +107,38 @@
   word-break: break-word;
 }
 
+/* Care replies: help lines and kind words. Plain on purpose, with no gold and no motion. */
+.care-reply {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.care-reply-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.care-reply-text {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  user-select: text;
+}
+
+/* Never split over two lines. One tap or click selects the whole number. */
+.care-reply-number {
+  font-size: 1.25em;
+  font-weight: 700;
+  white-space: nowrap;
+  user-select: all;
+}
+
 /* Keeps the hidden copy of a reply out of text that the visitor selects and copies. */
 .spoken-text-full {
   user-select: none;

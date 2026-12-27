@@ -25,3 +25,31 @@ describe('MessageBubble edit box', () => {
     expect(onEdit).toHaveBeenCalledWith('1', 'a'.repeat(500));
   });
 });
+
+describe('MessageBubble care reply', () => {
+  afterEach(cleanup);
+
+  const text = 'Call 999 now. You can talk to Samaritans, free, on 116 123.';
+
+  it.each(['learning', 'immersion'] as const)('is plain, with no buttons, in %s mode', (mode) => {
+    const { container } = render(
+      <MessageBubble
+        message={{ id: '1', sender: 'poseidon', text, timestamp: 1, mode, kind: 'care' }}
+      />,
+    );
+
+    expect(container.querySelector('.care-reply-text')).toHaveTextContent(text);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    // This class carries the entry animation.
+    expect(container.querySelector('.poseidon-node-message')).not.toBeInTheDocument();
+  });
+
+  it('makes each phone number stand out', () => {
+    render(
+      <MessageBubble message={{ id: '1', sender: 'poseidon', text, timestamp: 1, kind: 'care' }} />,
+    );
+
+    expect(screen.getByText('999').tagName).toBe('STRONG');
+    expect(screen.getByText('116 123').tagName).toBe('STRONG');
+  });
+});

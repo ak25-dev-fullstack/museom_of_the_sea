@@ -24,6 +24,8 @@ export interface PoseidonMoodBackdropProps {
   isWrathMode?: boolean;
   /** True during the five second wrath blackout. */
   isWrathBlackout?: boolean;
+  /** True after a care reply: shows the calm wash, but announces nothing, as his mood is the same. */
+  isCare?: boolean;
 }
 
 export function PoseidonMoodBackdrop({
@@ -31,6 +33,7 @@ export function PoseidonMoodBackdrop({
   isLocked = false,
   isWrathMode = false,
   isWrathBlackout = false,
+  isCare = false,
 }: PoseidonMoodBackdropProps) {
   const previousMood = useRef<Mood>(mood);
   const [announcement, setAnnouncement] = useState('');
@@ -46,7 +49,7 @@ export function PoseidonMoodBackdrop({
     <>
       <div
         className="poseidon-mood-backdrop"
-        data-mood={mood}
+        data-mood={isCare ? 'calm' : mood}
         data-locked={isLocked ? 'true' : 'false'}
         data-wrath={isWrathMode ? 'true' : 'false'}
         data-wrath-blackout={isWrathBlackout ? 'true' : 'false'}
