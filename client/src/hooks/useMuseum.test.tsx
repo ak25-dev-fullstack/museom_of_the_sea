@@ -3,8 +3,14 @@
 import '@testing-library/jest-dom/vitest';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ChatMode, ChatResponse, Mood, ReplyKind } from '@museum/shared';
-import { ApiError, REQUEST_TIMEOUT_MS, sendChatMessage, sendOffering } from '../api/client';
+import type { ChatMode, ChatReply, ChatResponse, Mood, ReplyKind } from '@museum/shared';
+import {
+  ApiError,
+  REQUEST_TIMEOUT_MS,
+  regenerateReply,
+  sendChatMessage,
+  sendOffering,
+} from '../api/client';
 import { wait } from '../utils/wait';
 import { ERROR_REPLY, MIN_THINKING_MS, useMuseumChat } from './useMuseum';
 
@@ -12,6 +18,7 @@ vi.mock('../api/client', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api/client')>()),
   sendChatMessage: vi.fn(),
   sendOffering: vi.fn(),
+  regenerateReply: vi.fn(),
 }));
 
 // Skips the thinking time, so the tests stay fast. Its own tests below check it.
@@ -748,5 +755,95 @@ describe('useMuseumChat suggestions', () => {
     vi.mocked(sendChatMessage).mockRejectedValueOnce(new Error('offline'));
     await act(() => result.current.sendMessage('Who is Triton?'));
     expect(result.current.suggestions).toEqual(['Tell me about Triton']);
+  });
+});
+
+describe('useMuseumChat asking for a better answer', () => {
+  const BETTER: ChatReply = {
+    mode: 'immersion',
+    kind: 'ai',
+    text: 'The storm I sent to break his raft.',
+    matched: false,
+    citation: null,
+  };
+
+  beforeEach(() => {
+    vi.mocked(regenerateReply).mockReset();
+    vi.mocked(sendChatMessage).mockReset();
+    vi.mocked(sendChatMessage).mockResolvedValue({
+      ...makeResponse('session-1'),
+      canRegenerate: true,
+    });
+  });
+
+  afterEach(cleanup);
+
+  async function askWhatStorm() {
+    const { result } = renderHook(() => useMuseumChat());
+    await act(() => result.current.sendMessage('What storm?'));
+    return result;
+  }
+
+  it("puts the new reply in the old one's place", async () => {
+    vi.mocked(regenerateReply).mockResolvedValue({ reply: BETTER });
+    const result = await askWhatStorm();
+    const before = result.current.messages;
+    expect(result.current.regeneration?.messageId).toBe(before.at(-1)!.id);
+
+    await act(() => result.current.regenerate());
+
+    expect(regenerateReply).toHaveBeenCalledWith('session-1');
+    expect(result.current.messages).toHaveLength(before.length);
+    expect(result.current.messages.at(-1)).toMatchObject({ text: BETTER.text, kind: 'ai' });
+    expect(result.current.regeneration).toBeNull();
+    expect(result.current.isThinking).toBe(false);
+  });
+
+  it('keeps the old reply when there is no better one, and does not ask twice', async () => {
+    vi.mocked(regenerateReply).mockResolvedValue({ reply: null });
+    const result = await askWhatStorm();
+
+    await act(() => result.current.regenerate());
+    expect(result.current.messages.at(-1)?.text).toBe('The sea remembers.');
+    expect(result.current.regeneration).toMatchObject({ canAsk: false, hasFailed: true });
+
+    await act(() => result.current.regenerate());
+    expect(regenerateReply).toHaveBeenCalledTimes(1);
+  });
+
+  it('allows another try when the server could not be reached', async () => {
+    vi.mocked(regenerateReply).mockRejectedValue(new ApiError(0, 'NETWORK_ERROR', 'Offline'));
+    const result = await askWhatStorm();
+
+    await act(() => result.current.regenerate());
+
+    expect(result.current.regeneration).toMatchObject({ canAsk: true, hasFailed: true });
+    expect(result.current.messages.at(-1)?.text).toBe('The sea remembers.');
+  });
+
+  it('is only for the latest reply, and only when the server allows it', async () => {
+    const result = await askWhatStorm();
+    vi.mocked(sendChatMessage).mockResolvedValue(makeResponse('session-1', 'calm', 'smallTalk'));
+    await act(() => result.current.sendMessage('Thanks'));
+    expect(result.current.regeneration).toBeNull();
+  });
+
+  it('drops a new reply that arrives after New Audience', async () => {
+    let finish: (value: { reply: ChatReply }) => void = () => undefined;
+    vi.mocked(regenerateReply).mockReturnValue(new Promise((resolve) => (finish = resolve)));
+    const result = await askWhatStorm();
+
+    let pending: Promise<void> = Promise.resolve();
+    act(() => {
+      pending = result.current.regenerate();
+    });
+    act(() => result.current.resetChat());
+    await act(async () => {
+      finish({ reply: BETTER });
+      await pending;
+    });
+
+    expect(result.current.messages).toHaveLength(1);
+    expect(result.current.regeneration).toBeNull();
   });
 });

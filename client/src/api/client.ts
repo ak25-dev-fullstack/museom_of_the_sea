@@ -11,6 +11,8 @@ import type {
   HealthResponse,
   OfferingRequest,
   OfferingResponse,
+  RegenerateRequest,
+  RegenerateResponse,
 } from '@museum/shared';
 
 export class ApiError extends Error {
@@ -93,6 +95,15 @@ export function sendOffering(
 ): Promise<OfferingResponse> {
   const body: OfferingRequest = { sessionId, mode, tier };
   return request<OfferingResponse>('/chat/offering', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
+/** Asks for a better answer to the last question. Its reply is null when there is none. */
+export function regenerateReply(sessionId: string): Promise<RegenerateResponse> {
+  const body: RegenerateRequest = { sessionId };
+  return request<RegenerateResponse>('/chat/regenerate', {
     method: 'POST',
     body: JSON.stringify(body),
   });

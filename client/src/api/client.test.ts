@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError, REQUEST_TIMEOUT_MS, sendChatMessage, sendOffering } from './client';
+import {
+  ApiError,
+  regenerateReply,
+  REQUEST_TIMEOUT_MS,
+  sendChatMessage,
+  sendOffering,
+} from './client';
 
 function lastBody(): Record<string, unknown> {
   const call = vi.mocked(fetch).mock.calls.at(-1);
@@ -86,6 +92,22 @@ it('posts an offering to the dedicated endpoint without chat text', async () => 
       expect.objectContaining({ method: 'POST' }),
     );
     expect(lastBody()).toEqual({ sessionId: 'session-1', mode: 'immersion', tier: 'grand' });
+  } finally {
+    fetchSpy.mockRestore();
+  }
+});
+
+it('asks for a better answer with only the session id', async () => {
+  const fetchSpy = vi
+    .spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ reply: null }));
+  try {
+    expect(await regenerateReply('session-1')).toEqual({ reply: null });
+    expect(fetchSpy).toHaveBeenCalledWith(
+      '/api/chat/regenerate',
+      expect.objectContaining({ method: 'POST' }),
+    );
+    expect(lastBody()).toEqual({ sessionId: 'session-1' });
   } finally {
     fetchSpy.mockRestore();
   }
