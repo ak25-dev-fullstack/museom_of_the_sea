@@ -77,15 +77,20 @@ export function ChatPage() {
     });
   }
 
-  const dockSubmerged = isLocked || voicePhase === 'consecrating';
+  // After a care reply the page stays calm and quiet, even in a lockout, until his next reply.
+  const isCare = messages.findLast((m) => m.sender === 'poseidon')?.kind === 'care';
+  const showLocked = isLocked && !isCare;
+  const showWrath = wrathMode && !isCare;
+  const shownMood = isCare ? 'calm' : mood;
+  const dockSubmerged = showLocked || voicePhase === 'consecrating';
 
   return (
     <div
       className="ocean-bg visit poseidon-page"
       data-mode={mode}
-      data-mood={mood}
-      data-locked={isLocked ? 'true' : 'false'}
-      data-wrath={wrathMode ? 'true' : 'false'}
+      data-mood={shownMood}
+      data-locked={showLocked ? 'true' : 'false'}
+      data-wrath={showWrath ? 'true' : 'false'}
       data-voice-ripped={dockSubmerged ? 'true' : 'false'}
       data-voice-phase={voicePhase}
       data-wrath-blackout={isWrathBlackout ? 'true' : 'false'}
@@ -93,12 +98,18 @@ export function ChatPage() {
       <div className="ocean-glow" aria-hidden="true" />
       <PoseidonMoodBackdrop
         mood={mood}
-        isLocked={isLocked}
-        isWrathMode={wrathMode}
+        isLocked={showLocked}
+        isWrathMode={showWrath}
         isWrathBlackout={isWrathBlackout}
+        isCare={isCare}
       />
       <PoseidonShadow
-        look={chooseShadowLook({ mood, mode, isLocked, isWrathBlackout })}
+        look={chooseShadowLook({
+          mood: shownMood,
+          mode,
+          isLocked: showLocked,
+          isWrathBlackout,
+        })}
         isThinking={isThinking}
       />
       <Nav onNewAudience={handleNewAudience} />
@@ -109,9 +120,9 @@ export function ChatPage() {
           onEdit={editMessage}
           onDelete={deleteMessage}
           onSwitchToImmersion={() => handleRequestModeChange('immersion')}
-          isLocked={isLocked}
+          isLocked={showLocked}
           isWrathBlackout={isWrathBlackout}
-          wrathMode={wrathMode}
+          wrathMode={showWrath}
           offerings={offerings}
           onSelectOffering={selectOffering}
           consecratingOffering={consecratingOffering}
@@ -119,7 +130,7 @@ export function ChatPage() {
         />
       </div>
       <footer className="visit-dock">
-        {!isLocked && !isWrathBlackout && voicePhase === 'idle' && (
+        {!isLocked && !isCare && !isWrathBlackout && voicePhase === 'idle' && (
           <StarterChips
             prompts={STARTER_PROMPTS}
             onSelectPrompt={sendMessage}
@@ -129,10 +140,10 @@ export function ChatPage() {
         <CommandDock
           mode={mode}
           isThinking={isThinking}
-          isLocked={isLocked}
-          mood={mood}
+          isLocked={showLocked}
+          mood={shownMood}
           voicePhase={voicePhase}
-          isWrathMode={wrathMode}
+          isWrathMode={showWrath}
           isWrathBlackout={isWrathBlackout}
           onSend={sendMessage}
           onRequestModeChange={handleRequestModeChange}
