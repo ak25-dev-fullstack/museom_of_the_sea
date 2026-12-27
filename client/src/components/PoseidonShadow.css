@@ -13,15 +13,16 @@
   height: 100%;
 }
 
-/* Darkens the message column (768px wide), so text stays readable over the light behind him. */
+/* A see-through dark layer over him, so the chat stays the main focus. It is darkest behind the
+   message column (768px wide) and lighter at the sides, where he shows best. */
 .poseidon-shadow__shade {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to right,
-    transparent calc(50% - 540px),
-    rgba(4, 11, 20, 0.66) calc(50% - 384px),
-    rgba(4, 11, 20, 0.66) calc(50% + 384px),
-    transparent calc(50% + 540px)
+    rgba(4, 11, 20, 0.25) calc(50% - 540px),
+    rgba(4, 11, 20, 0.76) calc(50% - 384px),
+    rgba(4, 11, 20, 0.76) calc(50% + 384px),
+    rgba(4, 11, 20, 0.25) calc(50% + 540px)
   );
 }
