@@ -29,7 +29,7 @@ describe('details that are not in the short reply', () => {
     },
   );
 
-  it('looks in the short reply first', () => {
+  it('uses the short reply when that fits best', () => {
     const { text } = ask('Did it have enough boats?').reply;
     expect(text).toContain('boats');
     expect(short).toContain(text);
@@ -103,6 +103,22 @@ describe('"Tell me more" in a conversation', () => {
 });
 
 describe('the real extra lines', () => {
+  it.each([
+    ['How many daughters does he have?', 'god_nereus', 'fifty daughters'],
+    ['Where was the cliff?', 'creature_glaucus', 'Boeotia'],
+    ['Who are his parents?', 'creature_antaeus', 'mother'],
+  ])('win when the short reply fits no better: %s', (text, last, fact) => {
+    expect(respond(text, 'immersion', undefined, last).reply.text).toContain(fact);
+  });
+
+  it.each(['What happened to the Titanic?', 'What happened to it?'])(
+    'do not replace the whole reply: %s',
+    (text) => {
+      const { reply } = respond(text, 'immersion', undefined, TITANIC);
+      expect(reply.text).toBe(short);
+    },
+  );
+
   it('give the weight of the Titanic', () => {
     const { reply } = respond('How much did it weigh?', 'immersion', undefined, TITANIC);
     expect(reply.text).toContain('fifty-two thousand tons');

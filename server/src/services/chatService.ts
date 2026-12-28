@@ -507,9 +507,21 @@ function asksForWholeEntry(text: string): boolean {
   );
 }
 
-/** The sentence of `poseidonMore` that fits the question, or null. */
-function detailFor(text: string, entry: ContentEntry): string | null {
-  return entry.poseidonMore ? bestSentence(text, entry.poseidonMore, entry.title) : null;
+/**
+ * The sentence that fits the question best, or null. Immersion Mode also looks
+ * in `poseidonMore`, which wins a tie: the visitor has just read the short reply.
+ */
+function factFor(text: string, entry: ContentEntry, mode: ChatMode): string | null {
+  if (mode === 'learning' || !entry.poseidonMore) {
+    return bestSentence(text, entryText(entry, mode), entry.title);
+  }
+  // "What happened to the Titanic?" asks for the whole story, not for the word "happened".
+  const asked = tokenise(text).filter((word) => !WHOLE_ENTRY_WORDS.has(word));
+  return bestSentence(
+    asked.join(' '),
+    `${entry.poseidonMore} ${entry.poseidonDialogue}`,
+    entry.title,
+  );
 }
 
 /** The names of what to ask next: "Triton; Hera". */
@@ -523,7 +535,7 @@ function othersAfter(reply: ChatReply, entryId: string, index: SearchIndex): str
  * family and age have their own replies. Anything else gets the one sentence
  * that fits, the whole entry when no single fact is asked ("Who is he?"), or
  * the "does not say" line (kind "notFound", so the AI fallback may answer it).
- * Immersion Mode looks in the short reply first, then in `poseidonMore`.
+ * Immersion Mode looks in the short reply and in `poseidonMore`.
  */
 function answerFollowUp(
   text: string,
@@ -537,11 +549,9 @@ function answerFollowUp(
     const reply = answerMessage(`${named} poseidon`, mode, index);
     if (reply.kind === 'answer' && reply.text !== entryText(last, mode)) return reply;
   }
-  const sentence = bestSentence(text, entryText(last, mode), last.title);
+  const sentence = factFor(text, last, mode);
   if (sentence !== null) return { ...entryReply(last, mode), text: sentence };
   if (asksForWholeEntry(text)) return entryReply(last, mode);
-  const detail = mode === 'immersion' ? detailFor(text, last) : null;
-  if (detail !== null) return { ...entryReply(last, mode), text: detail };
   const reply: ChatReply = { mode, kind: 'notFound', text: '', matched: false, citation: null };
   const name = shortName(last.title);
   if (bestSentence(text, last.historicalContext, last.title) !== null) {
@@ -576,9 +586,8 @@ function answerInContext(
   if (reply.kind === 'answer' && !hasPronoun(text)) {
     // "How much did the Titanic weigh?" right after the Titanic: the detail, not the same reply.
     const isSameAgain = mode === 'immersion' && reply.text === last.poseidonDialogue;
-    const isInReply = bestSentence(text, last.poseidonDialogue, last.title) !== null;
-    const detail = isSameAgain && !isInReply ? detailFor(text, last) : null;
-    return detail === null ? reply : { ...reply, text: detail };
+    const fact = isSameAgain ? factFor(text, last, mode) : null;
+    return fact !== null && last.poseidonMore?.includes(fact) ? { ...reply, text: fact } : reply;
   }
   if (!isFollowUp(text, last, mode)) return reply;
   if (MORE_PHRASES.includes(words)) {
