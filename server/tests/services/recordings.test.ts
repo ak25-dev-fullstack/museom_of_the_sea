@@ -95,12 +95,14 @@ describe('RECORDINGS', () => {
     },
   );
 
-  it('has every short reply that has extra lines, and no words twice', () => {
+  it('has every line he says, and no words twice', () => {
     const recorded = RECORDINGS.map(recordedText);
-    const short = entries.filter((entry) => entry.poseidonMore);
-    expect(short.length).toBeGreaterThan(0);
-    expect(short.filter((entry) => !recorded.includes(entry.poseidonDialogue))).toEqual([]);
+    expect(spoken.filter((line) => !recorded.includes(line))).toEqual([]);
     expect(new Set(recorded).size).toBe(recorded.length);
+  });
+
+  it('leaves the safety message for a visitor in danger silent', () => {
+    expect(RECORDINGS.map(recordedText)).not.toContain(CARE_TEXT.danger.immersion);
   });
 });
 
@@ -151,6 +153,9 @@ describe('POST /api/chat with recordings', () => {
     ['Tell me about the Great Pacific Garbage Patch', 'plastic'],
     ['Who is Zeus?', 'god_zeus'],
     ['Tell me about the Titanic', 'rms_titanic_solas_1912'],
+    ['Tell me about the Exxon Valdez', 'exxon_valdez_oil_spill_1989'],
+    ['How old are you?', 'self-age'],
+    ['What can I ask you?', 'help-what-can-i-ask'],
   ])('"%s" gets %s.mp3, with the words of the reply', async (text, file) => {
     const { reply } = await visitor()(text);
     expect(reply.voice?.src).toBe(`${FOLDER}/${file}.mp3`);
@@ -180,12 +185,17 @@ describe('POST /api/chat with recordings', () => {
     expect(reply).not.toHaveProperty('voice');
   });
 
-  it('has none when a sharp line comes before the answer', async () => {
+  it('has none when a sharp line comes before the answer, but has one while he is locked', async () => {
     const say = visitor();
     await say('You are weak');
     await say('You are weak');
     const sharp = await say('Who are you?');
     expect(sharp.reply.text).toContain('I am Poseidon.');
     expect(sharp.reply).not.toHaveProperty('voice');
+    await say('You are weak');
+    await say('You are weak');
+    const locked = await say('Who are you?');
+    expect(locked.reply.kind).toBe('locked');
+    expect(locked.reply.voice?.src).toBe(`${FOLDER}/locked-apology-hint.mp3`);
   });
 });
