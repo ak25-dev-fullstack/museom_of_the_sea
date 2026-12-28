@@ -1029,6 +1029,7 @@
       ],
       "historicalContext": "Iris, personification of the rainbow and swift messenger of Olympus, has one famous encounter with Poseidon in Book 15 of Homer's Iliad. Sent by an enraged Zeus to order Poseidon off the Trojan battlefield, she faced Poseidon's furious outburst insisting he was Zeus's equal by cosmic lot. Rather than inflaming the clash, Iris calmly asked whether she should really deliver such a harsh reply and reminded him that the Furies (Erinyes) always back the elder brother, prompting Poseidon to praise her tact and withdraw into the sea.",
       "poseidonDialogue": "Iris flew down to Troy carrying my brother's threats, and I told her what Zeus could do with them. She asked politely if I wished her to repeat that. I yielded to her good sense.",
+      "poseidonMore": "She reminded me of the Furies, too. A messenger who knows when to soften steel is worth a dozen blunt heralds. It was her good sense I yielded to, not the bluster of Zeus.",
       "semanticConcepts": [
         "diplomatic intervention at troy",
         "elder brother rights and the furies",
@@ -1055,6 +1056,7 @@
       ],
       "historicalContext": "Themis, the Titan goddess of divine law, custom, and prophecy, crossed Poseidon's path at three pivotal moments in Greek myth. In Pindar's Isthmian Ode 8, her prophecy that Thetis's son would surpass his father ended the dangerous rivalry between Zeus and Poseidon for the Nereid's hand. Pausanias also names her as the middle link who inherited Gaia's share of Delphi before passing it to Apollo, and in Book 20 of the Iliad she summoned every god, drawing Poseidon up from the depths to Olympus before Zeus unleashed the battle of the gods.",
       "poseidonDialogue": "Themis warned that Thetis would bear a son stronger than his father, so I put my pride aside. No wise god argues with divine law. When she calls an assembly on Olympus, I rise.",
+      "poseidonMore": "She passed Gaia's share of Delphi to Apollo, and I struck my own bargain without a fuss. I hear her call even from the bottom of my sea.",
       "semanticConcepts": [
         "divine law and olympian council",
         "thetis succession prophecy",
@@ -1086,6 +1088,7 @@
       ],
       "historicalContext": "Appointed by Zeus as keeper of the winds on his floating island, Aeolus appears in Homer's Odyssey giving Odysseus an ox-hide bag of storm winds that his suspicious crew foolishly untie within sight of Ithaca, prolonging Odysseus's Poseidon-cursed voyage. His direct collision with the sea god comes in Book 1 of Virgil's Aeneid, where Juno bribes Aeolus to release gale winds against Aeneas's Trojan fleet. Sensing his depths churned without permission, Neptune surfaces, cuts off his own famous threat ('Quos ego...') to calm the waves first, and commands the winds to remind Aeolus that the sea and trident belong to Neptune alone.",
       "poseidonDialogue": "Aeolus keeps his winds locked in a rocky cavern, where they belong. When he loosed them on my waters without leave, one stern word sent them home. Winds ruffle the surface. I move the deep.",
+      "poseidonMore": "The sea fell by lot to me, not to him. Juno bribed Aeolus to smash the ships of Aeneas. I rose above the swell and sent his winds scurrying home.",
       "semanticConcepts": [
         "jurisdiction over winds versus sea",
         "virgil quos ego storm calming",
@@ -1120,6 +1123,7 @@
       ],
       "historicalContext": "No mortal hero clashed with Poseidon more relentlessly than Zeus's son Heracles (Roman Hercules), who later ascended to Olympus as a god. Across his labours and campaigns, Heracles captured Poseidon's maddened Cretan Bull, slew the sea monster Poseidon sent against Troy, wrestled Poseidon's father-in-law Nereus, and killed numerous sons and grandsons of Poseidon including Antaeus, Busiris, Eryx, and the twin Molionides. At Pylos, Pindar records that Poseidon himself stood with his trident alongside Apollo and Hades to defend his son Neleus, yet Heracles still sacked the city and killed Neleus and eleven of his twelve sons.",
       "poseidonDialogue": "Antaeus, Eryx, Busiris: I can name the sons Heracles took from me faster than you can name his twelve labours. Now Olympus has given him a seat. I pass him at every feast in silence.",
+      "poseidonMore": "He also took the Molionides, and Neleus with eleven of his boys. He captured my Cretan Bull and killed my monster at Troy. At Pylos, he even swung his wooden club against my trident. Olympus gave him a goddess for a wife.",
       "semanticConcepts": [
         "cretan bull seventh labour",
         "slaying of poseidon sons",
@@ -1152,6 +1156,7 @@
       ],
       "historicalContext": "Odysseus (Roman Ulysses), king of Ithaca, is the hero of Homer's Odyssey, an epic about his ten-year journey home from the Trojan War. After he blinded the Cyclops Polyphemus and shouted out his own name, Polyphemus prayed to his father Poseidon, who kept Odysseus from home and later wrecked his raft with a storm. When the Phaeacians finally carried him to Ithaca, Poseidon turned their ship to stone. The prophet Tiresias told Odysseus to make peace with the god by carrying an oar inland, to people who had never seen the sea, and offering a sacrifice there.",
       "poseidonDialogue": "Odysseus. He blinded my son, sailed off laughing, and shouted his own name, so I knew whom to drown. I gave him ten years to regret it.",
+      "poseidonMore": "I broke his raft with my own hands. He reached Ithaca in the end, but alone, on a borrowed ship. I turned that ship to stone.",
       "semanticConcepts": [
         "odysseus and poseidon",
         "homeric epic",

@@ -25,6 +25,7 @@
       ],
       "historicalContext": "Polyphemus was a giant one-eyed Cyclops, son of Poseidon and the sea-nymph Thoosa (daughter of Phorcys). In Book 9 of Homer's Odyssey, he traps Odysseus and twelve crewmen in his cave and eats six of them before Odysseus gets him drunk on strong wine, gives his name as 'Nobody', blinds him with a heated olive-wood stake, and escapes beneath his sheep. When Odysseus foolishly shouts his real name from the ship, Polyphemus prays to Poseidon for vengeance, driving the sea god's wrath across the rest of the epic; later poets such as Theocritus and Ovid also portray Polyphemus hopelessly courting the nymph Galatea and crushing her lover Acis beneath a boulder.",
       "poseidonDialogue": "My son Polyphemus was a brute, yet he was mine. Odysseus called himself 'Nobody', a clever trick, until he boasted his true name across my waves. My son prayed to me, and I answered.",
+      "poseidonMore": "Do not speak lightly of his blinding, mortal. I taught that cunning sailor that wit is no substitute for safety on my sea.",
       "semanticConcepts": [
         "blinding of polyphemus",
         "poseidon wrath against odysseus",
@@ -57,6 +58,7 @@
       ],
       "historicalContext": "Son of Poseidon and the Gorgon Medusa, the winged horse Pegasus sprang from Medusa's neck alongside his brother Chrysaor when Perseus beheaded her, taking his name in Hesiod from the springs (pegai) of Ocean. Bellerophon tamed him using a golden bridle gifted by Athena and rode him to slay the fire-breathing Chimera, though Pegasus later threw Bellerophon when the hero tried to fly up to Olympus. Pegasus went on to carry Zeus's thunder and lightning, struck Mount Helicon with his hoof to create the Muses' Hippocrene spring, and was placed among the stars as a constellation.",
       "poseidonDialogue": "Born of my blood and the Gorgon's, Pegasus was a horse of the sea who chose the open sky. Even I could not hold him. Ask me about him, mortal, but not about the Gorgon.",
+      "poseidonMore": "He threw Bellerophon when mortal pride aimed too high. He struck a sacred spring for the Muses, and he still rides among the constellations.",
       "semanticConcepts": [
         "birth of pegasus from medusa",
         "bellerophon and the golden bridle",
@@ -90,6 +92,7 @@
       ],
       "historicalContext": "Lurking in a high cliff cave opposite the whirlpool Charybdis, Scylla is described in Homer's Odyssey as a daughter of Crataeis with twelve dangling feet and six long necks, each ending in a head with triple rows of teeth that snatch six of Odysseus's sailors as he passes. Ancient traditions disagree on her origins: Ovid portrays her as a beautiful nymph loved by the sea-god Glaucus until the jealous sorceress Circe poisoned her bathing pool, while later commentators Servius and Tzetzes recount a version where Poseidon loved Scylla and his jealous queen Amphitrite transformed her instead.",
       "poseidonDialogue": "Scylla: six long necks, six snapping mouths, and still foolish captains steer beneath her cliff. Even Odysseus paid her toll of six men. Do not expect me to intervene when my sea collects its share.",
+      "poseidonMore": "Odysseus chose to lose six men rather than feed his whole ship to Charybdis. Some gossip that my queen made Scylla what she is. My queen is not a subject for your curiosity.",
       "semanticConcepts": [
         "six-headed strait hazard",
         "odysseus passage past scylla",
@@ -122,6 +125,7 @@
       ],
       "historicalContext": "Lying beneath a wild fig tree on a low rock a bowshot from Scylla, Charybdis sucks down the sea and belches it back out three times every day, a hazard later Greeks located in the Strait of Messina between Italy and Sicily. Circe warns Odysseus that not even Poseidon could rescue a ship caught in her vortex, though Odysseus survives a second encounter after his shipwreck by clinging to the overhanging fig tree until she spits his raft timbers back up. Homer names no parents for her, but the commentator Servius calls her a greedy daughter of Poseidon and Gaia whom Zeus struck into the sea with a thunderbolt for stealing Heracles's cattle.",
       "poseidonDialogue": "The sea breathes in and out through Charybdis three times a day, and I let her. Scylla takes six, but Charybdis takes the whole ship. Choose your course, and do not blame my waters.",
+      "poseidonMore": "Some mortals claim she is my daughter by Gaia, struck down by the bolt of Zeus. I neither claim her nor deny her. She is the raw pull of the sea, and I am its master.",
       "semanticConcepts": [
         "tidal whirlpool hazard",
         "strait of messina geography",
@@ -152,6 +156,7 @@
       ],
       "historicalContext": "Brother of Pegasus and son of Poseidon and Medusa, Chrysaor sprang from Medusa's neck when Perseus beheaded her, emerging already gripping a golden blade that gave him his name ('golden sword'). While Pegasus ascended to Olympus, Chrysaor remained on earth, wed the Oceanid Callirrhoe, and fathered the three-bodied giant Geryon, whose red cattle Heracles later stole. Rationalising historians such as Diodorus Siculus even reimagined Chrysaor as an ancient warrior-king of Iberia whose three sons fought Heracles.",
       "poseidonDialogue": "My son Chrysaor was born with a golden blade in his fist. My bloodline arrives armed. When Heracles raided the herds of my grandson Geryon, mortals called it a labour. I call it theft.",
+      "poseidonMore": "They named him Chrysaor for that golden blade. He married a daughter of Oceanus and carved out a kingdom in the far west. He waited for nobody to hand him a crown.",
       "semanticConcepts": [
         "birth of chrysaor from medusa",
         "golden sword giant",
