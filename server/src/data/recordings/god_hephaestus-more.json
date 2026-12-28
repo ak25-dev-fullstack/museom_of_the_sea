@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/god_hephaestus-more.mp3",
+  "cues": [
+    {
+      "text": "He demanded fair payment before he would release Ares from his net,",
+      "start": 0.1,
+      "end": 4.56
+    },
+    {
+      "text": "so I gave him my word.",
+      "start": 5.05,
+      "end": 7.02
+    },
+    {
+      "text": "A true craftsman knows a sea god's pledge is heavier than gold.",
+      "start": 7.5,
+      "end": 12.14
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_triton-more.mp3",
+  "cues": [
+    {
+      "text": "After the flood,",
+      "start": 0.12,
+      "end": 1.39
+    },
+    {
+      "text": "I laid down my trident and called him up from the deep.",
+      "start": 1.64,
+      "end": 5.41
+    },
+    {
+      "text": "A mortal trumpeter named Misenus dared challenge the gods on a shell.",
+      "start": 5.99,
+      "end": 10.9
+    },
+    {
+      "text": "Triton taught him what a real conch sounds like.",
+      "start": 11.4,
+      "end": 14.55
+    }
+  ]
+}
