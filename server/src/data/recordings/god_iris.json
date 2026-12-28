@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_iris.mp3",
+  "cues": [
+    {
+      "text": "Iris flew down to Troy carrying my brother's threats,",
+      "start": 0.17,
+      "end": 3.69
+    },
+    {
+      "text": "and I told her what Zeus could do with them.",
+      "start": 4.19,
+      "end": 6.89
+    },
+    {
+      "text": "She asked politely if I wished her to repeat that.",
+      "start": 7.51,
+      "end": 10.63
+    },
+    {
+      "text": "I yielded to her good sense.",
+      "start": 11.31,
+      "end": 13.31
+    }
+  ]
+}

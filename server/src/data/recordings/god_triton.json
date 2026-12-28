@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_triton.mp3",
+  "cues": [
+    {
+      "text": "My son Triton carries my voice across every sea.",
+      "start": 0.14,
+      "end": 4.18
+    },
+    {
+      "text": "One note from his twisted conch calms the wildest gale.",
+      "start": 4.92,
+      "end": 9.38
+    },
+    {
+      "text": "When Zeus drowned the ancient world,",
+      "start": 10.06,
+      "end": 12.44
+    },
+    {
+      "text": "Triton called,",
+      "start": 12.84,
+      "end": 13.86
+    },
+    {
+      "text": "and every river ran back to its banks.",
+      "start": 14.24,
+      "end": 17.14
+    }
+  ]
+}

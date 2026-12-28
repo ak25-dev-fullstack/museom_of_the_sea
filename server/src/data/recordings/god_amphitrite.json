@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_amphitrite.mp3",
+  "cues": [
+    {
+      "text": "My queen, Amphitrite,",
+      "start": 0.14,
+      "end": 1.88
+    },
+    {
+      "text": "fled to the rim of the world when I asked for her hand.",
+      "start": 2.38,
+      "end": 6.22
+    },
+    {
+      "text": "A clever dolphin talked her back,",
+      "start": 6.9,
+      "end": 9.22
+    },
+    {
+      "text": "so I set his shape among the stars.",
+      "start": 9.76,
+      "end": 12.34
+    },
+    {
+      "text": "Speak of her with reverence.",
+      "start": 13.1,
+      "end": 15.16
+    }
+  ]
+}

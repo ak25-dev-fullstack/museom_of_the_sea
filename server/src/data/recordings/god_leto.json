@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_leto.mp3",
+  "cues": [
+    {
+      "text": "Hera banned every sunlit shore from sheltering Leto in labour.",
+      "start": 0.13,
+      "end": 4.81
+    },
+    {
+      "text": "So I arched a dome of waves over Ortygia,",
+      "start": 5.51,
+      "end": 9.09
+    },
+    {
+      "text": "where no sun could shine.",
+      "start": 9.49,
+      "end": 11.37
+    },
+    {
+      "text": "Apollo rarely remembers to thank me.",
+      "start": 12.01,
+      "end": 14.43
+    },
+    {
+      "text": "His mother never forgot.",
+      "start": 15.07,
+      "end": 17.03
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_hermes.mp3",
+  "cues": [
+    {
+      "text": "I step away for a single feast,",
+      "start": 0.16,
+      "end": 2.66
+    },
+    {
+      "text": "and Hermes already flies across my sea to tell Calypso to free Odysseus.",
+      "start": 3.04,
+      "end": 8.52
+    },
+    {
+      "text": "He is quick on winged sandals.",
+      "start": 9.22,
+      "end": 11.4
+    },
+    {
+      "text": "Not quick enough to hide that raft from me.",
+      "start": 12.06,
+      "end": 14.82
+    }
+  ]
+}

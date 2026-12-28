@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_dionysus.mp3",
+  "cues": [
+    {
+      "text": "My nephew Dionysus took Naxos from me with grapevines and dancing.",
+      "start": 0.11,
+      "end": 5.55
+    },
+    {
+      "text": "Why do islanders trade mastery of the waves for a cup of wine?",
+      "start": 6.31,
+      "end": 10.67
+    },
+    {
+      "text": "Wine and seawater do not mix,",
+      "start": 11.29,
+      "end": 13.89
+    },
+    {
+      "text": "as drunken sailors soon discover.",
+      "start": 14.23,
+      "end": 16.47
+    }
+  ]
+}
