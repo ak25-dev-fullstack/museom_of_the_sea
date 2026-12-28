@@ -67,7 +67,15 @@ const WORD_FORMS: Readonly<Record<string, readonly string[]>> = {
   parents: ['son', 'daughter', 'mother', 'father', 'born'],
   born: ['birth', 'son', 'daughter'],
   blinded: ['blinding', 'blind'],
+  weigh: ['tonnes', 'tons'],
+  weight: ['tonnes', 'tons'],
+  heavy: ['tonnes', 'tons'],
 };
+
+/** Whether a word of the entry answers a word of the question: "sink" and "sank". */
+export function sameFact(asked: string, word: string): boolean {
+  return sameStart(asked, word) || (WORD_FORMS[asked] ?? []).includes(word);
+}
 
 /**
  * The sentence of `text` that shares the most telling words with the

@@ -96,6 +96,16 @@ describe('loadContent', () => {
     expect(() => loadContent(filePath)).toThrow(/unknown key "historicalContxt"/);
   });
 
+  it('keeps the optional poseidonMore, but not an empty one', () => {
+    const file = validFile();
+    const load = (poseidonMore: string) =>
+      loadContent(
+        writeTempFile(JSON.stringify({ ...file, entries: [{ ...file.entries[0], poseidonMore }] })),
+      );
+    expect(load('More words.').entries[0]?.poseidonMore).toBe('More words.');
+    expect(() => load('')).toThrow(/poseidonMore must be a non-empty string/);
+  });
+
   it('throws when two entries share an id', () => {
     const file = validFile();
     const first = file.entries[0];
