@@ -113,6 +113,22 @@ describe('PoseidonShadow', () => {
     });
   });
 
+  it('reports each strike once, and none with reduced motion', () => {
+    const onStrike = vi.fn();
+    render(<PoseidonShadow look="furious" onStrike={onStrike} />);
+    play(900);
+    const strikes = drawn().filter((frame) => frame.flash === 1);
+    expect(strikes.length).toBeGreaterThan(1);
+    expect(onStrike).toHaveBeenCalledTimes(strikes.length);
+    cleanup();
+
+    onStrike.mockClear();
+    setReducedMotion(true);
+    render(<PoseidonShadow look="furious" onStrike={onStrike} />);
+    play(900);
+    expect(onStrike).not.toHaveBeenCalled();
+  });
+
   it('draws one still picture per look with reduced motion', () => {
     setReducedMotion(true);
     const { rerender } = render(<PoseidonShadow look="calm" />);

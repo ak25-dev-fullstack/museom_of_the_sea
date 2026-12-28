@@ -26,16 +26,18 @@ export interface PoseidonShadowProps {
   look: ShadowLookName;
   /** True while a reply is on its way: his eyes and the light behind him brighten. */
   isThinking?: boolean;
+  /** Called with every flash of lightning, so thunder can follow. Never with reduced motion. */
+  onStrike?: () => void;
 }
 
-export function PoseidonShadow({ look, isThinking = false }: PoseidonShadowProps) {
+export function PoseidonShadow({ look, isThinking = false, onStrike }: PoseidonShadowProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   // The animation starts once and reads the newest props from here, so a new mood only changes
   // what it blends towards.
-  const latest = useRef({ look, isThinking });
+  const latest = useRef({ look, isThinking, onStrike });
   useEffect(() => {
-    latest.current = { look, isThinking };
-  }, [look, isThinking]);
+    latest.current = { look, isThinking, onStrike };
+  }, [look, isThinking, onStrike]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -94,6 +96,7 @@ export function PoseidonShadow({ look, isThinking = false }: PoseidonShadowProps
       if (current.storm > 0.6 && now >= nextStrike) {
         flash = 1;
         strike += 1;
+        latest.current.onStrike?.();
         nextStrike = now + 6000 + Math.random() * 5000;
       }
       drawShadowFrame(ctx, layers, { look: current, t: waterTime, stir, flash, strike });
