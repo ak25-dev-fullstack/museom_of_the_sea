@@ -664,6 +664,21 @@ describe('respond: follow-ups', () => {
     );
   });
 
+  it.each(['How many oceans are there?', 'How many seas are there?', 'What about the gods?'])(
+    'does not take "%s" as a question about Triton',
+    (text) => {
+      const answer = respond(text, 'learning', undefined, 'god_triton');
+      expect(answer.entryId).toBeNull();
+      expect(answer.reply.text).not.toContain('Triton');
+    },
+  );
+
+  it('still takes "Did he calm the ocean?" as a question about Triton (guard)', () => {
+    expect(respond('Did he calm the ocean?', 'learning', undefined, 'god_triton').entryId).toBe(
+      'god_triton',
+    );
+  });
+
   it.each([
     'Is it raining today?',
     'How do I bake it?',

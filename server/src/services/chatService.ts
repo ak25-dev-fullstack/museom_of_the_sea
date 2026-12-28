@@ -32,7 +32,7 @@
 import type { ChatCitation, ChatMode, ChatReply, ChatResponse } from '@museum/shared';
 import type { ContentEntry } from '../content/schema.js';
 import { getContent } from '../content/loadContent.js';
-import { buildIndex, search, type SearchIndex } from '../engine/bm25.js';
+import { BROAD_WORDS, buildIndex, search, type SearchIndex } from '../engine/bm25.js';
 import { tokenise } from '../engine/tokenise.js';
 import { correctSpelling } from '../engine/spelling.js';
 import { isExplainedApology } from './apologies.js';
@@ -466,17 +466,21 @@ export function hasPronoun(text: string): boolean {
  * Whether a message points back at the last answer: every word is a pronoun,
  * fits the last entry or is a general follow-up word. So "When did it sink?"
  * is about the Titanic but "Is it raining?" is not. Without a pronoun ("How
- * many people died?") the caller only uses this when nothing else answered.
+ * many people died?") the caller only uses this when nothing else answered, and
+ * a broad word doesn't count: "How many oceans are there?" is not about Triton,
+ * although his entry says "ocean".
  */
 export function isFollowUp(text: string, last: ContentEntry): boolean {
   if (helpTopic(text) === 'followUp' || MORE_PHRASES.includes(wholeMessage(text))) return true;
-  if (!hasPronoun(text) && (refersToPoseidon(text) || tokenise(text).length === 0)) return false;
+  const pointsBack = hasPronoun(text);
+  if (!pointsBack && (refersToPoseidon(text) || tokenise(text).length === 0)) return false;
   const entryWords = tokenise(`${last.title} ${last.keywords.join(' ')} ${last.historicalContext}`);
   return tokenise(text).every(
     (word) =>
       FOLLOW_UP_PRONOUNS.has(word) ||
       FOLLOW_UP_WORDS.has(word) ||
-      entryWords.some((entryWord) => sameStart(word, entryWord)),
+      ((pointsBack || !BROAD_WORDS.has(word)) &&
+        entryWords.some((entryWord) => sameStart(word, entryWord))),
   );
 }
 
