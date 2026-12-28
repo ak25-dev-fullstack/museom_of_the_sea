@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/how-are-you-5.mp3",
+  "cues": [
+    {
+      "text": "Well enough.",
+      "start": 0.19,
+      "end": 1.13
+    },
+    {
+      "text": "No sailor has angered me yet today.",
+      "start": 1.46,
+      "end": 4.27
+    }
+  ]
+}

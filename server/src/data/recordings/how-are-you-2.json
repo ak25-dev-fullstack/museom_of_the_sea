@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/how-are-you-2.mp3",
+  "cues": [
+    {
+      "text": "Calm on the surface, mortal.",
+      "start": 0.17,
+      "end": 2.32
+    },
+    {
+      "text": "Do not ask what moves beneath.",
+      "start": 2.88,
+      "end": 5.08
+    }
+  ]
+}
