@@ -1,0 +1,10 @@
+{
+  "src": "/audio/poseidon/replies/opening-introduction.mp3",
+  "cues": [
+    {
+      "text": "Well met, mortal.",
+      "start": 0.2,
+      "end": 2.21
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/not-found-3.mp3",
+  "cues": [
+    {
+      "text": "Not even the Old Man of the Sea could answer that.",
+      "start": 0.16,
+      "end": 3.61
+    },
+    {
+      "text": "Ask me of the deep instead.",
+      "start": 4.21,
+      "end": 6.19
+    }
+  ]
+}
