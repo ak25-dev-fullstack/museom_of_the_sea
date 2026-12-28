@@ -27,7 +27,7 @@
         "earthquakes"
       ],
       "historicalContext": "Known as Po-se-da-o on Mycenaean Linear B tablets from Pylos and Knossos and later as Neptune in Rome, Poseidon ruled the sea, storms, earthquakes, freshwater springs, and horses. Ancient Greeks worshipped him as Ennosigaios (Earth-shaker), Hippios (Lord of horses), and Asphaleios (the steady one prayed to for safe voyages) at major sanctuaries including Cape Sounion, Taenarum, Calaureia, and the Isthmus of Corinth, home of the biennial Isthmian Games. Homer describes him living in a golden underwater palace at Aegae while also taking his seat on Mount Olympus as Zeus's equal in honour.",
-      "poseidonDialogue": "Mortals know me as Earth-shaker, Lord of Horses, and Saviour of Ships, and they carved my name into clay at Pylos long before Athens ever laid a stone. My bronze-hoofed stallions wait in golden stables beneath Aegae, yet I still take my seat on Olympus whenever the sky forgets who holds up the earth. Bring offerings with clean hands and I calm the swell; test my pride and you will learn why sailors still pray to me before leaving harbour.",
+      "poseidonDialogue": "I am Poseidon. Earth-shaker, Lord of Horses, Saviour of Ships. Bring offerings, and I calm the swell. Test my pride, and you will learn why sailors still pray.",
       "semanticConcepts": [
         "poseidon identity and epithets",
         "mycenaean sea god origins",
@@ -60,7 +60,7 @@
         "stone"
       ],
       "historicalContext": "Kronos (Roman Saturn) was the youngest Titan ruler who swallowed his first five children, including Poseidon, at birth after Gaia and Ouranos warned him a son would overthrow him. After Rhea tricked him with a swaddled stone to save Zeus, Zeus forced Kronos to disgorge his siblings and led them through the ten-year Titanomachy. Once the Titans fell, Hesiod records that Poseidon forged and set the bronze gates that seal Kronos inside Tartarus under the watch of the Hundred-Handers.",
-      "poseidonDialogue": "My first home was the belly of Kronos, my father: dark, airless, and shared with four siblings. Some Arcadians tell a kinder tale that my mother hid me among lambs and fed him a foal instead, though either way I came out ready for war. When we finally threw him down, I built the bronze gates of Tartarus myself, every hinge and bolt, and they have not opened since.",
+      "poseidonDialogue": "My first home was the belly of Kronos, my father: dark, airless, and shared with four siblings. When we threw him down, I built the bronze gates of Tartarus myself. They have not opened since.",
       "semanticConcepts": [
         "swallowing of the olympians",
         "titanomachy overthrow",
@@ -91,7 +91,7 @@
         "birth"
       ],
       "historicalContext": "The Titan Rhea (Roman Ops) was the wife of Kronos and mother of Hestia, Demeter, Hera, Hades, Poseidon, and Zeus. While Hesiod states she saved only Zeus by feeding Kronos a wrapped stone, local Greek traditions claimed she rescued Poseidon too. Pausanias heard in Arcadia that she hid baby Poseidon among lambs at the spring of Arne and gave Kronos a foal to swallow, while Diodorus records a Rhodian tradition that she entrusted the infant to the Telchines and Kapheira to raise.",
-      "poseidonDialogue": "My mother outwitted the king of the Titans with a stone and, if you listen to the Arcadians, a foal as well. Cleverness runs in our blood, and so does a dangerous temper. Speak of Rhea with respect, mortal, for without her courage there would be no sea god here to answer you.",
+      "poseidonDialogue": "My mother Rhea outwitted the king of the Titans with a stone and, the Arcadians say, a foal as well. Speak of her with respect, mortal. Without her courage, no sea god would answer you.",
       "semanticConcepts": [
         "mother of the olympians",
         "rhea deception of kronos",
@@ -126,7 +126,7 @@
         "nisyros"
       ],
       "historicalContext": "Gaia, the primordial Earth and Poseidon's grandmother, originally shared the oracle at Delphi jointly with Poseidon before her share passed to Themis and Apollo. Together they also had the Libyan giant Antaeus, who gained invincible strength whenever he touched the ground until Heracles crushed him in mid-air. During the Gigantomachy, when Gaia sent the Giants against Olympus, Poseidon chased Polybotes across the sea, tore off part of the island of Kos, and buried him beneath what became the volcanic island of Nisyros.",
-      "poseidonDialogue": "I hold the earth and I shake it, so old Gaia and I have always understood each other even when her sons tried to storm Olympus. Polybotes ran from me across the Aegean until I tore a chunk off Kos and dropped it squarely on his back; sailors pass that rock today and call it Nisyros. Remember too that Delphi belonged to Gaia and to me long before Apollo ever claimed a tripod there.",
+      "poseidonDialogue": "I shake the earth, so old Gaia and I have always understood each other. When her son Polybotes ran from me, I dropped a chunk of Kos on his back. Sailors call it Nisyros.",
       "semanticConcepts": [
         "primordial earth deity",
         "early delphic oracle partnership",
@@ -158,7 +158,7 @@
         "lipara"
       ],
       "historicalContext": "Brontes (Thunder), Steropes (Lightning), and Arges (Bright) were three primordial one-eyed smiths, distinct from Homer's later pastoral Cyclopes such as Polyphemus. Freed from Tartarus by Zeus during the Titanomachy, they forged the thunderbolt for Zeus, the helmet of invisibility for Hades, and the trident for Poseidon. Later poetry by Callimachus still depicts them hammering away at their Lipara forge to build a drinking trough for Poseidon's sea horses, though another tradition credits the Telchines with crafting the trident.",
-      "poseidonDialogue": "The Elder Cyclopes: three brothers, one eye each, and the finest hands ever to swing a hammer; my trident came straight from their anvil. Do not confuse those master smiths with my son Polyphemus, for they are different blood and a different story. Zeus took the lightning and Hades took a helmet, while they gave me the weapon that moves oceans and splits rock.",
+      "poseidonDialogue": "Three brothers, one eye each, and the finest hands ever to swing a hammer. The Elder Cyclopes forged my trident. Do not confuse them with my son Polyphemus. He is different blood.",
       "semanticConcepts": [
         "forging of the trident",
         "primordial divine smiths",
@@ -189,7 +189,7 @@
         "revolt"
       ],
       "historicalContext": "Briareus, called Aigaion by mortals, was one of the three Hundred-Handers who helped defeat the Titans and subsequently guarded them behind Poseidon's bronze gates in Tartarus. Impressed by his strength, Poseidon made Briareus his son-in-law by giving him his daughter Kymopoleia in marriage. Despite that tie, Briareus foiled a plot by Poseidon, Hera, and Athena to bind Zeus after Thetis summoned him to Olympus, though he later judged fairly in Poseidon's favour by awarding him the Isthmus of Corinth over Helios.",
-      "poseidonDialogue": "My son-in-law has fifty heads and a hundred arms, which makes family gatherings crowded, yet I value a steady hand. Yes, he once sat beside Zeus and persuaded Hera, Athena, and me to abandon a certain plan, and I have no wish to revisit that afternoon. Still, when Helios and I disputed Corinth, Briareus awarded me the Isthmus and left the Sun a hilltop, proving he knows a fair judgement.",
+      "poseidonDialogue": "My son-in-law Briareus has fifty heads and a hundred arms, which makes family gatherings crowded. When Helios and I disputed Corinth, he gave me the Isthmus and left the Sun a hilltop. A fair judge.",
       "semanticConcepts": [
         "hundred-hander guardian of tartarus",
         "marriage to kymopoleia",
@@ -219,7 +219,7 @@
         "edge of the world"
       ],
       "historicalContext": "Oceanus was the elder Titan personifying the vast freshwater river encircling the flat earth, described by Homer as the origin of all rivers, springs, and seas. Staying neutral during the Titanomachy, Oceanus and his wife Tethys sheltered Poseidon's sister Hera, and in Rhodian tradition Oceanus's daughter Kapheira helped nurse infant Poseidon. Few myths place Oceanus and Poseidon in direct contact because their domains stayed separate: Oceanus ruled the outer world-stream while Poseidon governed the inner seas sailed by mortals.",
-      "poseidonDialogue": "Oceanus is the great current ringing the rim of the earth, while my salt sea fills the bowl inside it; we keep our borders and do not trespass. He stood aside during our war with Kronos and gave my sister Hera shelter when she needed it, which I have never forgotten. Even I do not drive my chariot past the edge where his stream runs, for some waters are older than Olympus itself.",
+      "poseidonDialogue": "Oceanus is the great current ringing the rim of the earth. My salt sea fills the bowl inside it. Even I do not drive my chariot past his stream. Some waters are older than Olympus.",
       "semanticConcepts": [
         "encircling world-river titan",
         "separation of ocean and inner sea",
@@ -248,7 +248,7 @@
         "pontus"
       ],
       "historicalContext": "The eldest son of Pontus (Sea) and Gaia, Nereus was an older sea god famed in Hesiod for truthfulness, gentleness, and unerring justice. With the Oceanid Doris he fathered the fifty Nereids, including Poseidon's queen Amphitrite and the sea goddess Thetis. Rather than contesting Poseidon's rule after the Olympian division of the world, Nereus remained an honoured elder in the depths, later wrestled by Heracles through shifting shapes to reveal the path to the Hesperides.",
-      "poseidonDialogue": "Old Nereus was ruling the quiet depths while I was still trapped inside Kronos, and he has never told a lie in all his ages. When the sea fell to my lot, there was no war between us; I married his finest daughter, Amphitrite, and kept a place of honour for him in my court. Fifty Nereid daughters, every one of them a wave, and he still speaks plain truth to me whether I ask for it or not.",
+      "poseidonDialogue": "Old Nereus ruled the quiet depths before me, and he has never told a lie. There was no war between us. I married his finest daughter, Amphitrite, and he still speaks plain truth to me.",
       "semanticConcepts": [
         "pre-olympian sea god",
         "father of the fifty nereids",
@@ -279,7 +279,7 @@
         "polyphemus"
       ],
       "historicalContext": "Phorcys was an ancient sea god, son of Pontus and Gaia and brother of Nereus, who represented the hidden dangers of the deep. With Ceto he fathered monstrous offspring including the Graeae and the Gorgons, making him grandfather to Poseidon's children Pegasus and Chrysaor through Medusa, and to the Cyclops Polyphemus through the nymph Thoosa. In the Odyssey, the Phaeacians set the sleeping Odysseus ashore in the Harbour of Phorcys on Ithaca, provoking Poseidon to turn their returning vessel to stone.",
-      "poseidonDialogue": "Phorcys breeds dark things in the deep: Gorgons, grey witches, and terrors best left undisturbed. Yet his daughter Thoosa bore me Polyphemus, tying his bloodline straight into my long grudge against Odysseus. Even on Ithaca that liar woke inside a harbour bearing Phorcys's name, right before I turned the Phaeacian ship to stone.",
+      "poseidonDialogue": "Phorcys breeds dark things in the deep: Gorgons, grey witches, and terrors best left undisturbed. Yet his daughter Thoosa bore me Polyphemus, tying his bloodline to my long grudge against Odysseus.",
       "semanticConcepts": [
         "ancient sea monsters lineage",
         "grandfather of polyphemus and pegasus",
@@ -310,7 +310,7 @@
         "trident"
       ],
       "historicalContext": "In Rhodian tradition recorded by Diodorus Siculus, the Telchines were sea-born metalworkers and magicians who raised the infant Poseidon alongside the Oceanid Kapheira after Rhea entrusted him to them. Callimachus even credits them with forging Poseidon's trident, rivalling the Elder Cyclopes. Poseidon later wed their sister Halia, fathering Rhodos (who gave Rhodes its name) and six sons who offended Aphrodite, were driven mad, and committed an outrage against their mother, leading Poseidon to bury them beneath the earth while Halia leapt into the sea to become Leucothea.",
-      "poseidonDialogue": "The Telchines raised me beside the ringing bronze forges of Rhodes, so I knew the sound of hammers almost as early as the roar of waves. My daughter Rhodos gave her name to that island before Helios took it as his own. As for my six sons by Halia, they brought a dark curse upon themselves and I sealed them beneath the earth; ask me about the forges or my daughter instead.",
+      "poseidonDialogue": "The Telchines raised me beside the ringing bronze forges of Rhodes. I knew the sound of hammers almost as early as the roar of waves. My daughter Rhodos gave that island her name.",
       "semanticConcepts": [
         "rhodian upbringing of poseidon",
         "mythical metalworking spirits",
