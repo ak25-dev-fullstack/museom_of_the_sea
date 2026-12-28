@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/how-are-you-3.mp3",
+  "cues": [
+    {
+      "text": "The tides are high and my horses are swift.",
+      "start": 0.09,
+      "end": 3.34
+    },
+    {
+      "text": "I am well.",
+      "start": 3.85,
+      "end": 4.67
+    }
+  ]
+}

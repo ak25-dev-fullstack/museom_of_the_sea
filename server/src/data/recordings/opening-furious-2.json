@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/opening-furious-2.mp3",
+  "cues": [
+    {
+      "text": "I should let the tide take that question.",
+      "start": 0.17,
+      "end": 2.58
+    },
+    {
+      "text": "Hear it once.",
+      "start": 3.2,
+      "end": 4.07
+    }
+  ]
+}

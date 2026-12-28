@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/lisbon_earthquake_tsunami_1755.mp3",
+  "cues": [
+    {
+      "text": "Your scholars call it a submarine fault rupture;",
+      "start": 0.13,
+      "end": 3.33
+    },
+    {
+      "text": "the ancients named me Enosichthon,",
+      "start": 3.81,
+      "end": 6.27
+    },
+    {
+      "text": "the Earth-Shaker.",
+      "start": 6.5,
+      "end": 7.75
+    },
+    {
+      "text": "First I pulled the Tagus River back until Lisbon's riverbed lay bare,",
+      "start": 8.34,
+      "end": 12.94
+    },
+    {
+      "text": "and then I returned the Atlantic over the quays.",
+      "start": 13.33,
+      "end": 16.45
+    },
+    {
+      "text": "That single tremor crossed an entire ocean before the day was done.",
+      "start": 16.88,
+      "end": 21.34
+    }
+  ]
+}

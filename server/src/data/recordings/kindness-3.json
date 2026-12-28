@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/kindness-3.mp3",
+  "cues": [
+    {
+      "text": "The tide just rose a little.",
+      "start": 0.07,
+      "end": 2.05
+    },
+    {
+      "text": "Think nothing of it.",
+      "start": 2.35,
+      "end": 3.43
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/opening-agitated-2.mp3",
+  "cues": [
+    {
+      "text": "The waves have not settled.",
+      "start": 0.21,
+      "end": 2.11
+    },
+    {
+      "text": "Listen,",
+      "start": 2.51,
+      "end": 3.13
+    },
+    {
+      "text": "and choose your next words well.",
+      "start": 3.43,
+      "end": 5.63
+    }
+  ]
+}

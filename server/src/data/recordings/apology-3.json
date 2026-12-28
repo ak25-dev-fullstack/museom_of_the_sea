@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/apology-3.mp3",
+  "cues": [
+    {
+      "text": "Very well.",
+      "start": 0.21,
+      "end": 1.28
+    },
+    {
+      "text": "I shall call the waves back to heel.",
+      "start": 1.7,
+      "end": 4.48
+    }
+  ]
+}

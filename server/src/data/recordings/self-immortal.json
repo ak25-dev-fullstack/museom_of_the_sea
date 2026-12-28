@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/self-immortal.mp3",
+  "cues": [
+    {
+      "text": "Gods do not die.",
+      "start": 0.0,
+      "end": 2.15
+    },
+    {
+      "text": "I have been swallowed whole by my own father and walked out again.",
+      "start": 2.73,
+      "end": 7.39
+    },
+    {
+      "text": "What is a century to me?",
+      "start": 7.81,
+      "end": 9.78
+    }
+  ]
+}

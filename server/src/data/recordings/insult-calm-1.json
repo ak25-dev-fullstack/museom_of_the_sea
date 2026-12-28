@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/insult-calm-1.mp3",
+  "cues": [
+    {
+      "text": "Careful, mortal.",
+      "start": 0.08,
+      "end": 1.45
+    },
+    {
+      "text": "I have drowned cities for less.",
+      "start": 1.87,
+      "end": 4.19
+    },
+    {
+      "text": "Speak again with respect.",
+      "start": 4.61,
+      "end": 6.56
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/thanks-1.mp3",
+  "cues": [
+    {
+      "text": "Your gratitude is noted, mortal.",
+      "start": 0.14,
+      "end": 2.66
+    },
+    {
+      "text": "The sea gives freely,",
+      "start": 3.09,
+      "end": 4.76
+    },
+    {
+      "text": "for now.",
+      "start": 5.16,
+      "end": 5.93
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/un_high_seas_treaty_bbnj.mp3",
+  "cues": [
+    {
+      "text": "For centuries the open ocean beyond your borders was treated as a lawless commons where any fleet could take without answering to anyone.",
+      "start": 0.12,
+      "end": 9.86
+    },
+    {
+      "text": "Now your nations have signed a binding pact to shield international waters and judge the cost of your schemes before you strike the seabed.",
+      "start": 10.41,
+      "end": 19.52
+    },
+    {
+      "text": "Keep your oath on the waves, not just on parchment,",
+      "start": 20.03,
+      "end": 23.4
+    },
+    {
+      "text": "and my trident stays calm.",
+      "start": 23.66,
+      "end": 25.75
+    }
+  ]
+}

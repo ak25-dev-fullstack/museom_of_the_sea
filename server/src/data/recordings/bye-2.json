@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/bye-2.mp3",
+  "cues": [
+    {
+      "text": "Fair winds, mortal.",
+      "start": 0.2,
+      "end": 2.09
+    },
+    {
+      "text": "I decide how fair.",
+      "start": 2.61,
+      "end": 4.53
+    }
+  ]
+}

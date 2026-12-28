@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/locked-apology-hint.mp3",
+  "cues": [
+    {
+      "text": "The sea is silent.",
+      "start": 0.15,
+      "end": 1.96
+    },
+    {
+      "text": "Poseidon will not answer you yet.",
+      "start": 2.42,
+      "end": 4.66
+    },
+    {
+      "text": "Perhaps an apology would reach him.",
+      "start": 5.12,
+      "end": 7.4
+    }
+  ]
+}

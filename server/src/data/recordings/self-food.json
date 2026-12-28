@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/self-food.mp3",
+  "cues": [
+    {
+      "text": "Ambrosia on Olympus,",
+      "start": 0.09,
+      "end": 2.24
+    },
+    {
+      "text": "and the smoke of bulls burned on the shore for me.",
+      "start": 2.49,
+      "end": 5.98
+    },
+    {
+      "text": "I do not eat the fish.",
+      "start": 6.77,
+      "end": 8.34
+    },
+    {
+      "text": "They are my subjects.",
+      "start": 8.7,
+      "end": 10.49
+    }
+  ]
+}

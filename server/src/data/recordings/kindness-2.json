@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/kindness-2.mp3",
+  "cues": [
+    {
+      "text": "Sailors once brought me bulls to say as much.",
+      "start": 0.2,
+      "end": 3.32
+    },
+    {
+      "text": "Your words will do.",
+      "start": 3.82,
+      "end": 4.95
+    }
+  ]
+}

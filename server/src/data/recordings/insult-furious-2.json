@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/insult-furious-2.mp3",
+  "cues": [
+    {
+      "text": "SILENCE!",
+      "start": 0.04,
+      "end": 1.01
+    },
+    {
+      "text": "The sea closes over your words.",
+      "start": 1.52,
+      "end": 4.03
+    },
+    {
+      "text": "Come back when you have found your manners.",
+      "start": 4.56,
+      "end": 6.89
+    }
+  ]
+}

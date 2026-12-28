@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/bye-4.mp3",
+  "cues": [
+    {
+      "text": "Leave if you must.",
+      "start": 0.13,
+      "end": 1.67
+    },
+    {
+      "text": "The sea always calls its visitors back.",
+      "start": 2.06,
+      "end": 5.02
+    }
+  ]
+}

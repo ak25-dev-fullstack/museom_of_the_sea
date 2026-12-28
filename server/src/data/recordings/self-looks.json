@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/self-looks.mp3",
+  "cues": [
+    {
+      "text": "Dark-haired and bearded,",
+      "start": 0.0,
+      "end": 2.05
+    },
+    {
+      "text": "with a trident in my hand and bronze-hoofed horses before me.",
+      "start": 2.25,
+      "end": 6.49
+    },
+    {
+      "text": "Look at the sea in a storm.",
+      "start": 7.24,
+      "end": 9.06
+    },
+    {
+      "text": "That is close enough.",
+      "start": 9.43,
+      "end": 10.92
+    }
+  ]
+}

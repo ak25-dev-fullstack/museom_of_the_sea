@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/shark_ray_population_crash.mp3",
+  "cues": [
+    {
+      "text": "Sharks patrolled my currents before trees ever took root on your land,",
+      "start": 0.12,
+      "end": 5.04
+    },
+    {
+      "text": "keeping every reef and shoal in balance.",
+      "start": 5.31,
+      "end": 8.39
+    },
+    {
+      "text": "In less than a single mortal lifetime,",
+      "start": 8.82,
+      "end": 11.37
+    },
+    {
+      "text": "your longlines and fin trades wiped out seven in ten open-ocean sharks and rays.",
+      "start": 11.59,
+      "end": 17.39
+    },
+    {
+      "text": "Tear the apex hunters out of the sea,",
+      "start": 17.83,
+      "end": 20.24
+    },
+    {
+      "text": "and the whole web beneath them starts to unravel.",
+      "start": 20.53,
+      "end": 23.54
+    }
+  ]
+}

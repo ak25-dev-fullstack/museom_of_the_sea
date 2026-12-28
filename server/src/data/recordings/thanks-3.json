@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/thanks-3.mp3",
+  "cues": [
+    {
+      "text": "You honour me, mortal.",
+      "start": 0.2,
+      "end": 2.22
+    },
+    {
+      "text": "Ask again if you dare.",
+      "start": 2.67,
+      "end": 4.9
+    }
+  ]
+}

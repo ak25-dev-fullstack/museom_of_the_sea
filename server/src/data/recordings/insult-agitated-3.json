@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/insult-agitated-3.mp3",
+  "cues": [
+    {
+      "text": "I feel a storm coming,",
+      "start": 0.28,
+      "end": 2.19
+    },
+    {
+      "text": "and you are standing in it.",
+      "start": 2.56,
+      "end": 4.63
+    },
+    {
+      "text": "Do not go on.",
+      "start": 5.12,
+      "end": 6.45
+    }
+  ]
+}

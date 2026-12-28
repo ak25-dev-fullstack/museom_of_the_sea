@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/hms_challenger_expedition_1872.mp3",
+  "cues": [
+    {
+      "text": "For ages your scholars insisted nothing could survive in the cold dark below three hundred fathoms.",
+      "start": 0.1,
+      "end": 7.47
+    },
+    {
+      "text": "Then a wooden ship,",
+      "start": 8.13,
+      "end": 9.91
+    },
+    {
+      "text": "the Challenger,",
+      "start": 10.12,
+      "end": 11.03
+    },
+    {
+      "text": "lowered hemp lines and dredges across every ocean and hauled up thousands of my hidden subjects.",
+      "start": 11.19,
+      "end": 17.91
+    },
+    {
+      "text": "It took them nearly four years at sea just to realise my kingdom goes all the way to the floor.",
+      "start": 18.51,
+      "end": 24.92
+    }
+  ]
+}

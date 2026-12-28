@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/self-names.mp3",
+  "cues": [
+    {
+      "text": "Mortals call me Earth-shaker,",
+      "start": 0.17,
+      "end": 2.55
+    },
+    {
+      "text": "Lord of Horses and Saviour of Ships.",
+      "start": 2.84,
+      "end": 5.7
+    },
+    {
+      "text": "Rome called me Neptune.",
+      "start": 6.2,
+      "end": 7.96
+    },
+    {
+      "text": "Choose one,",
+      "start": 8.43,
+      "end": 9.26
+    },
+    {
+      "text": "and say it with respect.",
+      "start": 9.5,
+      "end": 11.01
+    }
+  ]
+}

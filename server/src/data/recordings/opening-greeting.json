@@ -1,0 +1,10 @@
+{
+  "src": "/audio/poseidon/replies/opening-greeting.mp3",
+  "cues": [
+    {
+      "text": "Greetings, mortal.",
+      "start": 0.19,
+      "end": 1.99
+    }
+  ]
+}

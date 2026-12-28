@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/help-follow-up.mp3",
+  "cues": [
+    {
+      "text": "Speak plainly, mortal.",
+      "start": 0.18,
+      "end": 2.04
+    },
+    {
+      "text": "Name the one you ask about.",
+      "start": 2.44,
+      "end": 4.38
+    }
+  ]
+}

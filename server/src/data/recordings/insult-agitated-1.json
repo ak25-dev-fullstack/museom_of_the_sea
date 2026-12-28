@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/insult-agitated-1.mp3",
+  "cues": [
+    {
+      "text": "You test the patience of the sea.",
+      "start": 0.13,
+      "end": 2.69
+    },
+    {
+      "text": "The waves are rising, mortal.",
+      "start": 3.08,
+      "end": 5.41
+    },
+    {
+      "text": "One more word like that...",
+      "start": 5.69,
+      "end": 7.53
+    }
+  ]
+}

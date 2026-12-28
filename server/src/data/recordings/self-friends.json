@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/self-friends.mp3",
+  "cues": [
+    {
+      "text": "Friends?",
+      "start": 0.12,
+      "end": 0.83
+    },
+    {
+      "text": "I have tides, horses and a very large family.",
+      "start": 1.24,
+      "end": 4.98
+    },
+    {
+      "text": "Delphin the dolphin once pleaded for me and won me a queen.",
+      "start": 5.42,
+      "end": 9.41
+    },
+    {
+      "text": "That is friendship.",
+      "start": 9.8,
+      "end": 11.28
+    },
+    {
+      "text": "I set him among the stars.",
+      "start": 11.65,
+      "end": 13.48
+    }
+  ]
+}

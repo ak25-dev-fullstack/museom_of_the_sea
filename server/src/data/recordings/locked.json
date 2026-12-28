@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/locked.mp3",
+  "cues": [
+    {
+      "text": "The sea is silent.",
+      "start": 0.15,
+      "end": 1.93
+    },
+    {
+      "text": "Poseidon will not answer you yet.",
+      "start": 2.44,
+      "end": 4.83
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/self-children.mp3",
+  "cues": [
+    {
+      "text": "Dozens, mortal.",
+      "start": 0.17,
+      "end": 1.76
+    },
+    {
+      "text": "The poets lost count,",
+      "start": 2.24,
+      "end": 3.82
+    },
+    {
+      "text": "and so did I.",
+      "start": 4.07,
+      "end": 5.13
+    },
+    {
+      "text": "Triton carries my voice,",
+      "start": 5.69,
+      "end": 7.61
+    },
+    {
+      "text": "Pegasus took to the sky,",
+      "start": 7.82,
+      "end": 9.68
+    },
+    {
+      "text": "and Polyphemus lost his only eye to Odysseus.",
+      "start": 9.9,
+      "end": 13.4
+    }
+  ]
+}

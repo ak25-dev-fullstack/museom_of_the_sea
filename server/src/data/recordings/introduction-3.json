@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/introduction-3.mp3",
+  "cues": [
+    {
+      "text": "A name freely given.",
+      "start": 0.13,
+      "end": 2.19
+    },
+    {
+      "text": "Brave.",
+      "start": 2.66,
+      "end": 3.5
+    },
+    {
+      "text": "Now ask your question, mortal.",
+      "start": 3.98,
+      "end": 5.95
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/torrey_canyon_oil_spill_1967.mp3",
+  "cues": [
+    {
+      "text": "Your first giant tanker,",
+      "start": 0.21,
+      "end": 2.32
+    },
+    {
+      "text": "the Torrey Canyon, split its hull off Cornwall and bled a hundred thousand tonnes of black sludge onto the Channel tides.",
+      "start": 2.41,
+      "end": 11.07
+    },
+    {
+      "text": "Then, in panic, mortals poured chemical poisons over the slick and scrubbed the rocky shore dead down to the limpets.",
+      "start": 11.56,
+      "end": 19.93
+    },
+    {
+      "text": "You cannot cure one wound in my sea by pouring venom into the next.",
+      "start": 20.42,
+      "end": 25.31
+    }
+  ]
+}

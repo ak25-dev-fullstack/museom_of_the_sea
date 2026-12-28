@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/exxon_valdez_oil_spill_1989.mp3",
+  "cues": [
+    {
+      "text": "One careless helm on the Exxon Valdez,",
+      "start": 0.19,
+      "end": 3.4
+    },
+    {
+      "text": "in Prince William Sound,",
+      "start": 3.58,
+      "end": 5.16
+    },
+    {
+      "text": "blackened two thousand kilometres of cold Alaskan shore and choked hundreds of thousands of seabirds and otters.",
+      "start": 5.54,
+      "end": 13.41
+    },
+    {
+      "text": "Even decades later,",
+      "start": 13.96,
+      "end": 15.34
+    },
+    {
+      "text": "lift the stones on those beaches and the stench of crude still rises from the gravel.",
+      "start": 15.55,
+      "end": 20.84
+    },
+    {
+      "text": "Your double hulls came only after an entire sound paid the blood price.",
+      "start": 21.41,
+      "end": 26.35
+    }
+  ]
+}

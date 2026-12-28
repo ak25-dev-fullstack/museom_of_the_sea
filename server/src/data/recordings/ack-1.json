@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/ack-1.mp3",
+  "cues": [
+    {
+      "text": "The sea is patient, mortal,",
+      "start": 0.13,
+      "end": 2.46
+    },
+    {
+      "text": "but not endless.",
+      "start": 2.89,
+      "end": 4.12
+    },
+    {
+      "text": "Ask me something.",
+      "start": 4.73,
+      "end": 5.68
+    }
+  ]
+}

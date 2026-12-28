@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/greeting-3.mp3",
+  "cues": [
+    {
+      "text": "Welcome to my halls, mortal.",
+      "start": 0.2,
+      "end": 2.81
+    },
+    {
+      "text": "Mind the wet floor.",
+      "start": 3.32,
+      "end": 4.55
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/unmapped_seafloor_seabed_2030.mp3",
+  "cues": [
+    {
+      "text": "You launch telescopes to peer across galaxies,",
+      "start": 0.1,
+      "end": 3.71
+    },
+    {
+      "text": "yet nearly three-quarters of the floor beneath your own ships remains a blank blur to mortal eyes.",
+      "start": 4.14,
+      "end": 10.73
+    },
+    {
+      "text": "Submerged mountain ranges taller than Olympus still wait in the dark,",
+      "start": 11.27,
+      "end": 16.09
+    },
+    {
+      "text": "steering my deep currents without a name on your charts.",
+      "start": 16.4,
+      "end": 20.31
+    },
+    {
+      "text": "Humility begins when you realise how little of my realm you actually know.",
+      "start": 20.82,
+      "end": 26.25
+    }
+  ]
+}

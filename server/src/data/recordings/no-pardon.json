@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/no-pardon.mp3",
+  "cues": [
+    {
+      "text": "You wore out that word the last time, mortal.",
+      "start": 0.21,
+      "end": 3.12
+    },
+    {
+      "text": "Now you wait for the tide to turn.",
+      "start": 3.59,
+      "end": 6.09
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/opening-agitated-3.mp3",
+  "cues": [
+    {
+      "text": "I answer because I choose to,",
+      "start": 0.21,
+      "end": 2.58
+    },
+    {
+      "text": "not because you earned it.",
+      "start": 2.92,
+      "end": 4.72
+    }
+  ]
+}

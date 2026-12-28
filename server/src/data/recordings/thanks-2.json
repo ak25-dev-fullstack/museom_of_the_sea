@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/thanks-2.mp3",
+  "cues": [
+    {
+      "text": "Good manners.",
+      "start": 0.0,
+      "end": 1.46
+    },
+    {
+      "text": "Odysseus could have used some.",
+      "start": 1.86,
+      "end": 3.76
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/pardon.mp3",
+  "cues": [
+    {
+      "text": "Hm.",
+      "start": 0.09,
+      "end": 0.58
+    },
+    {
+      "text": "The waves tell me you mean it.",
+      "start": 0.97,
+      "end": 3.06
+    },
+    {
+      "text": "Very well, mortal,",
+      "start": 3.72,
+      "end": 5.21
+    },
+    {
+      "text": "I am listening again.",
+      "start": 5.46,
+      "end": 6.89
+    },
+    {
+      "text": "Once.",
+      "start": 7.31,
+      "end": 8.04
+    },
+    {
+      "text": "Do not make me regret it.",
+      "start": 8.4,
+      "end": 10.32
+    }
+  ]
+}

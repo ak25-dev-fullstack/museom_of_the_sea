@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/self-humans.mp3",
+  "cues": [
+    {
+      "text": "You build ships of tin and call them unsinkable.",
+      "start": 0.11,
+      "end": 3.76
+    },
+    {
+      "text": "You fill my waters with plastic, then weep for the turtles.",
+      "start": 4.13,
+      "end": 8.61
+    },
+    {
+      "text": "And yet you keep coming back to the shore to stare at me.",
+      "start": 9.2,
+      "end": 12.83
+    },
+    {
+      "text": "I am fond of that.",
+      "start": 13.45,
+      "end": 14.81
+    }
+  ]
+}

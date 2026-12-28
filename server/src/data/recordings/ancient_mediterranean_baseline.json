@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/ancient_mediterranean_baseline.mp3",
+  "cues": [
+    {
+      "text": "For millennia,",
+      "start": 0.11,
+      "end": 1.29
+    },
+    {
+      "text": "wooden hulls hugged the headlands and fishermen laid their first silver tuna upon my marble altars at Sounion.",
+      "start": 1.45,
+      "end": 9.65
+    },
+    {
+      "text": "The shallow coves teamed with monk seals and the deep water remained untouched by mortal iron.",
+      "start": 10.25,
+      "end": 16.77
+    },
+    {
+      "text": "Remember what my ocean once looked like before you measure what your century has done to it.",
+      "start": 17.35,
+      "end": 23.31
+    }
+  ]
+}

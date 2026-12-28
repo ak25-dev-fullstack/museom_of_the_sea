@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/greeting-1.mp3",
+  "cues": [
+    {
+      "text": "Speak, mortal.",
+      "start": 0.13,
+      "end": 1.52
+    },
+    {
+      "text": "The ocean listens.",
+      "start": 1.97,
+      "end": 3.56
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/deepwater_horizon_disaster_2010.mp3",
+  "cues": [
+    {
+      "text": "Not satisfied with spilling oil on the surface,",
+      "start": 0.11,
+      "end": 3.38
+    },
+    {
+      "text": "you sent the Deepwater Horizon and drilled a mile into my seabed and left an open artery bleeding for eighty-seven days.",
+      "start": 3.47,
+      "end": 12.27
+    },
+    {
+      "text": "Toxic clouds drifted through the deep dark, smothering ancient corals and sickening my sacred dolphins in the Gulf.",
+      "start": 12.75,
+      "end": 20.58
+    },
+    {
+      "text": "Drive iron into the floor of my realm, and you invite ruin on every creature above it.",
+      "start": 21.26,
+      "end": 26.93
+    }
+  ]
+}

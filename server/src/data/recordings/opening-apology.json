@@ -1,0 +1,10 @@
+{
+  "src": "/audio/poseidon/replies/opening-apology.mp3",
+  "cues": [
+    {
+      "text": "Your words are heard, mortal.",
+      "start": 0.11,
+      "end": 2.81
+    }
+  ]
+}
