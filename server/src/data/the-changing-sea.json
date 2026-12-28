@@ -52,7 +52,7 @@
         "tsunami"
       ],
       "historicalContext": "Around 1600 BCE, the volcanic island of Thera (modern Santorini) underwent one of the largest eruptions of the last 10,000 years, collapsing its centre into the Aegean Sea to form a flooded caldera. Geological layers along northern Crete and western Anatolia preserve marine sediment, pumice, and rubble deposited by massive tsunami waves triggered by the collapse. The event severely disrupted Bronze Age Minoan ports and maritime trade networks across the eastern Mediterranean.",
-      "poseidonDialogue": "When the mountain at Thera tore open and collapsed into the Aegean, I sent waves taller than palace walls rolling onto the shores of Crete. Mortal harbours vanished in a single afternoon, buried in ash and saltwater. Even the proudest sea empire lasts only as long as the seabed stays still.",
+      "poseidonDialogue": "When the mountain at Thera collapsed into the Aegean, I sent waves taller than palace walls onto the shores of Crete. Even the proudest sea empire lasts only as long as the seabed stays still.",
       "semanticConcepts": [
         "volcanic caldera collapse",
         "bronze age tsunami",
@@ -110,7 +110,7 @@
         "lifeboats"
       ],
       "historicalContext": "On the night of 14-15 April 1912, the passenger liner RMS Titanic struck a North Atlantic iceberg on her maiden voyage, sinking in under three hours with the loss of roughly 1,500 lives. Because the ship carried lifeboats for only about half those aboard and wireless watches were not continuous, the disaster forced a global overhaul of maritime rules. In 1914, maritime nations adopted the first International Convention for the Safety of Life at Sea (SOLAS) and created the International Ice Patrol to monitor drifting bergs.",
-      "poseidonDialogue": "Mortals riveted forty-six thousand tonnes of steel, named her Titanic and dared to call her unsinkable on my North Atlantic lanes. One drifting shard of glacial ice reminded them how thin iron truly is against cold water. At least the tragedy taught your captains to keep a watch and carry enough boats for their passengers.",
+      "poseidonDialogue": "Mortals named her Titanic and dared to call her unsinkable. One drifting piece of ice showed them how thin iron truly is. At least your captains learned to carry enough boats for their passengers.",
       "semanticConcepts": [
         "maritime safety reform",
         "north atlantic ice hazards",
@@ -257,7 +257,7 @@
         "deepest point"
       ],
       "historicalContext": "On 23 January 1960, Swiss oceanographer Jacques Piccard and US Navy Lieutenant Don Walsh descended nearly 10,916 metres in the bathyscaphe Trieste to reach the floor of Challenger Deep in the Mariana Trench. At pressures exceeding 1,000 times surface atmospheric pressure, their steel sphere endured a cracked outer plexiglass window during the five-hour dive. Peering through the porthole onto the diatomaceous ooze, they spotted living benthic organisms, confirming complex animal life exists even at the deepest point in Earth's oceans.",
-      "poseidonDialogue": "Two mortals sealed themselves inside a hollow sphere of steel and sank nearly eleven kilometres until a thousand atmospheres pressed against their glass. They stayed twenty minutes on the pale silt of my deepest trench and saw life already waiting there in the pitch black. I respect nerve like that, even if they were only brief guests.",
+      "poseidonDialogue": "Two mortals sealed themselves in a steel sphere and sank nearly eleven kilometres, to the floor of my deepest trench. Life was already waiting there in the dark. I respect nerve like that.",
       "semanticConcepts": [
         "hadal zone exploration",
         "extreme hydrostatic pressure",
@@ -460,7 +460,7 @@
         "debris"
       ],
       "historicalContext": "First brought to wide attention by Captain Charles Moore in 1997, the Great Pacific Garbage Patch spans roughly 1.6 million square kilometres inside the North Pacific Subtropical Gyre, holding an estimated 1.8 trillion plastic fragments weighing around 80,000 to 100,000 tonnes. Nearly half of that mass consists of discarded fishing nets and gear, while sunlight breaks other plastics into microscopic particles now found from Arctic sea ice to the Mariana Trench. Across global oceans, millions of tonnes of plastic enter annually, entangling marine mammals and filling the stomachs of seabirds and sea turtles.",
-      "poseidonDialogue": "Ancient sailors cast clay amphorae and bronze into my waves, things the sea could turn to reef and sand. You flood my gyres with trillions of undying plastic shards and drifting ghost nets that strangle turtles and starve seabirds with full bellies. Even the creatures of my deepest trenches now carry your synthetic dust inside them.",
+      "poseidonDialogue": "Your ancestors gave me clay and bronze. The sea could turn those to reef and sand. You give me plastic that never dies. It strangles my turtles, and its dust has reached my deepest trenches.",
       "semanticConcepts": [
         "ocean gyre plastic accumulation",
         "abandoned ghost fishing gear",
@@ -518,7 +518,7 @@
         "cetaceans"
       ],
       "historicalContext": "The invention of steam catcher boats, exploding harpoons, and floating factory ships turned 20th-century whaling into an industrial slaughter that killed nearly 2.9 million great whales worldwide. Antarctic blue whales collapsed from an estimated 240,000 individuals to fewer than 1,000, stripping the Southern Ocean of crucial nutrient cycling known as the whale pump. Facing imminent extinction of multiple species, the International Whaling Commission voted in 1982 for a global pause on commercial whaling, which took effect in 1986.",
-      "poseidonDialogue": "For a century your steel factory ships hunted my greatest leviathans across the Southern Ocean until nearly three million lay flensed on bloodied decks. My blue whales were driven to less than one percent of their ancient numbers before mortal councils finally called a halt in 1986. Do not expect me to forget a slaughter that silenced the deep.",
+      "poseidonDialogue": "For a century your factory ships hunted my whales, until nearly three million lay dead. My blue whales were almost gone before mortals called a halt in 1986. I do not forget.",
       "semanticConcepts": [
         "industrial cetacean depletion",
         "southern ocean whale pump",
@@ -693,7 +693,7 @@
         "warming"
       ],
       "historicalContext": "Warm-water coral reefs support roughly a quarter of all marine species while covering less than 1% of the seafloor, yet they sit dangerously close to their upper thermal limit. When prolonged ocean heat forces corals to expel their symbiotic algae (zooxanthellae), reefs turn stark white and starve unless temperatures drop quickly. Four global mass bleaching events have struck since 1998, with the fourth crisis beginning in 2023-2024 exposing over 70% of the world's coral reef areas, including repeated hits to Australia's Great Barrier Reef, to bleaching-level heat stress.",
-      "poseidonDialogue": "A quarter of my sea's living creatures shelter inside coral reefs that took millennia to build, and you are turning them into bone-white graveyards in a single summer. Four times since 1998 the heat has swept across the tropics, leaving less time between blows for the reefs to heal. Keep stoking the fever, and the brightest gardens of my kingdom will crumble to rubble.",
+      "poseidonDialogue": "A quarter of my sea's creatures shelter in coral reefs that took millennia to build. Your heat turns them bone-white in a single summer. Keep stoking the fever, and my brightest gardens will crumble.",
       "semanticConcepts": [
         "mass coral mortality",
         "thermal reef stress",
