@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/marpol_international_shipping_law.mp3",
+  "cues": [
+    {
+      "text": "At times mortals do learn from the wrecks they leave behind.",
+      "start": 0.16,
+      "end": 4.38
+    },
+    {
+      "text": "After the oil slicks of the seventies,",
+      "start": 4.89,
+      "end": 7.3
+    },
+    {
+      "text": "your seafaring nations finally bound their fleets to rules against dumping oil and waste overboard,",
+      "start": 7.4,
+      "end": 13.76
+    },
+    {
+      "text": "cutting major tanker spills by nine-tenths.",
+      "start": 14.09,
+      "end": 16.9
+    },
+    {
+      "text": "Laws only hold value when captains obey them,",
+      "start": 17.37,
+      "end": 20.62
+    },
+    {
+      "text": "yet MARPOL proved restraint at sea is possible.",
+      "start": 21.03,
+      "end": 24.55
+    }
+  ]
+}

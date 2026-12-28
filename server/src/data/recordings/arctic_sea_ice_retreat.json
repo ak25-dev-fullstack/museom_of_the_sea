@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/arctic_sea_ice_retreat.mp3",
+  "cues": [
+    {
+      "text": "Every summer the white crown of the north shrinks further back,",
+      "start": 0.12,
+      "end": 4.49
+    },
+    {
+      "text": "trading bright ice for dark water that drinks in even more heat.",
+      "start": 4.83,
+      "end": 9.36
+    },
+    {
+      "text": "Seals and bears lose the frozen platforms they depend on,",
+      "start": 9.82,
+      "end": 13.7
+    },
+    {
+      "text": "while your shipping companies rub their hands together at newly opened Arctic lanes.",
+      "start": 13.91,
+      "end": 19.31
+    },
+    {
+      "text": "You watch a polar world melt and see only another shortcut for cargo.",
+      "start": 19.78,
+      "end": 24.95
+    }
+  ]
+}

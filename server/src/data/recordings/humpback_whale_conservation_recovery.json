@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/humpback_whale_conservation_recovery.mp3",
+  "cues": [
+    {
+      "text": "When mortals finally laid down their harpoons in the South Atlantic,",
+      "start": 0.13,
+      "end": 4.48
+    },
+    {
+      "text": "my humpbacks returned from fewer than five hundred survivors to tens of thousands breaching once more beneath the southern stars.",
+      "start": 4.89,
+      "end": 13.92
+    },
+    {
+      "text": "Their songs carry across the basins again,",
+      "start": 14.51,
+      "end": 17.39
+    },
+    {
+      "text": "proof that my realm still knows how to heal when you step back.",
+      "start": 17.76,
+      "end": 22.13
+    },
+    {
+      "text": "Give the sea breathing room,",
+      "start": 22.75,
+      "end": 24.58
+    },
+    {
+      "text": "and life rushes to fill it.",
+      "start": 24.89,
+      "end": 27.11
+    }
+  ]
+}

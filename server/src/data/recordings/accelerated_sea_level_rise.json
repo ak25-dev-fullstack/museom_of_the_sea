@@ -1,0 +1,40 @@
+{
+  "src": "/audio/poseidon/replies/accelerated_sea_level_rise.mp3",
+  "cues": [
+    {
+      "text": "Warm water swells,",
+      "start": 0.18,
+      "end": 2.15
+    },
+    {
+      "text": "ancient ice sheets slide into the cold,",
+      "start": 2.49,
+      "end": 5.42
+    },
+    {
+      "text": "and the tide rises twice as fast as it did in your grandparents' youth.",
+      "start": 5.5,
+      "end": 10.32
+    },
+    {
+      "text": "Every extra centimetre pushes storm surges deeper into your harbours,",
+      "start": 10.89,
+      "end": 15.65
+    },
+    {
+      "text": "salting coastal wells and swallowing low islands whole.",
+      "start": 15.92,
+      "end": 19.93
+    },
+    {
+      "text": "You ignored the warnings of the Earth-Shaker,",
+      "start": 20.51,
+      "end": 23.14
+    },
+    {
+      "text": "and now the sea itself is redrawing your maps.",
+      "start": 23.4,
+      "end": 27.04
+    }
+  ]
+}
