@@ -32,6 +32,7 @@ import { askAgain, withAiFallback, type AskClaude } from '../ai/aiFallback.js';
 import { addTurns, replaceReply, SESSION_ID_PATTERN, SessionStore } from '../services/sessions.js';
 import { RECENT_LINES, varyLine } from '../services/lineVariants.js';
 import { applyOffering, applyPatience, toState } from '../services/patience.js';
+import { withRecording } from '../services/recordings.js';
 
 const MAX_TEXT_LENGTH = 500;
 
@@ -191,7 +192,8 @@ export function createChatRouter(
       });
     }
     const body: ChatResponse = {
-      reply: { ...reply, text: varied.text },
+      // Last, when the words are final: a recording must say exactly what is shown.
+      reply: withRecording({ ...reply, text: varied.text }),
       suggestions,
       sessionId: session.id,
       state: toState(result.patience),
