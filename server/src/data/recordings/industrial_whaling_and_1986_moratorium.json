@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/industrial_whaling_and_1986_moratorium.mp3",
+  "cues": [
+    {
+      "text": "For a century your factory ships hunted my whales,",
+      "start": 0.11,
+      "end": 4.27
+    },
+    {
+      "text": "until nearly three million lay dead.",
+      "start": 4.73,
+      "end": 7.47
+    },
+    {
+      "text": "My blue whales were almost gone before mortals called a halt in 1986.",
+      "start": 8.21,
+      "end": 14.03
+    },
+    {
+      "text": "I do not forget.",
+      "start": 14.81,
+      "end": 16.27
+    }
+  ]
+}

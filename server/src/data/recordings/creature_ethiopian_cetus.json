@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_ethiopian_cetus.mp3",
+  "cues": [
+    {
+      "text": "Cassiopeia placed her own vanity above the daughters of Nereus,",
+      "start": 0.12,
+      "end": 4.6
+    },
+    {
+      "text": "forgetting that my queen is one of them.",
+      "start": 5.08,
+      "end": 8.12
+    },
+    {
+      "text": "I answered with a flood-tide and a beast.",
+      "start": 8.88,
+      "end": 11.62
+    },
+    {
+      "text": "Perseus struck it down.",
+      "start": 12.22,
+      "end": 13.86
+    },
+    {
+      "text": "I grant him the kill.",
+      "start": 14.46,
+      "end": 15.72
+    }
+  ]
+}

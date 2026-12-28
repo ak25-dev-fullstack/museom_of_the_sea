@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_sirens.mp3",
+  "cues": [
+    {
+      "text": "The Sirens were never mine.",
+      "start": 0.16,
+      "end": 2.18
+    },
+    {
+      "text": "They were bird-bodied daughters of a river god and a Muse,",
+      "start": 2.84,
+      "end": 6.66
+    },
+    {
+      "text": "singing above my waves as if they owned the water.",
+      "start": 7.26,
+      "end": 10.7
+    },
+    {
+      "text": "Odysseus crept past them,",
+      "start": 11.42,
+      "end": 13.38
+    },
+    {
+      "text": "bound to a mast.",
+      "start": 13.76,
+      "end": 15.14
+    }
+  ]
+}

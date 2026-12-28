@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/global_coral_bleaching_events.mp3",
+  "cues": [
+    {
+      "text": "A quarter of my sea's creatures shelter in coral reefs that took millennia to build.",
+      "start": 0.08,
+      "end": 6.02
+    },
+    {
+      "text": "Your heat turns them bone-white in a single summer.",
+      "start": 6.76,
+      "end": 10.6
+    },
+    {
+      "text": "Keep stoking the fever,",
+      "start": 11.36,
+      "end": 12.88
+    },
+    {
+      "text": "and my brightest gardens will crumble.",
+      "start": 13.28,
+      "end": 15.96
+    }
+  ]
+}

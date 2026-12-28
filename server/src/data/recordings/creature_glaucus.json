@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_glaucus.mp3",
+  "cues": [
+    {
+      "text": "Glaucus was a mortal fisherman who nibbled the wrong coastal grass,",
+      "start": 0.16,
+      "end": 4.66
+    },
+    {
+      "text": "jumped off a cliff,",
+      "start": 5.02,
+      "end": 5.92
+    },
+    {
+      "text": "and woke up immortal,",
+      "start": 6.34,
+      "end": 7.8
+    },
+    {
+      "text": "with a green beard and a fish tail.",
+      "start": 8.16,
+      "end": 10.4
+    },
+    {
+      "text": "My sea has a dry sense of humour.",
+      "start": 11.18,
+      "end": 13.58
+    }
+  ]
+}

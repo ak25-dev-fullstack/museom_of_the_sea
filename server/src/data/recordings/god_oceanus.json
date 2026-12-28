@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_oceanus.mp3",
+  "cues": [
+    {
+      "text": "Oceanus is the great current ringing the rim of the earth.",
+      "start": 0.08,
+      "end": 4.42
+    },
+    {
+      "text": "My salt sea fills the bowl inside it.",
+      "start": 5.16,
+      "end": 8.26
+    },
+    {
+      "text": "Even I do not drive my chariot past his stream.",
+      "start": 8.94,
+      "end": 12.46
+    },
+    {
+      "text": "Some waters are older than Olympus.",
+      "start": 13.26,
+      "end": 16.0
+    }
+  ]
+}

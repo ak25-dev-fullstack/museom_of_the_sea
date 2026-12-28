@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/creature_charybdis.mp3",
+  "cues": [
+    {
+      "text": "The sea breathes in and out through Charybdis three times a day,",
+      "start": 0.12,
+      "end": 4.64
+    },
+    {
+      "text": "and I let her.",
+      "start": 5.18,
+      "end": 6.02
+    },
+    {
+      "text": "Scylla takes six,",
+      "start": 6.84,
+      "end": 8.18
+    },
+    {
+      "text": "but Charybdis takes the whole ship.",
+      "start": 8.6,
+      "end": 11.02
+    },
+    {
+      "text": "Choose your course,",
+      "start": 11.66,
+      "end": 12.78
+    },
+    {
+      "text": "and do not blame my waters.",
+      "start": 13.06,
+      "end": 15.4
+    }
+  ]
+}

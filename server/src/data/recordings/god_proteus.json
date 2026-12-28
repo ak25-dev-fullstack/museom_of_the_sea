@@ -1,0 +1,50 @@
+{
+  "src": "/audio/poseidon/replies/god_proteus.mp3",
+  "cues": [
+    {
+      "text": "Proteus tends my seals and guards my secrets.",
+      "start": 0.09,
+      "end": 3.69
+    },
+    {
+      "text": "Grab him,",
+      "start": 4.31,
+      "end": 4.83
+    },
+    {
+      "text": "and he turns into a lion,",
+      "start": 5.13,
+      "end": 6.67
+    },
+    {
+      "text": "a torrent,",
+      "start": 6.93,
+      "end": 7.57
+    },
+    {
+      "text": "a tree,",
+      "start": 7.81,
+      "end": 8.43
+    },
+    {
+      "text": "before he gives a straight answer.",
+      "start": 8.81,
+      "end": 10.67
+    },
+    {
+      "text": "I gave him sight of past,",
+      "start": 11.43,
+      "end": 13.11
+    },
+    {
+      "text": "present,",
+      "start": 13.39,
+      "end": 13.85
+    },
+    {
+      "text": "and future.",
+      "start": 14.15,
+      "end": 15.07
+    }
+  ]
+}

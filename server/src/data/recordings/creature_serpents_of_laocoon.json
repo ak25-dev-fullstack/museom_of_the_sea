@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/creature_serpents_of_laocoon.mp3",
+  "cues": [
+    {
+      "text": "Two monstrous serpents swam out of my waves while Laocoön stood sacrificing at my altar.",
+      "start": 0.11,
+      "end": 7.07
+    },
+    {
+      "text": "Most blame Athena or Apollo.",
+      "start": 7.75,
+      "end": 9.87
+    },
+    {
+      "text": "The priest was right about that wooden horse,",
+      "start": 10.55,
+      "end": 12.97
+    },
+    {
+      "text": "but being right is not being believed.",
+      "start": 13.45,
+      "end": 16.25
+    }
+  ]
+}

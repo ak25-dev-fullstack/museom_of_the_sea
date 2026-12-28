@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_hephaestus.mp3",
+  "cues": [
+    {
+      "text": "When Hera cast Hephaestus out of Olympus,",
+      "start": 0.12,
+      "end": 2.92
+    },
+    {
+      "text": "sea goddesses sheltered him beneath my waves for nine years while he mastered his anvil.",
+      "start": 3.5,
+      "end": 9.58
+    },
+    {
+      "text": "My nephew builds things that endure.",
+      "start": 10.3,
+      "end": 13.02
+    },
+    {
+      "text": "That is far rarer than brute strength.",
+      "start": 13.7,
+      "end": 16.82
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_trojan_cetus.mp3",
+  "cues": [
+    {
+      "text": "Laomedon swore me honest wages for raising Troy's walls,",
+      "start": 0.13,
+      "end": 4.61
+    },
+    {
+      "text": "then laughed in my face.",
+      "start": 5.07,
+      "end": 6.89
+    },
+    {
+      "text": "So I sent my monster in on the flood-tide to collect.",
+      "start": 7.59,
+      "end": 11.55
+    },
+    {
+      "text": "Heracles slew the beast,",
+      "start": 12.19,
+      "end": 13.89
+    },
+    {
+      "text": "and the king cheated him too.",
+      "start": 14.25,
+      "end": 16.23
+    }
+  ]
+}

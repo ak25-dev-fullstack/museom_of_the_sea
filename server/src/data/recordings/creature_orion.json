@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_orion.mp3",
+  "cues": [
+    {
+      "text": "I gave my son Orion the sea for a highway,",
+      "start": 0.16,
+      "end": 3.8
+    },
+    {
+      "text": "and he strode across my waves like a shepherd crossing a meadow.",
+      "start": 4.3,
+      "end": 8.72
+    },
+    {
+      "text": "A peerless hunter,",
+      "start": 9.34,
+      "end": 10.64
+    },
+    {
+      "text": "a terrible guest.",
+      "start": 11.14,
+      "end": 12.6
+    },
+    {
+      "text": "Find his belt in the winter sky.",
+      "start": 13.28,
+      "end": 15.74
+    }
+  ]
+}

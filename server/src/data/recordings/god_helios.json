@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/god_helios.mp3",
+  "cues": [
+    {
+      "text": "Helios wanted Corinth.",
+      "start": 0.13,
+      "end": 1.85
+    },
+    {
+      "text": "Briareus gave him a rocky hilltop,",
+      "start": 2.47,
+      "end": 4.77
+    },
+    {
+      "text": "and gave me the Isthmus where two seas meet.",
+      "start": 5.07,
+      "end": 8.19
+    },
+    {
+      "text": "He sees everything under the sky,",
+      "start": 8.81,
+      "end": 10.97
+    },
+    {
+      "text": "but not the floor of my trenches.",
+      "start": 11.37,
+      "end": 13.77
+    },
+    {
+      "text": "That suits us both.",
+      "start": 14.31,
+      "end": 15.61
+    }
+  ]
+}

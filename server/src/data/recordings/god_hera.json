@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_hera.mp3",
+  "cues": [
+    {
+      "text": "Three river gods gave Argos to my sister Hera,",
+      "start": 0.24,
+      "end": 3.78
+    },
+    {
+      "text": "so I took their water and flooded her plain until she asked me to stop.",
+      "start": 4.32,
+      "end": 9.02
+    },
+    {
+      "text": "Yet at Troy,",
+      "start": 9.62,
+      "end": 10.46
+    },
+    {
+      "text": "we made a formidable pair.",
+      "start": 10.76,
+      "end": 12.62
+    }
+  ]
+}

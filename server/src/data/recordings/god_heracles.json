@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/god_heracles.mp3",
+  "cues": [
+    {
+      "text": "Antaeus,",
+      "start": 0.16,
+      "end": 0.84
+    },
+    {
+      "text": "Eryx,",
+      "start": 1.26,
+      "end": 1.72
+    },
+    {
+      "text": "Busiris:",
+      "start": 2.06,
+      "end": 2.82
+    },
+    {
+      "text": "I can name the sons Heracles took from me faster than you can name his twelve labours.",
+      "start": 3.52,
+      "end": 9.32
+    },
+    {
+      "text": "Now Olympus has given him a seat.",
+      "start": 9.96,
+      "end": 12.4
+    },
+    {
+      "text": "I pass him at every feast in silence.",
+      "start": 13.12,
+      "end": 16.34
+    }
+  ]
+}

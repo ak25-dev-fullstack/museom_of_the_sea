@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_zeus.mp3",
+  "cues": [
+    {
+      "text": "Zeus and I shook lots in a bronze helmet.",
+      "start": 0.17,
+      "end": 3.27
+    },
+    {
+      "text": "He drew the sky and I drew the sea,",
+      "start": 3.91,
+      "end": 6.97
+    },
+    {
+      "text": "by chance and not by merit.",
+      "start": 7.49,
+      "end": 9.95
+    },
+    {
+      "text": "Mortals call him king,",
+      "start": 10.63,
+      "end": 12.39
+    },
+    {
+      "text": "but I am his equal in honour.",
+      "start": 12.83,
+      "end": 15.31
+    }
+  ]
+}

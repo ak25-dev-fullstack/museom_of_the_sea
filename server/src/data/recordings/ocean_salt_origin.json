@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/ocean_salt_origin.mp3",
+  "cues": [
+    {
+      "text": "Every river on earth pays me tribute in salt,",
+      "start": 0.15,
+      "end": 3.91
+    },
+    {
+      "text": "scraped from your mountains one grain at a time.",
+      "start": 4.53,
+      "end": 8.01
+    },
+    {
+      "text": "The sun may borrow my water,",
+      "start": 8.61,
+      "end": 10.63
+    },
+    {
+      "text": "but the salt stays with me.",
+      "start": 11.05,
+      "end": 13.21
+    },
+    {
+      "text": "Taste it,",
+      "start": 13.91,
+      "end": 14.49
+    },
+    {
+      "text": "mortal.",
+      "start": 14.81,
+      "end": 15.31
+    }
+  ]
+}

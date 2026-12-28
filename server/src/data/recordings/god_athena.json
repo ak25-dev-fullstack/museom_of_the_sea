@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_athena.mp3",
+  "cues": [
+    {
+      "text": "I offered Athens the sea itself.",
+      "start": 0.19,
+      "end": 3.05
+    },
+    {
+      "text": "My niece Athena planted a tree,",
+      "start": 3.65,
+      "end": 5.99
+    },
+    {
+      "text": "and the judges picked the tree.",
+      "start": 6.35,
+      "end": 8.17
+    },
+    {
+      "text": "Mention it once more,",
+      "start": 8.79,
+      "end": 10.17
+    },
+    {
+      "text": "and you will learn what saltwater does to olive roots.",
+      "start": 10.47,
+      "end": 14.01
+    }
+  ]
+}

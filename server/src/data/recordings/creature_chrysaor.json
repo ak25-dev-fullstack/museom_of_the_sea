@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_chrysaor.mp3",
+  "cues": [
+    {
+      "text": "My son Chrysaor was born with a golden blade in his fist.",
+      "start": 0.11,
+      "end": 4.59
+    },
+    {
+      "text": "My bloodline arrives armed.",
+      "start": 5.23,
+      "end": 7.61
+    },
+    {
+      "text": "When Heracles raided the herds of my grandson Geryon,",
+      "start": 8.23,
+      "end": 11.87
+    },
+    {
+      "text": "mortals called it a labour.",
+      "start": 12.41,
+      "end": 14.21
+    },
+    {
+      "text": "I call it theft.",
+      "start": 14.93,
+      "end": 16.43
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "src": "/audio/poseidon/replies/god_thetis.mp3",
+  "cues": [
+    {
+      "text": "Zeus and I wanted Thetis,",
+      "start": 0.2,
+      "end": 2.22
+    },
+    {
+      "text": "until Themis warned us her son would outmatch his father.",
+      "start": 2.76,
+      "end": 6.78
+    },
+    {
+      "text": "We found sudden wisdom.",
+      "start": 7.42,
+      "end": 9.18
+    },
+    {
+      "text": "She wed the mortal Peleus,",
+      "start": 9.82,
+      "end": 11.72
+    },
+    {
+      "text": "and I gave them immortal horses.",
+      "start": 12.1,
+      "end": 14.78
+    },
+    {
+      "text": "I am not bitter.",
+      "start": 15.54,
+      "end": 16.54
+    },
+    {
+      "text": "Mostly.",
+      "start": 17.34,
+      "end": 17.84
+    }
+  ]
+}

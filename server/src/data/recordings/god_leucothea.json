@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_leucothea.mp3",
+  "cues": [
+    {
+      "text": "Leucothea rose up in the middle of my storm and handed Odysseus her immortal veil.",
+      "start": 0.12,
+      "end": 6.48
+    },
+    {
+      "text": "She was once a drowning mortal mother,",
+      "start": 7.18,
+      "end": 9.72
+    },
+    {
+      "text": "and the sea made her a goddess.",
+      "start": 10.12,
+      "end": 12.32
+    },
+    {
+      "text": "My waters can be merciful.",
+      "start": 13.02,
+      "end": 15.1
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/god_hades.mp3",
+  "cues": [
+    {
+      "text": "My brother Hades governs the dead below,",
+      "start": 0.13,
+      "end": 3.01
+    },
+    {
+      "text": "while I govern the living sea above.",
+      "start": 3.53,
+      "end": 6.49
+    },
+    {
+      "text": "Once,",
+      "start": 7.19,
+      "end": 7.59
+    },
+    {
+      "text": "at Troy,",
+      "start": 7.83,
+      "end": 8.49
+    },
+    {
+      "text": "I shook the ground so hard that he jumped off his throne.",
+      "start": 9.05,
+      "end": 13.19
+    },
+    {
+      "text": "I still find it amusing.",
+      "start": 13.87,
+      "end": 15.65
+    }
+  ]
+}

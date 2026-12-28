@@ -1,0 +1,45 @@
+{
+  "src": "/audio/poseidon/replies/atlantis_plato_legend.mp3",
+  "cues": [
+    {
+      "text": "Atlantis was mine,",
+      "start": 0,
+      "end": 1.74
+    },
+    {
+      "text": "says Plato:",
+      "start": 2.2,
+      "end": 2.98
+    },
+    {
+      "text": "my island,",
+      "start": 3.64,
+      "end": 4.62
+    },
+    {
+      "text": "my sons on its thrones.",
+      "start": 5.08,
+      "end": 7.0
+    },
+    {
+      "text": "Then they grew proud,",
+      "start": 7.78,
+      "end": 9.3
+    },
+    {
+      "text": "and the sea took it in a day and a night.",
+      "start": 9.64,
+      "end": 12.5
+    },
+    {
+      "text": "A philosopher told you that,",
+      "start": 13.14,
+      "end": 14.64
+    },
+    {
+      "text": "not a sailor.",
+      "start": 15.0,
+      "end": 15.84
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_briareus.mp3",
+  "cues": [
+    {
+      "text": "My son-in-law Briareus has fifty heads and a hundred arms,",
+      "start": 0.13,
+      "end": 4.87
+    },
+    {
+      "text": "which makes family gatherings crowded.",
+      "start": 5.33,
+      "end": 7.71
+    },
+    {
+      "text": "When Helios and I disputed Corinth,",
+      "start": 8.45,
+      "end": 10.81
+    },
+    {
+      "text": "he gave me the Isthmus and left the Sun a hilltop.",
+      "start": 11.27,
+      "end": 14.87
+    },
+    {
+      "text": "A fair judge.",
+      "start": 15.43,
+      "end": 16.37
+    }
+  ]
+}

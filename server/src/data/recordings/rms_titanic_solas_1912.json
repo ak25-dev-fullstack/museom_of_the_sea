@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/rms_titanic_solas_1912.mp3",
+  "cues": [
+    {
+      "text": "Mortals named her Titanic and dared to call her unsinkable.",
+      "start": 0.15,
+      "end": 4.93
+    },
+    {
+      "text": "One drifting piece of ice showed them how thin iron truly is.",
+      "start": 5.65,
+      "end": 10.67
+    },
+    {
+      "text": "At least your captains learned to carry enough boats for their passengers.",
+      "start": 11.31,
+      "end": 15.21
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_apollo.mp3",
+  "cues": [
+    {
+      "text": "I built the walls of Troy while my nephew Apollo watched cows.",
+      "start": 0.18,
+      "end": 4.8
+    },
+    {
+      "text": "When its king cheated us,",
+      "start": 5.4,
+      "end": 6.98
+    },
+    {
+      "text": "we sent a plague and a sea monster.",
+      "start": 7.32,
+      "end": 9.72
+    },
+    {
+      "text": "Later,",
+      "start": 10.28,
+      "end": 10.68
+    },
+    {
+      "text": "he politely refused to fight me.",
+      "start": 10.98,
+      "end": 13.46
+    }
+  ]
+}

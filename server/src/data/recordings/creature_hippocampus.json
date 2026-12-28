@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/creature_hippocampus.mp3",
+  "cues": [
+    {
+      "text": "Horse at the chest and sea-serpent behind,",
+      "start": 0.1,
+      "end": 2.76
+    },
+    {
+      "text": "my hippocampi gallop across open swells as mortals ride a paved road.",
+      "start": 3.16,
+      "end": 8.44
+    },
+    {
+      "text": "No land-bound team could keep pace.",
+      "start": 9.08,
+      "end": 11.3
+    },
+    {
+      "text": "The tiny seahorse in your reefs is a modest cousin.",
+      "start": 11.88,
+      "end": 15.32
+    }
+  ]
+}

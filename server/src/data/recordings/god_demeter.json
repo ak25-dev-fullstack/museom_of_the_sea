@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_demeter.mp3",
+  "cues": [
+    {
+      "text": "My sister Demeter withdrew into her cave in black robes,",
+      "start": 0.13,
+      "end": 4.39
+    },
+    {
+      "text": "and the fields withered.",
+      "start": 4.87,
+      "end": 6.43
+    },
+    {
+      "text": "Our history in Arcadia is not a tale for mortal entertainment.",
+      "start": 7.15,
+      "end": 11.93
+    },
+    {
+      "text": "Ask me about the immortal horse Arion instead.",
+      "start": 12.65,
+      "end": 15.87
+    }
+  ]
+}
