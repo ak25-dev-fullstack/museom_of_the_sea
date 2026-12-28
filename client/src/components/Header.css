@@ -165,6 +165,31 @@
   transform: none;
 }
 
+/* The voice button keeps its label showing, so visitors notice he can speak. */
+.ghost-action-btn--labelled:is(:hover, :focus-visible) {
+  max-width: 200px;
+}
+
+.ghost-action-btn--labelled:is(:hover, :focus-visible) .btn-hover-label {
+  max-width: 150px;
+}
+
+@media (min-width: 641px) {
+  .ghost-action-btn--labelled {
+    max-width: 200px;
+    gap: 0.45rem;
+    padding: 0 0.85rem 0 0.7rem;
+    border-color: var(--border-subtle);
+    background-color: rgba(16, 40, 71, 0.45);
+  }
+
+  .ghost-action-btn--labelled .btn-hover-label {
+    max-width: 150px;
+    opacity: 1;
+    color: inherit;
+  }
+}
+
 @media (max-width: 640px) {
   .top-corner-left {
     top: 0.75rem;
