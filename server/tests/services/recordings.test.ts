@@ -7,13 +7,34 @@ import request from 'supertest';
 import type { ChatMode, ChatResponse } from '@museum/shared';
 import { createApp } from '../../src/app.js';
 import { getContent } from '../../src/content/loadContent.js';
-import { LINE_GROUPS } from '../../src/services/lineVariants.js';
+import { CARE_TEXT } from '../../src/services/care.js';
+import { FALLBACK_TEXT } from '../../src/services/chatService.js';
+import { HELP_TEXT } from '../../src/services/help.js';
+import {
+  MORE_FALLBACK,
+  MORE_INSULT_LINES,
+  MORE_SMALL_TALK,
+} from '../../src/services/lineVariants.js';
+import {
+  APOLOGY_HINT,
+  INSULT_LINES,
+  LOCKED_TEXT,
+  MOOD_LEADS,
+  NO_PARDON_TEXT,
+  PARDON_TEXT,
+} from '../../src/services/patience.js';
 import {
   loadRecordings,
   RECORDINGS,
   recordedText,
   withRecording,
 } from '../../src/services/recordings.js';
+import {
+  INTRODUCTION_LEAD,
+  SELF_REPLIES,
+  SMALL_TALK_LEADS,
+  SMALL_TALK_REPLIES,
+} from '../../src/services/selfReplies.js';
 
 const FOLDER = '/audio/poseidon/replies';
 
@@ -39,9 +60,29 @@ async function untilLine(text: string, start: string): Promise<ChatResponse> {
 
 describe('RECORDINGS', () => {
   const { entries } = getContent();
+  /** The Immersion Mode text of each value. */
+  const immersion = (lines: object): string[] =>
+    Object.values(lines).map((line: { immersion: string }) => line.immersion);
+  /** Every line he says word for word. Replies that name other entries are not here. */
   const spoken = [
-    ...entries.flatMap((entry) => [entry.poseidonDialogue, entry.poseidonMore]),
-    ...LINE_GROUPS.flat(),
+    ...entries.flatMap((entry) => [entry.poseidonDialogue, entry.poseidonMore ?? []].flat()),
+    ...immersion(SELF_REPLIES),
+    ...immersion(HELP_TEXT),
+    ...immersion(SMALL_TALK_REPLIES),
+    ...immersion(MORE_SMALL_TALK).flat(),
+    ...Object.values(INSULT_LINES),
+    ...Object.values(MORE_INSULT_LINES).flat(),
+    FALLBACK_TEXT.immersion,
+    ...MORE_FALLBACK.immersion,
+    LOCKED_TEXT.immersion,
+    `${LOCKED_TEXT.immersion} ${APOLOGY_HINT.immersion}`,
+    PARDON_TEXT.immersion,
+    NO_PARDON_TEXT.immersion,
+    CARE_TEXT.grief.immersion,
+    // Openings, said before an answer
+    INTRODUCTION_LEAD.immersion,
+    ...immersion(SMALL_TALK_LEADS),
+    ...Object.values(MOOD_LEADS).flat(),
   ];
 
   it.each(RECORDINGS.map((voice) => [voice.src, voice] as const))(
@@ -131,7 +172,6 @@ describe('POST /api/chat with recordings', () => {
   );
 
   it.each([
-    ['Tell me about the Exxon Valdez', 'immersion'],
     ['Hello, who are you?', 'immersion'],
     ['Who are you?', 'learning'],
   ] as const)('"%s" in %s mode has no voice field', async (text, mode) => {
@@ -140,17 +180,12 @@ describe('POST /api/chat with recordings', () => {
     expect(reply).not.toHaveProperty('voice');
   });
 
-  it('has none when a sharp line comes before the answer, or while he is locked', async () => {
+  it('has none when a sharp line comes before the answer', async () => {
     const say = visitor();
     await say('You are weak');
     await say('You are weak');
     const sharp = await say('Who are you?');
     expect(sharp.reply.text).toContain('I am Poseidon.');
     expect(sharp.reply).not.toHaveProperty('voice');
-    await say('You are weak');
-    await say('You are weak');
-    const locked = await say('Who are you?');
-    expect(locked.reply.kind).toBe('locked');
-    expect(locked.reply).not.toHaveProperty('voice');
   });
 });

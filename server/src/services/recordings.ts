@@ -7,7 +7,8 @@
  * A recording belongs to an entry's `poseidonDialogue`, its `poseidonMore` or one
  * of his lines, not to a question: every question that gets those words gets it.
  * A reply with other words in it ("Greetings, mortal. I am Poseidon...") has
- * none, so the voice never says something else than the text.
+ * none, so the voice never says something else than the text. The openings
+ * (`opening-*.json`) are recorded for when the two can be sent together.
  *
  * To add one: put the audio in that folder and its phrases in a JSON file in
  * `server/src/data/recordings/`, which is read when the server starts. The first
