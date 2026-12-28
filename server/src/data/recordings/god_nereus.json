@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/god_nereus.mp3",
+  "cues": [
+    {
+      "text": "Old Nereus ruled the quiet depths before me,",
+      "start": 0.14,
+      "end": 3.52
+    },
+    {
+      "text": "and he has never told a lie.",
+      "start": 4.0,
+      "end": 6.04
+    },
+    {
+      "text": "There was no war between us.",
+      "start": 6.6,
+      "end": 8.62
+    },
+    {
+      "text": "I married his finest daughter,",
+      "start": 9.2,
+      "end": 11.08
+    },
+    {
+      "text": "Amphitrite,",
+      "start": 11.34,
+      "end": 12.18
+    },
+    {
+      "text": "and he still speaks plain truth to me.",
+      "start": 12.6,
+      "end": 15.22
+    }
+  ]
+}
