@@ -199,6 +199,7 @@ export const ABOUT_SELF_WORDS: ReadonlySet<string> = new Set([
   ...Object.values(SELF_TOPIC_WORDS).flat(),
   ...['colour', 'color', 'like', 'love', 'hate', 'think', 'feel', 'so', 'always', 'all', 'time'],
   ...['ever', 'any', 'many', 'much', 'best', 'worst', 'get', 'become', 'still', 'whats', 'whos'],
+  ...['names', 'most', 'closest'],
 ]);
 
 /** Entry used when a question is only about Poseidon himself. */
@@ -405,7 +406,7 @@ export function answerMessage(
     return { mode, kind: 'help', text: helpText, matched: false, citation: null };
   }
 
-  // Family first: "How many children do you have?" is about them, not his favourites.
+  // Family first: "Which brother do you like most?" is about them, not his favourites.
   const familyId = familyEntryId(text);
   const family = familyId ? entryById(index, familyId) : null;
   if (family) return entryReply(family, mode);

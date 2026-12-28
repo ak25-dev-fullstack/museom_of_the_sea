@@ -29,6 +29,14 @@ const CONVERSATIONS: Readonly<Record<string, { mode: ChatMode; lines: readonly L
       ['did she have children?', 'answer', 'Pegasus'],
     ],
   },
+  'asks how many after Triton': {
+    mode: 'learning',
+    lines: [
+      ['Who is your son?', 'answer', 'Triton'],
+      ['how many oceans are there?', 'notFound'],
+      ['how many kids you do you have', 'answer', 'dozens'],
+    ],
+  },
   'asks about Poseidon': {
     mode: 'immersion',
     lines: [
