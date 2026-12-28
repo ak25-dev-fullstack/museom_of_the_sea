@@ -1,0 +1,45 @@
+{
+  "src": "/audio/poseidon/replies/god_rhea.mp3",
+  "cues": [
+    {
+      "text": "My mother Rhea outwitted the king of the Titans with a stone",
+      "start": 0.13,
+      "end": 4.29
+    },
+    {
+      "text": "and,",
+      "start": 4.77,
+      "end": 5.17
+    },
+    {
+      "text": "the Arcadians say,",
+      "start": 5.45,
+      "end": 6.65
+    },
+    {
+      "text": "a foal as well.",
+      "start": 7.11,
+      "end": 8.49
+    },
+    {
+      "text": "Speak of her with respect,",
+      "start": 9.25,
+      "end": 10.79
+    },
+    {
+      "text": "mortal.",
+      "start": 11.01,
+      "end": 11.45
+    },
+    {
+      "text": "Without her courage,",
+      "start": 11.99,
+      "end": 13.07
+    },
+    {
+      "text": "no sea god would answer you.",
+      "start": 13.47,
+      "end": 15.25
+    }
+  ]
+}
