@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/insult-calm-3.mp3",
+  "cues": [
+    {
+      "text": "Odysseus mocked me once.",
+      "start": 0.12,
+      "end": 2.25
+    },
+    {
+      "text": "He was ten years late for dinner.",
+      "start": 2.67,
+      "end": 5.04
+    },
+    {
+      "text": "Choose your next words well.",
+      "start": 5.6,
+      "end": 7.54
+    }
+  ]
+}

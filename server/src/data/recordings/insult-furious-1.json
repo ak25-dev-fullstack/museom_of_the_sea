@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/insult-furious-1.mp3",
+  "cues": [
+    {
+      "text": "ENOUGH.",
+      "start": 0.09,
+      "end": 0.79
+    },
+    {
+      "text": "The sea will hear no more of you.",
+      "start": 1.26,
+      "end": 3.36
+    },
+    {
+      "text": "Begone,",
+      "start": 3.74,
+      "end": 4.37
+    },
+    {
+      "text": "and return when you have learned respect.",
+      "start": 4.51,
+      "end": 6.76
+    }
+  ]
+}

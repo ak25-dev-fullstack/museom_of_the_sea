@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/not-found-1.mp3",
+  "cues": [
+    {
+      "text": "The tides bring no answer to that, mortal.",
+      "start": 0.22,
+      "end": 3.21
+    },
+    {
+      "text": "Ask me of my sea,",
+      "start": 3.84,
+      "end": 5.41
+    },
+    {
+      "text": "its creatures and its temples.",
+      "start": 5.75,
+      "end": 8.22
+    }
+  ]
+}

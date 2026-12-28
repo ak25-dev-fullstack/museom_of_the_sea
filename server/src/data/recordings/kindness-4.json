@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/kindness-4.mp3",
+  "cues": [
+    {
+      "text": "Careful, mortal.",
+      "start": 0.11,
+      "end": 1.54
+    },
+    {
+      "text": "Amphitrite hears everything down here.",
+      "start": 2.01,
+      "end": 4.79
+    }
+  ]
+}
