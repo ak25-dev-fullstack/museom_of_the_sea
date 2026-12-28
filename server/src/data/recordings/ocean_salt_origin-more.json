@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/ocean_salt_origin-more.mp3",
+  "cues": [
+    {
+      "text": "Taste the sea,",
+      "start": 0.07,
+      "end": 1.46
+    },
+    {
+      "text": "and you taste the bones of the land.",
+      "start": 1.7,
+      "end": 4.24
+    }
+  ]
+}
