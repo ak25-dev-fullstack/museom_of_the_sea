@@ -926,6 +926,7 @@
       "keywords": ["atlantis", "plato", "lost city", "sunken city", "critias", "timaeus", "cleito"],
       "historicalContext": "Atlantis first appears in two dialogues by the philosopher Plato, Timaeus and Critias, written around 360 BCE. In his story the island belonged to Poseidon, whose sons by the mortal Cleito became its kings, until its people grew greedy and it sank in a single day and night. No earlier source mentions it and no remains have been found, so most scholars read it as a story Plato invented to warn against pride.",
       "poseidonDialogue": "Atlantis was mine, says Plato: my island, my sons on its thrones. Then they grew proud, and the sea took it in a day and a night. A philosopher told you that, not a sailor.",
+      "poseidonMore": "My temple stood at the heart of the island. Your divers still search for its walls.",
       "semanticConcepts": [
         "atlantis legend",
         "plato",
@@ -952,6 +953,7 @@
       ],
       "historicalContext": "Tides are the regular rise and fall of the sea, caused mainly by the gravity of the Moon and, less strongly, of the Sun. Most coasts have two high tides and two low tides in a little under 25 hours. When the Sun and Moon line up, at new and full moon, the range is largest (spring tides); when they pull at right angles it is smallest (neap tides). Isaac Newton explained this with gravity in 1687. Ordinary waves are different: most of them are made by wind.",
       "poseidonDialogue": "Twice a day I breathe in, and twice a day I breathe out, and your harbours fill and empty with me. Your scholars say the Moon pulls the tides. Let them.",
+      "poseidonMore": "Your scholars say the Moon pulls on a thread called gravity. The waves are another matter. Those I leave to the winds.",
       "semanticConcepts": ["tides", "lunar gravity", "spring and neap tides", "wind waves"],
       "citations": [
         "NOAA National Ocean Service, Tides and Water Levels",
@@ -966,6 +968,7 @@
       "keywords": ["salty", "salt", "saltwater", "salinity", "sodium", "chloride", "minerals"],
       "historicalContext": "The sea is salty because rain slowly wears down rocks on land and rivers carry the dissolved minerals to the ocean, while hydrothermal vents on the seafloor add more. When seawater evaporates, the water leaves and the salt stays behind. On average seawater is about 3.5 percent salt by weight, and most of it is sodium and chloride, the same as table salt.",
       "poseidonDialogue": "Every river on earth pays me tribute in salt, scraped from your mountains one grain at a time. The sun may borrow my water, but the salt stays with me. Taste it, mortal.",
+      "poseidonMore": "Taste the sea, and you taste the bones of the land.",
       "semanticConcepts": [
         "ocean salinity",
         "weathering",
