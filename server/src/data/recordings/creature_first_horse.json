@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_first_horse.mp3",
+  "cues": [
+    {
+      "text": "Before my trident struck the rock,",
+      "start": 0.11,
+      "end": 2.39
+    },
+    {
+      "text": "there were no horses on earth.",
+      "start": 2.75,
+      "end": 4.85
+    },
+    {
+      "text": "Then the stone answered me with a neigh.",
+      "start": 5.65,
+      "end": 8.65
+    },
+    {
+      "text": "Athena gave Athens an olive tree.",
+      "start": 9.39,
+      "end": 11.97
+    },
+    {
+      "text": "I gave the whole world the horse.",
+      "start": 12.93,
+      "end": 15.45
+    }
+  ]
+}

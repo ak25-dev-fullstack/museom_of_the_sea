@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/creature_geryon.mp3",
+  "cues": [
+    {
+      "text": "My grandson Geryon stood three bodies strong with a single will.",
+      "start": 0.12,
+      "end": 5.4
+    },
+    {
+      "text": "Heracles marched to the western rim of the world and cut him down to steal his red cattle.",
+      "start": 6.1,
+      "end": 12.6
+    },
+    {
+      "text": "Mortals call that man a hero.",
+      "start": 13.46,
+      "end": 16.22
+    }
+  ]
+}

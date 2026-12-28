@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_antaeus.mp3",
+  "cues": [
+    {
+      "text": "My son Antaeus built me a temple in Libya and roofed it with skulls.",
+      "start": 0.14,
+      "end": 5.78
+    },
+    {
+      "text": "I never asked for that.",
+      "start": 6.44,
+      "end": 7.68
+    },
+    {
+      "text": "While his feet touched the earth,",
+      "start": 8.36,
+      "end": 10.26
+    },
+    {
+      "text": "no mortal could throw him,",
+      "start": 10.68,
+      "end": 12.44
+    },
+    {
+      "text": "so Heracles lifted him.",
+      "start": 13.02,
+      "end": 14.9
+    }
+  ]
+}

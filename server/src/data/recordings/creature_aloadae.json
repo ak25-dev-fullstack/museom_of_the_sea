@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/creature_aloadae.mp3",
+  "cues": [
+    {
+      "text": "My twin boys,",
+      "start": 0.11,
+      "end": 1.29
+    },
+    {
+      "text": "the Aloadae,",
+      "start": 1.53,
+      "end": 2.29
+    },
+    {
+      "text": "were taller than pines by nine,",
+      "start": 2.71,
+      "end": 5.07
+    },
+    {
+      "text": "and twice as reckless.",
+      "start": 5.45,
+      "end": 7.17
+    },
+    {
+      "text": "I laughed when they stuffed the god of war in a bronze jar.",
+      "start": 7.91,
+      "end": 11.97
+    },
+    {
+      "text": "Stacking mountains to climb Olympus was folly.",
+      "start": 12.73,
+      "end": 16.01
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/creature_amycus.mp3",
+  "cues": [
+    {
+      "text": "My son Amycus had fists like boulders and manners to match.",
+      "start": 0.13,
+      "end": 5.07
+    },
+    {
+      "text": "He forced every stranger to box him,",
+      "start": 5.69,
+      "end": 8.21
+    },
+    {
+      "text": "until Polydeuces beat him fairly.",
+      "start": 8.59,
+      "end": 10.91
+    },
+    {
+      "text": "A host who preys on guests breaks the oldest law under heaven.",
+      "start": 11.59,
+      "end": 16.39
+    }
+  ]
+}

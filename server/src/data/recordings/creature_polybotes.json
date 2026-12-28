@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_polybotes.mp3",
+  "cues": [
+    {
+      "text": "Polybotes thought he could outrun me across the Aegean,",
+      "start": 0.12,
+      "end": 3.48
+    },
+    {
+      "text": "so I broke a chunk off Kos and dropped it on him.",
+      "start": 4.06,
+      "end": 7.44
+    },
+    {
+      "text": "It is called Nisyros.",
+      "start": 8.04,
+      "end": 9.76
+    },
+    {
+      "text": "If you hear the earth grumbling there,",
+      "start": 10.38,
+      "end": 12.36
+    },
+    {
+      "text": "that is him.",
+      "start": 12.86,
+      "end": 13.52
+    }
+  ]
+}

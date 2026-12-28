@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_nereids.mp3",
+  "cues": [
+    {
+      "text": "The fifty daughters of old Nereus ride my swells on dolphins and hippocampi.",
+      "start": 0.11,
+      "end": 6.07
+    },
+    {
+      "text": "I chose the finest,",
+      "start": 6.83,
+      "end": 8.25
+    },
+    {
+      "text": "Amphitrite, to share my throne.",
+      "start": 8.63,
+      "end": 10.95
+    },
+    {
+      "text": "Slight any Nereid and you slight my entire household,",
+      "start": 11.71,
+      "end": 15.63
+    },
+    {
+      "text": "as Queen Cassiopeia learned.",
+      "start": 16.09,
+      "end": 18.03
+    }
+  ]
+}
