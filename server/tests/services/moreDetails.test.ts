@@ -101,3 +101,10 @@ describe('"Tell me more" in a conversation', () => {
     expect((await say('Tell me more')).kind).toBe('help');
   });
 });
+
+describe('the real extra lines', () => {
+  it('give the weight of the Titanic', () => {
+    const { reply } = respond('How much did it weigh?', 'immersion', undefined, TITANIC);
+    expect(reply.text).toContain('fifty-two thousand tons');
+  });
+});
