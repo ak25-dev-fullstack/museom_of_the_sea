@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/creature_hippocampus-more.mp3",
+  "cues": [
+    {
+      "text": "White foam erases their tracks behind them.",
+      "start": 0.21,
+      "end": 3.41
+    },
+    {
+      "text": "They are web-footed,",
+      "start": 3.91,
+      "end": 5.06
+    },
+    {
+      "text": "blue-eyed, and swift as dolphins,",
+      "start": 5.16,
+      "end": 7.93
+    },
+    {
+      "text": "and they pull my chariot.",
+      "start": 8.28,
+      "end": 10.23
+    }
+  ]
+}

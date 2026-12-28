@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/creature_trojan_cetus-more.mp3",
+  "cues": [
+    {
+      "text": "Laomedon even threatened to bind me.",
+      "start": 0.12,
+      "end": 3.02
+    },
+    {
+      "text": "My monster rode the tide onto his fields until the king chained his own daughter to the rocks.",
+      "start": 3.39,
+      "end": 9.67
+    },
+    {
+      "text": "The walls of Troy were twice-perjured,",
+      "start": 10.21,
+      "end": 12.73
+    },
+    {
+      "text": "and the city paid in ash.",
+      "start": 12.83,
+      "end": 15.08
+    }
+  ]
+}

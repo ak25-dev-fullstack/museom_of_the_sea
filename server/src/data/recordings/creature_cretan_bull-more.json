@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/creature_cretan_bull-more.mp3",
+  "cues": [
+    {
+      "text": "The bull fathered the shame in the basement of Minos.",
+      "start": 0.14,
+      "end": 3.99
+    },
+    {
+      "text": "It took both Heracles and Theseus to clean up the mess left by one greedy king.",
+      "start": 4.46,
+      "end": 10.46
+    }
+  ]
+}

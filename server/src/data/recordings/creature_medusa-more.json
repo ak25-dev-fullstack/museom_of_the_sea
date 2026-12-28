@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/creature_medusa-more.mp3",
+  "cues": [
+    {
+      "text": "None of those tales reflect well on Olympus,",
+      "start": 0.12,
+      "end": 3.32
+    },
+    {
+      "text": "so spare me questions about Athena's temple.",
+      "start": 3.55,
+      "end": 6.23
+    },
+    {
+      "text": "Mortals have asked me about it for three thousand years,",
+      "start": 6.66,
+      "end": 10.0
+    },
+    {
+      "text": "and they have never liked my silence.",
+      "start": 10.27,
+      "end": 12.46
+    }
+  ]
+}

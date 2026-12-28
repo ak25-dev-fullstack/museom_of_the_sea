@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/creature_arion-more.mp3",
+  "cues": [
+    {
+      "text": "Ask my sister Demeter about Arcadia and she will turn her back on you.",
+      "start": 0.06,
+      "end": 5.53
+    },
+    {
+      "text": "She still keeps a shrine to her fury there,",
+      "start": 5.95,
+      "end": 9.0
+    },
+    {
+      "text": "and I do not begrudge her that.",
+      "start": 9.26,
+      "end": 11.17
+    }
+  ]
+}
