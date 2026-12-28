@@ -14,6 +14,8 @@ import { rateLimit } from 'express-rate-limit';
 import { env } from './config/env.js';
 import { healthRouter } from './routes/health.js';
 import { createChatRouter } from './routes/chat.js';
+import { createVoiceRouter } from './routes/voice.js';
+import { ClipStore, type Speak } from './ai/aiVoice.js';
 import type { AskClaude } from './ai/aiFallback.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
@@ -28,6 +30,8 @@ export interface AppOptions {
   chatLimitPerMinute?: number;
   /** Asks Claude when no entry answers. Left out or null: the AI fallback is off. */
   askClaude?: AskClaude | null;
+  /** Speaks the AI's answers. Left out or null: they are text only. */
+  speak?: Speak | null;
   /** Folder of the built client. Left out or null: the server only answers /api. */
   clientDir?: string | null;
 }
@@ -61,7 +65,13 @@ export function createApp(options: AppOptions = {}): Express {
   app.use(express.json({ limit: '10kb' }));
 
   app.use('/api/health', healthRouter);
-  app.use('/api/chat', chatLimiter, createChatRouter(options.askClaude ?? null));
+  const aiVoice = options.speak ? { speak: options.speak, clips: new ClipStore() } : null;
+  app.use(
+    '/api/chat',
+    chatLimiter,
+    createChatRouter(options.askClaude ?? null, undefined, undefined, aiVoice),
+  );
+  if (aiVoice) app.use('/api/voice', createVoiceRouter(aiVoice.clips));
 
   const { clientDir } = options;
   if (clientDir) {

@@ -167,6 +167,16 @@ describe("ChatPage: Poseidon's voice", () => {
     expect(played).toHaveLength(1);
   });
 
+  it('tells the server whether the voice is on, so AI answers can be spoken', async () => {
+    render(<ChatPage />);
+    await ask('Who are you?', makeReply('I am Poseidon.', 'who'));
+    expect(vi.mocked(sendChatMessage).mock.lastCall?.[3]).toBe(false);
+    fireEvent.click(hear());
+    await ask('Do whales sing?', makeReply('They sing for me.', 'ai', 'ai'));
+    expect(vi.mocked(sendChatMessage).mock.lastCall?.[3]).toBe(true);
+    expect(played.at(-1)).toBe('/ai.mp3');
+  });
+
   it('stops for a new audience', async () => {
     render(<ChatPage />);
     fireEvent.click(hear());

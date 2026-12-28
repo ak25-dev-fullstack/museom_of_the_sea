@@ -44,6 +44,8 @@ export interface ChatPageProps {
 }
 
 export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPageProps) {
+  /** Whether Poseidon speaks. Off until the visitor asks for it, and only in Immersion Mode. */
+  const [voiceOn, setVoiceOn] = useState(false);
   const {
     mode,
     messages,
@@ -64,11 +66,9 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
     deleteMessage,
     switchMode,
     resetChat,
-  } = useMuseumChat();
+  } = useMuseumChat(voiceOn);
   const [pendingMode, setPendingMode] = useState<ChatMode | null>(null);
 
-  /** Whether Poseidon speaks. Off until the visitor asks for it, and only in Immersion Mode. */
-  const [voiceOn, setVoiceOn] = useState(false);
   function toggleVoice() {
     if (!voiceOn) unlockReplyPlayer();
     setVoiceOn(!voiceOn);
