@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_heracles-more.mp3",
+  "cues": [
+    {
+      "text": "He also took the Molionides,",
+      "start": 0.19,
+      "end": 2.38
+    },
+    {
+      "text": "and Neleus with eleven of his boys.",
+      "start": 2.56,
+      "end": 5.19
+    },
+    {
+      "text": "He captured my Cretan Bull and killed my monster at Troy.",
+      "start": 5.68,
+      "end": 9.89
+    },
+    {
+      "text": "At Pylos, he even swung his wooden club against my trident.",
+      "start": 10.42,
+      "end": 14.53
+    },
+    {
+      "text": "Olympus gave him a goddess for a wife.",
+      "start": 15.09,
+      "end": 17.81
+    }
+  ]
+}

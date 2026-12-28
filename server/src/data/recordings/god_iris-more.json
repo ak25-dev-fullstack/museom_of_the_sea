@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_iris-more.mp3",
+  "cues": [
+    {
+      "text": "She reminded me of the Furies, too.",
+      "start": 0.12,
+      "end": 2.87
+    },
+    {
+      "text": "A messenger who knows when to soften steel is worth a dozen blunt heralds.",
+      "start": 3.41,
+      "end": 8.64
+    },
+    {
+      "text": "It was her good sense I yielded to,",
+      "start": 9.14,
+      "end": 11.67
+    },
+    {
+      "text": "not the bluster of Zeus.",
+      "start": 11.89,
+      "end": 13.85
+    }
+  ]
+}

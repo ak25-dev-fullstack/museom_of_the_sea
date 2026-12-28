@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/creature_polyphemus-more.mp3",
+  "cues": [
+    {
+      "text": "Do not speak lightly of his blinding, mortal.",
+      "start": 0.05,
+      "end": 3.48
+    },
+    {
+      "text": "I taught that cunning sailor that wit is no substitute for safety on my sea.",
+      "start": 3.99,
+      "end": 9.45
+    }
+  ]
+}

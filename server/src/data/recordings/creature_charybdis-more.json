@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_charybdis-more.mp3",
+  "cues": [
+    {
+      "text": "Some mortals claim she is my daughter by Gaia,",
+      "start": 0.11,
+      "end": 3.5
+    },
+    {
+      "text": "struck down by the bolt of Zeus.",
+      "start": 3.68,
+      "end": 6.09
+    },
+    {
+      "text": "I neither claim her nor deny her.",
+      "start": 6.73,
+      "end": 9.29
+    },
+    {
+      "text": "She is the raw pull of the sea,",
+      "start": 9.77,
+      "end": 12.23
+    },
+    {
+      "text": "and I am its master.",
+      "start": 12.53,
+      "end": 14.49
+    }
+  ]
+}

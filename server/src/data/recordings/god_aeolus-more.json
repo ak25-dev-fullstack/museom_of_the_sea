@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_aeolus-more.mp3",
+  "cues": [
+    {
+      "text": "The sea fell by lot to me,",
+      "start": 0.13,
+      "end": 2.37
+    },
+    {
+      "text": "not to him.",
+      "start": 2.53,
+      "end": 3.56
+    },
+    {
+      "text": "Juno bribed Aeolus to smash the ships of Aeneas.",
+      "start": 4.06,
+      "end": 7.65
+    },
+    {
+      "text": "I rose above the swell and sent his winds scurrying home.",
+      "start": 7.94,
+      "end": 12.14
+    }
+  ]
+}
