@@ -378,6 +378,7 @@ describe('useMuseumChat lockout', () => {
       'Who is Zeus?',
       'immersion',
       'session-1',
+      false,
     );
     expect(result.current.messages.length).toBe(messagesBefore + 2);
     expect(result.current.isLocked).toBe(true);
@@ -792,7 +793,7 @@ describe('useMuseumChat asking for a better answer', () => {
 
     await act(() => result.current.regenerate());
 
-    expect(regenerateReply).toHaveBeenCalledWith('session-1');
+    expect(regenerateReply).toHaveBeenCalledWith('session-1', false);
     expect(result.current.messages).toHaveLength(before.length);
     expect(result.current.messages.at(-1)).toMatchObject({ text: BETTER.text, kind: 'ai' });
     expect(result.current.regeneration).toBeNull();

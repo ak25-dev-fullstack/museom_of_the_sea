@@ -29,8 +29,8 @@ export class ApiError extends Error {
   }
 }
 
-/** A request is stopped after this long. The server alone may wait 10 seconds for the AI. */
-export const REQUEST_TIMEOUT_MS = 20_000;
+/** A request is stopped after this long. The server may wait 10 seconds for the AI and 12 for its voice. */
+export const REQUEST_TIMEOUT_MS = 25_000;
 
 function timeoutError(): ApiError {
   return new ApiError(0, 'TIMEOUT', 'The server took too long to answer.');
@@ -101,8 +101,8 @@ export function sendOffering(
 }
 
 /** Asks for a better answer to the last question. Its reply is null when there is none. */
-export function regenerateReply(sessionId: string): Promise<RegenerateResponse> {
-  const body: RegenerateRequest = { sessionId };
+export function regenerateReply(sessionId: string, voice = false): Promise<RegenerateResponse> {
+  const body: RegenerateRequest = { sessionId, ...(voice ? { voice } : {}) };
   return request<RegenerateResponse>('/chat/regenerate', {
     method: 'POST',
     body: JSON.stringify(body),
@@ -116,13 +116,20 @@ export function regenerateReply(sessionId: string): Promise<RegenerateResponse> 
  * @param mode - 'learning' or 'immersion'.
  * @param sessionId - The id from the last reply, so follow-ups keep their
  * context. Omit it on the first message and the server starts a new session.
+ * @param voice - Whether Poseidon's voice is on, so that an AI answer is spoken too.
  */
 export function sendChatMessage(
   text: string,
   mode: ChatMode,
   sessionId?: string,
+  voice = false,
 ): Promise<ChatResponse> {
-  const body: ChatRequest = { text, mode, ...(sessionId ? { sessionId } : {}) };
+  const body: ChatRequest = {
+    text,
+    mode,
+    ...(sessionId ? { sessionId } : {}),
+    ...(voice ? { voice } : {}),
+  };
   return request<ChatResponse>('/chat', {
     method: 'POST',
     body: JSON.stringify(body),

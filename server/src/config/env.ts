@@ -1,3 +1,4 @@
+import { DEFAULT_VOICE_DAILY_CHARACTERS } from '../ai/aiVoice.js';
 import { DEFAULT_AI_DAILY_LIMIT } from '../ai/dailyLimit.js';
 
 /** Load the local env file when present; environment variables already set win. */
@@ -25,6 +26,12 @@ export interface Env {
   AI_FALLBACK: boolean;
   /** Most questions sent to Claude per UTC day. */
   AI_DAILY_LIMIT: number;
+  /** True only when `AI_VOICE=true`: ElevenLabs speaks the AI's answers. */
+  AI_VOICE: boolean;
+  /** Empty when it is not set. Needed for AI_VOICE. */
+  ELEVENLABS_API_KEY: string;
+  /** Most characters spoken per UTC day. */
+  AI_VOICE_DAILY_CHARACTERS: number;
   /** How many proxies are in front of the server. 0 on a laptop, usually 1 when hosted. */
   TRUST_PROXY: number;
 }
@@ -52,6 +59,12 @@ const aiDailyLimit =
   process.env.AI_DAILY_LIMIT === undefined
     ? DEFAULT_AI_DAILY_LIMIT
     : Number(process.env.AI_DAILY_LIMIT);
+const aiVoiceValue = process.env.AI_VOICE ?? 'false';
+const elevenLabsKey = process.env.ELEVENLABS_API_KEY?.trim() ?? '';
+const voiceDailyCharacters =
+  process.env.AI_VOICE_DAILY_CHARACTERS === undefined
+    ? DEFAULT_VOICE_DAILY_CHARACTERS
+    : Number(process.env.AI_VOICE_DAILY_CHARACTERS);
 
 const trustProxy = process.env.TRUST_PROXY === undefined ? 0 : Number(process.env.TRUST_PROXY);
 
@@ -72,6 +85,15 @@ if (aiFallbackValue !== 'true' && aiFallbackValue !== 'false') {
 if (!Number.isInteger(aiDailyLimit) || aiDailyLimit < 0) {
   errors.AI_DAILY_LIMIT = ['Expected a whole number, 0 or more'];
 }
+if (aiVoiceValue !== 'true' && aiVoiceValue !== 'false') {
+  errors.AI_VOICE = ['Expected "true" or "false"'];
+}
+if (aiVoiceValue === 'true' && elevenLabsKey === '') {
+  errors.ELEVENLABS_API_KEY = ['Needed when AI_VOICE=true'];
+}
+if (!Number.isInteger(voiceDailyCharacters) || voiceDailyCharacters < 0) {
+  errors.AI_VOICE_DAILY_CHARACTERS = ['Expected a whole number, 0 or more'];
+}
 
 if (!Number.isInteger(trustProxy) || trustProxy < 0) {
   errors.TRUST_PROXY = ['Expected a whole number, 0 or more'];
@@ -88,5 +110,8 @@ export const env: Env = {
   CLIENT_ORIGIN: clientOrigin,
   AI_FALLBACK: aiFallbackValue === 'true',
   AI_DAILY_LIMIT: aiDailyLimit,
+  AI_VOICE: aiVoiceValue === 'true',
+  ELEVENLABS_API_KEY: elevenLabsKey,
+  AI_VOICE_DAILY_CHARACTERS: voiceDailyCharacters,
   TRUST_PROXY: trustProxy,
 };

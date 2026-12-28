@@ -74,8 +74,10 @@ export function mapReplyCitations(
  * Manages the Museum of the Sea conversation: message list, active mode,
  * server session id, Poseidon's mood, lockout timer, offerings and tide-turn
  * ritual state.
+ *
+ * @param voiceOn - Whether Poseidon's voice is on. AI answers then come with a voice too.
  */
-export function useMuseumChat() {
+export function useMuseumChat(voiceOn = false) {
   const [mode, setMode] = useState<ChatMode>('immersion');
   const [messages, setMessages] = useState<ChatMessage[]>(() => createOpeningMessages('immersion'));
   const [isThinking, setIsThinking] = useState(false);
@@ -148,7 +150,7 @@ export function useMuseumChat() {
     setRegeneration(null);
 
     try {
-      const response = await sendChatMessage(userText, activeMode, sessionId ?? undefined);
+      const response = await sendChatMessage(userText, activeMode, sessionId ?? undefined, voiceOn);
       const { reply } = response;
       // Someone may need help quickly, so care replies never wait or appear word by word.
       const isCare = reply.kind === 'care';
@@ -241,7 +243,7 @@ export function useMuseumChat() {
     setIsThinking(true);
 
     try {
-      const { reply } = await regenerateReply(sessionId);
+      const { reply } = await regenerateReply(sessionId, voiceOn);
       if (audience !== audienceRef.current) return;
       if (!reply) {
         setRegeneration({ messageId, canAsk: false, hasFailed: true });

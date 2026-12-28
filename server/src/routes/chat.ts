@@ -29,6 +29,7 @@ import {
   surpriseLead,
 } from '../services/chatService.js';
 import { askAgain, withAiFallback, type AskClaude } from '../ai/aiFallback.js';
+import { withAiVoice, type AiVoice } from '../ai/aiVoice.js';
 import { addTurns, replaceReply, SESSION_ID_PATTERN, SessionStore } from '../services/sessions.js';
 import { RECENT_LINES, varyLine } from '../services/lineVariants.js';
 import { applyOffering, applyPatience, toState } from '../services/patience.js';
@@ -55,7 +56,7 @@ export function parseChatRequest(body: unknown): ChatRequest {
     ]);
   }
 
-  const raw = body as { text?: unknown; mode?: unknown; sessionId?: unknown };
+  const raw = body as { text?: unknown; mode?: unknown; sessionId?: unknown; voice?: unknown };
   const details: string[] = [];
 
   let trimmedText = '';
@@ -89,6 +90,7 @@ export function parseChatRequest(body: unknown): ChatRequest {
     text: trimmedText,
     mode: raw.mode as ChatMode,
     ...(raw.sessionId === undefined ? {} : { sessionId: raw.sessionId as string }),
+    ...(raw.voice === true ? { voice: true } : {}),
   };
 }
 
@@ -124,16 +126,16 @@ export function parseOfferingRequest(body: unknown): OfferingRequest {
 
 /** Checks the body of `POST /api/chat/regenerate` by hand, like parseChatRequest. */
 export function parseRegenerateRequest(body: unknown): RegenerateRequest {
-  const sessionId =
-    typeof body === 'object' && body !== null
-      ? (body as { sessionId?: unknown }).sessionId
-      : undefined;
+  const { sessionId, voice } = (typeof body === 'object' && body !== null ? body : {}) as {
+    sessionId?: unknown;
+    voice?: unknown;
+  };
   if (typeof sessionId !== 'string' || !SESSION_ID_PATTERN.test(sessionId)) {
     throw new HttpError(400, 'VALIDATION_ERROR', 'Invalid regenerate request', [
       'sessionId must be 8-64 letters, digits or dashes',
     ]);
   }
-  return { sessionId };
+  return { sessionId, ...(voice === true ? { voice } : {}) };
 }
 
 /**
@@ -142,15 +144,17 @@ export function parseRegenerateRequest(body: unknown): RegenerateRequest {
  * @param askClaude - Asks Claude when no entry answers. Null turns the AI fallback off.
  * @param sessions - Where conversations are remembered. Tests pass their own.
  * @param random - Picks between lines that mean the same. Tests pass their own.
+ * @param aiVoice - Speaks the AI's answers. Null leaves them as text only.
  */
 export function createChatRouter(
   askClaude: AskClaude | null = null,
   sessions: SessionStore = new SessionStore(),
   random: () => number = Math.random,
+  aiVoice: AiVoice | null = null,
 ): Router {
   const router = Router();
   router.post('/', async (req, res) => {
-    const { text, mode, sessionId } = parseChatRequest(req.body);
+    const { text, mode, sessionId, voice = false } = parseChatRequest(req.body);
     const session = sessions.get(sessionId);
     const hadMore = session.lastEntryId !== null && session.hadMoreOf === session.lastEntryId;
     const answer = respond(text, mode, undefined, session.lastEntryId, random, hadMore);
@@ -192,8 +196,8 @@ export function createChatRouter(
       });
     }
     const body: ChatResponse = {
-      // Last, when the words are final: a recording must say exactly what is shown.
-      reply: withRecording({ ...reply, text: varied.text }),
+      // Last, when the words are final: a voice must say exactly what is shown.
+      reply: await withAiVoice(withRecording({ ...reply, text: varied.text }), voice, aiVoice),
       suggestions,
       sessionId: session.id,
       state: toState(result.patience),
@@ -203,7 +207,8 @@ export function createChatRouter(
   });
 
   router.post('/regenerate', async (req, res) => {
-    const session = sessions.get(parseRegenerateRequest(req.body).sessionId);
+    const { sessionId, voice = false } = parseRegenerateRequest(req.body);
+    const session = sessions.get(sessionId);
     const { retry } = session;
     const missed = session.history.at(-1);
     if (askClaude === null || retry === null || missed === undefined) {
@@ -235,7 +240,8 @@ export function createChatRouter(
         history: replaceReply(latest.history, missed.text, reply.text),
       });
     }
-    res.json({ reply } satisfies RegenerateResponse);
+    const spoken = reply && (await withAiVoice(reply, voice, aiVoice));
+    res.json({ reply: spoken } satisfies RegenerateResponse);
   });
 
   // An offering ends a lockout, every time. It is not part of the conversation,

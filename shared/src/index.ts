@@ -40,6 +40,8 @@ export interface ChatRequest {
   /** What the visitor typed (1 to 500 characters after trimming). */
   text: string;
   mode: ChatMode;
+  /** True when the visitor has Poseidon's voice on, so an AI answer is spoken too. */
+  voice?: boolean;
 }
 
 /** Where a Learning Mode answer came from. Only sent in Learning Mode. */
@@ -92,7 +94,10 @@ export interface VoiceCue {
 
 /** The recording of a reply. */
 export interface ReplyVoice {
-  /** Address of the audio file, e.g. `/audio/poseidon/replies/odysseus.mp3`. */
+  /**
+   * Address of the audio file, e.g. `/audio/poseidon/replies/odysseus.mp3`, or
+   * `/api/voice/<id>.mp3` for an AI answer. The server keeps those only for a while.
+   */
   src: string;
   /** Its phrases in order. Joined with spaces they are exactly the reply's `text`. */
   cues: VoiceCue[];
@@ -142,6 +147,8 @@ export interface ChatResponse {
 export interface RegenerateRequest {
   /** The `sessionId` from the last chat response. */
   sessionId: string;
+  /** As in {@link ChatRequest}. */
+  voice?: boolean;
 }
 
 /**

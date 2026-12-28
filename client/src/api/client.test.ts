@@ -55,6 +55,12 @@ describe('sendChatMessage', () => {
     });
   });
 
+  it("says when Poseidon's voice is on", async () => {
+    await sendChatMessage('Who killed her?', 'immersion', undefined, true);
+
+    expect(lastBody()).toEqual({ text: 'Who killed her?', mode: 'immersion', voice: true });
+  });
+
   it('throws an ApiError when the server rejects the message', async () => {
     vi.stubGlobal(
       'fetch',

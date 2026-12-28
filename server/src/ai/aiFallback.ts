@@ -49,7 +49,7 @@ export interface AiAnswer {
 /** Asks Claude. Resolves to null when there is no answer to give. */
 export type AskClaude = (question: AiQuestion) => Promise<AiAnswer | null>;
 
-/** Longest answer shown. Longer ones are not used (the prompt asks for 2-4 sentences). */
+/** Longest answer shown. Longer ones are not used (the prompt asks for 20 to 30 words). */
 export const MAX_AI_ANSWER_LENGTH = 800;
 
 /**
