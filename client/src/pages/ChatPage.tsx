@@ -27,9 +27,9 @@ import './ChatPage.css';
 /** Shown before the first reply. After that, the server suggests what to ask next. */
 const STARTER_PROMPTS = [
   'Who are you, Poseidon?',
-  'How deep is the Mariana Trench?',
-  'Tell me about the Odyssey',
-  'Why do ocean tides happen?',
+  'Why did you punish Odysseus?',
+  'Tell me about Medusa',
+  'What has plastic done to your sea?',
 ];
 
 /** Always the last chip. The server answers it with a random museum entry. */
