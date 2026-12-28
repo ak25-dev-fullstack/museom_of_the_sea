@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_delphin.mp3",
+  "cues": [
+    {
+      "text": "My queen fled to the edge of the world,",
+      "start": 0.11,
+      "end": 2.89
+    },
+    {
+      "text": "and a dolphin talked her home.",
+      "start": 3.25,
+      "end": 5.47
+    },
+    {
+      "text": "I set him among the stars as Delphinus.",
+      "start": 6.33,
+      "end": 9.39
+    },
+    {
+      "text": "Harm a dolphin in my waters,",
+      "start": 10.17,
+      "end": 12.37
+    },
+    {
+      "text": "and you will meet my wrath.",
+      "start": 12.71,
+      "end": 15.01
+    }
+  ]
+}

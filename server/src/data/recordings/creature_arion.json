@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/creature_arion.mp3",
+  "cues": [
+    {
+      "text": "Nothing on four hooves could ever catch the shadow of my stallion Arion.",
+      "start": 0.17,
+      "end": 5.23
+    },
+    {
+      "text": "Heracles rode him to war.",
+      "start": 5.87,
+      "end": 7.85
+    },
+    {
+      "text": "Adrastus walked away alive from Thebes only because my immortal horse outran doom itself.",
+      "start": 8.37,
+      "end": 16.09
+    }
+  ]
+}

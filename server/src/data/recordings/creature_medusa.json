@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/creature_medusa.mp3",
+  "cues": [
+    {
+      "text": "Poets tell Medusa's tale in conflicting ways,",
+      "start": 0.13,
+      "end": 3.55
+    },
+    {
+      "text": "and it was Athena who laid the curse.",
+      "start": 4.05,
+      "end": 6.43
+    },
+    {
+      "text": "From Medusa's blood sprang my winged horse Pegasus and my son Chrysaor.",
+      "start": 7.11,
+      "end": 12.73
+    },
+    {
+      "text": "That is the part I will speak of.",
+      "start": 13.49,
+      "end": 15.69
+    }
+  ]
+}

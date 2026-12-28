@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_minotaur.mp3",
+  "cues": [
+    {
+      "text": "I raised the finest bull in my ocean for Minos.",
+      "start": 0.19,
+      "end": 4.03
+    },
+    {
+      "text": "He broke his oath to sacrifice it.",
+      "start": 4.71,
+      "end": 7.21
+    },
+    {
+      "text": "So I shattered his house until its shame,",
+      "start": 7.81,
+      "end": 10.83
+    },
+    {
+      "text": "the Minotaur,",
+      "start": 11.11,
+      "end": 12.01
+    },
+    {
+      "text": "prowled the maze beneath his palace.",
+      "start": 12.41,
+      "end": 15.15
+    }
+  ]
+}

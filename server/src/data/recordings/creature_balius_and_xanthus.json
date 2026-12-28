@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_balius_and_xanthus.mp3",
+  "cues": [
+    {
+      "text": "I sent Peleus two immortal horses,",
+      "start": 0.2,
+      "end": 3.24
+    },
+    {
+      "text": "Balius and Xanthus, as a wedding gift.",
+      "start": 3.78,
+      "end": 6.54
+    },
+    {
+      "text": "They stood weeping on the plain when Patroclus fell.",
+      "start": 7.24,
+      "end": 10.56
+    },
+    {
+      "text": "Undying creatures should never have to learn grief,",
+      "start": 11.28,
+      "end": 14.56
+    },
+    {
+      "text": "yet mortals teach it.",
+      "start": 15.26,
+      "end": 16.7
+    }
+  ]
+}

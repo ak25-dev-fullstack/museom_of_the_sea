@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_cretan_bull.mp3",
+  "cues": [
+    {
+      "text": "I sent Minos the finest bull my sea ever made,",
+      "start": 0.15,
+      "end": 4.11
+    },
+    {
+      "text": "meant to return to me in altar smoke.",
+      "start": 4.61,
+      "end": 6.95
+    },
+    {
+      "text": "He kept it.",
+      "start": 7.71,
+      "end": 8.51
+    },
+    {
+      "text": "A gift owed to a god turns savage,",
+      "start": 9.21,
+      "end": 12.19
+    },
+    {
+      "text": "and my bull tore Crete apart.",
+      "start": 12.67,
+      "end": 15.33
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/creature_golden_ram.mp3",
+  "cues": [
+    {
+      "text": "My son,",
+      "start": 0.14,
+      "end": 0.86
+    },
+    {
+      "text": "the Golden Ram,",
+      "start": 1.24,
+      "end": 2.5
+    },
+    {
+      "text": "had pure gold along his back and wind beneath his hooves.",
+      "start": 2.92,
+      "end": 7.7
+    },
+    {
+      "text": "He saved the life of Phrixus,",
+      "start": 8.32,
+      "end": 10.34
+    },
+    {
+      "text": "who repaid him with a sacrificial knife.",
+      "start": 10.66,
+      "end": 13.4
+    },
+    {
+      "text": "Mortal gratitude can be strange.",
+      "start": 14.25,
+      "end": 16.82
+    }
+  ]
+}
