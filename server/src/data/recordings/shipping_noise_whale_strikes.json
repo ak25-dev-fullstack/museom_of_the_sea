@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/shipping_noise_whale_strikes.mp3",
+  "cues": [
+    {
+      "text": "My whales sing across hundreds of kilometres of dark water to find their calves and mates,",
+      "start": 0.15,
+      "end": 6.56
+    },
+    {
+      "text": "yet your roaring iron hulls have turned the sea lanes into a deafening foundry.",
+      "start": 7.09,
+      "end": 12.37
+    },
+    {
+      "text": "Worse still,",
+      "start": 12.88,
+      "end": 13.84
+    },
+    {
+      "text": "twenty-knot ferries and container ships cleave straight through their feeding grounds and refuse to slow down.",
+      "start": 14.0,
+      "end": 20.38
+    },
+    {
+      "text": "You blind my kin with noise and strike them down in their own waters.",
+      "start": 20.81,
+      "end": 25.57
+    }
+  ]
+}

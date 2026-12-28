@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/ocean_acidification_carbon_sink.mp3",
+  "cues": [
+    {
+      "text": "My sea swallowed nearly a third of the smoke from your furnaces to spare your sky,",
+      "start": 0.12,
+      "end": 5.7
+    },
+    {
+      "text": "and you repaid that mercy by souring the chemistry of the water itself.",
+      "start": 5.99,
+      "end": 10.62
+    },
+    {
+      "text": "Thirty percent more acid in two centuries,",
+      "start": 11.02,
+      "end": 13.97
+    },
+    {
+      "text": "eating away the delicate shells of sea butterflies, oysters, and young corals before they can even mature.",
+      "start": 14.27,
+      "end": 20.56
+    },
+    {
+      "text": "Poison the smallest link in the chain,",
+      "start": 21.04,
+      "end": 23.26
+    },
+    {
+      "text": "and the whales above them feel the hunger.",
+      "start": 23.38,
+      "end": 26.0
+    }
+  ]
+}

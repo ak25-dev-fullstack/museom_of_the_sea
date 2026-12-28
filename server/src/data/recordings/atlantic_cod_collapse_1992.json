@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/atlantic_cod_collapse_1992.mp3",
+  "cues": [
+    {
+      "text": "Early mariners claimed the cod off Newfoundland were so thick they slowed wooden keels.",
+      "start": 0.0,
+      "end": 6.13
+    },
+    {
+      "text": "Then your factory trawlers dragged weighted steel across the spawning grounds until ninety-nine percent of the fish were gone.",
+      "start": 6.63,
+      "end": 14.25
+    },
+    {
+      "text": "You stripped the pantry bare,",
+      "start": 14.78,
+      "end": 16.69
+    },
+    {
+      "text": "shattered the coastal towns that depended on it,",
+      "start": 16.86,
+      "end": 19.38
+    },
+    {
+      "text": "and still wonder why the shoals will not return.",
+      "start": 19.68,
+      "end": 22.82
+    }
+  ]
+}

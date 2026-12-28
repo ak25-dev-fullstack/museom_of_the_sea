@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/record_ocean_heatwaves_2023.mp3",
+  "cues": [
+    {
+      "text": "The ocean has a long memory,",
+      "start": 0.09,
+      "end": 2.78
+    },
+    {
+      "text": "and it holds ninety percent of the fever your chimneys have poured into the air.",
+      "start": 3.03,
+      "end": 8.27
+    },
+    {
+      "text": "Patches of water now boil degrees above normal for months on end,",
+      "start": 8.84,
+      "end": 13.46
+    },
+    {
+      "text": "withering kelp forests and driving fish poleward out of their ancestral waters.",
+      "start": 13.67,
+      "end": 19.15
+    },
+    {
+      "text": "A heated sea breeds stronger storms,",
+      "start": 19.63,
+      "end": 22.58
+    },
+    {
+      "text": "and your shores stand squarely in their path.",
+      "start": 22.68,
+      "end": 25.71
+    }
+  ]
+}

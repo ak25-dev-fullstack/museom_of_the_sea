@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/coastal_dead_zones_hypoxia.mp3",
+  "cues": [
+    {
+      "text": "Every spring your rivers pour chemical fertiliser from inland fields straight into my estuaries,",
+      "start": 0.12,
+      "end": 6.97
+    },
+    {
+      "text": "turning clear water into a suffocating green soup.",
+      "start": 7.1,
+      "end": 10.92
+    },
+    {
+      "text": "Beneath the rotting bloom, the oxygen vanishes and everything that cannot swim fast enough dies on the mud.",
+      "start": 11.59,
+      "end": 18.22
+    },
+    {
+      "text": "You are choking the very nurseries where your own food fish are born.",
+      "start": 18.76,
+      "end": 22.93
+    }
+  ]
+}

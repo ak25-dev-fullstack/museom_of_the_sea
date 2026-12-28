@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/suez_canal_lessepsian_migration.mp3",
+  "cues": [
+    {
+      "text": "You carved a ditch through desert sand to shave days off your cargo schedules and stitched two separate seas together without asking leave.",
+      "start": 0.12,
+      "end": 9.36
+    },
+    {
+      "text": "Now venomous lionfish and toxic puffers pour out of the Red Sea into my warming Mediterranean,",
+      "start": 9.85,
+      "end": 16.32
+    },
+    {
+      "text": "pushing native shoals off their own reefs.",
+      "start": 16.45,
+      "end": 19.11
+    },
+    {
+      "text": "Every shortcut mortals cut through nature opens a door they cannot close.",
+      "start": 19.63,
+      "end": 24.64
+    }
+  ]
+}

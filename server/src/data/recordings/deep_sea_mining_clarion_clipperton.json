@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/deep_sea_mining_clarion_clipperton.mp3",
+  "cues": [
+    {
+      "text": "Now you look four thousand metres down at stones that took millions of years to crystallise on my abyssal plains and see nothing but battery ore.",
+      "start": 0.11,
+      "end": 10.73
+    },
+    {
+      "text": "Entire communities of fragile deep-sea life cling to those nodules,",
+      "start": 11.22,
+      "end": 16.17
+    },
+    {
+      "text": "yet your machines would vacuum them bare and choke the dark currents in silt.",
+      "start": 16.56,
+      "end": 21.31
+    },
+    {
+      "text": "Leave one corner of my floor unplundered, mortals.",
+      "start": 21.82,
+      "end": 25.74
+    }
+  ]
+}
