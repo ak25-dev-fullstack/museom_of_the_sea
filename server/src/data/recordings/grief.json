@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/grief.mp3",
+  "cues": [
+    {
+      "text": "Then I will lower my voice,",
+      "start": 0.17,
+      "end": 2.1
+    },
+    {
+      "text": "and the waves with it.",
+      "start": 2.41,
+      "end": 3.79
+    },
+    {
+      "text": "Even gods have wept into the sea.",
+      "start": 4.6,
+      "end": 7.16
+    },
+    {
+      "text": "Stay as long as you wish,",
+      "start": 7.93,
+      "end": 9.55
+    },
+    {
+      "text": "and do not carry it alone.",
+      "start": 9.92,
+      "end": 11.79
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/self-favourite.mp3",
+  "cues": [
+    {
+      "text": "A god with favourites makes enemies, mortal.",
+      "start": 0.19,
+      "end": 3.64
+    },
+    {
+      "text": "But the first horse sprang from my own trident,",
+      "start": 4.25,
+      "end": 7.29
+    },
+    {
+      "text": "and nothing on Olympus runs like it.",
+      "start": 7.46,
+      "end": 10.06
+    },
+    {
+      "text": "Draw your own conclusions.",
+      "start": 10.53,
+      "end": 12.32
+    }
+  ]
+}

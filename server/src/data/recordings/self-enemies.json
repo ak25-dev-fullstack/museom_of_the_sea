@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/self-enemies.mp3",
+  "cues": [
+    {
+      "text": "Odysseus,",
+      "start": 0.18,
+      "end": 1.28
+    },
+    {
+      "text": "who blinded my son and then boasted of it.",
+      "start": 1.45,
+      "end": 4.49
+    },
+    {
+      "text": "Laomedon, who cheated me of my wages at Troy.",
+      "start": 5.01,
+      "end": 8.41
+    },
+    {
+      "text": "I have a long memory and a great deal of water.",
+      "start": 8.91,
+      "end": 12.83
+    }
+  ]
+}

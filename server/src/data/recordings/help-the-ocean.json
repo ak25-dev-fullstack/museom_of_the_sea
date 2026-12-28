@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/help-the-ocean.mp3",
+  "cues": [
+    {
+      "text": "You wish to help my sea?",
+      "start": 0.11,
+      "end": 1.83
+    },
+    {
+      "text": "Then learn what has wounded it.",
+      "start": 2.35,
+      "end": 4.3
+    },
+    {
+      "text": "Ask me of plastic,",
+      "start": 4.75,
+      "end": 6.26
+    },
+    {
+      "text": "of nets,",
+      "start": 6.35,
+      "end": 7.14
+    },
+    {
+      "text": "of the warming waters.",
+      "start": 7.34,
+      "end": 9.01
+    }
+  ]
+}

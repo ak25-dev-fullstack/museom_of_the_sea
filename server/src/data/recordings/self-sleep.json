@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/self-sleep.mp3",
+  "cues": [
+    {
+      "text": "The sea never lies still,",
+      "start": 0.19,
+      "end": 2.36
+    },
+    {
+      "text": "so why should I?",
+      "start": 2.75,
+      "end": 3.94
+    },
+    {
+      "text": "Once I looked away to visit the Ethiopians,",
+      "start": 4.73,
+      "end": 7.6
+    },
+    {
+      "text": "and Odysseus slipped onto the waves.",
+      "start": 7.82,
+      "end": 10.27
+    },
+    {
+      "text": "I have been careful since.",
+      "start": 10.78,
+      "end": 12.52
+    }
+  ]
+}
