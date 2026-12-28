@@ -1,0 +1,10 @@
+{
+  "src": "/audio/poseidon/replies/bye-3.mp3",
+  "cues": [
+    {
+      "text": "Until the next tide, then.",
+      "start": 0.13,
+      "end": 2.42
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/thanks-4.mp3",
+  "cues": [
+    {
+      "text": "Keep your thanks,",
+      "start": 0.12,
+      "end": 1.33
+    },
+    {
+      "text": "and keep my waters clean.",
+      "start": 1.54,
+      "end": 3.5
+    }
+  ]
+}

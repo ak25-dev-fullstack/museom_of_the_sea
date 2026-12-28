@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/bye-1.mp3",
+  "cues": [
+    {
+      "text": "Go, then.",
+      "start": 0.0,
+      "end": 1.17
+    },
+    {
+      "text": "The tide will remember you.",
+      "start": 1.57,
+      "end": 3.68
+    }
+  ]
+}

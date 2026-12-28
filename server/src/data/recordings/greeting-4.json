@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/greeting-4.mp3",
+  "cues": [
+    {
+      "text": "Ah,",
+      "start": 0.12,
+      "end": 0.79
+    },
+    {
+      "text": "a visitor.",
+      "start": 0.94,
+      "end": 1.86
+    },
+    {
+      "text": "The deep has been quiet today.",
+      "start": 2.42,
+      "end": 4.3
+    },
+    {
+      "text": "Speak.",
+      "start": 4.82,
+      "end": 5.36
+    }
+  ]
+}

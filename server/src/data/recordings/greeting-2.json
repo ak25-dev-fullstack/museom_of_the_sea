@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/greeting-2.mp3",
+  "cues": [
+    {
+      "text": "You stand before the Earth-shaker.",
+      "start": 0.13,
+      "end": 2.78
+    },
+    {
+      "text": "Ask your question.",
+      "start": 3.24,
+      "end": 4.42
+    }
+  ]
+}
