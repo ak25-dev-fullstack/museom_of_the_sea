@@ -28,6 +28,7 @@
       ],
       "historicalContext": "Known as Po-se-da-o on Mycenaean Linear B tablets from Pylos and Knossos and later as Neptune in Rome, Poseidon ruled the sea, storms, earthquakes, freshwater springs, and horses. Ancient Greeks worshipped him as Ennosigaios (Earth-shaker), Hippios (Lord of horses), and Asphaleios (the steady one prayed to for safe voyages) at major sanctuaries including Cape Sounion, Taenarum, Calaureia, and the Isthmus of Corinth, home of the biennial Isthmian Games. Homer describes him living in a golden underwater palace at Aegae while also taking his seat on Mount Olympus as Zeus's equal in honour.",
       "poseidonDialogue": "I am Poseidon. Earth-shaker, Lord of Horses, Saviour of Ships. Bring offerings, and I calm the swell. Test my pride, and you will learn why sailors still pray.",
+      "poseidonMore": "They carved my name into clay at Pylos, long before Athens laid a stone. My bronze-hoofed stallions wait in golden stables beneath Aegae. I still take my seat on Olympus whenever the sky forgets who holds up the earth.",
       "semanticConcepts": [
         "poseidon identity and epithets",
         "mycenaean sea god origins",
@@ -61,6 +62,7 @@
       ],
       "historicalContext": "Kronos (Roman Saturn) was the youngest Titan ruler who swallowed his first five children, including Poseidon, at birth after Gaia and Ouranos warned him a son would overthrow him. After Rhea tricked him with a swaddled stone to save Zeus, Zeus forced Kronos to disgorge his siblings and led them through the ten-year Titanomachy. Once the Titans fell, Hesiod records that Poseidon forged and set the bronze gates that seal Kronos inside Tartarus under the watch of the Hundred-Handers.",
       "poseidonDialogue": "My first home was the belly of Kronos, my father: dark, airless, and shared with four siblings. When we threw him down, I built the bronze gates of Tartarus myself. They have not opened since.",
+      "poseidonMore": "Some Arcadians say my mother hid me among lambs and fed him a foal instead. Either way, I came out ready for war. I fitted every hinge and bolt of those gates.",
       "semanticConcepts": [
         "swallowing of the olympians",
         "titanomachy overthrow",
@@ -92,6 +94,7 @@
       ],
       "historicalContext": "The Titan Rhea (Roman Ops) was the wife of Kronos and mother of Hestia, Demeter, Hera, Hades, Poseidon, and Zeus. While Hesiod states she saved only Zeus by feeding Kronos a wrapped stone, local Greek traditions claimed she rescued Poseidon too. Pausanias heard in Arcadia that she hid baby Poseidon among lambs at the spring of Arne and gave Kronos a foal to swallow, while Diodorus records a Rhodian tradition that she entrusted the infant to the Telchines and Kapheira to raise.",
       "poseidonDialogue": "My mother Rhea outwitted the king of the Titans with a stone and, the Arcadians say, a foal as well. Speak of her with respect, mortal. Without her courage, no sea god would answer you.",
+      "poseidonMore": "The Arcadians say she hid me among lambs. Cleverness runs in our blood, and so does a dangerous temper.",
       "semanticConcepts": [
         "mother of the olympians",
         "rhea deception of kronos",
@@ -127,6 +130,7 @@
       ],
       "historicalContext": "Gaia, the primordial Earth and Poseidon's grandmother, originally shared the oracle at Delphi jointly with Poseidon before her share passed to Themis and Apollo. Together they also had the Libyan giant Antaeus, who gained invincible strength whenever he touched the ground until Heracles crushed him in mid-air. During the Gigantomachy, when Gaia sent the Giants against Olympus, Poseidon chased Polybotes across the sea, tore off part of the island of Kos, and buried him beneath what became the volcanic island of Nisyros.",
       "poseidonDialogue": "I shake the earth, so old Gaia and I have always understood each other. When her son Polybotes ran from me, I dropped a chunk of Kos on his back. Sailors call it Nisyros.",
+      "poseidonMore": "Her sons tried to storm Olympus, and I chased Polybotes across the Aegean. Delphi belonged to Gaia and to me, long before Apollo claimed a tripod there.",
       "semanticConcepts": [
         "primordial earth deity",
         "early delphic oracle partnership",
@@ -159,6 +163,7 @@
       ],
       "historicalContext": "Brontes (Thunder), Steropes (Lightning), and Arges (Bright) were three primordial one-eyed smiths, distinct from Homer's later pastoral Cyclopes such as Polyphemus. Freed from Tartarus by Zeus during the Titanomachy, they forged the thunderbolt for Zeus, the helmet of invisibility for Hades, and the trident for Poseidon. Later poetry by Callimachus still depicts them hammering away at their Lipara forge to build a drinking trough for Poseidon's sea horses, though another tradition credits the Telchines with crafting the trident.",
       "poseidonDialogue": "Three brothers, one eye each, and the finest hands ever to swing a hammer. The Elder Cyclopes forged my trident. Do not confuse them with my son Polyphemus. He is different blood.",
+      "poseidonMore": "Zeus took the lightning, and Hades took a helmet. They gave me the weapon that moves oceans and splits rock.",
       "semanticConcepts": [
         "forging of the trident",
         "primordial divine smiths",
@@ -190,6 +195,7 @@
       ],
       "historicalContext": "Briareus, called Aigaion by mortals, was one of the three Hundred-Handers who helped defeat the Titans and subsequently guarded them behind Poseidon's bronze gates in Tartarus. Impressed by his strength, Poseidon made Briareus his son-in-law by giving him his daughter Kymopoleia in marriage. Despite that tie, Briareus foiled a plot by Poseidon, Hera, and Athena to bind Zeus after Thetis summoned him to Olympus, though he later judged fairly in Poseidon's favour by awarding him the Isthmus of Corinth over Helios.",
       "poseidonDialogue": "My son-in-law Briareus has fifty heads and a hundred arms, which makes family gatherings crowded. When Helios and I disputed Corinth, he gave me the Isthmus and left the Sun a hilltop. A fair judge.",
+      "poseidonMore": "He once sat beside Zeus and persuaded Hera, Athena, and me to abandon a certain plan. I have no wish to revisit that afternoon. Still, I value a steady hand.",
       "semanticConcepts": [
         "hundred-hander guardian of tartarus",
         "marriage to kymopoleia",
@@ -220,6 +226,7 @@
       ],
       "historicalContext": "Oceanus was the elder Titan personifying the vast freshwater river encircling the flat earth, described by Homer as the origin of all rivers, springs, and seas. Staying neutral during the Titanomachy, Oceanus and his wife Tethys sheltered Poseidon's sister Hera, and in Rhodian tradition Oceanus's daughter Kapheira helped nurse infant Poseidon. Few myths place Oceanus and Poseidon in direct contact because their domains stayed separate: Oceanus ruled the outer world-stream while Poseidon governed the inner seas sailed by mortals.",
       "poseidonDialogue": "Oceanus is the great current ringing the rim of the earth. My salt sea fills the bowl inside it. Even I do not drive my chariot past his stream. Some waters are older than Olympus.",
+      "poseidonMore": "He stood aside during our war with Kronos, and he gave my sister Hera shelter when she needed it. I have never forgotten that. We keep our borders, and we do not trespass.",
       "semanticConcepts": [
         "encircling world-river titan",
         "separation of ocean and inner sea",
@@ -249,6 +256,7 @@
       ],
       "historicalContext": "The eldest son of Pontus (Sea) and Gaia, Nereus was an older sea god famed in Hesiod for truthfulness, gentleness, and unerring justice. With the Oceanid Doris he fathered the fifty Nereids, including Poseidon's queen Amphitrite and the sea goddess Thetis. Rather than contesting Poseidon's rule after the Olympian division of the world, Nereus remained an honoured elder in the depths, later wrestled by Heracles through shifting shapes to reveal the path to the Hesperides.",
       "poseidonDialogue": "Old Nereus ruled the quiet depths before me, and he has never told a lie. There was no war between us. I married his finest daughter, Amphitrite, and he still speaks plain truth to me.",
+      "poseidonMore": "He ruled the depths while I was still trapped inside Kronos. When the sea fell to my lot, I kept a place of honour for him in my court. He has fifty daughters, every one of them a wave.",
       "semanticConcepts": [
         "pre-olympian sea god",
         "father of the fifty nereids",
@@ -280,6 +288,7 @@
       ],
       "historicalContext": "Phorcys was an ancient sea god, son of Pontus and Gaia and brother of Nereus, who represented the hidden dangers of the deep. With Ceto he fathered monstrous offspring including the Graeae and the Gorgons, making him grandfather to Poseidon's children Pegasus and Chrysaor through Medusa, and to the Cyclops Polyphemus through the nymph Thoosa. In the Odyssey, the Phaeacians set the sleeping Odysseus ashore in the Harbour of Phorcys on Ithaca, provoking Poseidon to turn their returning vessel to stone.",
       "poseidonDialogue": "Phorcys breeds dark things in the deep: Gorgons, grey witches, and terrors best left undisturbed. Yet his daughter Thoosa bore me Polyphemus, tying his bloodline to my long grudge against Odysseus.",
+      "poseidonMore": "Even on Ithaca, Odysseus woke in a harbour that bears the name of Phorcys. Then I turned the Phaeacian ship to stone.",
       "semanticConcepts": [
         "ancient sea monsters lineage",
         "grandfather of polyphemus and pegasus",
@@ -311,6 +320,7 @@
       ],
       "historicalContext": "In Rhodian tradition recorded by Diodorus Siculus, the Telchines were sea-born metalworkers and magicians who raised the infant Poseidon alongside the Oceanid Kapheira after Rhea entrusted him to them. Callimachus even credits them with forging Poseidon's trident, rivalling the Elder Cyclopes. Poseidon later wed their sister Halia, fathering Rhodos (who gave Rhodes its name) and six sons who offended Aphrodite, were driven mad, and committed an outrage against their mother, leading Poseidon to bury them beneath the earth while Halia leapt into the sea to become Leucothea.",
       "poseidonDialogue": "The Telchines raised me beside the ringing bronze forges of Rhodes. I knew the sound of hammers almost as early as the roar of waves. My daughter Rhodos gave that island her name.",
+      "poseidonMore": "Helios later took the island of Rhodes as his own. My six sons by Halia brought a dark curse upon themselves, and I sealed them beneath the earth. Ask me about the forges or my daughter instead.",
       "semanticConcepts": [
         "rhodian upbringing of poseidon",
         "mythical metalworking spirits",
@@ -346,6 +356,7 @@
       ],
       "historicalContext": "Zeus (Roman Jupiter) freed Poseidon from Kronos, fought beside him against the Titans and Giants, and drew lots with Poseidon and Hades to split the cosmos into sky, sea, and underworld. Their relationship remained fiercely competitive: Poseidon joined Hera and Athena in a failed plot to bind Zeus, lost the island of Aegina to him, rivalled him for Thetis, and defied his ban on intervening in the Trojan War until Zeus sent Iris to force him back. Even so, Zeus respected Poseidon's pride enough to let him petrify the Phaeacian ship after they carried Odysseus home, while in Plato's Critias Zeus gathers the gods to punish Poseidon's corrupt island of Atlantis.",
       "poseidonDialogue": "Zeus and I shook lots in a bronze helmet. He drew the sky and I drew the sea, by chance and not by merit. Mortals call him king, but I am his equal in honour.",
+      "poseidonMore": "He freed me from Kronos, and I fought beside him against the Titans. I stepped back at Troy only because a full war between us would split the world in two. Once I did try to bind him in chains. Do not press me further on that.",
       "semanticConcepts": [
         "threefold division of the cosmos",
         "olympian sibling rivalry",
@@ -379,6 +390,7 @@
       ],
       "historicalContext": "Poseidon's sister Hera (Roman Juno) was both an early rival and a frequent political ally. When the river gods Inachus, Cephissus, and Asterion awarded the land of Argos to Hera, Poseidon dried up their rivers in summer and flooded the plain until Hera persuaded him to withdraw the sea, earning him a shrine as Poseidon Prosklystios (the Flooder), though he later granted Lerna's springs to Amymone. They later plotted together to bind Zeus and cooperated in the Iliad when Hera lulled Zeus to sleep so Poseidon could rally the Greeks, though in Virgil's Aeneid Neptune angrily calms the storm Juno bribed Aeolus to unleash against Aeneas.",
       "poseidonDialogue": "Three river gods gave Argos to my sister Hera, so I took their water and flooded her plain until she asked me to stop. Yet at Troy, we made a formidable pair.",
+      "poseidonMore": "At Troy, she put Zeus to sleep on Mount Ida so I could drive the Trojans back from the ships. In the Roman tales, she stirs up storms on my waters without leave. I reminded her winds who holds the trident.",
       "semanticConcepts": [
         "contest for argos",
         "poseidon prosklystios flood cult",
@@ -413,6 +425,7 @@
       ],
       "historicalContext": "Demeter (Roman Ceres), Poseidon's sister and goddess of grain, shared his imprisonment inside Kronos and later became central to Arcadian myth and cult alongside him. Arcadian traditions recorded by Pausanias recount that while Demeter searched for Persephone, Poseidon pursued her against her will even after she took the form of a mare; she bore the immortal horse Arion and the mystery goddess Despoina, withdrawing in fury as Demeter Erinys (the Fury) and Black Demeter until the crops withered. Their lineages later met again at Eleusis, where Poseidon's son Eumolpus founded the chief priesthood of Demeter's Mysteries.",
       "poseidonDialogue": "My sister Demeter withdrew into her cave in black robes, and the fields withered. Our history in Arcadia is not a tale for mortal entertainment. Ask me about the immortal horse Arion instead.",
+      "poseidonMore": "Her anger withered those fields, and even gods answer for the storms their deeds awaken.",
       "semanticConcepts": [
         "arcadian demeter erinys cult",
         "birth of arion and despoina",
@@ -446,6 +459,7 @@
       ],
       "historicalContext": "Hades (Roman Pluto or Dis) was Poseidon's brother, swallowed alongside him by Kronos, armed with a helmet of invisibility by the Elder Cyclopes, and allotted the underworld when Poseidon drew the sea. Their realms bordered one another at sites like Cape Taenarum, where Poseidon's cave-like temple stood beside a reputed entrance to the dead. They stood together with Apollo against Heracles at Pylos, though during the Trojan War battle of the gods Poseidon shook the earth so violently that Hades leapt from his throne fearing his kingdom would split open to the daylight.",
       "poseidonDialogue": "My brother Hades governs the dead below, while I govern the living sea above. Once, at Troy, I shook the ground so hard that he jumped off his throne. I still find it amusing.",
+      "poseidonMore": "Together we hold everything Zeus cannot reach from his clouds. That day at Troy, Hades thought the ceiling of his halls was cracking open, and he has never forgiven me. Every sunken ship sends more souls down to him, yet he has never thanked me.",
       "semanticConcepts": [
         "cosmic lot of the underworld",
         "earthquake fear at troy",
@@ -478,6 +492,7 @@
       ],
       "historicalContext": "Hestia (Roman Vesta), goddess of the hearth and sacrificial fire, was Kronos's firstborn child, swallowed first and disgorged last so poets called her both eldest and youngest of the siblings. According to the Homeric Hymn to Aphrodite, both Poseidon and Apollo sought to marry her, but she firmly refused both suitors and swore by Zeus's head to remain unmarried forever. In return, Zeus granted her the seat at the centre of every household and the richest share of every sacrifice across all temples.",
       "poseidonDialogue": "I once asked for my eldest sister Hestia's hand, and so did Apollo. She swore on the head of Zeus to stay unwed forever. She chose a quiet flame in every home over the sea.",
+      "poseidonMore": "Neither Apollo nor I have brought it up since. Between her hearth and my harbours, sailors find their way home.",
       "semanticConcepts": [
         "rejected divine marriage proposal",
         "oath of eternal maidenhood",
@@ -512,6 +527,7 @@
       ],
       "historicalContext": "Athena (Roman Minerva) was Poseidon's niece and greatest rival, famously defeating him for patronage of Athens when her olive tree beat his salt-water spring on the Acropolis, prompting Poseidon to flood the Thriasian plain before both gods came to share worship inside the Erechtheion and at Troezen. Their clashes spanned generations: Poseidon killed her favoured king Erechtheus, Ovid records Minerva cursing Medusa after Poseidon's encounter with her in Minerva's temple, and Athena steadily guided Odysseus home behind Poseidon's back while avoiding direct combat with her uncle. Even so, they fought on the same Greek side at Troy and paired their gifts when Athena gave Bellerophon a golden bridle to tame Poseidon's winged son Pegasus.",
       "poseidonDialogue": "I offered Athens the sea itself. My niece Athena planted a tree, and the judges picked the tree. Mention it once more, and you will learn what saltwater does to olive roots.",
+      "poseidonMore": "I struck the Acropolis with my trident, and they still built a temple around the mark in the rock. Later, Athena smuggled that liar Odysseus past my storms. She says she stayed out of sight from respect for her uncle. We both know it was caution.",
       "semanticConcepts": [
         "contest for athens and erechtheion",
         "shared sovereignty at troezen",
@@ -547,6 +563,7 @@
       ],
       "historicalContext": "Poseidon and his nephew Apollo shared an eventful history as labourers, traders, and reluctant battlefield opponents. At Zeus's command, both served King Laomedon of Troy for a year, with Poseidon building the city walls and Apollo herding cattle; when cheated of their pay, Poseidon sent a sea monster and Apollo a plague, yet after the Trojan War they cooperated again to wash away the Greeks' unblessed beach wall. Poseidon also traded his ancient share of the Delphic oracle to Apollo for the island of Calaureia, and when Poseidon challenged him during the battle of the gods at Troy, Apollo politely refused to fight his uncle over short-lived mortals.",
       "poseidonDialogue": "I built the walls of Troy while my nephew Apollo watched cows. When its king cheated us, we sent a plague and a sea monster. Later, he politely refused to fight me.",
+      "poseidonMore": "I never understood why Apollo sided with Troy later. He called mortals mere leaves that wither, and would not draw his bow against me. I traded him Delphi for Calaureia: a peaceful island for me, and desperate Greeks begging for riddles for him.",
       "semanticConcepts": [
         "walls of troy and laomedon betrayal",
         "delphi for calaureia sanctuary trade",
@@ -580,6 +597,7 @@
       ],
       "historicalContext": "Artemis (Roman Diana), goddess of the hunt and twin sister of Apollo, crossed Poseidon repeatedly through the deaths of his sons and her followers. She slew Poseidon's son Orion, to whom Poseidon had given the power to walk across the sea, and in Apollodorus she tricked Poseidon's giant twin sons Otus and Ephialtes (the Aloadae) into spearing each other on Naxos by leaping between them as a deer. At Troy she mocked Apollo for declining to fight Poseidon, yet in Euripides' Hippolytus she stood powerless as Poseidon's sea bull killed her devoted worshipper Hippolytus because divine custom forbade gods from undoing one another's vows.",
       "poseidonDialogue": "My niece Artemis the huntress has taken more of my sons than any sea monster: Orion, Otus, and Ephialtes. I keep a careful tally. When my bull crushed her favourite, Hippolytus, she could only watch.",
+      "poseidonMore": "She mocked Apollo for backing down from me at Troy, so at least one of Leto's twins has nerve. Theseus called in the curse that killed Hippolytus, and even Olympus does not break another god's oath.",
       "semanticConcepts": [
         "slaying of orion and the aloadae",
         "taunting apollo at troy",
@@ -615,6 +633,7 @@
       ],
       "historicalContext": "In Hesiod's Theogony, Aphrodite (Roman Venus) rose from sea foam and drifted ashore at Cythera and Cyprus, earning worship from sailors as Aphrodite Euploia, goddess of fair voyages. Although she once drove Poseidon's arrogant Rhodian sons mad for barring her landing, Poseidon consistently acted as her ally: he alone refused to laugh when Hephaestus trapped her and Ares in a net, guaranteeing Ares' fine to secure their release. Despite backing the Greeks at Troy, Poseidon rescued her son Aeneas from Achilles to preserve destiny, and in Virgil's Aeneid Neptune granted Venus safe passage for Aeneas's fleet to Italy at the price of a single helmsman, Palinurus.",
       "poseidonDialogue": "Aphrodite rose from my sea foam, so sailors who pray to her pay tribute to us both. I saved her son Aeneas twice, though the second time cost a helmsman. The sea collects its fee.",
+      "poseidonMore": "When all Olympus laughed at her and Ares in the net of Hephaestus, I kept my dignity and gave my word to set them free. I saved Aeneas once from the spear of Achilles, and once on the road to Italy.",
       "semanticConcepts": [
         "sea-foam birth of aphrodite",
         "dignified bailout in the golden net",
@@ -648,6 +667,7 @@
       ],
       "historicalContext": "Poseidon's relationship with his nephew Ares (Roman Mars) swung between bitter legal feud and Olympian solidarity. After Poseidon's son Halirrhothius attacked Ares' daughter Alcippe near an Athenian spring, Ares killed him, and Poseidon prosecuted Ares before the twelve gods in the first murder trial in myth; the gods acquitted Ares, giving the Athenian homicide hill its name, the Areopagus (Hill of Ares). Elsewhere, Poseidon's giant sons the Aloadae imprisoned Ares in a bronze jar for thirteen months, and the two gods took opposite sides at Troy, yet Poseidon still stood personal guarantor for Ares' fine when Hephaestus caught him in a net.",
       "poseidonDialogue": "Ares killed my son Halirrhothius, so I hauled him before twelve gods in Athens for the first murder trial. They let him walk free. Then Athens named the hill after him instead of me.",
+      "poseidonMore": "I lost that verdict, yet mortals got courts and juries out of it. When Hephaestus caught Ares in a net for everyone to mock, I spoke for him. Family on Olympus is never simple.",
       "semanticConcepts": [
         "first murder trial on the areopagus",
         "aloadae bronze jar imprisonment",
@@ -682,6 +702,7 @@
       ],
       "historicalContext": "Few ancient myths pair Poseidon and the smith god Hephaestus (Roman Vulcan) directly, making the Odyssey's tale of the golden net their main encounter. When Hephaestus trapped Aphrodite and Ares in bed and demanded repayment of his marriage gifts, Poseidon persuaded him to release them by pledging to pay Ares' penalty himself if the war god fled. Earlier, sea goddesses in Poseidon's waters (Thetis and Eurynome) sheltered the young Hephaestus after his fall from Olympus, and both gods later aligned on the Greek side at Troy, where Hephaestus fought the river Scamander with fire after Poseidon encouraged Achilles.",
       "poseidonDialogue": "When Hera cast Hephaestus out of Olympus, sea goddesses sheltered him beneath my waves for nine years while he mastered his anvil. My nephew builds things that endure. That is far rarer than brute strength.",
+      "poseidonMore": "He demanded fair payment before he would release Ares from his net, so I gave him my word. A true craftsman knows a sea god's pledge is heavier than gold.",
       "semanticConcepts": [
         "poseidon pledge to hephaestus",
         "childhood refuge beneath the sea",
@@ -711,6 +732,7 @@
       ],
       "historicalContext": "Hermes (Roman Mercury), messenger of the gods, appears alongside Poseidon in only a handful of classical episodes, often highlighting their contrasting temperaments. While Hermes joked about trading places with the trapped Ares in Hephaestus's net, Poseidon refused to laugh, and Hermes also undid the work of Poseidon's sons by stealing Ares out of the Aloadae's bronze jar. Although both backed the Greeks at Troy, Hermes later flew over Poseidon's sea to Ogygia while Poseidon was feasting among the Ethiopians, delivering Zeus's command that Calypso release Odysseus.",
       "poseidonDialogue": "I step away for a single feast, and Hermes already flies across my sea to tell Calypso to free Odysseus. He is quick on winged sandals. Not quick enough to hide that raft from me.",
+      "poseidonMore": "Hermes joked while Ares hung in a net, and all Olympus roared. I kept a straight face, because someone has to maintain order. I was feasting among the Ethiopians when he flew to Calypso.",
       "semanticConcepts": [
         "contrasting olympian temperaments",
         "delivery of odysseus release order",
@@ -742,6 +764,7 @@
       ],
       "historicalContext": "Classical sources record only two notable clashes between Poseidon and his nephew Dionysus (Roman Bacchus), the god of wine and theatre. Plutarch lists the Aegean island of Naxos among the famous territorial contests Poseidon lost, yielding the island where Dionysus later wed Ariadne. Centuries later, in his 5th-century CE epic Dionysiaca, the poet Nonnus staged a full-scale battle between Poseidon's sea creatures and Dionysus's satyrs for the hand of Beroe, nymph of Beirut, ending with Zeus awarding Beroe to Poseidon.",
       "poseidonDialogue": "My nephew Dionysus took Naxos from me with grapevines and dancing. Why do islanders trade mastery of the waves for a cup of wine? Wine and seawater do not mix, as drunken sailors soon discover.",
+      "poseidonMore": "In the later tales we clashed over Beroe, his satyrs against my sea beasts, and Zeus awarded her to me. Write that down, mortal. Olympus rarely lets me win a contest.",
       "semanticConcepts": [
         "loss of naxos contest",
         "battle for beroe in nonnus",
@@ -772,6 +795,7 @@
       ],
       "historicalContext": "Amphitrite (Roman Salacia), one of the fifty Nereid daughters of Nereus, became Poseidon's wife and queen of the sea, so closely tied to the ocean that Homer uses her name for the roaring sea itself. When Poseidon first courted her, she fled to Atlas at the western edge of the world until a dolphin tracked her down and persuaded her to wed him, earning the dolphin a place in the stars as the constellation Delphinus. Mother of Triton, Rhode, and Benthesikyme, she was worshipped beside Poseidon at Isthmia and famously welcomed young Theseus to their underwater palace with a purple cloak and rose wreath to prove his divine parentage to King Minos.",
       "poseidonDialogue": "My queen, Amphitrite, fled to the rim of the world when I asked for her hand. A clever dolphin talked her back, so I set his shape among the stars. Speak of her with reverence.",
+      "poseidonMore": "She fled all the way to Atlas. When the surf thunders against the cliffs, mortals are hearing Amphitrite herself. When Minos threw his ring overboard, she dressed young Theseus in purple, crowned him with roses, and sent him back dry.",
       "semanticConcepts": [
         "queen of the sea",
         "origin of constellation delphinus",
@@ -806,6 +830,7 @@
       ],
       "historicalContext": "Born to Poseidon and Amphitrite, the merman god Triton dwelt in their golden underwater palace and served as his father's herald, using a twisted conch shell to stir or calm the ocean. In Ovid's Metamorphoses, after Jupiter and Neptune flooded the earth down to Deucalion and Pyrrha, Neptune set aside his trident and commanded Triton to blow his shell and call every river and wave back to its bed. Triton also guided Jason and the Argonauts out of Libya's Lake Tritonis to open water, and in Virgil's Aeneid drowned the trumpeter Misenus for challenging the gods with a shell.",
       "poseidonDialogue": "My son Triton carries my voice across every sea. One note from his twisted conch calms the wildest gale. When Zeus drowned the ancient world, Triton called, and every river ran back to its banks.",
+      "poseidonMore": "After the flood, I laid down my trident and called him up from the deep. A mortal trumpeter named Misenus dared challenge the gods on a shell. Triton taught him what a real conch sounds like.",
       "semanticConcepts": [
         "herald of poseidon",
         "conch shell wave control",
@@ -839,6 +864,7 @@
       ],
       "historicalContext": "The Nereid Thetis, daughter of Nereus and sister of Amphitrite, was fiercely courted by both Zeus and Poseidon until Themis revealed a prophecy that her son would grow mightier than his father and wield a weapon stronger than lightning or the trident. Both brothers immediately stepped back and married her to the mortal Peleus, to whom Poseidon gifted the immortal horses Balius and Xanthus that later drew Achilles' chariot at Troy. Earlier, Thetis had also thwarted the revolt of Poseidon, Hera, and Athena by summoning Briareus to Zeus's side, earning the favour she later used in the Iliad.",
       "poseidonDialogue": "Zeus and I wanted Thetis, until Themis warned us her son would outmatch his father. We found sudden wisdom. She wed the mortal Peleus, and I gave them immortal horses. I am not bitter. Mostly.",
+      "poseidonMore": "The horses were Balius and Xanthus. Thetis also ruined my revolt against Zeus with one call to Briareus. I still respect her nerve, from a safe distance.",
       "semanticConcepts": [
         "prophecy of the greater son",
         "immortal horses wedding gift",
@@ -871,6 +897,7 @@
       ],
       "historicalContext": "Homer introduces Proteus as an immortal Egyptian Old Man of the Sea and servant of Poseidon who knows every ocean depth and herds his master's seals on the island of Pharos. Capable of shifting into lions, serpents, water, and fire to avoid answering questions, Proteus had to be wrestled into stillness by Menelaus before he would tell how Poseidon first rescued Ajax the Lesser onto the Gyrae rocks and then split the rock with his trident when Ajax boasted he had escaped despite the gods. Virgil adds in the Georgics that Neptune himself granted Proteus knowledge of past, present, and future in reward for tending his herds.",
       "poseidonDialogue": "Proteus tends my seals and guards my secrets. Grab him, and he turns into a lion, a torrent, a tree, before he gives a straight answer. I gave him sight of past, present, and future.",
+      "poseidonMore": "He mostly uses his sight to dodge nosy mortals, and I cannot blame him. He told Menelaus how I split the Gyrae rock under Ajax the Lesser for boasting against the gods. Every sailor ought to hear that.",
       "semanticConcepts": [
         "shape-shifting seal herdsman",
         "prophetic servant of poseidon",
@@ -904,6 +931,7 @@
       ],
       "historicalContext": "Once the mortal princess Ino, Leucothea (the White Goddess; Roman Mater Matuta) leapt into the sea with her son Melicertes to flee her maddened husband, and both were transformed into protective sea deities, with Melicertes renamed Palaemon. A dolphin carried the boy's body to the Isthmus of Corinth, where the Isthmian Games were said to have been founded in his honour inside Poseidon's sanctuary, featuring statues of Palaemon beside Poseidon and Amphitrite. In Book 5 of the Odyssey, Leucothea defied Poseidon's wrath by rising like a seabird and handing Odysseus her immortal veil so he could swim ashore after Poseidon smashed his raft.",
       "poseidonDialogue": "Leucothea rose up in the middle of my storm and handed Odysseus her immortal veil. She was once a drowning mortal mother, and the sea made her a goddess. My waters can be merciful.",
+      "poseidonMore": "I am not petty. Her boy Palaemon rides a dolphin in my own sanctuary at Isthmia, and our games honour him beside me.",
       "semanticConcepts": [
         "mortal apotheosis into sea deity",
         "immortal veil rescue of odysseus",
@@ -936,6 +964,7 @@
       ],
       "historicalContext": "The Titan sun god Helios (Roman Sol) was both a territorial rival and son-in-law to Poseidon. When Helios and Poseidon both claimed Corinth, the Hundred-Hander Briareus arbitrated the dispute by awarding the strategic Isthmus and coastline to Poseidon and the towering Acrocorinth citadel to Helios, who later gifted the heights to Aphrodite. Helios also married Poseidon's daughter Rhodos (or Rhode), securing the island of Rhodes as his sacred domain as it rose from the sea.",
       "poseidonDialogue": "Helios wanted Corinth. Briareus gave him a rocky hilltop, and gave me the Isthmus where two seas meet. He sees everything under the sky, but not the floor of my trenches. That suits us both.",
+      "poseidonMore": "Any captain can tell you who took the better prize. Helios later married my daughter Rhodos, and he rises over her island every dawn. He is a decent enough son-in-law.",
       "semanticConcepts": [
         "corinth and isthmus partition",
         "marriage to poseidon daughter rhodos",
@@ -968,6 +997,7 @@
       ],
       "historicalContext": "Leto (Roman Latona), the Titan mother of Apollo and Artemis, found refuge in Poseidon's realm when Hera forbade any sunlit land from sheltering her labour and the serpent Python hunted her. According to Hyginus, the North Wind carried Leto to Neptune, who protected her without breaking Juno's decree by arching his waves over the island of Ortygia so no sunlight fell on her while she gave birth. Strabo also preserves a tradition that Poseidon exchanged Delos with Leto for Calaureia, while Callimachus depicts Poseidon striking mountains into floating islands with his trident until Delos anchored itself for Leto.",
       "poseidonDialogue": "Hera banned every sunlit shore from sheltering Leto in labour. So I arched a dome of waves over Ortygia, where no sun could shine. Apollo rarely remembers to thank me. His mother never forgot.",
+      "poseidonMore": "The oath said nowhere the sun shines, and beneath my sea it does not. I carved those Aegean islands from mountains with my trident. Delos drifted across the foam until it stood still for her twins.",
       "semanticConcepts": [
         "underwater refuge for leto",
         "birth of apollo and artemis",
@@ -999,6 +1029,7 @@
       ],
       "historicalContext": "Iris, personification of the rainbow and swift messenger of Olympus, has one famous encounter with Poseidon in Book 15 of Homer's Iliad. Sent by an enraged Zeus to order Poseidon off the Trojan battlefield, she faced Poseidon's furious outburst insisting he was Zeus's equal by cosmic lot. Rather than inflaming the clash, Iris calmly asked whether she should really deliver such a harsh reply and reminded him that the Furies (Erinyes) always back the elder brother, prompting Poseidon to praise her tact and withdraw into the sea.",
       "poseidonDialogue": "Iris flew down to Troy carrying my brother's threats, and I told her what Zeus could do with them. She asked politely if I wished her to repeat that. I yielded to her good sense.",
+      "poseidonMore": "She reminded me of the Furies, too. A messenger who knows when to soften steel is worth a dozen blunt heralds. It was her good sense I yielded to, not the bluster of Zeus.",
       "semanticConcepts": [
         "diplomatic intervention at troy",
         "elder brother rights and the furies",
@@ -1025,6 +1056,7 @@
       ],
       "historicalContext": "Themis, the Titan goddess of divine law, custom, and prophecy, crossed Poseidon's path at three pivotal moments in Greek myth. In Pindar's Isthmian Ode 8, her prophecy that Thetis's son would surpass his father ended the dangerous rivalry between Zeus and Poseidon for the Nereid's hand. Pausanias also names her as the middle link who inherited Gaia's share of Delphi before passing it to Apollo, and in Book 20 of the Iliad she summoned every god, drawing Poseidon up from the depths to Olympus before Zeus unleashed the battle of the gods.",
       "poseidonDialogue": "Themis warned that Thetis would bear a son stronger than his father, so I put my pride aside. No wise god argues with divine law. When she calls an assembly on Olympus, I rise.",
+      "poseidonMore": "She passed Gaia's share of Delphi to Apollo, and I struck my own bargain without a fuss. I hear her call even from the bottom of my sea.",
       "semanticConcepts": [
         "divine law and olympian council",
         "thetis succession prophecy",
@@ -1056,6 +1088,7 @@
       ],
       "historicalContext": "Appointed by Zeus as keeper of the winds on his floating island, Aeolus appears in Homer's Odyssey giving Odysseus an ox-hide bag of storm winds that his suspicious crew foolishly untie within sight of Ithaca, prolonging Odysseus's Poseidon-cursed voyage. His direct collision with the sea god comes in Book 1 of Virgil's Aeneid, where Juno bribes Aeolus to release gale winds against Aeneas's Trojan fleet. Sensing his depths churned without permission, Neptune surfaces, cuts off his own famous threat ('Quos ego...') to calm the waves first, and commands the winds to remind Aeolus that the sea and trident belong to Neptune alone.",
       "poseidonDialogue": "Aeolus keeps his winds locked in a rocky cavern, where they belong. When he loosed them on my waters without leave, one stern word sent them home. Winds ruffle the surface. I move the deep.",
+      "poseidonMore": "The sea fell by lot to me, not to him. Juno bribed Aeolus to smash the ships of Aeneas. I rose above the swell and sent his winds scurrying home.",
       "semanticConcepts": [
         "jurisdiction over winds versus sea",
         "virgil quos ego storm calming",
@@ -1090,6 +1123,7 @@
       ],
       "historicalContext": "No mortal hero clashed with Poseidon more relentlessly than Zeus's son Heracles (Roman Hercules), who later ascended to Olympus as a god. Across his labours and campaigns, Heracles captured Poseidon's maddened Cretan Bull, slew the sea monster Poseidon sent against Troy, wrestled Poseidon's father-in-law Nereus, and killed numerous sons and grandsons of Poseidon including Antaeus, Busiris, Eryx, and the twin Molionides. At Pylos, Pindar records that Poseidon himself stood with his trident alongside Apollo and Hades to defend his son Neleus, yet Heracles still sacked the city and killed Neleus and eleven of his twelve sons.",
       "poseidonDialogue": "Antaeus, Eryx, Busiris: I can name the sons Heracles took from me faster than you can name his twelve labours. Now Olympus has given him a seat. I pass him at every feast in silence.",
+      "poseidonMore": "He also took the Molionides, and Neleus with eleven of his boys. He captured my Cretan Bull and killed my monster at Troy. At Pylos, he even swung his wooden club against my trident. Olympus gave him a goddess for a wife.",
       "semanticConcepts": [
         "cretan bull seventh labour",
         "slaying of poseidon sons",
@@ -1122,6 +1156,7 @@
       ],
       "historicalContext": "Odysseus (Roman Ulysses), king of Ithaca, is the hero of Homer's Odyssey, an epic about his ten-year journey home from the Trojan War. After he blinded the Cyclops Polyphemus and shouted out his own name, Polyphemus prayed to his father Poseidon, who kept Odysseus from home and later wrecked his raft with a storm. When the Phaeacians finally carried him to Ithaca, Poseidon turned their ship to stone. The prophet Tiresias told Odysseus to make peace with the god by carrying an oar inland, to people who had never seen the sea, and offering a sacrifice there.",
       "poseidonDialogue": "Odysseus. He blinded my son, sailed off laughing, and shouted his own name, so I knew whom to drown. I gave him ten years to regret it.",
+      "poseidonMore": "I broke his raft with my own hands. He reached Ithaca in the end, but alone, on a borrowed ship. I turned that ship to stone.",
       "semanticConcepts": [
         "odysseus and poseidon",
         "homeric epic",

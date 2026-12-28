@@ -32,6 +32,8 @@ export interface ContentEntry {
   historicalContext: string;
   /** In-character lines for Immersion Mode. */
   poseidonDialogue: string;
+  /** More lines for Immersion Mode, for visitors who ask. Never searched. */
+  poseidonMore?: string;
   semanticConcepts: string[];
   citations: string[];
 }
@@ -60,6 +62,9 @@ const ENTRY_KEYS = [
   'semanticConcepts',
   'citations',
 ] as const;
+
+/** Fields an entry may leave out. */
+const OPTIONAL_ENTRY_KEYS = ['poseidonMore'] as const;
 
 const METADATA_KEYS = ['domain', 'version', 'timeWindow'] as const;
 
@@ -134,7 +139,7 @@ export function validateEntry(value: unknown, index: number): ContentEntry {
   if (!isPlainObject(value)) {
     throw new ContentError(`${label}: must be an object`);
   }
-  rejectUnknownKeys(value, ENTRY_KEYS, label);
+  rejectUnknownKeys(value, [...ENTRY_KEYS, ...OPTIONAL_ENTRY_KEYS], label);
   requireFields(value, ENTRY_KEYS, label);
 
   const id = requireNonEmptyString(value.id, label, 'id');
@@ -148,6 +153,9 @@ export function validateEntry(value: unknown, index: number): ContentEntry {
     keywords: requireStringArray(value.keywords, named, 'keywords'),
     historicalContext: requireNonEmptyString(value.historicalContext, named, 'historicalContext'),
     poseidonDialogue: requireNonEmptyString(value.poseidonDialogue, named, 'poseidonDialogue'),
+    ...('poseidonMore' in value && {
+      poseidonMore: requireNonEmptyString(value.poseidonMore, named, 'poseidonMore'),
+    }),
     semanticConcepts: requireStringArray(value.semanticConcepts, named, 'semanticConcepts'),
     citations: requireStringArray(value.citations, named, 'citations'),
   };

@@ -53,6 +53,8 @@ export interface Session {
   id: string;
   /** The entry the last answer came from, or null. */
   lastEntryId: string | null;
+  /** The entry whose extra lines "Tell me more" already got, or null. */
+  hadMoreOf: string | null;
   /** The last few messages, oldest first. Only the server writes them. */
   history: Turn[];
   /** The small-talk and "not found" lines shown lately, so they don't repeat. */
@@ -92,6 +94,7 @@ export class SessionStore {
     return {
       id: randomUUID(),
       lastEntryId: null,
+      hadMoreOf: null,
       history: [],
       recentLines: [],
       patience: START_PATIENCE,

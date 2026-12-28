@@ -48,6 +48,7 @@ import {
   entryText,
   nothingMoreText,
   factsInLearningText,
+  sameFact,
   sameStart,
 } from './followUps.js';
 import { entriesNext, isOffered, shortName, suggestNext } from './suggestions.js';
@@ -443,6 +444,12 @@ export const MORE_PHRASES: readonly string[] = [
   'what else', 'who else', 'what else do you know', 'something else',
 ]; // prettier-ignore
 
+/** Those that ask for more about the same entry, not for another one ("next"). */
+const MORE_OF_SAME: ReadonlySet<string> = new Set([
+  'tell me more', 'more', 'go on', 'continue', 'anything else', 'what else',
+  'what else do you know',
+]); // prettier-ignore
+
 /** General words a follow-up may use about any entry: "When did it happen?". */
 const FOLLOW_UP_WORDS: ReadonlySet<string> = new Set([
   'happen', 'happened', 'die', 'died', 'dead', 'death', 'kill', 'killed', 'born', 'live', 'lived',
@@ -470,18 +477,23 @@ export function hasPronoun(text: string): boolean {
  * many people died?") the caller only uses this when nothing else answered, and
  * a broad word doesn't count: "How many oceans are there?" is not about Triton,
  * although his entry says "ocean".
+ *
+ * @param mode - Immersion Mode also knows the words Poseidon uses.
  */
-export function isFollowUp(text: string, last: ContentEntry): boolean {
+export function isFollowUp(text: string, last: ContentEntry, mode: ChatMode = 'learning'): boolean {
   if (helpTopic(text) === 'followUp' || MORE_PHRASES.includes(wholeMessage(text))) return true;
   const pointsBack = hasPronoun(text);
   if (!pointsBack && (refersToPoseidon(text) || tokenise(text).length === 0)) return false;
-  const entryWords = tokenise(`${last.title} ${last.keywords.join(' ')} ${last.historicalContext}`);
+  const spoken = mode === 'immersion' ? `${last.poseidonDialogue} ${last.poseidonMore ?? ''}` : '';
+  const entryWords = tokenise(
+    `${last.title} ${last.keywords.join(' ')} ${last.historicalContext} ${spoken}`,
+  );
   return tokenise(text).every(
     (word) =>
       FOLLOW_UP_PRONOUNS.has(word) ||
       FOLLOW_UP_WORDS.has(word) ||
       ((pointsBack || !BROAD_WORDS.has(word)) &&
-        entryWords.some((entryWord) => sameStart(word, entryWord))),
+        entryWords.some((entryWord) => sameFact(word, entryWord))),
   );
 }
 
@@ -495,6 +507,23 @@ function asksForWholeEntry(text: string): boolean {
   );
 }
 
+/**
+ * The sentence that fits the question best, or null. Immersion Mode also looks
+ * in `poseidonMore`, which wins a tie: the visitor has just read the short reply.
+ */
+function factFor(text: string, entry: ContentEntry, mode: ChatMode): string | null {
+  if (mode === 'learning' || !entry.poseidonMore) {
+    return bestSentence(text, entryText(entry, mode), entry.title);
+  }
+  // "What happened to the Titanic?" asks for the whole story, not for the word "happened".
+  const asked = tokenise(text).filter((word) => !WHOLE_ENTRY_WORDS.has(word));
+  return bestSentence(
+    asked.join(' '),
+    `${entry.poseidonMore} ${entry.poseidonDialogue}`,
+    entry.title,
+  );
+}
+
 /** The names of what to ask next: "Triton; Hera". */
 function othersAfter(reply: ChatReply, entryId: string, index: SearchIndex): string {
   const names = entriesNext(reply, entryId, index).map((entry) => shortName(entry.title));
@@ -504,8 +533,9 @@ function othersAfter(reply: ChatReply, entryId: string, index: SearchIndex): str
 /**
  * A follow-up question about the last entry ("When did it sink?"). Poseidon's
  * family and age have their own replies. Anything else gets the one sentence
- * that fits, the whole entry when no single fact is asked ("Who is he?"), or the "does not say" line (kind "notFound", so the AI fallback
- * may answer it).
+ * that fits, the whole entry when no single fact is asked ("Who is he?"), or
+ * the "does not say" line (kind "notFound", so the AI fallback may answer it).
+ * Immersion Mode looks in the short reply and in `poseidonMore`.
  */
 function answerFollowUp(
   text: string,
@@ -519,7 +549,7 @@ function answerFollowUp(
     const reply = answerMessage(`${named} poseidon`, mode, index);
     if (reply.kind === 'answer' && reply.text !== entryText(last, mode)) return reply;
   }
-  const sentence = bestSentence(text, entryText(last, mode), last.title);
+  const sentence = factFor(text, last, mode);
   if (sentence !== null) return { ...entryReply(last, mode), text: sentence };
   if (asksForWholeEntry(text)) return entryReply(last, mode);
   const reply: ChatReply = { mode, kind: 'notFound', text: '', matched: false, citation: null };
@@ -553,8 +583,13 @@ function answerInContext(
   const words = wholeMessage(text);
   const about = ABOUT_ANSWER.find((name) => ABOUT_ANSWER_PHRASES[name].includes(words));
   if (about) return { ...entryReply(last, mode), text: aboutAnswerText(about, last, mode) };
-  if (reply.kind === 'answer' && !hasPronoun(text)) return reply;
-  if (!isFollowUp(text, last)) return reply;
+  if (reply.kind === 'answer' && !hasPronoun(text)) {
+    // "How much did the Titanic weigh?" right after the Titanic: the detail, not the same reply.
+    const isSameAgain = mode === 'immersion' && reply.text === last.poseidonDialogue;
+    const fact = isSameAgain ? factFor(text, last, mode) : null;
+    return fact !== null && last.poseidonMore?.includes(fact) ? { ...reply, text: fact } : reply;
+  }
+  if (!isFollowUp(text, last, mode)) return reply;
   if (MORE_PHRASES.includes(words)) {
     const name = shortName(last.title);
     const list = othersAfter(reply, last.id, index);
@@ -590,6 +625,8 @@ export function namesEntry(
 export interface ChatAnswer extends Pick<ChatResponse, 'reply' | 'suggestions'> {
   /** The entry the reply came from, in either mode. Null when it wasn't an entry. */
   entryId: string | null;
+  /** Set when "Tell me more" got the entry's extra lines, so they are not given twice. */
+  gaveMore?: true;
 }
 
 /**
@@ -616,6 +653,7 @@ export function surpriseLead(text: string, mode: ChatMode): string | null {
  *
  * @param lastEntryId - The entry of the visitor's last answer, for follow-ups.
  * @param random - Picks the surprise. Tests pass their own.
+ * @param hadMore - Whether "Tell me more" already got the extra lines of the last entry.
  */
 export function respond(
   text: string,
@@ -623,6 +661,7 @@ export function respond(
   index: SearchIndex = getSearchIndex(),
   lastEntryId: string | null = null,
   random: () => number = Math.random,
+  hadMore = false,
 ): ChatAnswer {
   const lead = surpriseLead(text, mode);
   if (lead !== null && index.entries.length > 0) {
@@ -634,8 +673,18 @@ export function respond(
     const reply = lead ? { ...answer, text: `${lead} ${answer.text}` } : answer;
     return { reply, suggestions: suggestNext(reply, entry.id, index), entryId: entry.id };
   }
+  const last = lastEntryId ? entryById(index, lastEntryId) : null;
+  if (mode === 'immersion' && !hadMore && last?.poseidonMore) {
+    if (MORE_OF_SAME.has(wholeMessage(text))) {
+      const reply = { ...entryReply(last, mode), text: last.poseidonMore };
+      const suggestions = suggestNext(reply, last.id, index);
+      return { reply, suggestions, entryId: last.id, gaveMore: true };
+    }
+  }
   const learning = answerInContext(text, 'learning', index, lastEntryId);
   const reply = mode === 'learning' ? learning : answerInContext(text, mode, index, lastEntryId);
-  const entryId = reply.kind === 'answer' ? (learning.citation?.entryId ?? null) : null;
+  // Only Immersion Mode has an answer when the fact is in Poseidon's own lines about the last entry.
+  const found = learning.kind === 'answer' ? learning.citation?.entryId : lastEntryId;
+  const entryId = reply.kind === 'answer' ? (found ?? null) : null;
   return { reply, suggestions: suggestNext(reply, entryId, index), entryId };
 }
