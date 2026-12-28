@@ -6,8 +6,11 @@
  * - After an answer: other entries on the same topic ("Sea Deities"), in
  *   content order, starting after the one just answered. A small topic is
  *   filled up with starters (Poseidon is the only entry in his).
- * - After anything else: three starter entries, one from each hall.
+ * - After anything else: the first three starter entries, one from each hall.
  * - After an insult or a care reply: none.
+ *
+ * Poseidon stays at the centre: of the changing-sea entries, only those in
+ * FEATURED_SEA_IDS are offered. The others still answer when somebody asks.
  *
  * Every suggestion is "Tell me about <short name>" ("Medusa, the Mortal Gorgon"
  * -> "Medusa"), or a written question where a title doesn't read well that way.
@@ -20,12 +23,34 @@ import type { SearchIndex } from '../engine/bm25.js';
 /** How many suggestions a reply gets at most. */
 export const SUGGESTION_COUNT = 3;
 
-/** Starter entries, one from each hall, for replies that answered nothing. */
+/**
+ * Starter entries, for replies that answered nothing: one from each hall, and
+ * one more, so three are left when the answer was one of them.
+ */
 export const STARTER_ENTRY_IDS: readonly string[] = [
   'god_poseidon',
   'creature_medusa',
   'rms_titanic_solas_1912',
+  'god_odysseus',
 ];
+
+/** The changing-sea entries that suit a talk with Poseidon. The content owner edits this list. */
+export const FEATURED_SEA_IDS: ReadonlySet<string> = new Set([
+  'atlantis_plato_legend',
+  'rms_titanic_solas_1912',
+  'great_pacific_garbage_patch',
+  'industrial_whaling_and_1986_moratorium',
+  'global_coral_bleaching_events',
+  'ocean_tides_moon',
+  'ocean_salt_origin',
+  'thera_eruption_minoan_tsunami',
+  'trieste_mariana_trench_1960',
+]);
+
+/** Whether to offer an entry unasked: every god and creature, and the featured sea entries. */
+export function isOffered(entry: ContentEntry): boolean {
+  return /^(god|creature)_/.test(entry.id) || FEATURED_SEA_IDS.has(entry.id);
+}
 
 /** Questions for entries whose title is too long, or isn't a name. */
 const WRITTEN_QUESTIONS: Readonly<Record<string, string>> = {
@@ -97,7 +122,7 @@ export function entriesNext(
   if (current) {
     const sameTopic = entries.filter((entry) => entry.topic === current.topic);
     const at = sameTopic.indexOf(current);
-    const others = [...sameTopic.slice(at + 1), ...sameTopic.slice(0, at)];
+    const others = [...sameTopic.slice(at + 1), ...sameTopic.slice(0, at)].filter(isOffered);
     picks = [...others, ...starters.filter((entry) => !sameTopic.includes(entry))];
   }
   return picks.slice(0, SUGGESTION_COUNT);
