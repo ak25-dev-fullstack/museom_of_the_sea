@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_balius_and_xanthus-more.mp3",
+  "cues": [
+    {
+      "text": "I once wanted Thetis for myself,",
+      "start": 0.11,
+      "end": 2.77
+    },
+    {
+      "text": "until a prophecy changed my mind.",
+      "start": 3.19,
+      "end": 5.58
+    },
+    {
+      "text": "When Xanthus opened his mouth to warn Achilles of his fate,",
+      "start": 6.22,
+      "end": 9.88
+    },
+    {
+      "text": "he spoke true.",
+      "start": 10.13,
+      "end": 11.18
+    },
+    {
+      "text": "My horses do not lie.",
+      "start": 11.62,
+      "end": 13.58
+    }
+  ]
+}

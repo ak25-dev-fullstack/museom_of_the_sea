@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/creature_first_horse-more.mp3",
+  "cues": [
+    {
+      "text": "Tell me honestly which gift carried mortal empires further.",
+      "start": 0.12,
+      "end": 4.84
+    },
+    {
+      "text": "People forget that the lord of the sea is also the lord of horses.",
+      "start": 5.45,
+      "end": 10.16
+    },
+    {
+      "text": "Waves and stallions share the same restless spirit.",
+      "start": 10.63,
+      "end": 14.22
+    }
+  ]
+}

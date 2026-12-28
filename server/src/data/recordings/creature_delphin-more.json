@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/creature_delphin-more.mp3",
+  "cues": [
+    {
+      "text": "I have held his kind in debt ever since.",
+      "start": 0.16,
+      "end": 3.28
+    },
+    {
+      "text": "Look up on a clear summer night,",
+      "start": 4.08,
+      "end": 6.19
+    },
+    {
+      "text": "and you will see him shining where I placed him.",
+      "start": 6.37,
+      "end": 9.31
+    },
+    {
+      "text": "My gratitude and my wrath last equally long.",
+      "start": 9.78,
+      "end": 13.61
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_laestrygonians-more.mp3",
+  "cues": [
+    {
+      "text": "I make no apologies for their appetite.",
+      "start": 0.1,
+      "end": 3.04
+    },
+    {
+      "text": "The harbour was Telepylos,",
+      "start": 3.89,
+      "end": 5.93
+    },
+    {
+      "text": "with steep walls all around.",
+      "start": 6.14,
+      "end": 8.34
+    },
+    {
+      "text": "Any experienced captain knows better than to bottle a fleet beneath sheer cliffs,",
+      "start": 8.87,
+      "end": 13.99
+    },
+    {
+      "text": "though mortals seldom learn.",
+      "start": 14.4,
+      "end": 16.38
+    }
+  ]
+}
