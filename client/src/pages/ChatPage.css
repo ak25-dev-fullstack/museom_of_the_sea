@@ -4,7 +4,9 @@
   position: relative;
   min-height: 100dvh;
   background-color: var(--bg-abyss);
-  overflow: hidden;
+  overflow: hidden; /* for old browsers */
+  /* A hidden box can still be scrolled by keyboard focus, which moved the whole chat up. */
+  overflow: clip;
 }
 
 .ocean-glow {
