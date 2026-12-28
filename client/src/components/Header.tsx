@@ -1,17 +1,23 @@
 /**
  * @module Header
  *
- * The brand in the top-left corner. The sound and New Audience (start again)
- * buttons in the top-right corner.
+ * The brand in the top-left corner. The voice, sound and New Audience (start
+ * again) buttons in the top-right corner.
  */
 import ResetArrow from './icons/ResetArrow';
 import Speaker from './icons/Speaker';
+import TextLines from './icons/TextLines';
 import Trident from './icons/Trident';
+import VoiceWave from './icons/VoiceWave';
 import './Header.css';
 
 interface NavProps {
   /** Starts a new visit. The button is hidden when this is not given (e.g. on the intro). */
   onNewAudience?: () => void;
+  /** Whether Poseidon speaks his replies. */
+  voiceOn?: boolean;
+  /** Turns his voice on or off. The button is hidden when this is not given. */
+  onToggleVoice?: () => void;
   /** Whether the storm can be heard. */
   soundOn?: boolean;
   /** Turns the storm sounds on or off. The button is hidden when this is not given. */
@@ -24,7 +30,15 @@ interface NavProps {
  * @param props - The component props.
  * @returns The header.
  */
-export default function Nav({ onNewAudience, soundOn = false, onToggleSound }: NavProps) {
+export default function Nav({
+  onNewAudience,
+  voiceOn = false,
+  onToggleVoice,
+  soundOn = false,
+  onToggleSound,
+}: NavProps) {
+  const VoiceIcon = voiceOn ? TextLines : VoiceWave;
+
   return (
     <header className="top-nav">
       <div className="top-corner-left">
@@ -35,6 +49,17 @@ export default function Nav({ onNewAudience, soundOn = false, onToggleSound }: N
       </div>
 
       <div className="top-corner-right">
+        {onToggleVoice && (
+          <button
+            type="button"
+            className="ghost-action-btn ghost-action-btn--still ghost-action-btn--labelled"
+            onClick={onToggleVoice}
+          >
+            <VoiceIcon size={16} className="ghost-action-icon" />
+            {/* Says what a press does, so it needs no pressed state. */}
+            <span className="btn-hover-label">{voiceOn ? 'Text only' : 'Hear Poseidon speak'}</span>
+          </button>
+        )}
         {onToggleSound && (
           <button
             type="button"
