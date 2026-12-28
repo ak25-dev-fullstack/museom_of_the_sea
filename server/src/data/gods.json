@@ -356,6 +356,7 @@
       ],
       "historicalContext": "Zeus (Roman Jupiter) freed Poseidon from Kronos, fought beside him against the Titans and Giants, and drew lots with Poseidon and Hades to split the cosmos into sky, sea, and underworld. Their relationship remained fiercely competitive: Poseidon joined Hera and Athena in a failed plot to bind Zeus, lost the island of Aegina to him, rivalled him for Thetis, and defied his ban on intervening in the Trojan War until Zeus sent Iris to force him back. Even so, Zeus respected Poseidon's pride enough to let him petrify the Phaeacian ship after they carried Odysseus home, while in Plato's Critias Zeus gathers the gods to punish Poseidon's corrupt island of Atlantis.",
       "poseidonDialogue": "Zeus and I shook lots in a bronze helmet. He drew the sky and I drew the sea, by chance and not by merit. Mortals call him king, but I am his equal in honour.",
+      "poseidonMore": "He freed me from Kronos, and I fought beside him against the Titans. I stepped back at Troy only because a full war between us would split the world in two. Once I did try to bind him in chains. Do not press me further on that.",
       "semanticConcepts": [
         "threefold division of the cosmos",
         "olympian sibling rivalry",
@@ -389,6 +390,7 @@
       ],
       "historicalContext": "Poseidon's sister Hera (Roman Juno) was both an early rival and a frequent political ally. When the river gods Inachus, Cephissus, and Asterion awarded the land of Argos to Hera, Poseidon dried up their rivers in summer and flooded the plain until Hera persuaded him to withdraw the sea, earning him a shrine as Poseidon Prosklystios (the Flooder), though he later granted Lerna's springs to Amymone. They later plotted together to bind Zeus and cooperated in the Iliad when Hera lulled Zeus to sleep so Poseidon could rally the Greeks, though in Virgil's Aeneid Neptune angrily calms the storm Juno bribed Aeolus to unleash against Aeneas.",
       "poseidonDialogue": "Three river gods gave Argos to my sister Hera, so I took their water and flooded her plain until she asked me to stop. Yet at Troy, we made a formidable pair.",
+      "poseidonMore": "At Troy, she put Zeus to sleep on Mount Ida so I could drive the Trojans back from the ships. In the Roman tales, she stirs up storms on my waters without leave. I reminded her winds who holds the trident.",
       "semanticConcepts": [
         "contest for argos",
         "poseidon prosklystios flood cult",
@@ -423,6 +425,7 @@
       ],
       "historicalContext": "Demeter (Roman Ceres), Poseidon's sister and goddess of grain, shared his imprisonment inside Kronos and later became central to Arcadian myth and cult alongside him. Arcadian traditions recorded by Pausanias recount that while Demeter searched for Persephone, Poseidon pursued her against her will even after she took the form of a mare; she bore the immortal horse Arion and the mystery goddess Despoina, withdrawing in fury as Demeter Erinys (the Fury) and Black Demeter until the crops withered. Their lineages later met again at Eleusis, where Poseidon's son Eumolpus founded the chief priesthood of Demeter's Mysteries.",
       "poseidonDialogue": "My sister Demeter withdrew into her cave in black robes, and the fields withered. Our history in Arcadia is not a tale for mortal entertainment. Ask me about the immortal horse Arion instead.",
+      "poseidonMore": "Her anger withered those fields, and even gods answer for the storms their deeds awaken.",
       "semanticConcepts": [
         "arcadian demeter erinys cult",
         "birth of arion and despoina",
@@ -456,6 +459,7 @@
       ],
       "historicalContext": "Hades (Roman Pluto or Dis) was Poseidon's brother, swallowed alongside him by Kronos, armed with a helmet of invisibility by the Elder Cyclopes, and allotted the underworld when Poseidon drew the sea. Their realms bordered one another at sites like Cape Taenarum, where Poseidon's cave-like temple stood beside a reputed entrance to the dead. They stood together with Apollo against Heracles at Pylos, though during the Trojan War battle of the gods Poseidon shook the earth so violently that Hades leapt from his throne fearing his kingdom would split open to the daylight.",
       "poseidonDialogue": "My brother Hades governs the dead below, while I govern the living sea above. Once, at Troy, I shook the ground so hard that he jumped off his throne. I still find it amusing.",
+      "poseidonMore": "Together we hold everything Zeus cannot reach from his clouds. That day at Troy, Hades thought the ceiling of his halls was cracking open, and he has never forgiven me. Every sunken ship sends more souls down to him, yet he has never thanked me.",
       "semanticConcepts": [
         "cosmic lot of the underworld",
         "earthquake fear at troy",
@@ -488,6 +492,7 @@
       ],
       "historicalContext": "Hestia (Roman Vesta), goddess of the hearth and sacrificial fire, was Kronos's firstborn child, swallowed first and disgorged last so poets called her both eldest and youngest of the siblings. According to the Homeric Hymn to Aphrodite, both Poseidon and Apollo sought to marry her, but she firmly refused both suitors and swore by Zeus's head to remain unmarried forever. In return, Zeus granted her the seat at the centre of every household and the richest share of every sacrifice across all temples.",
       "poseidonDialogue": "I once asked for my eldest sister Hestia's hand, and so did Apollo. She swore on the head of Zeus to stay unwed forever. She chose a quiet flame in every home over the sea.",
+      "poseidonMore": "Neither Apollo nor I have brought it up since. Between her hearth and my harbours, sailors find their way home.",
       "semanticConcepts": [
         "rejected divine marriage proposal",
         "oath of eternal maidenhood",
@@ -522,6 +527,7 @@
       ],
       "historicalContext": "Athena (Roman Minerva) was Poseidon's niece and greatest rival, famously defeating him for patronage of Athens when her olive tree beat his salt-water spring on the Acropolis, prompting Poseidon to flood the Thriasian plain before both gods came to share worship inside the Erechtheion and at Troezen. Their clashes spanned generations: Poseidon killed her favoured king Erechtheus, Ovid records Minerva cursing Medusa after Poseidon's encounter with her in Minerva's temple, and Athena steadily guided Odysseus home behind Poseidon's back while avoiding direct combat with her uncle. Even so, they fought on the same Greek side at Troy and paired their gifts when Athena gave Bellerophon a golden bridle to tame Poseidon's winged son Pegasus.",
       "poseidonDialogue": "I offered Athens the sea itself. My niece Athena planted a tree, and the judges picked the tree. Mention it once more, and you will learn what saltwater does to olive roots.",
+      "poseidonMore": "I struck the Acropolis with my trident, and they still built a temple around the mark in the rock. Later, Athena smuggled that liar Odysseus past my storms. She says she stayed out of sight from respect for her uncle. We both know it was caution.",
       "semanticConcepts": [
         "contest for athens and erechtheion",
         "shared sovereignty at troezen",
@@ -557,6 +563,7 @@
       ],
       "historicalContext": "Poseidon and his nephew Apollo shared an eventful history as labourers, traders, and reluctant battlefield opponents. At Zeus's command, both served King Laomedon of Troy for a year, with Poseidon building the city walls and Apollo herding cattle; when cheated of their pay, Poseidon sent a sea monster and Apollo a plague, yet after the Trojan War they cooperated again to wash away the Greeks' unblessed beach wall. Poseidon also traded his ancient share of the Delphic oracle to Apollo for the island of Calaureia, and when Poseidon challenged him during the battle of the gods at Troy, Apollo politely refused to fight his uncle over short-lived mortals.",
       "poseidonDialogue": "I built the walls of Troy while my nephew Apollo watched cows. When its king cheated us, we sent a plague and a sea monster. Later, he politely refused to fight me.",
+      "poseidonMore": "I never understood why Apollo sided with Troy later. He called mortals mere leaves that wither, and would not draw his bow against me. I traded him Delphi for Calaureia: a peaceful island for me, and desperate Greeks begging for riddles for him.",
       "semanticConcepts": [
         "walls of troy and laomedon betrayal",
         "delphi for calaureia sanctuary trade",
@@ -590,6 +597,7 @@
       ],
       "historicalContext": "Artemis (Roman Diana), goddess of the hunt and twin sister of Apollo, crossed Poseidon repeatedly through the deaths of his sons and her followers. She slew Poseidon's son Orion, to whom Poseidon had given the power to walk across the sea, and in Apollodorus she tricked Poseidon's giant twin sons Otus and Ephialtes (the Aloadae) into spearing each other on Naxos by leaping between them as a deer. At Troy she mocked Apollo for declining to fight Poseidon, yet in Euripides' Hippolytus she stood powerless as Poseidon's sea bull killed her devoted worshipper Hippolytus because divine custom forbade gods from undoing one another's vows.",
       "poseidonDialogue": "My niece Artemis the huntress has taken more of my sons than any sea monster: Orion, Otus, and Ephialtes. I keep a careful tally. When my bull crushed her favourite, Hippolytus, she could only watch.",
+      "poseidonMore": "She mocked Apollo for backing down from me at Troy, so at least one of Leto's twins has nerve. Theseus called in the curse that killed Hippolytus, and even Olympus does not break another god's oath.",
       "semanticConcepts": [
         "slaying of orion and the aloadae",
         "taunting apollo at troy",
@@ -625,6 +633,7 @@
       ],
       "historicalContext": "In Hesiod's Theogony, Aphrodite (Roman Venus) rose from sea foam and drifted ashore at Cythera and Cyprus, earning worship from sailors as Aphrodite Euploia, goddess of fair voyages. Although she once drove Poseidon's arrogant Rhodian sons mad for barring her landing, Poseidon consistently acted as her ally: he alone refused to laugh when Hephaestus trapped her and Ares in a net, guaranteeing Ares' fine to secure their release. Despite backing the Greeks at Troy, Poseidon rescued her son Aeneas from Achilles to preserve destiny, and in Virgil's Aeneid Neptune granted Venus safe passage for Aeneas's fleet to Italy at the price of a single helmsman, Palinurus.",
       "poseidonDialogue": "Aphrodite rose from my sea foam, so sailors who pray to her pay tribute to us both. I saved her son Aeneas twice, though the second time cost a helmsman. The sea collects its fee.",
+      "poseidonMore": "When all Olympus laughed at her and Ares in the net of Hephaestus, I kept my dignity and gave my word to set them free. I saved Aeneas once from the spear of Achilles, and once on the road to Italy.",
       "semanticConcepts": [
         "sea-foam birth of aphrodite",
         "dignified bailout in the golden net",
@@ -658,6 +667,7 @@
       ],
       "historicalContext": "Poseidon's relationship with his nephew Ares (Roman Mars) swung between bitter legal feud and Olympian solidarity. After Poseidon's son Halirrhothius attacked Ares' daughter Alcippe near an Athenian spring, Ares killed him, and Poseidon prosecuted Ares before the twelve gods in the first murder trial in myth; the gods acquitted Ares, giving the Athenian homicide hill its name, the Areopagus (Hill of Ares). Elsewhere, Poseidon's giant sons the Aloadae imprisoned Ares in a bronze jar for thirteen months, and the two gods took opposite sides at Troy, yet Poseidon still stood personal guarantor for Ares' fine when Hephaestus caught him in a net.",
       "poseidonDialogue": "Ares killed my son Halirrhothius, so I hauled him before twelve gods in Athens for the first murder trial. They let him walk free. Then Athens named the hill after him instead of me.",
+      "poseidonMore": "I lost that verdict, yet mortals got courts and juries out of it. When Hephaestus caught Ares in a net for everyone to mock, I spoke for him. Family on Olympus is never simple.",
       "semanticConcepts": [
         "first murder trial on the areopagus",
         "aloadae bronze jar imprisonment",
