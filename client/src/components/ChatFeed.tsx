@@ -52,6 +52,8 @@ interface ChatFeedProps {
   isThinking?: boolean;
   /** True while a reply is still appearing word by word. */
   isSpeaking?: boolean;
+  /** The reply Poseidon speaks, if it has a recording. Null while his voice is off. */
+  speakingId?: string | null;
   /** Called with a message id once the whole reply is showing. */
   onSpoken?: (messageId: string) => void;
 }
@@ -72,6 +74,7 @@ export default function ChatFeed({
   consecratingOffering = null,
   isThinking = false,
   isSpeaking = false,
+  speakingId = null,
   onSpoken,
 }: ChatFeedProps) {
   const feedRef = useRef<HTMLElement>(null);
@@ -129,6 +132,7 @@ export default function ChatFeed({
             onSwitchToImmersion={onSwitchToImmersion}
             onGrow={keepInView}
             onSpoken={onSpoken}
+            isVoiceOn={message.id === speakingId}
             onRegenerate={
               regeneration?.messageId === message.id && regeneration.canAsk
                 ? onRegenerate

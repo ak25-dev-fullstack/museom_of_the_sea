@@ -11,6 +11,7 @@ import { MAX_MESSAGE_LENGTH } from '../utils/messageLimit';
 import CitationBox from './CitationBox';
 import CopyButton from './CopyButton';
 import Trident from './icons/Trident';
+import ReplyRecording from './ReplyRecording';
 import SpokenText from './SpokenText';
 import './MessageBubble.css';
 
@@ -33,6 +34,8 @@ interface MessageBubbleProps {
   onRegenerate?: () => void;
   /** True when the visitor asked for a better reply and there was none. */
   hasNoBetterReply?: boolean;
+  /** Whether to play this reply's recording, if it has one. */
+  isVoiceOn?: boolean;
   /** True until Poseidon has finished answering, so an edit cannot be sent yet. */
   isBusy?: boolean;
 }
@@ -59,6 +62,7 @@ export default function MessageBubble({
   onSpoken,
   onRegenerate,
   hasNoBetterReply = false,
+  isVoiceOn = false,
   isBusy = false,
 }: MessageBubbleProps) {
   const [isEditing, setIsEditing] = useState(false);
@@ -254,6 +258,7 @@ export default function MessageBubble({
             ),
           )}
         </p>
+        {isVoiceOn && message.voice && <ReplyRecording voice={message.voice} />}
       </div>
     );
   }
@@ -278,7 +283,12 @@ export default function MessageBubble({
 
       <div className="poseidon-node-body">
         {message.isSpoken ? (
-          <SpokenText text={message.text} onGrow={onGrow} onDone={handleSpoken} />
+          <SpokenText
+            text={message.text}
+            voice={isVoiceOn ? message.voice : null}
+            onGrow={onGrow}
+            onDone={handleSpoken}
+          />
         ) : (
           <p className="poseidon-node-text">{message.text}</p>
         )}

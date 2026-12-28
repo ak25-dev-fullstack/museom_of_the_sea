@@ -1,4 +1,4 @@
-import type { ReplyKind } from '@museum/shared';
+import type { ReplyKind, ReplyVoice } from '@museum/shared';
 
 export type ChatMode = 'learning' | 'immersion';
 
@@ -35,6 +35,8 @@ export interface ChatMessage {
   isFourthWall?: boolean;
   /** True for replies that appear word by word. Care replies, errors and the greeting do not. */
   isSpoken?: boolean;
+  /** The recording of this reply, if there is one. Only played while the voice is on. */
+  voice?: ReplyVoice;
 }
 
 export interface TributeOffering {
