@@ -32,7 +32,7 @@
 import type { ChatCitation, ChatMode, ChatReply, ChatResponse } from '@museum/shared';
 import type { ContentEntry } from '../content/schema.js';
 import { getContent } from '../content/loadContent.js';
-import { buildIndex, search, type SearchIndex } from '../engine/bm25.js';
+import { BROAD_WORDS, buildIndex, search, type SearchIndex } from '../engine/bm25.js';
 import { tokenise } from '../engine/tokenise.js';
 import { correctSpelling } from '../engine/spelling.js';
 import { isExplainedApology } from './apologies.js';
@@ -199,6 +199,7 @@ export const ABOUT_SELF_WORDS: ReadonlySet<string> = new Set([
   ...Object.values(SELF_TOPIC_WORDS).flat(),
   ...['colour', 'color', 'like', 'love', 'hate', 'think', 'feel', 'so', 'always', 'all', 'time'],
   ...['ever', 'any', 'many', 'much', 'best', 'worst', 'get', 'become', 'still', 'whats', 'whos'],
+  ...['names', 'most', 'closest'],
 ]);
 
 /** Entry used when a question is only about Poseidon himself. */
@@ -405,7 +406,7 @@ export function answerMessage(
     return { mode, kind: 'help', text: helpText, matched: false, citation: null };
   }
 
-  // Family first: "How many children do you have?" is about them, not his favourites.
+  // Family first: "Which brother do you like most?" is about them, not his favourites.
   const familyId = familyEntryId(text);
   const family = familyId ? entryById(index, familyId) : null;
   if (family) return entryReply(family, mode);
@@ -466,17 +467,21 @@ export function hasPronoun(text: string): boolean {
  * Whether a message points back at the last answer: every word is a pronoun,
  * fits the last entry or is a general follow-up word. So "When did it sink?"
  * is about the Titanic but "Is it raining?" is not. Without a pronoun ("How
- * many people died?") the caller only uses this when nothing else answered.
+ * many people died?") the caller only uses this when nothing else answered, and
+ * a broad word doesn't count: "How many oceans are there?" is not about Triton,
+ * although his entry says "ocean".
  */
 export function isFollowUp(text: string, last: ContentEntry): boolean {
   if (helpTopic(text) === 'followUp' || MORE_PHRASES.includes(wholeMessage(text))) return true;
-  if (!hasPronoun(text) && (refersToPoseidon(text) || tokenise(text).length === 0)) return false;
+  const pointsBack = hasPronoun(text);
+  if (!pointsBack && (refersToPoseidon(text) || tokenise(text).length === 0)) return false;
   const entryWords = tokenise(`${last.title} ${last.keywords.join(' ')} ${last.historicalContext}`);
   return tokenise(text).every(
     (word) =>
       FOLLOW_UP_PRONOUNS.has(word) ||
       FOLLOW_UP_WORDS.has(word) ||
-      entryWords.some((entryWord) => sameStart(word, entryWord)),
+      ((pointsBack || !BROAD_WORDS.has(word)) &&
+        entryWords.some((entryWord) => sameStart(word, entryWord))),
   );
 }
 

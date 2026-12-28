@@ -524,7 +524,7 @@ describe("Poseidon's family", () => {
     ['Who is your mother?', 'god_rhea'],
     ["Who is Poseidon's mother?", 'god_rhea'],
     ['Who are your brothers?', 'god_zeus'],
-    ['Who are your children?', 'god_triton'],
+    ['Who is your son?', 'god_triton'],
     ['What is your favourite animal?', 'creature_first_horse'],
   ])('answers "%s" with %s', (question, id) => {
     expect(familyEntryId(question)).toBe(id);
@@ -595,6 +595,12 @@ describe('questions about Poseidon himself', () => {
   it.each([
     ['What is your favourite colour?', 'favourite'],
     ['What do you eat?', 'food'],
+    ['how many kids you do you have', 'children'],
+    ['How many children do you have?', 'children'],
+    ['Do you have any kids?', 'children'],
+    ['Who are your children?', 'children'],
+    ['How many sons does Poseidon have?', 'children'],
+    ["What are the names of Poseidon's children?", 'children'],
     ['Who are your enemies?', 'enemies'],
     ['Why are you so angry all the time?', 'temper'],
     ['Can you die?', 'immortal'],
@@ -612,7 +618,6 @@ describe('questions about Poseidon himself', () => {
   it.each([
     ['Who is your favourite sibling?', 'god_rhea'],
     ['Which brother do you like most?', 'god_zeus'],
-    ['How many children do you have?', 'god_triton'],
     ['Are you married?', 'god_amphitrite'],
   ])('"%s" is about his family: %s', (text, id) => {
     expect(answerMessage(text, 'learning').citation?.entryId).toBe(id);
@@ -660,6 +665,21 @@ describe('respond: follow-ups', () => {
     const titanicId = 'rms_titanic_solas_1912';
     expect(respond('When did it sink?', 'learning', undefined, titanicId).entryId).toBe(titanicId);
     expect(respond('Who are his children?', 'learning', undefined, 'god_poseidon').entryId).toBe(
+      'god_poseidon',
+    );
+  });
+
+  it.each(['How many oceans are there?', 'How many seas are there?', 'What about the gods?'])(
+    'does not take "%s" as a question about Triton',
+    (text) => {
+      const answer = respond(text, 'learning', undefined, 'god_triton');
+      expect(answer.entryId).toBeNull();
+      expect(answer.reply.text).not.toContain('Triton');
+    },
+  );
+
+  it('still takes "Did he calm the ocean?" as a question about Triton (guard)', () => {
+    expect(respond('Did he calm the ocean?', 'learning', undefined, 'god_triton').entryId).toBe(
       'god_triton',
     );
   });

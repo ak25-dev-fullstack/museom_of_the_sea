@@ -8,7 +8,8 @@
  *   ("How old are you?" -> age). Learning lines use only facts from the
  *   god_poseidon entry and its citations, which the reply cites.
  * - FAMILY_ENTRIES: questions about his family or his animals ("Who is your
- *   father?") are answered with that museum entry (god_kronos).
+ *   father?") are answered with that museum entry (god_kronos). His children
+ *   are too many for one entry, so they are a topic in SELF_REPLIES.
  * - SMALL_TALK_REPLIES: apologies, "how are you", thanks, goodbyes,
  *   greetings, short replies like "ok" or "cool", and introductions ("My
  *   name is Sam"). They are not museum answers, so they have no citation.
@@ -23,6 +24,7 @@ export type ModeLines = Readonly<Record<ChatMode, string>>;
 
 /** What a general question about Poseidon can ask after. */
 export const SELF_TOPICS = [
+  'children',
   'favourite',
   'food',
   'sleep',
@@ -46,6 +48,7 @@ export type SelfTopic = (typeof SELF_TOPICS)[number];
  * word must also be in ABOUT_SELF_WORDS (chatService.ts). A test checks this.
  */
 export const SELF_TOPIC_WORDS: Readonly<Record<SelfTopic, readonly string[]>> = {
+  children: ['child', 'children', 'kid', 'kids', 'sons', 'daughters'],
   favourite: ['favourite', 'favorite', 'favourites', 'favorites'],
   food: ['eat', 'food', 'drink', 'hungry'],
   sleep: ['sleep', 'dream', 'tired'],
@@ -63,6 +66,12 @@ export const SELF_TOPIC_WORDS: Readonly<Record<SelfTopic, readonly string[]>> = 
 
 /** Poseidon's reply for each topic. Awaiting content owner approval. */
 export const SELF_REPLIES: Readonly<Record<SelfTopic, ModeLines>> = {
+  children: {
+    immersion:
+      'Dozens, mortal. The poets lost count, and so did I. Triton carries my voice, Pegasus took to the sky, and Polyphemus lost his only eye to Odysseus.',
+    learning:
+      'There is no single number: ancient writers name dozens of children, and their lists differ. The best known include Triton, the Cyclops Polyphemus, the winged horse Pegasus, and the giants Orion and Antaeus.',
+  },
   favourite: {
     immersion:
       'A god with favourites makes enemies, mortal. But the first horse sprang from my own trident, and nothing on Olympus runs like it. Draw your own conclusions.',
@@ -167,12 +176,7 @@ export const FAMILY_ENTRIES: Readonly<Record<string, string>> = {
   married: 'god_amphitrite',
   queen: 'god_amphitrite',
   daughter: 'god_amphitrite',
-  daughters: 'god_amphitrite',
   son: 'god_triton',
-  sons: 'god_triton',
-  child: 'god_triton',
-  children: 'god_triton',
-  kids: 'god_triton',
   animal: 'creature_first_horse',
   animals: 'creature_first_horse',
   pet: 'creature_first_horse',
