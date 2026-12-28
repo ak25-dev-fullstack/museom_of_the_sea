@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/global_coral_bleaching_events-more.mp3",
+  "cues": [
+    {
+      "text": "Four times since 1998 the heat has swept across the tropics.",
+      "start": 0.07,
+      "end": 5.24
+    },
+    {
+      "text": "Each time,",
+      "start": 5.69,
+      "end": 6.7
+    },
+    {
+      "text": "the reefs have less time to heal.",
+      "start": 6.83,
+      "end": 9.12
+    }
+  ]
+}

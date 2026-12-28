@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/thera_eruption_minoan_tsunami-more.mp3",
+  "cues": [
+    {
+      "text": "The mountain tore itself open.",
+      "start": 0.18,
+      "end": 2.91
+    },
+    {
+      "text": "Mortal harbours vanished in a single afternoon,",
+      "start": 3.42,
+      "end": 6.99
+    },
+    {
+      "text": "buried in ash and saltwater.",
+      "start": 7.22,
+      "end": 9.89
+    }
+  ]
+}

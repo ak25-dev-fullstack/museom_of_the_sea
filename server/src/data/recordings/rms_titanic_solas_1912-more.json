@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/rms_titanic_solas_1912-more.mp3",
+  "cues": [
+    {
+      "text": "She weighed about fifty-two thousand tons,",
+      "start": 0.14,
+      "end": 3.52
+    },
+    {
+      "text": "and one shard of ice was enough.",
+      "start": 3.84,
+      "end": 6.22
+    },
+    {
+      "text": "It happened on my North Atlantic lanes.",
+      "start": 6.79,
+      "end": 9.34
+    },
+    {
+      "text": "Your captains learned to keep a watch, too.",
+      "start": 9.87,
+      "end": 12.25
+    }
+  ]
+}

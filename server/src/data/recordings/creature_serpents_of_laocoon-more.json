@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_serpents_of_laocoon-more.mp3",
+  "cues": [
+    {
+      "text": "Some point at me.",
+      "start": 0.2,
+      "end": 1.58
+    },
+    {
+      "text": "My altar,",
+      "start": 2.04,
+      "end": 3.03
+    },
+    {
+      "text": "another god's serpents,",
+      "start": 3.24,
+      "end": 4.8
+    },
+    {
+      "text": "and Troy read the omen backwards,",
+      "start": 5.09,
+      "end": 7.56
+    },
+    {
+      "text": "just as mortals always do.",
+      "start": 7.73,
+      "end": 9.84
+    }
+  ]
+}

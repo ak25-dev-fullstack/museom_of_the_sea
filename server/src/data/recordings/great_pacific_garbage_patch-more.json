@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/great_pacific_garbage_patch-more.mp3",
+  "cues": [
+    {
+      "text": "You flood my waters with trillions of plastic shards.",
+      "start": 0.1,
+      "end": 4.31
+    },
+    {
+      "text": "Drifting ghost nets trap my creatures,",
+      "start": 4.71,
+      "end": 7.55
+    },
+    {
+      "text": "and seabirds starve with full bellies.",
+      "start": 7.64,
+      "end": 10.57
+    },
+    {
+      "text": "Even the creatures of my deepest trenches carry your dust inside them.",
+      "start": 11.06,
+      "end": 15.7
+    }
+  ]
+}

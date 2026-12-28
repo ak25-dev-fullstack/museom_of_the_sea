@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/creature_geryon-more.mp3",
+  "cues": [
+    {
+      "text": "He was the son of Chrysaor,",
+      "start": 0.2,
+      "end": 2.21
+    },
+    {
+      "text": "and my bloodline does not breed timid creatures.",
+      "start": 2.37,
+      "end": 5.9
+    },
+    {
+      "text": "Heracles killed his two-headed hound and his herdsman too.",
+      "start": 6.38,
+      "end": 10.32
+    },
+    {
+      "text": "At least the poet Stesichorus had the decency to sing the story from Geryon's side.",
+      "start": 10.81,
+      "end": 15.97
+    }
+  ]
+}

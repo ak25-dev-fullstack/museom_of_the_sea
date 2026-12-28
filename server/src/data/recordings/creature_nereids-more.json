@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/creature_nereids-more.mp3",
+  "cues": [
+    {
+      "text": "My tide washed over the shore of Cassiopeia.",
+      "start": 0.21,
+      "end": 3.82
+    },
+    {
+      "text": "As for Thetis,",
+      "start": 4.45,
+      "end": 5.63
+    },
+    {
+      "text": "I stepped aside when the Fates spoke clearly.",
+      "start": 5.86,
+      "end": 8.88
+    },
+    {
+      "text": "Even a sea god listens when destiny shouts.",
+      "start": 9.39,
+      "end": 12.8
+    }
+  ]
+}

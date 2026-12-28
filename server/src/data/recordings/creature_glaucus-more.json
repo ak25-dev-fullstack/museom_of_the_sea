@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_glaucus-more.mp3",
+  "cues": [
+    {
+      "text": "The cliff was in Boeotia.",
+      "start": 0.15,
+      "end": 1.94
+    },
+    {
+      "text": "He later fell for Scylla and asked Circe for love advice,",
+      "start": 2.47,
+      "end": 6.38
+    },
+    {
+      "text": "which ended badly for everyone.",
+      "start": 6.52,
+      "end": 8.6
+    },
+    {
+      "text": "Some scholars claim he is one of my sons.",
+      "start": 9.11,
+      "end": 11.77
+    },
+    {
+      "text": "I have so many that I rarely bother to argue.",
+      "start": 12.14,
+      "end": 15.02
+    }
+  ]
+}
