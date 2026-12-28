@@ -1,0 +1,45 @@
+{
+  "src": "/audio/poseidon/replies/god_kronos.mp3",
+  "cues": [
+    {
+      "text": "My first home was the belly of Kronos,",
+      "start": 0.12,
+      "end": 3.04
+    },
+    {
+      "text": "my father:",
+      "start": 3.4,
+      "end": 4.16
+    },
+    {
+      "text": "dark,",
+      "start": 4.92,
+      "end": 5.36
+    },
+    {
+      "text": "airless,",
+      "start": 5.86,
+      "end": 6.42
+    },
+    {
+      "text": "and shared with four siblings.",
+      "start": 6.82,
+      "end": 9.0
+    },
+    {
+      "text": "When we threw him down,",
+      "start": 9.64,
+      "end": 11.0
+    },
+    {
+      "text": "I built the bronze gates of Tartarus myself.",
+      "start": 11.4,
+      "end": 14.4
+    },
+    {
+      "text": "They have not opened since.",
+      "start": 15.0,
+      "end": 16.74
+    }
+  ]
+}
