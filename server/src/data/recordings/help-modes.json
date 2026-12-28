@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/help-modes.mp3",
+  "cues": [
+    {
+      "text": "In Immersion Mode you speak to me,",
+      "start": 0.11,
+      "end": 2.63
+    },
+    {
+      "text": "the god,",
+      "start": 2.74,
+      "end": 3.67
+    },
+    {
+      "text": "as I am.",
+      "start": 3.77,
+      "end": 4.76
+    },
+    {
+      "text": "Learning Mode gives the dry facts and the ancient sources.",
+      "start": 5.31,
+      "end": 8.77
+    },
+    {
+      "text": "The switch below the chat changes it.",
+      "start": 9.2,
+      "end": 11.24
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/help-what-can-i-ask.mp3",
+  "cues": [
+    {
+      "text": "Ask me of my kin on Olympus,",
+      "start": 0.17,
+      "end": 2.51
+    },
+    {
+      "text": "of the monsters of the deep,",
+      "start": 2.69,
+      "end": 4.58
+    },
+    {
+      "text": "or of what mortals have done to my sea.",
+      "start": 4.85,
+      "end": 7.86
+    },
+    {
+      "text": "Name one,",
+      "start": 8.34,
+      "end": 9.19
+    },
+    {
+      "text": "and I will speak.",
+      "start": 9.43,
+      "end": 10.6
+    }
+  ]
+}

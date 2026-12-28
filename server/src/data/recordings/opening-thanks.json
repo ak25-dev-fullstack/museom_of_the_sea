@@ -1,0 +1,10 @@
+{
+  "src": "/audio/poseidon/replies/opening-thanks.mp3",
+  "cues": [
+    {
+      "text": "You are welcome, mortal.",
+      "start": 0.2,
+      "end": 2.51
+    }
+  ]
+}

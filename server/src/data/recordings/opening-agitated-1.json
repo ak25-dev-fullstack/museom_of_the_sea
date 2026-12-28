@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/opening-agitated-1.mp3",
+  "cues": [
+    {
+      "text": "My patience is thin, mortal,",
+      "start": 0.13,
+      "end": 2.63
+    },
+    {
+      "text": "but hear this.",
+      "start": 2.89,
+      "end": 4.09
+    }
+  ]
+}

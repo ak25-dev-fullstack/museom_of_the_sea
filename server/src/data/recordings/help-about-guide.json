@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/help-about-guide.mp3",
+  "cues": [
+    {
+      "text": "I am Poseidon as this museum remembers me:",
+      "start": 0.09,
+      "end": 3.93
+    },
+    {
+      "text": "every word I speak comes from its halls and its ancient sources.",
+      "start": 4.34,
+      "end": 8.94
+    }
+  ]
+}

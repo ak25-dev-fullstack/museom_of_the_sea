@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/opening-furious-1.mp3",
+  "cues": [
+    {
+      "text": "You dare ask me for tales now?",
+      "start": 0.18,
+      "end": 2.83
+    },
+    {
+      "text": "Then listen,",
+      "start": 3.34,
+      "end": 4.16
+    },
+    {
+      "text": "and be quick to leave.",
+      "start": 4.37,
+      "end": 5.7
+    }
+  ]
+}
