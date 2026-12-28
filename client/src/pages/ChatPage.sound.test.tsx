@@ -2,7 +2,7 @@
 // The client has no shared test setup, so this file sets up its own DOM.
 import '@testing-library/jest-dom/vitest';
 import type { ChatResponse, Mood, ReplyKind } from '@museum/shared';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { sendChatMessage } from '../api/client';
 import { StormAudio } from '../audio/stormAudio';
@@ -60,16 +60,17 @@ describe('ChatPage storm sounds', () => {
     vi.restoreAllMocks();
   });
 
+  // The level is set just after the reply shows, so these wait for it.
   it('grows with his anger, and calms down for New Audience', async () => {
     render(<ChatPage storm={storm} startsWithSound />);
     expect(storm.setLevel).toHaveBeenLastCalledWith('calm');
 
     await ask('insult', 'agitated');
-    expect(storm.setLevel).toHaveBeenLastCalledWith('agitated');
+    await waitFor(() => expect(storm.setLevel).toHaveBeenLastCalledWith('agitated'));
     await ask('insult', 'furious');
-    expect(storm.setLevel).toHaveBeenLastCalledWith('furious');
+    await waitFor(() => expect(storm.setLevel).toHaveBeenLastCalledWith('furious'));
     await ask('locked', 'furious', true);
-    expect(storm.setLevel).toHaveBeenLastCalledWith('locked');
+    await waitFor(() => expect(storm.setLevel).toHaveBeenLastCalledWith('locked'));
 
     fireEvent.click(screen.getByRole('button', { name: /new audience/i }));
     expect(storm.setLevel).toHaveBeenLastCalledWith('calm');
@@ -79,7 +80,7 @@ describe('ChatPage storm sounds', () => {
     render(<ChatPage storm={storm} startsWithSound />);
     await ask('locked', 'furious', true);
     await ask('care', 'furious', true);
-    expect(storm.setLevel).toHaveBeenLastCalledWith('calm');
+    await waitFor(() => expect(storm.setLevel).toHaveBeenLastCalledWith('calm'));
   });
 
   it('keeps the sound choice from the intro', () => {
