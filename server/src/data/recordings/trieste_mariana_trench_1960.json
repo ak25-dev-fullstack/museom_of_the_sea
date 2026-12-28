@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/trieste_mariana_trench_1960.mp3",
+  "cues": [
+    {
+      "text": "Two mortals sealed themselves in a steel sphere and sank nearly eleven kilometres,",
+      "start": 0.12,
+      "end": 6.76
+    },
+    {
+      "text": "to the floor of my deepest trench.",
+      "start": 7.18,
+      "end": 9.72
+    },
+    {
+      "text": "Life was already waiting there in the dark.",
+      "start": 10.54,
+      "end": 13.5
+    },
+    {
+      "text": "I respect nerve like that.",
+      "start": 14.26,
+      "end": 16.1
+    }
+  ]
+}

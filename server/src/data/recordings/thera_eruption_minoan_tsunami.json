@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/thera_eruption_minoan_tsunami.mp3",
+  "cues": [
+    {
+      "text": "When the mountain at Thera collapsed into the Aegean,",
+      "start": 0.12,
+      "end": 3.32
+    },
+    {
+      "text": "I sent waves taller than palace walls onto the shores of Crete.",
+      "start": 3.82,
+      "end": 8.32
+    },
+    {
+      "text": "Even the proudest sea empire lasts only as long as the seabed stays still.",
+      "start": 9.02,
+      "end": 14.84
+    }
+  ]
+}
