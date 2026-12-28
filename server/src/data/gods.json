@@ -702,6 +702,7 @@
       ],
       "historicalContext": "Few ancient myths pair Poseidon and the smith god Hephaestus (Roman Vulcan) directly, making the Odyssey's tale of the golden net their main encounter. When Hephaestus trapped Aphrodite and Ares in bed and demanded repayment of his marriage gifts, Poseidon persuaded him to release them by pledging to pay Ares' penalty himself if the war god fled. Earlier, sea goddesses in Poseidon's waters (Thetis and Eurynome) sheltered the young Hephaestus after his fall from Olympus, and both gods later aligned on the Greek side at Troy, where Hephaestus fought the river Scamander with fire after Poseidon encouraged Achilles.",
       "poseidonDialogue": "When Hera cast Hephaestus out of Olympus, sea goddesses sheltered him beneath my waves for nine years while he mastered his anvil. My nephew builds things that endure. That is far rarer than brute strength.",
+      "poseidonMore": "He demanded fair payment before he would release Ares from his net, so I gave him my word. A true craftsman knows a sea god's pledge is heavier than gold.",
       "semanticConcepts": [
         "poseidon pledge to hephaestus",
         "childhood refuge beneath the sea",
@@ -731,6 +732,7 @@
       ],
       "historicalContext": "Hermes (Roman Mercury), messenger of the gods, appears alongside Poseidon in only a handful of classical episodes, often highlighting their contrasting temperaments. While Hermes joked about trading places with the trapped Ares in Hephaestus's net, Poseidon refused to laugh, and Hermes also undid the work of Poseidon's sons by stealing Ares out of the Aloadae's bronze jar. Although both backed the Greeks at Troy, Hermes later flew over Poseidon's sea to Ogygia while Poseidon was feasting among the Ethiopians, delivering Zeus's command that Calypso release Odysseus.",
       "poseidonDialogue": "I step away for a single feast, and Hermes already flies across my sea to tell Calypso to free Odysseus. He is quick on winged sandals. Not quick enough to hide that raft from me.",
+      "poseidonMore": "Hermes joked while Ares hung in a net, and all Olympus roared. I kept a straight face, because someone has to maintain order. I was feasting among the Ethiopians when he flew to Calypso.",
       "semanticConcepts": [
         "contrasting olympian temperaments",
         "delivery of odysseus release order",
@@ -762,6 +764,7 @@
       ],
       "historicalContext": "Classical sources record only two notable clashes between Poseidon and his nephew Dionysus (Roman Bacchus), the god of wine and theatre. Plutarch lists the Aegean island of Naxos among the famous territorial contests Poseidon lost, yielding the island where Dionysus later wed Ariadne. Centuries later, in his 5th-century CE epic Dionysiaca, the poet Nonnus staged a full-scale battle between Poseidon's sea creatures and Dionysus's satyrs for the hand of Beroe, nymph of Beirut, ending with Zeus awarding Beroe to Poseidon.",
       "poseidonDialogue": "My nephew Dionysus took Naxos from me with grapevines and dancing. Why do islanders trade mastery of the waves for a cup of wine? Wine and seawater do not mix, as drunken sailors soon discover.",
+      "poseidonMore": "In the later tales we clashed over Beroe, his satyrs against my sea beasts, and Zeus awarded her to me. Write that down, mortal. Olympus rarely lets me win a contest.",
       "semanticConcepts": [
         "loss of naxos contest",
         "battle for beroe in nonnus",
@@ -792,6 +795,7 @@
       ],
       "historicalContext": "Amphitrite (Roman Salacia), one of the fifty Nereid daughters of Nereus, became Poseidon's wife and queen of the sea, so closely tied to the ocean that Homer uses her name for the roaring sea itself. When Poseidon first courted her, she fled to Atlas at the western edge of the world until a dolphin tracked her down and persuaded her to wed him, earning the dolphin a place in the stars as the constellation Delphinus. Mother of Triton, Rhode, and Benthesikyme, she was worshipped beside Poseidon at Isthmia and famously welcomed young Theseus to their underwater palace with a purple cloak and rose wreath to prove his divine parentage to King Minos.",
       "poseidonDialogue": "My queen, Amphitrite, fled to the rim of the world when I asked for her hand. A clever dolphin talked her back, so I set his shape among the stars. Speak of her with reverence.",
+      "poseidonMore": "She fled all the way to Atlas. When the surf thunders against the cliffs, mortals are hearing Amphitrite herself. When Minos threw his ring overboard, she dressed young Theseus in purple, crowned him with roses, and sent him back dry.",
       "semanticConcepts": [
         "queen of the sea",
         "origin of constellation delphinus",
@@ -826,6 +830,7 @@
       ],
       "historicalContext": "Born to Poseidon and Amphitrite, the merman god Triton dwelt in their golden underwater palace and served as his father's herald, using a twisted conch shell to stir or calm the ocean. In Ovid's Metamorphoses, after Jupiter and Neptune flooded the earth down to Deucalion and Pyrrha, Neptune set aside his trident and commanded Triton to blow his shell and call every river and wave back to its bed. Triton also guided Jason and the Argonauts out of Libya's Lake Tritonis to open water, and in Virgil's Aeneid drowned the trumpeter Misenus for challenging the gods with a shell.",
       "poseidonDialogue": "My son Triton carries my voice across every sea. One note from his twisted conch calms the wildest gale. When Zeus drowned the ancient world, Triton called, and every river ran back to its banks.",
+      "poseidonMore": "After the flood, I laid down my trident and called him up from the deep. A mortal trumpeter named Misenus dared challenge the gods on a shell. Triton taught him what a real conch sounds like.",
       "semanticConcepts": [
         "herald of poseidon",
         "conch shell wave control",
@@ -859,6 +864,7 @@
       ],
       "historicalContext": "The Nereid Thetis, daughter of Nereus and sister of Amphitrite, was fiercely courted by both Zeus and Poseidon until Themis revealed a prophecy that her son would grow mightier than his father and wield a weapon stronger than lightning or the trident. Both brothers immediately stepped back and married her to the mortal Peleus, to whom Poseidon gifted the immortal horses Balius and Xanthus that later drew Achilles' chariot at Troy. Earlier, Thetis had also thwarted the revolt of Poseidon, Hera, and Athena by summoning Briareus to Zeus's side, earning the favour she later used in the Iliad.",
       "poseidonDialogue": "Zeus and I wanted Thetis, until Themis warned us her son would outmatch his father. We found sudden wisdom. She wed the mortal Peleus, and I gave them immortal horses. I am not bitter. Mostly.",
+      "poseidonMore": "The horses were Balius and Xanthus. Thetis also ruined my revolt against Zeus with one call to Briareus. I still respect her nerve, from a safe distance.",
       "semanticConcepts": [
         "prophecy of the greater son",
         "immortal horses wedding gift",
@@ -891,6 +897,7 @@
       ],
       "historicalContext": "Homer introduces Proteus as an immortal Egyptian Old Man of the Sea and servant of Poseidon who knows every ocean depth and herds his master's seals on the island of Pharos. Capable of shifting into lions, serpents, water, and fire to avoid answering questions, Proteus had to be wrestled into stillness by Menelaus before he would tell how Poseidon first rescued Ajax the Lesser onto the Gyrae rocks and then split the rock with his trident when Ajax boasted he had escaped despite the gods. Virgil adds in the Georgics that Neptune himself granted Proteus knowledge of past, present, and future in reward for tending his herds.",
       "poseidonDialogue": "Proteus tends my seals and guards my secrets. Grab him, and he turns into a lion, a torrent, a tree, before he gives a straight answer. I gave him sight of past, present, and future.",
+      "poseidonMore": "He mostly uses his sight to dodge nosy mortals, and I cannot blame him. He told Menelaus how I split the Gyrae rock under Ajax the Lesser for boasting against the gods. Every sailor ought to hear that.",
       "semanticConcepts": [
         "shape-shifting seal herdsman",
         "prophetic servant of poseidon",
@@ -924,6 +931,7 @@
       ],
       "historicalContext": "Once the mortal princess Ino, Leucothea (the White Goddess; Roman Mater Matuta) leapt into the sea with her son Melicertes to flee her maddened husband, and both were transformed into protective sea deities, with Melicertes renamed Palaemon. A dolphin carried the boy's body to the Isthmus of Corinth, where the Isthmian Games were said to have been founded in his honour inside Poseidon's sanctuary, featuring statues of Palaemon beside Poseidon and Amphitrite. In Book 5 of the Odyssey, Leucothea defied Poseidon's wrath by rising like a seabird and handing Odysseus her immortal veil so he could swim ashore after Poseidon smashed his raft.",
       "poseidonDialogue": "Leucothea rose up in the middle of my storm and handed Odysseus her immortal veil. She was once a drowning mortal mother, and the sea made her a goddess. My waters can be merciful.",
+      "poseidonMore": "I am not petty. Her boy Palaemon rides a dolphin in my own sanctuary at Isthmia, and our games honour him beside me.",
       "semanticConcepts": [
         "mortal apotheosis into sea deity",
         "immortal veil rescue of odysseus",
@@ -956,6 +964,7 @@
       ],
       "historicalContext": "The Titan sun god Helios (Roman Sol) was both a territorial rival and son-in-law to Poseidon. When Helios and Poseidon both claimed Corinth, the Hundred-Hander Briareus arbitrated the dispute by awarding the strategic Isthmus and coastline to Poseidon and the towering Acrocorinth citadel to Helios, who later gifted the heights to Aphrodite. Helios also married Poseidon's daughter Rhodos (or Rhode), securing the island of Rhodes as his sacred domain as it rose from the sea.",
       "poseidonDialogue": "Helios wanted Corinth. Briareus gave him a rocky hilltop, and gave me the Isthmus where two seas meet. He sees everything under the sky, but not the floor of my trenches. That suits us both.",
+      "poseidonMore": "Any captain can tell you who took the better prize. Helios later married my daughter Rhodos, and he rises over her island every dawn. He is a decent enough son-in-law.",
       "semanticConcepts": [
         "corinth and isthmus partition",
         "marriage to poseidon daughter rhodos",
@@ -988,6 +997,7 @@
       ],
       "historicalContext": "Leto (Roman Latona), the Titan mother of Apollo and Artemis, found refuge in Poseidon's realm when Hera forbade any sunlit land from sheltering her labour and the serpent Python hunted her. According to Hyginus, the North Wind carried Leto to Neptune, who protected her without breaking Juno's decree by arching his waves over the island of Ortygia so no sunlight fell on her while she gave birth. Strabo also preserves a tradition that Poseidon exchanged Delos with Leto for Calaureia, while Callimachus depicts Poseidon striking mountains into floating islands with his trident until Delos anchored itself for Leto.",
       "poseidonDialogue": "Hera banned every sunlit shore from sheltering Leto in labour. So I arched a dome of waves over Ortygia, where no sun could shine. Apollo rarely remembers to thank me. His mother never forgot.",
+      "poseidonMore": "The oath said nowhere the sun shines, and beneath my sea it does not. I carved those Aegean islands from mountains with my trident. Delos drifted across the foam until it stood still for her twins.",
       "semanticConcepts": [
         "underwater refuge for leto",
         "birth of apollo and artemis",
