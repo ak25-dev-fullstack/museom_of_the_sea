@@ -1,0 +1,156 @@
+import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import request from 'supertest';
+import type { ChatMode, ChatResponse } from '@museum/shared';
+import { createApp } from '../../src/app.js';
+import { getContent } from '../../src/content/loadContent.js';
+import { LINE_GROUPS } from '../../src/services/lineVariants.js';
+import {
+  loadRecordings,
+  RECORDINGS,
+  recordedText,
+  withRecording,
+} from '../../src/services/recordings.js';
+
+const FOLDER = '/audio/poseidon/replies';
+
+/** One visitor talking to a fresh app. */
+function visitor() {
+  const app = createApp();
+  let sessionId: string | undefined;
+  return async (text: string, mode: ChatMode = 'immersion'): Promise<ChatResponse> => {
+    const { body } = await request(app).post('/api/chat').send({ text, mode, sessionId });
+    sessionId = body.sessionId;
+    return body;
+  };
+}
+
+/** Sends `text` as new visitors until he picks the line that starts with `start`. */
+async function untilLine(text: string, start: string): Promise<ChatResponse> {
+  for (let i = 0; i < 200; i++) {
+    const body = await visitor()(text);
+    if (body.reply.text.startsWith(start)) return body;
+  }
+  throw new Error(`"${text}" never got "${start}"`);
+}
+
+describe('RECORDINGS', () => {
+  const { entries } = getContent();
+  const spoken = [
+    ...entries.flatMap((entry) => [entry.poseidonDialogue, entry.poseidonMore]),
+    ...LINE_GROUPS.flat(),
+  ];
+
+  it.each(RECORDINGS.map((voice) => [voice.src, voice] as const))(
+    '%s has its file, says an entry or line word for word, and has its times in order',
+    (src, voice) => {
+      expect(existsSync(new URL(`../../../client/public${src}`, import.meta.url))).toBe(true);
+      expect(spoken).toContain(recordedText(voice));
+      const times = voice.cues.flatMap((cue) => [cue.start, cue.end]);
+      expect(times).toEqual([...times].sort((a, b) => a - b));
+    },
+  );
+
+  it('has every short reply that has extra lines, and no words twice', () => {
+    const recorded = RECORDINGS.map(recordedText);
+    const short = entries.filter((entry) => entry.poseidonMore);
+    expect(short.length).toBeGreaterThan(0);
+    expect(short.filter((entry) => !recorded.includes(entry.poseidonDialogue))).toEqual([]);
+    expect(new Set(recorded).size).toBe(recorded.length);
+  });
+});
+
+describe('loadRecordings', () => {
+  /** A folder with one file in it. */
+  function folderWith(content: string): URL {
+    const folder = mkdtempSync(join(tmpdir(), 'recordings-'));
+    writeFileSync(join(folder, 'a.json'), content);
+    return pathToFileURL(`${folder}/`);
+  }
+
+  it('reads the recordings in a folder', () => {
+    const voice = { src: '/a.mp3', cues: [{ text: 'I rise.', start: 0, end: 1 }] };
+    expect(loadRecordings(folderWith(JSON.stringify(voice)))).toEqual([voice]);
+  });
+
+  it.each([
+    ['{', /not valid JSON: a\.json/],
+    ['null', /needs a src and cues.*a\.json/],
+    ['{"src":"/a.mp3","cues":[]}', /needs a src and cues/],
+    ['{"src":"/a.mp3","cues":[{"text":"I rise.","start":"0","end":1}]}', /needs a src and cues/],
+  ])('refuses a broken file: %s', (content, message) => {
+    expect(() => loadRecordings(folderWith(content))).toThrow(message);
+  });
+});
+
+describe('withRecording', () => {
+  it('leaves Learning Mode alone, even with the same words', () => {
+    const text = recordedText(RECORDINGS[0]!);
+    const reply = {
+      mode: 'learning',
+      kind: 'answer',
+      text,
+      matched: true,
+      citation: null,
+    } as const;
+    expect(withRecording(reply)).toEqual(reply);
+  });
+});
+
+describe('POST /api/chat with recordings', () => {
+  it.each([
+    ['Who are you?', 'who-are-you'],
+    ['Tell me about Poseidon', 'who-are-you'],
+    ['Why did you punish Odysseus?', 'odysseus'],
+    ['Tell me about Odysseus', 'odysseus'],
+    ['What has plastic done to your sea?', 'plastic'],
+    ['Tell me about the Great Pacific Garbage Patch', 'plastic'],
+    ['Who is Zeus?', 'god_zeus'],
+    ['Tell me about the Titanic', 'rms_titanic_solas_1912'],
+  ])('"%s" gets %s.mp3, with the words of the reply', async (text, file) => {
+    const { reply } = await visitor()(text);
+    expect(reply.voice?.src).toBe(`${FOLDER}/${file}.mp3`);
+    expect(recordedText(reply.voice!)).toBe(reply.text);
+  });
+
+  it.each(['You are weak', 'You are stupid'])('"%s" can get the insult line', async (text) => {
+    const { reply } = await untilLine(text, 'Bold words');
+    expect(reply.kind).toBe('insult');
+    expect(reply.voice?.src).toBe(`${FOLDER}/you-are-weak.mp3`);
+  });
+
+  it.each(['I am sorry, Poseidon', 'Sorry for calling you weak'])(
+    '"%s" can get the apology line',
+    async (text) => {
+      const { reply } = await untilLine(text, 'Your words are heard.');
+      expect(reply.voice?.src).toBe(`${FOLDER}/apology.mp3`);
+    },
+  );
+
+  it.each([
+    ['Tell me about the Exxon Valdez', 'immersion'],
+    ['Hello, who are you?', 'immersion'],
+    ['Who are you?', 'learning'],
+  ] as const)('"%s" in %s mode has no voice field', async (text, mode) => {
+    const { reply } = await visitor()(text, mode);
+    expect(reply.kind).toBe('answer');
+    expect(reply).not.toHaveProperty('voice');
+  });
+
+  it('has none when a sharp line comes before the answer, or while he is locked', async () => {
+    const say = visitor();
+    await say('You are weak');
+    await say('You are weak');
+    const sharp = await say('Who are you?');
+    expect(sharp.reply.text).toContain('I am Poseidon.');
+    expect(sharp.reply).not.toHaveProperty('voice');
+    await say('You are weak');
+    await say('You are weak');
+    const locked = await say('Who are you?');
+    expect(locked.reply.kind).toBe('locked');
+    expect(locked.reply).not.toHaveProperty('voice');
+  });
+});

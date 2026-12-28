@@ -120,7 +120,7 @@ export const MORE_FALLBACK: ExtraLines = {
 /** More replies to an Immersion Mode insult, by mood. */
 export const MORE_INSULT_LINES: Readonly<Record<keyof typeof INSULT_LINES, readonly string[]>> = {
   calm: [
-    'Bold words from someone made mostly of water. My water.',
+    'Bold words from someone made of water. My water.',
     'Odysseus mocked me once. He was ten years late for dinner. Choose your next words well.',
   ],
   agitated: [

@@ -83,6 +83,21 @@ export interface ChatState {
   lockedUntil: number | null;
 }
 
+/** One spoken phrase of a recording, with when it is heard (seconds from the start). */
+export interface VoiceCue {
+  text: string;
+  start: number;
+  end: number;
+}
+
+/** The recording of a reply. */
+export interface ReplyVoice {
+  /** Address of the audio file, e.g. `/audio/poseidon/replies/odysseus.mp3`. */
+  src: string;
+  /** Its phrases in order. Joined with spaces they are exactly the reply's `text`. */
+  cues: VoiceCue[];
+}
+
 /** Poseidon's answer to one visitor message. */
 export interface ChatReply {
   /** The mode this answer was written for. */
@@ -95,6 +110,8 @@ export interface ChatReply {
   matched: boolean;
   /** Learning Mode with a match only. Always null in Immersion Mode. */
   citation: ChatCitation | null;
+  /** Poseidon's recording of `text`. Immersion Mode only, and left out when there is none. */
+  voice?: ReplyVoice;
 }
 
 /**

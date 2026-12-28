@@ -268,7 +268,7 @@ export const ADDRESS_WORDS: readonly string[] = [
 /** Poseidon's reply for each small-talk group. Awaiting content owner approval. */
 export const SMALL_TALK_REPLIES: Readonly<Record<SmallTalkGroup, ModeLines>> = {
   apology: {
-    immersion: 'Your words are heard. The waters grow calm, for now.',
+    immersion: 'Your words are heard. The waters calm, for now.',
     learning: 'No problem. Ask about Poseidon, sea creatures or the changing ocean.',
   },
   howAreYou: {
