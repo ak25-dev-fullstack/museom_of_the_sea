@@ -519,6 +519,7 @@
       ],
       "historicalContext": "When the Nereid Amphitrite fled Poseidon's marriage proposal and hid near Atlas at the edge of the world, a clever dolphin tracked her down and persuaded her to become queen of the sea. In gratitude, Poseidon set the dolphin in the sky as the constellation Delphinus, and ancient sculptors routinely placed a dolphin in Poseidon's hand or beneath his foot. Greek lore paired dolphins repeatedly with Poseidon's household: one rescued his son Taras from shipwreck to found Taranto in southern Italy, and another bore the drowned boy Melicertes-Palaemon to the Isthmus of Corinth.",
       "poseidonDialogue": "My queen fled to the edge of the world, and a dolphin talked her home. I set him among the stars as Delphinus. Harm a dolphin in my waters, and you will meet my wrath.",
+      "poseidonMore": "I have held his kind in debt ever since. Look up on a clear summer night, and you will see him shining where I placed him. My gratitude and my wrath last equally long.",
       "semanticConcepts": [
         "dolphin envoy to amphitrite",
         "constellation delphinus reward",
@@ -552,6 +553,7 @@
       ],
       "historicalContext": "Balius and Xanthus were two immortal, wind-swift horses given by Poseidon to the mortal Peleus on his wedding to the sea-goddess Thetis, after a prophecy led Zeus and Poseidon to abandon their own courtship of her. Homer notes they were foaled by the Harpy Podarge to the West Wind Zephyrus and later drew Achilles's chariot across the plains of Troy. When Patroclus fell in battle, the immortal team stood motionless and wept on the field, and in Book 19 of the Iliad Hera briefly granted Xanthus human speech to foretell Achilles's looming death before the Furies silenced him.",
       "poseidonDialogue": "I sent Peleus two immortal horses, Balius and Xanthus, as a wedding gift. They stood weeping on the plain when Patroclus fell. Undying creatures should never have to learn grief, yet mortals teach it.",
+      "poseidonMore": "I once wanted Thetis for myself, until a prophecy changed my mind. When Xanthus opened his mouth to warn Achilles of his fate, he spoke true. My horses do not lie.",
       "semanticConcepts": [
         "wedding gift to peleus and thetis",
         "immortal chariot team of achilles",
@@ -582,6 +584,7 @@
       ],
       "historicalContext": "Pindar recounts in his First Olympian Ode that Poseidon favoured the young prince Pelops and answered his seaside prayer by gifting him a golden chariot drawn by tireless winged horses, which Apollodorus says could skim across the sea without wetting their axles. With them, Pelops defeated King Oenomaus (who had already slain thirteen previous suitors) to win Princess Hippodamia, a myth sculpted onto the temple of Zeus at Olympia; Poseidon similarly lent a winged chariot to the hero Idas to carry off Marpessa. Another version adds that Pelops also bribed Oenomaus's charioteer Myrtilus and then threw him into the waves, giving the Myrtoan Sea its name and cursing Pelops's dynasty.",
       "poseidonDialogue": "Pelops was dear to me. When he stood by the surf asking for speed, I gave him golden wheels and tireless winged horses that skimmed over the waves. His house was cursed without my help.",
+      "poseidonMore": "Oenomaus had already mounted the heads of thirteen suitors on his gate. He never expected a rival backed by the Lord of Horses. What Pelops later did to Myrtilus was his own choice.",
       "semanticConcepts": [
         "golden chariot and winged steeds",
         "chariot race for hippodamia",
@@ -611,6 +614,7 @@
       ],
       "historicalContext": "Worshipped across Greece as Poseidon Hippios (Lord of Horses), Poseidon was credited in several ancient traditions with creating the very first horse. Virgil invokes Neptune as the god for whom the earth first brought forth the neighing steed beneath a blow of his trident, while a commentary on Pindar says the first horse sprang from rocky ground where Poseidon had slept. Although older Greek accounts of the contest for Athens state Poseidon offered a salt-water spring against Athena's olive tree, later retellings frequently replaced the spring with the gift of the horse.",
       "poseidonDialogue": "Before my trident struck the rock, there were no horses on earth. Then the stone answered me with a neigh. Athena gave Athens an olive tree. I gave the whole world the horse.",
+      "poseidonMore": "Tell me honestly which gift carried mortal empires further. People forget that the lord of the sea is also the lord of horses. Waves and stallions share the same restless spirit.",
       "semanticConcepts": [
         "trident creation of the first horse",
         "poseidon hippios cult origin",
@@ -642,6 +646,7 @@
       ],
       "historicalContext": "Son of Poseidon and Gaia (Earth), the Libyan giant Antaeus forced every passing traveller to wrestle him to the death and, according to Pindar, roofed his father Poseidon's temple with the skulls of the strangers he defeated. Because Antaeus drew fresh strength every time his body touched his mother the earth, he remained invincible until Heracles met him during the eleventh labour. Realising the secret of his power, Heracles hoisted Antaeus clear off the soil and crushed him in mid-air.",
       "poseidonDialogue": "My son Antaeus built me a temple in Libya and roofed it with skulls. I never asked for that. While his feet touched the earth, no mortal could throw him, so Heracles lifted him.",
+      "poseidonMore": "The Earth herself was his mother. Many travellers crossed Libya, and few walked out. Heracles still owes me for another dead son.",
       "semanticConcepts": [
         "earthbound invincibility myth",
         "libyan wrestling giant",
@@ -675,6 +680,7 @@
       ],
       "historicalContext": "Otus and Ephialtes, known as the Aloadae after their mother Iphimedeia's mortal husband Aloeus, were twin giant sons of Poseidon who grew a cubit wider and a fathom taller every year, reaching towering size by age nine. Famous in the Iliad for stuffing the war-god Ares into a bronze jar for thirteen months until Hermes rescued him, they attempted to pile Mount Ossa onto Olympus and Mount Pelion onto Ossa to storm heaven and claim Hera and Artemis as brides. Homer says Apollo struck them down before adulthood, while Apollodorus tells how Artemis darted between them as a deer so they fatally speared one another, earning them eternal punishment bound to a pillar in Tartarus in Hyginus.",
       "poseidonDialogue": "My twin boys, the Aloadae, were taller than pines by nine, and twice as reckless. I laughed when they stuffed the god of war in a bronze jar. Stacking mountains to climb Olympus was folly.",
+      "poseidonMore": "They kept the god of war in that jar for thirteen months. Artemis ended their grand scheme with a single leap, as a deer.",
       "semanticConcepts": [
         "stacking ossa and pelion on olympus",
         "imprisonment of ares in a bronze jar",
@@ -705,6 +711,7 @@
       ],
       "historicalContext": "Son of Poseidon and Euryale (daughter of King Minos), the giant hunter Orion received from his father the miraculous gift of striding across the open sea as if on solid ground. After King Oenopion of Chios blinded him for attacking his daughter Merope, Orion carried the guide Cedalion eastward on his shoulders until the rising sun's rays restored his sight. Sources disagree on whether Artemis's arrows or a giant scorpion ended his life, after which he was set in the winter sky as the constellation Orion, forever setting as Scorpius rises on the opposite horizon.",
       "poseidonDialogue": "I gave my son Orion the sea for a highway, and he strode across my waves like a shepherd crossing a meadow. A peerless hunter, a terrible guest. Find his belt in the winter sky.",
+      "poseidonMore": "His manners cost him his eyes on Chios, until the dawn sun healed him. The Scorpion is never far behind him in the sky. Some debts follow you even into the stars.",
       "semanticConcepts": [
         "power to walk on the sea",
         "blinding on chios and solar healing",
@@ -735,6 +742,7 @@
       ],
       "historicalContext": "Polybotes was one of Gaia's Giants who battled the Olympians during the Gigantomachy, specifically matched against Poseidon in ancient myth and vase painting. Apollodorus and Strabo relate that Poseidon pursued Polybotes across the Aegean to the island of Kos, broke off a massive fragment of the island with his trident, and hurled it down on top of him. That broken piece became the volcanic island of Nisyros, pinning the Giant beneath the seabed, a triumph also commemorated by an equestrian statue of Poseidon in Athens seen by Pausanias.",
       "poseidonDialogue": "Polybotes thought he could outrun me across the Aegean, so I broke a chunk off Kos and dropped it on him. It is called Nisyros. If you hear the earth grumbling there, that is him.",
+      "poseidonMore": "I broke the rock off with my trident and lifted it onto my shoulder. Ask the Giants what happens when you fight the Earth-shaker on his own water. You had best whisper.",
       "semanticConcepts": [
         "gigantomachy duel at sea",
         "mythic creation of nisyros from kos",
@@ -766,6 +774,7 @@
       ],
       "historicalContext": "In Book 10 of Homer's Odyssey, Odysseus's twelve-ship fleet sails into the cliff-ringed harbour of Telepylos, home to the giant cannibal Laestrygonians ruled by King Antiphates. After Antiphates seizes and devours a Greek scout, thousands of giants line the cliffs, rain boulders down to smash eleven ships, and spear the swimming sailors like fish, leaving only Odysseus's own vessel (moored outside the narrow mouth) to escape. A fragment of Hesiod's Catalogue of Women traces their lineage to Laestrygon, a son of Poseidon, while Thucydides notes ancient traditions placing them alongside the Cyclopes as the earliest inhabitants of Sicily.",
       "poseidonDialogue": "Laestrygon was my son, and his descendants grew tall and ravenous. Eleven of Odysseus's ships sailed into their harbour, and none came out. I did not steer them there, yet I shed no tears.",
+      "poseidonMore": "I make no apologies for their appetite. The harbour was Telepylos, with steep walls all around. Any experienced captain knows better than to bottle a fleet beneath sheer cliffs, though mortals seldom learn.",
       "semanticConcepts": [
         "destruction of odysseus fleet",
         "telepylos harbour ambush",
@@ -797,6 +806,7 @@
       ],
       "historicalContext": "Son of Poseidon and the Bithynian nymph Melia, the towering, brutal King Amycus ruled the Bebryces along the coast of Asia Minor and forced every passing stranger to box him to the death. When Jason and the Argonauts landed there, Zeus's son Polydeuces stepped forward to meet his challenge. In Apollonius Rhodius and Apollodorus, Polydeuces kills Amycus with a shattering blow to the head, whereas Theocritus offers a milder ending in which Polydeuces spares him after forcing him to swear an oath to stop abusing guests.",
       "poseidonDialogue": "My son Amycus had fists like boulders and manners to match. He forced every stranger to box him, until Polydeuces beat him fairly. A host who preys on guests breaks the oldest law under heaven.",
+      "poseidonMore": "Polydeuces is a son of Zeus, and I do not meddle when my brother's children win a fair bout. The gods enforce that old law even against their own sons.",
       "semanticConcepts": [
         "ancient boxing duel with polydeuces",
         "bebryces guest-host violation",
