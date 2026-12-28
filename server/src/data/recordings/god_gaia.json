@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_gaia.mp3",
+  "cues": [
+    {
+      "text": "I shake the earth,",
+      "start": 0.2,
+      "end": 1.54
+    },
+    {
+      "text": "so old Gaia and I have always understood each other.",
+      "start": 2.16,
+      "end": 5.96
+    },
+    {
+      "text": "When her son Polybotes ran from me,",
+      "start": 6.68,
+      "end": 9.38
+    },
+    {
+      "text": "I dropped a chunk of Kos on his back.",
+      "start": 9.84,
+      "end": 12.26
+    },
+    {
+      "text": "Sailors call it Nisyros.",
+      "start": 13.02,
+      "end": 14.98
+    }
+  ]
+}
