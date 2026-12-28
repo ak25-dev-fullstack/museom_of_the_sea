@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_hermes-more.mp3",
+  "cues": [
+    {
+      "text": "Hermes joked while Ares hung in a net, and all Olympus roared.",
+      "start": 0.1,
+      "end": 5.36
+    },
+    {
+      "text": "I kept a straight face,",
+      "start": 6.0,
+      "end": 7.55
+    },
+    {
+      "text": "because someone has to maintain order.",
+      "start": 7.68,
+      "end": 9.86
+    },
+    {
+      "text": "I was feasting among the Ethiopians when he flew to Calypso.",
+      "start": 10.7,
+      "end": 14.54
+    }
+  ]
+}

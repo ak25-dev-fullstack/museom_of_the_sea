@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/atlantis_plato_legend-more.mp3",
+  "cues": [
+    {
+      "text": "My temple stood at the heart of the island.",
+      "start": 0.19,
+      "end": 3.13
+    },
+    {
+      "text": "Your divers still search for its walls.",
+      "start": 3.66,
+      "end": 6.7
+    }
+  ]
+}

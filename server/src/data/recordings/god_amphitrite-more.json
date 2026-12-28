@@ -1,0 +1,40 @@
+{
+  "src": "/audio/poseidon/replies/god_amphitrite-more.mp3",
+  "cues": [
+    {
+      "text": "She fled all the way to Atlas.",
+      "start": 0.12,
+      "end": 2.82
+    },
+    {
+      "text": "When the surf thunders against the cliffs,",
+      "start": 3.36,
+      "end": 5.84
+    },
+    {
+      "text": "mortals are hearing Amphitrite herself.",
+      "start": 6.0,
+      "end": 9.16
+    },
+    {
+      "text": "When Minos threw his ring overboard,",
+      "start": 9.73,
+      "end": 12.08
+    },
+    {
+      "text": "she dressed young Theseus in purple,",
+      "start": 12.26,
+      "end": 14.74
+    },
+    {
+      "text": "crowned him with roses,",
+      "start": 14.96,
+      "end": 16.3
+    },
+    {
+      "text": "and sent him back dry.",
+      "start": 16.51,
+      "end": 18.17
+    }
+  ]
+}

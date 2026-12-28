@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_leto-more.mp3",
+  "cues": [
+    {
+      "text": "The oath said nowhere the sun shines,",
+      "start": 0.09,
+      "end": 3.03
+    },
+    {
+      "text": "and beneath my sea it does not.",
+      "start": 3.23,
+      "end": 5.71
+    },
+    {
+      "text": "I carved those Aegean islands from mountains with my trident.",
+      "start": 6.27,
+      "end": 10.31
+    },
+    {
+      "text": "Delos drifted across the foam until it stood still for her twins.",
+      "start": 10.57,
+      "end": 15.27
+    }
+  ]
+}

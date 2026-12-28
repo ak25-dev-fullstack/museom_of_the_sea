@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_dionysus-more.mp3",
+  "cues": [
+    {
+      "text": "In the later tales we clashed over Beroe,",
+      "start": 0.14,
+      "end": 3.03
+    },
+    {
+      "text": "his satyrs against my sea beasts,",
+      "start": 3.21,
+      "end": 5.76
+    },
+    {
+      "text": "and Zeus awarded her to me.",
+      "start": 5.98,
+      "end": 8.12
+    },
+    {
+      "text": "Write that down, mortal.",
+      "start": 8.64,
+      "end": 10.01
+    },
+    {
+      "text": "Olympus rarely lets me win a contest.",
+      "start": 10.36,
+      "end": 12.94
+    }
+  ]
+}

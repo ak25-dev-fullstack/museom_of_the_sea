@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/creature_chrysaor-more.mp3",
+  "cues": [
+    {
+      "text": "They named him Chrysaor for that golden blade.",
+      "start": 0.2,
+      "end": 3.65
+    },
+    {
+      "text": "He married a daughter of Oceanus and carved out a kingdom in the far west.",
+      "start": 4.16,
+      "end": 9.33
+    },
+    {
+      "text": "He waited for nobody to hand him a crown.",
+      "start": 9.87,
+      "end": 12.86
+    }
+  ]
+}

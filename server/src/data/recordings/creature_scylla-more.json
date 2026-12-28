@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/creature_scylla-more.mp3",
+  "cues": [
+    {
+      "text": "Odysseus chose to lose six men rather than feed his whole ship to Charybdis.",
+      "start": 0.14,
+      "end": 5.76
+    },
+    {
+      "text": "Some gossip that my queen made Scylla what she is.",
+      "start": 6.36,
+      "end": 9.52
+    },
+    {
+      "text": "My queen is not a subject for your curiosity.",
+      "start": 9.97,
+      "end": 13.05
+    }
+  ]
+}

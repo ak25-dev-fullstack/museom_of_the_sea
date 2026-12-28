@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_ethiopian_cetus-more.mp3",
+  "cues": [
+    {
+      "text": "It was their own oracle that chained Andromeda to the cliff,",
+      "start": 0.12,
+      "end": 3.93
+    },
+    {
+      "text": "not I.",
+      "start": 4.16,
+      "end": 4.9
+    },
+    {
+      "text": "Perseus came on borrowed winged sandals.",
+      "start": 5.41,
+      "end": 8.38
+    },
+    {
+      "text": "Nereus has fifty daughters,",
+      "start": 8.81,
+      "end": 10.97
+    },
+    {
+      "text": "and my queen Amphitrite is one of them.",
+      "start": 11.08,
+      "end": 13.67
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/creature_pegasus-more.mp3",
+  "cues": [
+    {
+      "text": "He threw Bellerophon when mortal pride aimed too high.",
+      "start": 0.07,
+      "end": 4.65
+    },
+    {
+      "text": "He struck a sacred spring for the Muses,",
+      "start": 4.87,
+      "end": 7.89
+    },
+    {
+      "text": "and he still rides among the constellations.",
+      "start": 8.23,
+      "end": 11.0
+    }
+  ]
+}

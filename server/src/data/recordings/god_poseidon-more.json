@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_poseidon-more.mp3",
+  "cues": [
+    {
+      "text": "They carved my name into clay at Pylos,",
+      "start": 0.09,
+      "end": 3.29
+    },
+    {
+      "text": "long before Athens laid a stone.",
+      "start": 3.53,
+      "end": 6.11
+    },
+    {
+      "text": "My bronze-hoofed stallions wait in golden stables beneath Aegae.",
+      "start": 6.7,
+      "end": 11.35
+    },
+    {
+      "text": "I still take my seat on Olympus whenever the sky forgets who holds up the earth.",
+      "start": 11.87,
+      "end": 17.42
+    }
+  ]
+}

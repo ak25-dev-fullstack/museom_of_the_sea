@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/god_themis-more.mp3",
+  "cues": [
+    {
+      "text": "She passed Gaia's share of Delphi to Apollo,",
+      "start": 0.17,
+      "end": 3.35
+    },
+    {
+      "text": "and I struck my own bargain without a fuss.",
+      "start": 3.63,
+      "end": 6.72
+    },
+    {
+      "text": "I hear her call even from the bottom of my sea.",
+      "start": 7.48,
+      "end": 11.1
+    }
+  ]
+}

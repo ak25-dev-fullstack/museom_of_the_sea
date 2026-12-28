@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_ares-more.mp3",
+  "cues": [
+    {
+      "text": "I lost that verdict,",
+      "start": 0.13,
+      "end": 1.72
+    },
+    {
+      "text": "yet mortals got courts and juries out of it.",
+      "start": 2.07,
+      "end": 4.9
+    },
+    {
+      "text": "When Hephaestus caught Ares in a net for everyone to mock,",
+      "start": 5.37,
+      "end": 8.95
+    },
+    {
+      "text": "I spoke for him.",
+      "start": 9.13,
+      "end": 10.35
+    },
+    {
+      "text": "Family on Olympus is never simple.",
+      "start": 10.84,
+      "end": 13.33
+    }
+  ]
+}

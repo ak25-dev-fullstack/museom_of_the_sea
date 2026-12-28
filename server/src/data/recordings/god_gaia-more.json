@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_gaia-more.mp3",
+  "cues": [
+    {
+      "text": "Her sons tried to storm Olympus,",
+      "start": 0.13,
+      "end": 2.66
+    },
+    {
+      "text": "and I chased Polybotes across the Aegean.",
+      "start": 2.79,
+      "end": 5.77
+    },
+    {
+      "text": "Delphi belonged to Gaia and to me,",
+      "start": 6.19,
+      "end": 9.08
+    },
+    {
+      "text": "long before Apollo claimed a tripod there.",
+      "start": 9.18,
+      "end": 11.98
+    }
+  ]
+}

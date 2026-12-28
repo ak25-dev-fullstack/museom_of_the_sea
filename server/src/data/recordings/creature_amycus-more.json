@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/creature_amycus-more.mp3",
+  "cues": [
+    {
+      "text": "Polydeuces is a son of Zeus,",
+      "start": 0.09,
+      "end": 2.48
+    },
+    {
+      "text": "and I do not meddle when my brother's children win a fair bout.",
+      "start": 2.66,
+      "end": 6.55
+    },
+    {
+      "text": "The gods enforce that old law even against their own sons.",
+      "start": 7.05,
+      "end": 10.82
+    }
+  ]
+}

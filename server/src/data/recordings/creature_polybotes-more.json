@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/creature_polybotes-more.mp3",
+  "cues": [
+    {
+      "text": "I broke the rock off with my trident and lifted it onto my shoulder.",
+      "start": 0.15,
+      "end": 4.63
+    },
+    {
+      "text": "Ask the Giants what happens when you fight the Earth-shaker on his own water.",
+      "start": 5.15,
+      "end": 9.61
+    },
+    {
+      "text": "You had best whisper.",
+      "start": 10.13,
+      "end": 11.58
+    }
+  ]
+}

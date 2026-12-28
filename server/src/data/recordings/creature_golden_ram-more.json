@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/creature_golden_ram-more.mp3",
+  "cues": [
+    {
+      "text": "Kings and heroes tore each other apart for a generation just to touch his fleece.",
+      "start": 0.08,
+      "end": 6.22
+    },
+    {
+      "text": "When Jason crossed my seas to claim it,",
+      "start": 6.79,
+      "end": 9.34
+    },
+    {
+      "text": "every swell beneath the Argo was mine.",
+      "start": 9.45,
+      "end": 12.74
+    },
+    {
+      "text": "I chose to let him pass.",
+      "start": 13.34,
+      "end": 15.18
+    }
+  ]
+}

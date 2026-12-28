@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_proteus-more.mp3",
+  "cues": [
+    {
+      "text": "He mostly uses his sight to dodge nosy mortals,",
+      "start": 0.12,
+      "end": 3.76
+    },
+    {
+      "text": "and I cannot blame him.",
+      "start": 4.01,
+      "end": 5.48
+    },
+    {
+      "text": "He told Menelaus how I split the Gyrae rock under Ajax the Lesser for boasting against the gods.",
+      "start": 6.02,
+      "end": 12.48
+    },
+    {
+      "text": "Every sailor ought to hear that.",
+      "start": 12.98,
+      "end": 14.86
+    }
+  ]
+}

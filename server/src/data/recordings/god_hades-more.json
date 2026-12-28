@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/god_hades-more.mp3",
+  "cues": [
+    {
+      "text": "Together we hold everything Zeus cannot reach from his clouds.",
+      "start": 0.14,
+      "end": 4.69
+    },
+    {
+      "text": "That day at Troy,",
+      "start": 5.2,
+      "end": 6.62
+    },
+    {
+      "text": "Hades thought the ceiling of his halls was cracking open,",
+      "start": 6.83,
+      "end": 10.2
+    },
+    {
+      "text": "and he has never forgiven me.",
+      "start": 10.45,
+      "end": 12.4
+    },
+    {
+      "text": "Every sunken ship sends more souls down to him,",
+      "start": 12.96,
+      "end": 16.47
+    },
+    {
+      "text": "yet he has never thanked me.",
+      "start": 16.58,
+      "end": 18.49
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_aphrodite-more.mp3",
+  "cues": [
+    {
+      "text": "When all Olympus laughed at her and Ares in the net of Hephaestus,",
+      "start": 0.13,
+      "end": 5.17
+    },
+    {
+      "text": "I kept my dignity and gave my word to set them free.",
+      "start": 5.26,
+      "end": 9.69
+    },
+    {
+      "text": "I saved Aeneas once from the spear of Achilles,",
+      "start": 10.26,
+      "end": 13.42
+    },
+    {
+      "text": "and once on the road to Italy.",
+      "start": 13.64,
+      "end": 15.74
+    }
+  ]
+}

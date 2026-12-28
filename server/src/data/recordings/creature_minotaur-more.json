@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/creature_minotaur-more.mp3",
+  "cues": [
+    {
+      "text": "I sent that bull to confirm the crown of Minos.",
+      "start": 0.13,
+      "end": 3.67
+    },
+    {
+      "text": "Vows made to a god are not suggestions.",
+      "start": 4.14,
+      "end": 7.35
+    },
+    {
+      "text": "The maze was the work of Daedalus.",
+      "start": 7.83,
+      "end": 9.99
+    },
+    {
+      "text": "Mention that bull lightly,",
+      "start": 10.42,
+      "end": 12.1
+    },
+    {
+      "text": "and you will see how long a sea god remembers a broken promise.",
+      "start": 12.21,
+      "end": 16.23
+    }
+  ]
+}

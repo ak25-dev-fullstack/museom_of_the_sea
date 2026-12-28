@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_odysseus-more.mp3",
+  "cues": [
+    {
+      "text": "I broke his raft with my own hands.",
+      "start": 0.2,
+      "end": 3.31
+    },
+    {
+      "text": "He reached Ithaca in the end,",
+      "start": 3.88,
+      "end": 5.81
+    },
+    {
+      "text": "but alone,",
+      "start": 6.09,
+      "end": 6.93
+    },
+    {
+      "text": "on a borrowed ship.",
+      "start": 7.13,
+      "end": 8.44
+    },
+    {
+      "text": "I turned that ship to stone.",
+      "start": 9.02,
+      "end": 11.38
+    }
+  ]
+}

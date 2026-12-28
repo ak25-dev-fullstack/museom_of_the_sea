@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/god_apollo-more.mp3",
+  "cues": [
+    {
+      "text": "I never understood why Apollo sided with Troy later.",
+      "start": 0.16,
+      "end": 4.1
+    },
+    {
+      "text": "He called mortals mere leaves that wither,",
+      "start": 4.6,
+      "end": 7.55
+    },
+    {
+      "text": "and would not draw his bow against me.",
+      "start": 7.74,
+      "end": 9.93
+    },
+    {
+      "text": "I traded him Delphi for Calaureia:",
+      "start": 10.43,
+      "end": 12.84
+    },
+    {
+      "text": "a peaceful island for me,",
+      "start": 13.14,
+      "end": 14.94
+    },
+    {
+      "text": "and desperate Greeks begging for riddles for him.",
+      "start": 15.1,
+      "end": 18.3
+    }
+  ]
+}

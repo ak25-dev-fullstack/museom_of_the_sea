@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/creature_bull_of_hippolytus-more.mp3",
+  "cues": [
+    {
+      "text": "A god who breaks his sworn word ceases to be a god.",
+      "start": 0.08,
+      "end": 4.39
+    },
+    {
+      "text": "Whether the curse was just belonged on the conscience of Theseus,",
+      "start": 5.0,
+      "end": 8.75
+    },
+    {
+      "text": "not mine.",
+      "start": 9.0,
+      "end": 9.72
+    },
+    {
+      "text": "Do not lecture me about the boy.",
+      "start": 10.15,
+      "end": 12.04
+    }
+  ]
+}

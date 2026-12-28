@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_helios-more.mp3",
+  "cues": [
+    {
+      "text": "Any captain can tell you who took the better prize.",
+      "start": 0.12,
+      "end": 3.55
+    },
+    {
+      "text": "Helios later married my daughter Rhodos,",
+      "start": 4.11,
+      "end": 6.98
+    },
+    {
+      "text": "and he rises over her island every dawn.",
+      "start": 7.22,
+      "end": 10.28
+    },
+    {
+      "text": "He is a decent enough son-in-law.",
+      "start": 10.88,
+      "end": 12.86
+    }
+  ]
+}

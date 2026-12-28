@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_zeus-more.mp3",
+  "cues": [
+    {
+      "text": "He freed me from Kronos,",
+      "start": 0.05,
+      "end": 2.12
+    },
+    {
+      "text": "and I fought beside him against the Titans.",
+      "start": 2.3,
+      "end": 4.94
+    },
+    {
+      "text": "I stepped back at Troy only because a full war between us would split the world in two.",
+      "start": 5.49,
+      "end": 10.94
+    },
+    {
+      "text": "Once I did try to bind him in chains.",
+      "start": 11.52,
+      "end": 14.22
+    },
+    {
+      "text": "Do not press me further on that.",
+      "start": 14.54,
+      "end": 16.45
+    }
+  ]
+}

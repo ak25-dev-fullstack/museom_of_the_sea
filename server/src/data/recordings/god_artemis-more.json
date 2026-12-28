@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_artemis-more.mp3",
+  "cues": [
+    {
+      "text": "She mocked Apollo for backing down from me at Troy,",
+      "start": 0.13,
+      "end": 3.74
+    },
+    {
+      "text": "so at least one of Leto's twins has nerve.",
+      "start": 4.05,
+      "end": 7.21
+    },
+    {
+      "text": "Theseus called in the curse that killed Hippolytus,",
+      "start": 7.74,
+      "end": 10.94
+    },
+    {
+      "text": "and even Olympus does not break another god's oath.",
+      "start": 11.06,
+      "end": 14.63
+    }
+  ]
+}

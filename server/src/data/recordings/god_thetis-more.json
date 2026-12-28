@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_thetis-more.mp3",
+  "cues": [
+    {
+      "text": "The horses were Balius and Xanthus.",
+      "start": 0.13,
+      "end": 2.91
+    },
+    {
+      "text": "Thetis also ruined my revolt against Zeus with one call to Briareus.",
+      "start": 3.47,
+      "end": 8.7
+    },
+    {
+      "text": "I still respect her nerve,",
+      "start": 9.31,
+      "end": 11.08
+    },
+    {
+      "text": "from a safe distance.",
+      "start": 11.41,
+      "end": 12.8
+    }
+  ]
+}
