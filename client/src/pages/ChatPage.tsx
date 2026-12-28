@@ -7,6 +7,7 @@
  * that direction this visit.
  */
 import { useCallback, useState } from 'react';
+import { unlockReplyPlayer } from '../audio/replyPlayer';
 import { StormAudio } from '../audio/stormAudio';
 import { chooseStormLevel } from '../audio/stormLevels';
 import ChatFeed from '../components/ChatFeed';
@@ -66,6 +67,25 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   } = useMuseumChat();
   const [pendingMode, setPendingMode] = useState<ChatMode | null>(null);
 
+  /** Whether Poseidon speaks. Off until the visitor asks for it, and only in Immersion Mode. */
+  const [voiceOn, setVoiceOn] = useState(false);
+  function toggleVoice() {
+    if (!voiceOn) unlockReplyPlayer();
+    setVoiceOn(!voiceOn);
+  }
+
+  // The last reply to arrive, which is the only one he speaks. It stays the same when that reply is
+  // edited away or deleted, so he does not go back to an older one.
+  const lastReply = messages.findLast((m) => m.sender === 'poseidon');
+  const [newest, setNewest] = useState(lastReply);
+  if (
+    lastReply &&
+    lastReply.id !== newest?.id &&
+    Number(lastReply.timestamp) >= Number(newest?.timestamp ?? 0)
+  ) {
+    setNewest(lastReply);
+  }
+
   /** Ids of the replies that have finished appearing word by word. */
   const [spokenIds, setSpokenIds] = useState<ReadonlySet<string>>(new Set());
   const handleSpoken = useCallback((id: string) => {
@@ -74,11 +94,17 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   // The next question waits until the whole answer is showing.
   const isSpeaking = messages.some((m) => m.isSpoken && !spokenIds.has(m.id));
 
+  /** Turns his voice off too, so he doesn't start speaking on the way back to Immersion Mode. */
+  function changeMode(newMode: ChatMode) {
+    setVoiceOn(false);
+    switchMode(newMode);
+  }
+
   //CommandDock's mode toggle calls this. Ask for confirmation first, unless the
   // visitor has ticked "Don't ask again" for this direction.
   function handleRequestModeChange(newMode: ChatMode) {
     if (shouldSkipModeSwitchWarning(newMode)) {
-      switchMode(newMode);
+      changeMode(newMode);
       return;
     }
     setPendingMode(newMode);
@@ -86,7 +112,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
 
   function handleConfirmModeSwitch() {
     if (pendingMode) {
-      switchMode(pendingMode);
+      changeMode(pendingMode);
     }
     setPendingMode(null);
   }
@@ -113,7 +139,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   const prompts = questions.length > 0 ? [...questions, SURPRISE_PROMPT] : [];
 
   // After a care reply the page stays calm and quiet, even in a lockout, until his next reply.
-  const isCare = messages.findLast((m) => m.sender === 'poseidon')?.kind === 'care';
+  const isCare = lastReply?.kind === 'care';
   const showLocked = isLocked && !isCare;
   const showWrath = wrathMode && !isCare;
   const shownMood = isCare ? 'calm' : mood;
@@ -157,7 +183,13 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
         isThinking={isThinking}
         onStrike={() => storm.strike()}
       />
-      <Nav onNewAudience={handleNewAudience} soundOn={soundOn} onToggleSound={toggleSound} />
+      <Nav
+        onNewAudience={handleNewAudience}
+        voiceOn={voiceOn}
+        onToggleVoice={mode === 'immersion' ? toggleVoice : undefined}
+        soundOn={soundOn}
+        onToggleSound={toggleSound}
+      />
       <div className="visit__scroll">
         <ChatFeed
           messages={messages}
@@ -176,6 +208,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           isThinking={isThinking}
           isSpeaking={isSpeaking}
           onSpoken={handleSpoken}
+          speakingId={voiceOn ? (newest?.id ?? null) : null}
         />
       </div>
       <footer className="visit-dock">
