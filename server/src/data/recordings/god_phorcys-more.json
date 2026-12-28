@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/god_phorcys-more.mp3",
+  "cues": [
+    {
+      "text": "Even on Ithaca,",
+      "start": 0.1,
+      "end": 1.43
+    },
+    {
+      "text": "Odysseus woke in a harbour that bears the name of Phorcys.",
+      "start": 1.66,
+      "end": 5.46
+    },
+    {
+      "text": "Then I turned the Phaeacian ship to stone.",
+      "start": 5.91,
+      "end": 9.12
+    }
+  ]
+}

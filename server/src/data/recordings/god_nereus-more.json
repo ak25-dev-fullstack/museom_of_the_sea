@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_nereus-more.mp3",
+  "cues": [
+    {
+      "text": "He ruled the depths while I was still trapped inside Kronos.",
+      "start": 0.15,
+      "end": 4.55
+    },
+    {
+      "text": "When the sea fell to my lot,",
+      "start": 5.14,
+      "end": 7.08
+    },
+    {
+      "text": "I kept a place of honour for him in my court.",
+      "start": 7.34,
+      "end": 10.05
+    },
+    {
+      "text": "He has fifty daughters,",
+      "start": 10.68,
+      "end": 12.37
+    },
+    {
+      "text": "every one of them a wave.",
+      "start": 12.73,
+      "end": 14.86
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/god_cyclopes_elder-more.mp3",
+  "cues": [
+    {
+      "text": "Zeus took the lightning,",
+      "start": 0.13,
+      "end": 1.8
+    },
+    {
+      "text": "and Hades took a helmet.",
+      "start": 2.01,
+      "end": 3.75
+    },
+    {
+      "text": "They gave me the weapon that moves oceans and splits rock.",
+      "start": 4.04,
+      "end": 8.48
+    }
+  ]
+}

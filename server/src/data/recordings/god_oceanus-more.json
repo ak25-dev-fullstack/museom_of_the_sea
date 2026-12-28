@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_oceanus-more.mp3",
+  "cues": [
+    {
+      "text": "He stood aside during our war with Kronos,",
+      "start": 0.11,
+      "end": 3.14
+    },
+    {
+      "text": "and he gave my sister Hera shelter when she needed it.",
+      "start": 3.41,
+      "end": 6.63
+    },
+    {
+      "text": "I have never forgotten that.",
+      "start": 7.13,
+      "end": 8.84
+    },
+    {
+      "text": "We keep our borders,",
+      "start": 9.37,
+      "end": 10.75
+    },
+    {
+      "text": "and we do not trespass.",
+      "start": 10.97,
+      "end": 12.62
+    }
+  ]
+}

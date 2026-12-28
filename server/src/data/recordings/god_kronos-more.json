@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_kronos-more.mp3",
+  "cues": [
+    {
+      "text": "Some Arcadians say my mother hid me among lambs and fed him a foal instead.",
+      "start": 0.13,
+      "end": 5.83
+    },
+    {
+      "text": "Either way,",
+      "start": 6.47,
+      "end": 7.25
+    },
+    {
+      "text": "I came out ready for war.",
+      "start": 7.45,
+      "end": 9.45
+    },
+    {
+      "text": "I fitted every hinge and bolt of those gates.",
+      "start": 9.67,
+      "end": 13.04
+    }
+  ]
+}

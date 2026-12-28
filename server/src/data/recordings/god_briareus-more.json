@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_briareus-more.mp3",
+  "cues": [
+    {
+      "text": "He once sat beside Zeus and persuaded Hera, Athena, and me to abandon a certain plan.",
+      "start": 0.18,
+      "end": 6.88
+    },
+    {
+      "text": "I have no wish to revisit that afternoon.",
+      "start": 7.5,
+      "end": 10.16
+    },
+    {
+      "text": "Still,",
+      "start": 10.67,
+      "end": 11.14
+    },
+    {
+      "text": "I value a steady hand.",
+      "start": 11.44,
+      "end": 13.17
+    }
+  ]
+}
