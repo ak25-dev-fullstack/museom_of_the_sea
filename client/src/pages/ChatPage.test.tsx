@@ -4,13 +4,14 @@ import '@testing-library/jest-dom/vitest';
 import type { ChatResponse, ReplyKind } from '@museum/shared';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { sendChatMessage } from '../api/client';
+import { regenerateReply, sendChatMessage } from '../api/client';
 import { MODE_SWITCH_SKIP_KEY } from '../utils/modeSwitchChoice';
 import { ChatPage } from './ChatPage';
 
 vi.mock('../api/client', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api/client')>()),
   sendChatMessage: vi.fn(),
+  regenerateReply: vi.fn(),
 }));
 
 // Skips the thinking time, so the tests stay fast.
@@ -38,6 +39,7 @@ async function ask(
   text: string,
   locked = false,
   suggestions = ['Tell me about Triton'],
+  canRegenerate = false,
 ) {
   const response: ChatResponse = {
     reply: { mode: 'immersion', kind, text, matched: false, citation: null },
@@ -48,6 +50,7 @@ async function ask(
       mood: locked ? 'furious' : 'calm',
       lockedUntil: locked ? Date.now() + 60_000 : null,
     },
+    canRegenerate,
   };
   vi.mocked(sendChatMessage).mockResolvedValueOnce(response);
   fireEvent.change(box(), { target: { value: 'A message' } });
@@ -307,5 +310,63 @@ describe('ChatPage copying a message', () => {
     await copyWith(undefined);
 
     expect(await screen.findByText("Couldn't copy")).toHaveAttribute('role', 'status');
+  });
+});
+
+describe('ChatPage asking for a better answer', () => {
+  afterEach(cleanup);
+
+  const button = () => screen.queryByRole('button', { name: 'Not what I asked' });
+
+  /** Clicks it once he has finished speaking. Until then it is disabled. */
+  async function clickButton() {
+    await waitFor(() => expect(button()).toBeEnabled());
+    fireEvent.click(button()!);
+  }
+
+  it('swaps the reply for the new one, then puts the button away', async () => {
+    vi.mocked(regenerateReply).mockResolvedValueOnce({
+      reply: {
+        mode: 'immersion',
+        kind: 'ai',
+        text: 'The storm I sent to break his raft.',
+        matched: false,
+        citation: null,
+      },
+    });
+    render(<ChatPage />);
+    await ask('answer', 'Aeolus keeps his gusts.', false, [], true);
+
+    await clickButton();
+
+    expect(await screen.findAllByText('The storm I sent to break his raft.')).not.toHaveLength(0);
+    expect(screen.queryByText('Aeolus keeps his gusts.')).not.toBeInTheDocument();
+    expect(button()).not.toBeInTheDocument();
+  });
+
+  it('keeps the reply and says so when there is no better one', async () => {
+    vi.mocked(regenerateReply).mockResolvedValueOnce({ reply: null });
+    render(<ChatPage />);
+    await ask('answer', 'Aeolus keeps his gusts.', false, [], true);
+
+    await clickButton();
+
+    const status = await screen.findByText('No better answer right now');
+    expect(status).toHaveAttribute('role', 'status');
+    expect(screen.getAllByText('Aeolus keeps his gusts.')).not.toHaveLength(0);
+    expect(button()).not.toBeInTheDocument();
+  });
+
+  it('is only on the latest reply', async () => {
+    render(<ChatPage />);
+    await ask('answer', 'The first answer.', false, [], true);
+    await ask('answer', 'The second answer.', false, [], true);
+    expect(screen.getAllByRole('button', { name: 'Not what I asked' })).toHaveLength(1);
+  });
+
+  it('is not there when the server does not offer it', async () => {
+    render(<ChatPage />);
+    await ask('answer', 'The first answer.');
+    expect(button()).not.toBeInTheDocument();
   });
 });

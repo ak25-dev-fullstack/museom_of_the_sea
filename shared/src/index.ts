@@ -114,6 +114,26 @@ export interface ChatResponse {
   sessionId: string;
   /** Poseidon's patience and mood after this message, for the mood indicator. */
   state: ChatState;
+  /**
+   * True when the visitor may ask for a better answer to this message with
+   * `POST /api/chat/regenerate`. Always false when the AI is off.
+   */
+  canRegenerate: boolean;
+}
+
+/** Request body of `POST /api/chat/regenerate`: the last answer was not what the visitor asked. */
+export interface RegenerateRequest {
+  /** The `sessionId` from the last chat response. */
+  sessionId: string;
+}
+
+/**
+ * Response body of `POST /api/chat/regenerate`. The reply takes the place of
+ * the last one. Null when there is no better answer: keep the old one.
+ * It works once per question and never changes Poseidon's patience.
+ */
+export interface RegenerateResponse {
+  reply: ChatReply | null;
 }
 
 /** The genuine offerings on the shelf. The rotten anchovy never reaches the server. */

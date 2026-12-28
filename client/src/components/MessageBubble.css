@@ -188,6 +188,31 @@
   }
 }
 
+/* Doubled, because the size and colour of .node-action-btn are for icons. */
+.node-action-btn.regenerate-btn {
+  width: auto;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.regenerate-btn:focus-visible {
+  outline: 2px solid var(--focus-cyan);
+  outline-offset: 2px;
+}
+
+.regenerate-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.regenerate-status {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
 .node-action-active {
   color: var(--accent-cyan) !important;
   border-color: rgba(56, 189, 248, 0.4) !important;

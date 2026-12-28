@@ -3,6 +3,7 @@ import {
   AI_MODEL,
   MODE_NOTES,
   createAskClaude,
+  systemPrompt,
   type MessagesClient,
 } from '../../src/ai/claudeClient.js';
 
@@ -83,5 +84,25 @@ describe('conversation context', () => {
       { role: 'user', content: 'Do you like him?' },
     ]);
     expect(params.system).toContain('He drew the sky.');
+  });
+});
+
+describe('systemPrompt after an answer that missed', () => {
+  const lastEntry = { title: 'Odysseus and the Odyssey', facts: 'A storm wrecked his raft.' };
+
+  it('gives the answer that missed, its entry and the entry before', () => {
+    const missed = {
+      answer: 'Aeolus keeps his gusts locked in a cavern.',
+      entry: { title: 'Aeolus', facts: 'He keeps the winds.' },
+    };
+    const prompt = systemPrompt({ text: 'What storm?', mode: 'immersion', lastEntry, missed });
+    expect(prompt).toContain('A storm wrecked his raft.');
+    expect(prompt).toContain('Aeolus keeps his gusts locked in a cavern.');
+    expect(prompt).toContain('He keeps the winds.');
+  });
+
+  it('says nothing about it for other questions (guard)', () => {
+    const prompt = systemPrompt({ text: 'What storm?', mode: 'immersion', lastEntry });
+    expect(prompt).not.toContain('not what they');
   });
 });

@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { GUIDE_NAME } from '../content/guide';
 import type { OfferingItem } from '../content/tributes';
+import type { Regeneration } from '../hooks/useMuseum';
 import type { ChatMessage } from '../types/museumOfTheSea';
 import { reducedMotion } from '../utils/reducedMotion';
 import MessageBubble from './MessageBubble';
@@ -31,6 +32,10 @@ interface ChatFeedProps {
   onDelete?: (messageId: string) => void;
   /** Passed down to each message so the Learning Mode reply can switch back to Immersion. */
   onSwitchToImmersion?: () => void;
+  /** The latest reply, when the visitor can ask for a better one. */
+  regeneration?: Regeneration | null;
+  /** Called when the visitor says the latest reply is not what they asked. */
+  onRegenerate?: () => void;
   /** True while Poseidon has swallowed the visitor's voice. */
   isLocked?: boolean;
   /** Lighting from the wrath blackout; hides the shelf while it plays. */
@@ -57,6 +62,8 @@ export default function ChatFeed({
   onEdit,
   onDelete,
   onSwitchToImmersion,
+  regeneration = null,
+  onRegenerate,
   isLocked = false,
   isWrathBlackout = false,
   wrathMode = false,
@@ -122,6 +129,12 @@ export default function ChatFeed({
             onSwitchToImmersion={onSwitchToImmersion}
             onGrow={keepInView}
             onSpoken={onSpoken}
+            onRegenerate={
+              regeneration?.messageId === message.id && regeneration.canAsk
+                ? onRegenerate
+                : undefined
+            }
+            hasNoBetterReply={regeneration?.messageId === message.id && regeneration.hasFailed}
             isBusy={isThinking || isSpeaking}
           />
         ))}

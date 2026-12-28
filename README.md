@@ -43,9 +43,12 @@ Open http://localhost:3001. When hosted behind a proxy, also set `TRUST_PROXY=1`
 2. Insults, small talk and questions about Poseidon himself have their own replies.
 3. Everything else is searched in the museum's entries (`server/src/data`) with BM25.
 4. If nothing fits and `AI_FALLBACK=true`, Claude answers, marked "AI, unverified".
+5. With the AI on, the latest museum answer has a "Not what I asked" button. Claude then answers
+   that question again, using the last few messages, and its reply takes the old one's place.
+   This works once per question and counts towards `AI_DAILY_LIMIT`.
 
 Conversations are kept in memory for 30 minutes and are never written to disk. With the AI on, a
-question the museum can't answer is sent to Anthropic with the last few messages.
+question the museum can't answer, or got wrong, is sent to Anthropic with the last few messages.
 
 ## Check it
 

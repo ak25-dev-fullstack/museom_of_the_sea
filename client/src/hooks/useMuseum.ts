@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ChatCitation as ApiCitation, Mood } from '@museum/shared';
-import { ApiError, sendChatMessage, sendOffering } from '../api/client';
+import { ApiError, regenerateReply, sendChatMessage, sendOffering } from '../api/client';
 import {
   FORBIDDEN_OFFERING_REBUKE_TEXT,
   TRIBUTE_ACCEPTANCE_TEXT,
@@ -24,6 +24,15 @@ export type VoiceReturnPhase = 'idle' | 'consecrating' | 'surfacing';
 
 /** Poseidon is seen thinking for at least this long before a reply. Slow replies wait no longer. */
 export const MIN_THINKING_MS = 1000;
+
+/** The latest reply, when the visitor can ask for a better one or was just told there is none. */
+export interface Regeneration {
+  messageId: string;
+  /** False once the server has tried and found no better answer. */
+  canAsk: boolean;
+  /** True when the last try gave nothing. The old reply stays. */
+  hasFailed: boolean;
+}
 
 const VOICE_RETURN_SURFACE_MS = 750;
 const VOICE_RETURN_SETTLE_MS = 1400;
@@ -72,6 +81,7 @@ export function useMuseumChat() {
   const [isThinking, setIsThinking] = useState(false);
   /** Questions to ask next, from the latest reply. Null until the first reply arrives. */
   const [suggestions, setSuggestions] = useState<string[] | null>(null);
+  const [regeneration, setRegeneration] = useState<Regeneration | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [mood, setMood] = useState<Mood>('calm');
   const [lockedUntil, setLockedUntil] = useState<number | null>(null);
@@ -135,6 +145,7 @@ export function useMuseumChat() {
     const audience = audienceRef.current;
     const askedAt = Date.now();
     setIsThinking(true);
+    setRegeneration(null);
 
     try {
       const response = await sendChatMessage(userText, activeMode, sessionId ?? undefined);
@@ -180,6 +191,9 @@ export function useMuseumChat() {
       };
 
       setMessages((prev) => [...prev, poseidonMsg]);
+      if (response.canRegenerate) {
+        setRegeneration({ messageId: poseidonMsg.id, canAsk: true, hasFailed: false });
+      }
     } catch (error) {
       if (audience !== audienceRef.current) return;
 
@@ -216,6 +230,42 @@ export function useMuseumChat() {
 
     setMessages((prev) => [...prev, userMsg]);
     await fetchPoseidonReply(trimmed, mode);
+  }
+
+  /** Asks for a better answer to the last question. It takes the old one's place. */
+  async function regenerate() {
+    if (!regeneration?.canAsk || !sessionId || isThinking || isWrathBlackout) return;
+    const { messageId } = regeneration;
+    const audience = audienceRef.current;
+    setIsThinking(true);
+
+    try {
+      const { reply } = await regenerateReply(sessionId);
+      if (audience !== audienceRef.current) return;
+      if (!reply) {
+        setRegeneration({ messageId, canAsk: false, hasFailed: true });
+        return;
+      }
+      const better: ChatMessage = {
+        // A new id, so the new reply is spoken from the start.
+        id: `msg-pos-${Date.now()}-again`,
+        sender: 'poseidon',
+        text: reply.text,
+        timestamp: Date.now(),
+        mode: reply.mode,
+        kind: reply.kind,
+        citations: mapReplyCitations(reply.citation, reply.mode),
+        isSpoken: true,
+      };
+      setMessages((prev) => prev.map((m) => (m.id === messageId ? better : m)));
+      setRegeneration(null);
+    } catch {
+      if (audience !== audienceRef.current) return;
+      // The server was not reached or is busy, so another try may work.
+      setRegeneration({ messageId, canAsk: true, hasFailed: true });
+    } finally {
+      if (audience === audienceRef.current) setIsThinking(false);
+    }
   }
 
   async function selectOffering(offering: OfferingItem) {
@@ -336,6 +386,7 @@ export function useMuseumChat() {
     audienceRef.current += 1;
     clearVoiceTimers();
     setIsThinking(false);
+    setRegeneration(null);
     setSessionId(null);
     setSuggestions(null);
     setMood('calm');
@@ -355,6 +406,7 @@ export function useMuseumChat() {
     messages,
     isThinking,
     suggestions,
+    regeneration,
     mood,
     isLocked,
     remainingLockoutSeconds,
@@ -364,6 +416,7 @@ export function useMuseumChat() {
     voicePhase,
     consecratingOffering,
     sendMessage,
+    regenerate,
     selectOffering,
     editMessage,
     deleteMessage,
