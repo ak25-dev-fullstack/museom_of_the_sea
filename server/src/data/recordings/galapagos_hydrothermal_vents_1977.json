@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/galapagos_hydrothermal_vents_1977.mp3",
+  "cues": [
+    {
+      "text": "Where Hephaestus's subterranean fires crack my seabed,",
+      "start": 0.18,
+      "end": 4.49
+    },
+    {
+      "text": "whole gardens of crimson tube worms flourish without ever borrowing a single ray from the sun.",
+      "start": 4.66,
+      "end": 11.61
+    },
+    {
+      "text": "Your scientists tumbled down to the Galapagos Rift expecting barren basalt and found a second engine of life running on brimstone and pressure.",
+      "start": 12.26,
+      "end": 22.14
+    },
+    {
+      "text": "My depths never needed the sky to survive.",
+      "start": 22.7,
+      "end": 25.82
+    }
+  ]
+}

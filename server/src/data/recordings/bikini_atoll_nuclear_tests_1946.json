@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/bikini_atoll_nuclear_tests_1946.mp3",
+  "cues": [
+    {
+      "text": "You tore open the heart of the atom and dropped artificial suns straight into a living coral lagoon.",
+      "start": 0.1,
+      "end": 6.85
+    },
+    {
+      "text": "Twenty-three blasts turned reef islands into radioactive vapour,",
+      "start": 7.2,
+      "end": 11.39
+    },
+    {
+      "text": "poisoned fishermen miles downwind, and left scars in the silt that still glow with mortal arrogance.",
+      "start": 11.61,
+      "end": 18.49
+    },
+    {
+      "text": "No ancient king ever dared desecrate my waters on that scale.",
+      "start": 18.81,
+      "end": 23.39
+    }
+  ]
+}

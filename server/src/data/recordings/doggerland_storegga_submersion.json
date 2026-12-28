@@ -1,0 +1,40 @@
+{
+  "src": "/audio/poseidon/replies/doggerland_storegga_submersion.mp3",
+  "cues": [
+    {
+      "text": "Where your trawlers now cross the North Sea,",
+      "start": 0.13,
+      "end": 3.06
+    },
+    {
+      "text": "mortal hunters once walked dry-shod from Britain to the continent.",
+      "start": 3.34,
+      "end": 7.58
+    },
+    {
+      "text": "Ice melted,",
+      "start": 8.11,
+      "end": 9.16
+    },
+    {
+      "text": "my tides crept inland century by century,",
+      "start": 9.42,
+      "end": 12.65
+    },
+    {
+      "text": "and one underwater landslide off Norway finished what the warming began.",
+      "start": 12.99,
+      "end": 17.61
+    },
+    {
+      "text": "The coastline is never permanent;",
+      "start": 18.07,
+      "end": 20.14
+    },
+    {
+      "text": "it is merely borrowed.",
+      "start": 20.47,
+      "end": 21.73
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/tohoku_tsunami_2011.mp3",
+  "cues": [
+    {
+      "text": "Concrete seawalls are impressive until the Pacific trench shifts beneath them and lifts forty metres of water over the crest.",
+      "start": 0.08,
+      "end": 8.49
+    },
+    {
+      "text": "My currents carried fragments of those towns clear across the basin for years,",
+      "start": 9.14,
+      "end": 14.05
+    },
+    {
+      "text": "carrying living crabs and mussels on rafts of timber and fibreglass.",
+      "start": 14.5,
+      "end": 18.93
+    },
+    {
+      "text": "No wall on Earth outlasts a restless trench.",
+      "start": 19.44,
+      "end": 23.0
+    }
+  ]
+}

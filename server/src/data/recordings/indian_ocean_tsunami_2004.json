@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/indian_ocean_tsunami_2004.mp3",
+  "cues": [
+    {
+      "text": "Twelve hundred kilometres of ocean floor snapped upward off Sumatra,",
+      "start": 0.08,
+      "end": 4.95
+    },
+    {
+      "text": "lifting a column of water that raced from Indonesia to eastern Africa.",
+      "start": 5.09,
+      "end": 9.88
+    },
+    {
+      "text": "Where mortals had kept their mangrove roots and living reefs intact,",
+      "start": 10.34,
+      "end": 14.18
+    },
+    {
+      "text": "the shoreline held better against the surge.",
+      "start": 14.5,
+      "end": 17.08
+    },
+    {
+      "text": "The sea moves without malice,",
+      "start": 17.61,
+      "end": 19.8
+    },
+    {
+      "text": "yet it punishes anyone who strips away its natural shields.",
+      "start": 20.14,
+      "end": 24.15
+    }
+  ]
+}
