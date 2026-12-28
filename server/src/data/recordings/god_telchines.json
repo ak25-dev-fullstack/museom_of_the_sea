@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/god_telchines.mp3",
+  "cues": [
+    {
+      "text": "The Telchines raised me beside the ringing bronze forges of Rhodes.",
+      "start": 0.14,
+      "end": 4.64
+    },
+    {
+      "text": "I knew the sound of hammers almost as early as the roar of waves.",
+      "start": 5.36,
+      "end": 10.0
+    },
+    {
+      "text": "My daughter Rhodos gave that island her name.",
+      "start": 10.66,
+      "end": 13.74
+    }
+  ]
+}
