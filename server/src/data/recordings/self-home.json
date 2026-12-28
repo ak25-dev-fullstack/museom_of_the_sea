@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/self-home.mp3",
+  "cues": [
+    {
+      "text": "My palace lies beneath the waves at Aegae,",
+      "start": 0.19,
+      "end": 3.48
+    },
+    {
+      "text": "all gold, with bronze-hoofed horses in its stables.",
+      "start": 3.66,
+      "end": 8.13
+    },
+    {
+      "text": "When Zeus calls I take my seat on Olympus,",
+      "start": 8.71,
+      "end": 12.16
+    },
+    {
+      "text": "but the deep is my home.",
+      "start": 12.66,
+      "end": 14.64
+    }
+  ]
+}

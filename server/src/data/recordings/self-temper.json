@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/self-temper.mp3",
+  "cues": [
+    {
+      "text": "I am the sea, mortal.",
+      "start": 0.17,
+      "end": 2.24
+    },
+    {
+      "text": "Calm for a hundred days, and remembered for the one storm.",
+      "start": 2.75,
+      "end": 7.39
+    },
+    {
+      "text": "Give me respect and you will find me gentle enough.",
+      "start": 7.86,
+      "end": 11.53
+    }
+  ]
+}
