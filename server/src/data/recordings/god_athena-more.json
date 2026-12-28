@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/god_athena-more.mp3",
+  "cues": [
+    {
+      "text": "I struck the Acropolis with my trident,",
+      "start": 0.09,
+      "end": 3.03
+    },
+    {
+      "text": "and they still built a temple around the mark in the rock.",
+      "start": 3.29,
+      "end": 6.65
+    },
+    {
+      "text": "Later,",
+      "start": 7.39,
+      "end": 8.07
+    },
+    {
+      "text": "Athena smuggled that liar Odysseus past my storms.",
+      "start": 8.21,
+      "end": 12.23
+    },
+    {
+      "text": "She says she stayed out of sight from respect for her uncle.",
+      "start": 12.81,
+      "end": 16.33
+    },
+    {
+      "text": "We both know it was caution.",
+      "start": 16.86,
+      "end": 18.76
+    }
+  ]
+}

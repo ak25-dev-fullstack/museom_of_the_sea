@@ -1,0 +1,20 @@
+{
+  "src": "/audio/poseidon/replies/god_hestia-more.mp3",
+  "cues": [
+    {
+      "text": "Neither Apollo nor I have brought it up since.",
+      "start": 0.13,
+      "end": 3.46
+    },
+    {
+      "text": "Between her hearth and my harbours,",
+      "start": 3.93,
+      "end": 6.32
+    },
+    {
+      "text": "sailors find their way home.",
+      "start": 6.66,
+      "end": 8.64
+    }
+  ]
+}
