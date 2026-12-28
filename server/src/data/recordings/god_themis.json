@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/god_themis.mp3",
+  "cues": [
+    {
+      "text": "Themis warned that Thetis would bear a son stronger than his father,",
+      "start": 0.13,
+      "end": 4.69
+    },
+    {
+      "text": "so",
+      "start": 5.29,
+      "end": 5.53
+    },
+    {
+      "text": "I put my pride aside.",
+      "start": 5.99,
+      "end": 7.67
+    },
+    {
+      "text": "No wise god argues with divine law.",
+      "start": 8.29,
+      "end": 11.45
+    },
+    {
+      "text": "When she calls an assembly on Olympus,",
+      "start": 12.05,
+      "end": 14.29
+    },
+    {
+      "text": "I rise.",
+      "start": 14.87,
+      "end": 15.55
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/god_aeolus.mp3",
+  "cues": [
+    {
+      "text": "Aeolus keeps his winds locked in a rocky cavern,",
+      "start": 0.11,
+      "end": 3.61
+    },
+    {
+      "text": "where they belong.",
+      "start": 3.95,
+      "end": 5.03
+    },
+    {
+      "text": "When he loosed them on my waters without leave,",
+      "start": 5.65,
+      "end": 8.45
+    },
+    {
+      "text": "one stern word sent them home.",
+      "start": 8.87,
+      "end": 11.37
+    },
+    {
+      "text": "Winds ruffle the surface.",
+      "start": 12.25,
+      "end": 14.07
+    },
+    {
+      "text": "I move the deep.",
+      "start": 14.71,
+      "end": 16.19
+    }
+  ]
+}

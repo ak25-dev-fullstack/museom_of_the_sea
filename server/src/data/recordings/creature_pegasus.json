@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/creature_pegasus.mp3",
+  "cues": [
+    {
+      "text": "Born of my blood and the Gorgon's,",
+      "start": 0.16,
+      "end": 2.66
+    },
+    {
+      "text": "Pegasus was a horse of the sea who chose the open sky.",
+      "start": 3.18,
+      "end": 7.6
+    },
+    {
+      "text": "Even I could not hold him.",
+      "start": 8.32,
+      "end": 10.02
+    },
+    {
+      "text": "Ask me about him,",
+      "start": 10.82,
+      "end": 12.06
+    },
+    {
+      "text": "mortal,",
+      "start": 12.38,
+      "end": 12.8
+    },
+    {
+      "text": "but not about the Gorgon.",
+      "start": 13.42,
+      "end": 15.36
+    }
+  ]
+}

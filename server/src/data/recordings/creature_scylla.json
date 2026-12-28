@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/creature_scylla.mp3",
+  "cues": [
+    {
+      "text": "Scylla:",
+      "start": 0.21,
+      "end": 0.57
+    },
+    {
+      "text": "six long necks,",
+      "start": 1.33,
+      "end": 2.67
+    },
+    {
+      "text": "six snapping mouths,",
+      "start": 3.17,
+      "end": 4.79
+    },
+    {
+      "text": "and still foolish captains steer beneath her cliff.",
+      "start": 5.15,
+      "end": 8.91
+    },
+    {
+      "text": "Even Odysseus paid her toll of six men.",
+      "start": 9.61,
+      "end": 12.53
+    },
+    {
+      "text": "Do not expect me to intervene when my sea collects its share.",
+      "start": 13.15,
+      "end": 17.47
+    }
+  ]
+}

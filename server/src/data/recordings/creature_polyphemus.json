@@ -1,0 +1,40 @@
+{
+  "src": "/audio/poseidon/replies/creature_polyphemus.mp3",
+  "cues": [
+    {
+      "text": "My son Polyphemus was a brute,",
+      "start": 0.11,
+      "end": 2.61
+    },
+    {
+      "text": "yet he was mine.",
+      "start": 3.29,
+      "end": 4.69
+    },
+    {
+      "text": "Odysseus called himself 'Nobody',",
+      "start": 5.41,
+      "end": 8.01
+    },
+    {
+      "text": "a clever trick,",
+      "start": 8.45,
+      "end": 9.43
+    },
+    {
+      "text": "until he boasted his true name across my waves.",
+      "start": 9.91,
+      "end": 13.33
+    },
+    {
+      "text": "My son prayed to me,",
+      "start": 14.05,
+      "end": 15.59
+    },
+    {
+      "text": "and I answered.",
+      "start": 16.05,
+      "end": 17.25
+    }
+  ]
+}
