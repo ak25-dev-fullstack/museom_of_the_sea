@@ -1,0 +1,35 @@
+{
+  "src": "/audio/poseidon/replies/god_cyclopes_elder.mp3",
+  "cues": [
+    {
+      "text": "Three brothers,",
+      "start": 0.15,
+      "end": 1.15
+    },
+    {
+      "text": "one eye each,",
+      "start": 1.67,
+      "end": 2.61
+    },
+    {
+      "text": "and the finest hands ever to swing a hammer.",
+      "start": 2.89,
+      "end": 6.05
+    },
+    {
+      "text": "The Elder Cyclopes forged my trident.",
+      "start": 6.79,
+      "end": 9.37
+    },
+    {
+      "text": "Do not confuse them with my son Polyphemus.",
+      "start": 9.99,
+      "end": 12.83
+    },
+    {
+      "text": "He is different blood.",
+      "start": 13.37,
+      "end": 14.99
+    }
+  ]
+}
