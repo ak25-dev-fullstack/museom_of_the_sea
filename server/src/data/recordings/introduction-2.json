@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/introduction-2.mp3",
+  "cues": [
+    {
+      "text": "I have heard ten thousand names shouted over the waves.",
+      "start": 0.12,
+      "end": 4.22
+    },
+    {
+      "text": "I will try to keep yours.",
+      "start": 4.85,
+      "end": 6.75
+    }
+  ]
+}

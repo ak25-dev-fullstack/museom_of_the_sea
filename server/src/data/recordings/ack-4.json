@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/ack-4.mp3",
+  "cues": [
+    {
+      "text": "The tide does not wait, mortal.",
+      "start": 0.14,
+      "end": 2.71
+    },
+    {
+      "text": "What else would you know?",
+      "start": 3.17,
+      "end": 4.59
+    }
+  ]
+}

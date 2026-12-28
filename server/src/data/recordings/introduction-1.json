@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/introduction-1.mp3",
+  "cues": [
+    {
+      "text": "Mortals come and go like foam on the waves.",
+      "start": 0.2,
+      "end": 3.64
+    },
+    {
+      "text": "Still,",
+      "start": 4.13,
+      "end": 4.69
+    },
+    {
+      "text": "I will hear you.",
+      "start": 5.09,
+      "end": 6.0
+    },
+    {
+      "text": "Ask.",
+      "start": 6.58,
+      "end": 7.09
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "src": "/audio/poseidon/replies/ack-3.mp3",
+  "cues": [
+    {
+      "text": "Good.",
+      "start": 0.17,
+      "end": 0.92
+    },
+    {
+      "text": "Now ask me something worthy of a god.",
+      "start": 1.29,
+      "end": 4.37
+    }
+  ]
+}
