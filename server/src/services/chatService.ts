@@ -50,7 +50,7 @@ import {
   factsInLearningText,
   sameStart,
 } from './followUps.js';
-import { entriesNext, shortName, suggestNext } from './suggestions.js';
+import { entriesNext, isOffered, shortName, suggestNext } from './suggestions.js';
 import {
   ADDRESS_WORDS,
   FAMILY_ENTRIES,
@@ -612,7 +612,7 @@ export function surpriseLead(text: string, mode: ChatMode): string | null {
  * In Immersion Mode the reply has no citation, so the entry is found by
  * answering the same text in Learning Mode (the mode never changes the entry).
  *
- * "Surprise me" gets a random entry, never the one just shown.
+ * "Surprise me" gets a random entry of those the museum offers, never the one just shown.
  *
  * @param lastEntryId - The entry of the visitor's last answer, for follow-ups.
  * @param random - Picks the surprise. Tests pass their own.
@@ -626,7 +626,9 @@ export function respond(
 ): ChatAnswer {
   const lead = surpriseLead(text, mode);
   if (lead !== null && index.entries.length > 0) {
-    const others = index.entries.filter(({ entry }) => entry.id !== lastEntryId);
+    const others = index.entries.filter(
+      ({ entry }) => isOffered(entry) && entry.id !== lastEntryId,
+    );
     const { entry } = others[Math.floor(random() * others.length)] ?? index.entries[0]!;
     const answer = entryReply(entry, mode);
     const reply = lead ? { ...answer, text: `${lead} ${answer.text}` } : answer;

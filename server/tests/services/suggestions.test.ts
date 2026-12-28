@@ -3,8 +3,11 @@ import { loadAllContent } from '../../src/content/loadContent.js';
 import { buildIndex } from '../../src/engine/bm25.js';
 import { answerMessage, respond } from '../../src/services/chatService.js';
 import {
+  FEATURED_SEA_IDS,
   STARTER_ENTRY_IDS,
   SUGGESTION_COUNT,
+  entriesNext,
+  isOffered,
   shortTitle,
   suggestionFor,
 } from '../../src/services/suggestions.js';
@@ -76,7 +79,7 @@ describe('respond', () => {
   });
 
   it('suggests the starter entries when nothing was answered', () => {
-    const starters = STARTER_ENTRY_IDS.map((id) =>
+    const starters = STARTER_ENTRY_IDS.slice(0, SUGGESTION_COUNT).map((id) =>
       suggestionFor(entries.find((entry) => entry.id === id)!),
     );
     expect(respond('How do I bake a cake?', 'learning', index).suggestions).toEqual(starters);
@@ -87,6 +90,7 @@ describe('respond', () => {
     expect(respond('Who are you?', 'immersion', index).suggestions).toEqual([
       'Tell me about Medusa',
       'What happened to the Titanic?',
+      'Tell me about Odysseus and the Odyssey',
     ]);
   });
 
@@ -98,5 +102,45 @@ describe('respond', () => {
     expect(respond('Who is Zeus?', 'learning', index).reply).toEqual(
       answerMessage('Who is Zeus?', 'learning', index),
     );
+  });
+});
+
+describe('keeping the conversation on Poseidon', () => {
+  const offered = entries.filter(isOffered);
+
+  it('offers every god and creature, and nine sea entries that exist', () => {
+    const sea = offered.filter((entry) => !/^(god|creature)_/.test(entry.id));
+    expect(sea.map((entry) => entry.id).sort()).toEqual([...FEATURED_SEA_IDS].sort());
+    expect(entries.length - offered.length).toBe(25);
+  });
+
+  it('suggests three offered entries after any answer, never the one just given', () => {
+    for (const entry of entries) {
+      const reply = answerMessage(suggestionFor(entry), 'learning', index);
+      const next = entriesNext(reply, entry.id, index);
+      expect(next, entry.id).toHaveLength(SUGGESTION_COUNT);
+      expect(new Set(next).size, entry.id).toBe(SUGGESTION_COUNT);
+      expect(next, entry.id).not.toContain(entry);
+      expect(next.every(isOffered), entry.id).toBe(true);
+    }
+  });
+
+  it('only surprises visitors with offered entries', () => {
+    const ids = offered.map((_, i) => {
+      const random = () => i / offered.length;
+      return respond('Surprise me', 'learning', index, null, random).entryId;
+    });
+    expect(new Set(ids)).toEqual(new Set(offered.map((entry) => entry.id)));
+  });
+
+  // The starter questions in the client's ChatPage.
+  it.each([
+    ['Who are you, Poseidon?', 'god_poseidon'],
+    ['Why did you punish Odysseus?', 'god_odysseus'],
+    ['Tell me about Medusa', 'creature_medusa'],
+    ['What has plastic done to your sea?', 'great_pacific_garbage_patch'],
+  ])('answers the starter question "%s" in both modes', (question, id) => {
+    expect(respond(question, 'learning', index).entryId).toBe(id);
+    expect(respond(question, 'immersion', index).entryId).toBe(id);
   });
 });
