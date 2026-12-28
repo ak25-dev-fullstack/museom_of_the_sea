@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_hestia.mp3",
+  "cues": [
+    {
+      "text": "I once asked for my eldest sister Hestia's hand,",
+      "start": 0.17,
+      "end": 3.71
+    },
+    {
+      "text": "and so did Apollo.",
+      "start": 4.15,
+      "end": 5.43
+    },
+    {
+      "text": "She swore on the head of Zeus to stay unwed forever.",
+      "start": 6.19,
+      "end": 10.53
+    },
+    {
+      "text": "She chose a quiet flame in every home over the sea.",
+      "start": 11.29,
+      "end": 15.69
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "src": "/audio/poseidon/replies/god_aphrodite.mp3",
+  "cues": [
+    {
+      "text": "Aphrodite rose from my sea foam,",
+      "start": 0.17,
+      "end": 2.65
+    },
+    {
+      "text": "so sailors who pray to her pay tribute to us both.",
+      "start": 3.17,
+      "end": 6.79
+    },
+    {
+      "text": "I saved her son Aeneas twice,",
+      "start": 7.55,
+      "end": 9.85
+    },
+    {
+      "text": "though the second time cost a helmsman.",
+      "start": 10.29,
+      "end": 12.53
+    },
+    {
+      "text": "The sea collects its fee.",
+      "start": 13.17,
+      "end": 15.05
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "src": "/audio/poseidon/replies/god_ares.mp3",
+  "cues": [
+    {
+      "text": "Ares killed my son Halirrhothius,",
+      "start": 0.16,
+      "end": 2.82
+    },
+    {
+      "text": "so I hauled him before twelve gods in Athens for the first murder trial.",
+      "start": 3.4,
+      "end": 8.34
+    },
+    {
+      "text": "They let him walk free.",
+      "start": 9.08,
+      "end": 10.52
+    },
+    {
+      "text": "Then Athens named the hill after him instead of me.",
+      "start": 11.22,
+      "end": 15.16
+    }
+  ]
+}
