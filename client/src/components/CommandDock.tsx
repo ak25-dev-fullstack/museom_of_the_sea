@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { CSSProperties, KeyboardEvent } from 'react';
 import type { Mood } from '@museum/shared';
 import type { VoiceReturnPhase } from '../hooks/useMuseum';
@@ -11,6 +11,8 @@ import './CommandDock.css';
 
 /** Props for the floating message composer at the bottom of the chat page. */
 interface CommandDockProps {
+  inputText: string;
+  onInputChange: (text: string) => void;
   /** Current conversation mode ('learning' or 'immersion'). */
   mode: ChatMode;
   /** True while waiting for Poseidon's reply from the server. */
@@ -65,6 +67,8 @@ const DOCK_BUBBLES: readonly DockBubbleSpec[] = Array.from({ length: 24 }, (_, i
  * during the wrath blackout or offering tide turn.
  */
 export default function CommandDock({
+  inputText,
+  onInputChange,
   mode,
   isThinking,
   isSpeaking = false,
@@ -76,7 +80,6 @@ export default function CommandDock({
   onSend,
   onRequestModeChange,
 }: CommandDockProps) {
-  const [inputText, setInputText] = useState<string>('');
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const dockCardRef = useRef<HTMLDivElement | null>(null);
 
@@ -125,7 +128,7 @@ export default function CommandDock({
     if (!canSend) return;
 
     onSend(inputText.trim());
-    setInputText('');
+    onInputChange('');
 
     if (textareaRef.current) {
       textareaRef.current.style.height = `${MIN_TEXTAREA_HEIGHT}px`;
@@ -216,7 +219,7 @@ export default function CommandDock({
                 maxLength={MAX_MESSAGE_LENGTH}
                 className="dock-textarea"
                 value={inputText}
-                onChange={(e) => setInputText(e.target.value)}
+                onChange={(e) => onInputChange(e.target.value)}
                 onKeyDown={handleTextareaKeyDown}
                 placeholder={
                   dockUnavailable

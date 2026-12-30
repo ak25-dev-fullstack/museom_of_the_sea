@@ -68,6 +68,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
     resetChat,
   } = useMuseumChat(voiceOn);
   const [pendingMode, setPendingMode] = useState<ChatMode | null>(null);
+  const [inputText, setInputText] = useState('');
 
   function toggleVoice() {
     if (!voiceOn) unlockReplyPlayer();
@@ -120,6 +121,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   function handleNewAudience() {
     clearSkipModeSwitchWarning();
     resetChat();
+    setInputText('');
   }
 
   /** Resolves to true once the text is on the clipboard, or false if it could not be copied. */
@@ -220,6 +222,8 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           />
         )}
         <CommandDock
+          inputText={inputText}
+          onInputChange={setInputText}
           mode={mode}
           isThinking={isThinking}
           isSpeaking={isSpeaking}

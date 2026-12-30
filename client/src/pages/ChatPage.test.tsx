@@ -184,6 +184,19 @@ describe('ChatPage care replies', () => {
   });
 });
 
+describe('ChatPage New Audience', () => {
+  afterEach(cleanup);
+
+  it('clears a message that was typed but not sent', () => {
+    render(<ChatPage />);
+    fireEvent.change(box(), { target: { value: 'My question' } });
+
+    fireEvent.click(screen.getByRole('button', { name: /new audience/i }));
+
+    expect(box()).toHaveValue('');
+  });
+});
+
 describe('ChatPage suggested questions', () => {
   afterEach(cleanup);
 
