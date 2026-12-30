@@ -3,6 +3,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useState, type ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import CommandDock from './CommandDock';
 
@@ -13,13 +14,19 @@ const baseProps = {
   onRequestModeChange: vi.fn(),
 };
 
+/** Keeps the typed text, as `ChatPage` does. */
+function Dock(props: Omit<ComponentProps<typeof CommandDock>, 'inputText' | 'onInputChange'>) {
+  const [inputText, setInputText] = useState('');
+  return <CommandDock {...props} inputText={inputText} onInputChange={setInputText} />;
+}
+
 const card = () => document.querySelector('.command-dock-card');
 
 describe('CommandDock lockout', () => {
   afterEach(cleanup);
 
   it('stays usable and silent when not locked', () => {
-    render(<CommandDock {...baseProps} />);
+    render(<Dock {...baseProps} />);
 
     expect(screen.getByRole('textbox')).not.toBeDisabled();
     expect(screen.queryByText(/abyss has swallowed your voice/i)).toBeNull();
@@ -28,7 +35,7 @@ describe('CommandDock lockout', () => {
   });
 
   it('shows the seal and boiling state while keeping the dock usable during a lockout', () => {
-    render(<CommandDock {...baseProps} isLocked mood="furious" />);
+    render(<Dock {...baseProps} isLocked mood="furious" />);
 
     const seal = screen.getByRole('status');
     expect(seal).toHaveTextContent('The abyss has swallowed your voice');
@@ -42,7 +49,7 @@ describe('CommandDock lockout', () => {
   });
 
   it('shows the offering and release copy during the tide turn', () => {
-    const { rerender } = render(<CommandDock {...baseProps} voicePhase="consecrating" />);
+    const { rerender } = render(<Dock {...baseProps} voicePhase="consecrating" />);
     expect(screen.getByRole('status')).toHaveTextContent('The abyss receives your offering');
     expect(card()).toHaveAttribute('inert');
     expect(card()).toHaveAttribute('aria-hidden', 'true');
@@ -51,7 +58,7 @@ describe('CommandDock lockout', () => {
       'true',
     );
 
-    rerender(<CommandDock {...baseProps} voicePhase="surfacing" />);
+    rerender(<Dock {...baseProps} voicePhase="surfacing" />);
     expect(screen.getByRole('status')).toHaveTextContent('The abyss returns your voice');
     expect(document.querySelector('.floating-dock-outer')).toHaveAttribute(
       'data-voice-phase',
@@ -61,7 +68,7 @@ describe('CommandDock lockout', () => {
 
   it('sends when unlocked', () => {
     const onSend = vi.fn();
-    render(<CommandDock {...baseProps} onSend={onSend} />);
+    render(<Dock {...baseProps} onSend={onSend} />);
 
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Who are you?' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
@@ -71,7 +78,7 @@ describe('CommandDock lockout', () => {
 
   it('sends on Enter and via the send button while locked', () => {
     const onSend = vi.fn();
-    render(<CommandDock {...baseProps} onSend={onSend} isLocked />);
+    render(<Dock {...baseProps} onSend={onSend} isLocked />);
     const textarea = screen.getByRole('textbox');
 
     fireEvent.change(textarea, { target: { value: 'Sorry for calling you stupid' } });
@@ -86,11 +93,11 @@ describe('CommandDock lockout', () => {
 
   it('ignores Enter and the send button during the wrath blackout', () => {
     const onSend = vi.fn();
-    const { rerender } = render(<CommandDock {...baseProps} onSend={onSend} isLocked />);
+    const { rerender } = render(<Dock {...baseProps} onSend={onSend} isLocked />);
     const textarea = screen.getByRole('textbox');
     fireEvent.change(textarea, { target: { value: 'Let me in' } });
 
-    rerender(<CommandDock {...baseProps} onSend={onSend} isLocked isWrathBlackout />);
+    rerender(<Dock {...baseProps} onSend={onSend} isLocked isWrathBlackout />);
     fireEvent.keyDown(textarea, { key: 'Enter' });
     fireEvent.click(screen.getByRole('button', { name: 'Send message', hidden: true }));
 
@@ -99,22 +106,22 @@ describe('CommandDock lockout', () => {
   });
 
   it('keeps the dock in the tab order while locked and restores focus after the tide turn', () => {
-    const { rerender } = render(<CommandDock {...baseProps} isLocked />);
+    const { rerender } = render(<Dock {...baseProps} isLocked />);
     const textarea = screen.getByRole('textbox');
     textarea.focus();
     expect(document.activeElement).toBe(textarea);
     expect(card()).not.toHaveAttribute('inert');
 
-    rerender(<CommandDock {...baseProps} voicePhase="consecrating" />);
+    rerender(<Dock {...baseProps} voicePhase="consecrating" />);
     expect(card()).toHaveAttribute('inert');
 
-    rerender(<CommandDock {...baseProps} voicePhase="idle" />);
+    rerender(<Dock {...baseProps} voicePhase="idle" />);
     expect(card()).not.toHaveAttribute('inert');
     expect(document.activeElement).toBe(screen.getByRole('textbox'));
   });
 
   it('exposes wrath and blackout state for the boiling water layer', () => {
-    render(<CommandDock {...baseProps} isLocked isWrathMode isWrathBlackout mood="furious" />);
+    render(<Dock {...baseProps} isLocked isWrathMode isWrathBlackout mood="furious" />);
     const outer = document.querySelector('.floating-dock-outer');
     expect(outer).toHaveAttribute('data-wrath', 'true');
     expect(outer).toHaveAttribute('data-wrath-blackout', 'true');
@@ -127,7 +134,7 @@ describe('CommandDock message length', () => {
 
   it('stops at the 500 characters the server accepts', async () => {
     const onSend = vi.fn();
-    render(<CommandDock {...baseProps} onSend={onSend} />);
+    render(<Dock {...baseProps} onSend={onSend} />);
 
     await userEvent.click(screen.getByRole('textbox'));
     await userEvent.paste('a'.repeat(600));
