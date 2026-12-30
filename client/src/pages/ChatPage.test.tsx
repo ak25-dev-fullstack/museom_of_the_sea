@@ -2,7 +2,7 @@
 // The client has no shared test setup, so this file sets up its own DOM.
 import '@testing-library/jest-dom/vitest';
 import type { ChatResponse, ReplyKind } from '@museum/shared';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { regenerateReply, sendChatMessage } from '../api/client';
 import { MODE_SWITCH_SKIP_KEY } from '../utils/modeSwitchChoice';
@@ -138,6 +138,51 @@ describe('ChatPage mode switch warning', () => {
 
     toLearning();
     expect(screen.getByRole('dialog', { name: 'Switch to Learning Mode?' })).toBeInTheDocument();
+  });
+});
+
+describe('ChatPage New Audience', () => {
+  afterEach(cleanup);
+
+  const startNewAudience = () =>
+    fireEvent.click(screen.getByRole('button', { name: /new audience/i }));
+
+  it('clears a message that was typed but not sent', () => {
+    render(<ChatPage />);
+    fireEvent.change(box(), { target: { value: 'My secret question' } });
+
+    startNewAudience();
+
+    expect(box()).toHaveValue('');
+  });
+
+  it('drops a late reply and its session', async () => {
+    let finish: (response: ChatResponse) => void = () => undefined;
+    vi.mocked(sendChatMessage).mockReturnValueOnce(new Promise((resolve) => (finish = resolve)));
+    render(<ChatPage />);
+    fireEvent.change(box(), { target: { value: 'A message' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
+
+    startNewAudience();
+    await act(async () =>
+      finish({
+        reply: {
+          mode: 'immersion',
+          kind: 'answer',
+          text: 'A late reply.',
+          matched: false,
+          citation: null,
+        },
+        suggestions: [],
+        sessionId: 'old-session',
+        state: { patience: 100, mood: 'calm', lockedUntil: null },
+        canRegenerate: false,
+      }),
+    );
+
+    expect(screen.queryByText('A late reply.')).not.toBeInTheDocument();
+    await ask('answer', 'I am the sea.');
+    expect(sendChatMessage).toHaveBeenLastCalledWith('A message', 'immersion', undefined, false);
   });
 });
 
