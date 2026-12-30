@@ -68,6 +68,8 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
     resetChat,
   } = useMuseumChat(voiceOn);
   const [pendingMode, setPendingMode] = useState<ChatMode | null>(null);
+  /** Goes up with every New Audience, so the text box starts again empty. */
+  const [audience, setAudience] = useState(0);
 
   function toggleVoice() {
     if (!voiceOn) unlockReplyPlayer();
@@ -120,6 +122,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   function handleNewAudience() {
     clearSkipModeSwitchWarning();
     resetChat();
+    setAudience((count) => count + 1);
   }
 
   /** Resolves to true once the text is on the clipboard, or false if it could not be copied. */
@@ -220,6 +223,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           />
         )}
         <CommandDock
+          key={audience}
           mode={mode}
           isThinking={isThinking}
           isSpeaking={isSpeaking}
