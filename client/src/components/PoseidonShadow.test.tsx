@@ -41,6 +41,17 @@ describe('blendLook', () => {
   });
 });
 
+describe('SHADOW_LOOKS', () => {
+  it('holds up his hand only during a lockout, with lightning but no strikes', () => {
+    const { calm, agitated, furious, sunken } = SHADOW_LOOKS;
+    expect([calm, agitated, furious].map((look) => look.halt)).toEqual([0, 0, 0]);
+    expect(sunken.halt).toBe(1);
+    expect(sunken.storm).toBeGreaterThan(0);
+    // Strikes, and the thunder that follows them, start above 0.6.
+    expect(sunken.storm).toBeLessThanOrEqual(0.6);
+  });
+});
+
 describe('PoseidonShadow', () => {
   let frames: FrameRequestCallback[] = [];
   let now = 0;

@@ -1,8 +1,8 @@
 /**
  * @module components/PoseidonShadow
  *
- * Poseidon as a giant shadow in the deep water behind the chat. His mood changes his pose, the
- * light and the water. The looks live in `poseidonShadowLooks.ts` and the drawing in
+ * Poseidon as a giant shadow rising out of a storm behind the chat. His mood changes his pose, the
+ * light, the clouds and the waves. The looks live in `poseidonShadowLooks.ts` and the drawing in
  * `poseidonShadowDraw.ts`; this file only runs the animation. It is decorative, so it is hidden
  * from screen readers: `PoseidonMoodBackdrop` announces mood changes in words.
  */
@@ -16,9 +16,9 @@ const BLEND_SECONDS = 0.6;
 /** Drawn small and stretched by CSS: softer edges, and much less work for the browser. */
 const RESOLUTION = 0.6;
 const MAX_WIDTH = 1100;
-/** Plenty for slow water, and it leaves time for typing and scrolling. */
+/** Plenty for slow waves, and it leaves time for typing and scrolling. */
 const FRAME_MS = 1000 / 30;
-/** Water time used for the still picture. */
+/** Storm time used for the still picture. */
 const STILL_TIME = 4;
 
 export interface PoseidonShadowProps {
@@ -44,13 +44,14 @@ export function PoseidonShadow({ look, isThinking = false, onStrike }: PoseidonS
     const ctx = canvas?.getContext('2d');
     const figure = document.createElement('canvas').getContext('2d');
     const rim = document.createElement('canvas').getContext('2d');
-    if (!canvas || !ctx || !figure || !rim) return undefined;
+    const clouds = document.createElement('canvas').getContext('2d');
+    if (!canvas || !ctx || !figure || !rim || !clouds) return undefined;
 
-    const layers = { figure, rim };
+    const layers = { figure, rim, clouds };
     const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     let current = SHADOW_LOOKS[latest.current.look];
     let stillLook: ShadowLookName | null = null;
-    let waterTime = STILL_TIME;
+    let stormTime = STILL_TIME;
     let stir = 0;
     let flash = 0;
     let strike = 0;
@@ -64,6 +65,8 @@ export function PoseidonShadow({ look, isThinking = false, onStrike }: PoseidonS
         target.width = Math.max(1, Math.round(canvas.clientWidth * scale));
         target.height = Math.max(1, Math.round(canvas.clientHeight * scale));
       }
+      clouds.canvas.width = Math.ceil(canvas.width / 2);
+      clouds.canvas.height = Math.ceil(canvas.height / 2);
       stillLook = null;
     };
 
@@ -87,7 +90,7 @@ export function PoseidonShadow({ look, isThinking = false, onStrike }: PoseidonS
       last = now;
       stillLook = null;
       current = blendLook(current, SHADOW_LOOKS[name], 1 - Math.exp(-dt / BLEND_SECONDS));
-      waterTime += dt * current.speed;
+      stormTime += dt * current.speed;
       stir = mix(stir, latest.current.isThinking ? 1 : 0, 1 - Math.exp(-dt / 0.4));
 
       // One fading flash as he turns furious, then one every 6 to 11 seconds. Strikes are never
@@ -99,7 +102,7 @@ export function PoseidonShadow({ look, isThinking = false, onStrike }: PoseidonS
         latest.current.onStrike?.();
         nextStrike = now + 6000 + Math.random() * 5000;
       }
-      drawShadowFrame(ctx, layers, { look: current, t: waterTime, stir, flash, strike });
+      drawShadowFrame(ctx, layers, { look: current, t: stormTime, stir, flash, strike });
     };
 
     resize();

@@ -53,12 +53,6 @@ export interface ShadowLook {
   speed: number;
   /** Sparks between the trident's points, 0 to 1. */
   charge: number;
-  /** Read by the old drawing only. */
-  bow: number;
-  /** Read by the old drawing only. */
-  sink: number;
-  /** Read by the old drawing only. */
-  wobble: number;
   /** Lightning behind him, 0 to 1. Above 0.6 it also strikes, with a flash. */
   storm: number;
 }
@@ -89,9 +83,6 @@ export const SHADOW_LOOKS: Record<ShadowLookName, ShadowLook> = {
     swell: 0.35,
     speed: 0.6,
     charge: 0,
-    bow: 0,
-    sink: 0,
-    wobble: 0.5,
     storm: 0,
   },
   agitated: {
@@ -116,9 +107,6 @@ export const SHADOW_LOOKS: Record<ShadowLookName, ShadowLook> = {
     swell: 0.6,
     speed: 1.1,
     charge: 0.1,
-    bow: 0,
-    sink: 0,
-    wobble: 0.5,
     storm: 0,
   },
   furious: {
@@ -143,9 +131,6 @@ export const SHADOW_LOOKS: Record<ShadowLookName, ShadowLook> = {
     swell: 1,
     speed: 1.9,
     charge: 0.25,
-    bow: 0,
-    sink: 0,
-    wobble: 0.5,
     storm: 1,
   },
   sunken: {
@@ -170,9 +155,6 @@ export const SHADOW_LOOKS: Record<ShadowLookName, ShadowLook> = {
     swell: 1.15,
     speed: 0.9,
     charge: 0,
-    bow: 0,
-    sink: 0,
-    wobble: 0.5,
     // Below 0.6, so there is steady lightning but no flashes or thunder (see PoseidonShadow).
     storm: 0.55,
   },
