@@ -1,0 +1,180 @@
+/* Small screens: a strip above the message box. It takes its own space, so it covers no message. */
+.creature-popup {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 3rem 0.6rem 0.6rem;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  background: var(--surface-dock);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  animation: creature-popup-in 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.creature-popup__picture {
+  flex: 0 0 auto;
+  /* A fixed size, so the page does not jump when the picture arrives. */
+  width: 7.5rem;
+  height: 6rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--bg-abyss);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.creature-popup__picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.creature-popup__words {
+  min-width: 0;
+}
+
+.creature-popup__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent-gold-bright);
+}
+
+.creature-popup__caption {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.creature-popup__credit {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--focus-cyan);
+}
+
+.creature-popup__close {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.15rem;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.creature-popup__close:hover {
+  color: var(--text-primary);
+}
+
+.creature-popup__picture:focus-visible,
+.creature-popup__close:focus-visible,
+.creature-popup__credit:focus-visible,
+.creature-viewer__close:focus-visible {
+  outline: 2px solid var(--focus-cyan);
+  outline-offset: 2px;
+}
+
+/* Wide screens: a card in the space to the right of the 768px message column. */
+@media (min-width: 1280px) {
+  .creature-popup {
+    --side: calc(50vw - 384px);
+    --card: min(20rem, calc(var(--side) - 2rem));
+    position: fixed;
+    top: 5rem;
+    right: calc((var(--side) - var(--card)) / 2);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+    width: var(--card);
+    padding: 0.75rem;
+  }
+
+  /* Nothing sits below the card, so here it can take the shape of the picture. */
+  .creature-popup__picture {
+    width: 100%;
+    height: auto;
+    min-height: 6rem;
+  }
+
+  .creature-popup__picture img {
+    height: auto;
+    max-height: min(24rem, 50vh);
+  }
+
+  .creature-popup__words {
+    padding: 0 0.25rem 0.25rem;
+  }
+
+  .creature-popup__close {
+    top: 1rem;
+    right: 1rem;
+    background: rgba(4, 11, 20, 0.75);
+  }
+}
+
+/* A phone on its side has no room for both, and his words matter more. Not while the picture is
+   open large: that would hide it too, but still block the page. */
+@media (max-width: 1279px) and (max-height: 500px) {
+  .creature-popup:not(:has(dialog[open])) {
+    display: none;
+  }
+}
+
+/* The picture on its own, large. */
+.creature-viewer {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  cursor: zoom-out;
+}
+
+.creature-viewer::backdrop {
+  background: rgba(2, 6, 23, 0.88);
+}
+
+.creature-viewer img {
+  display: block;
+  max-width: 94vw;
+  max-height: calc(94vh - 4.5rem);
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+}
+
+.creature-viewer__close {
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-pill);
+  background: var(--surface-dock);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+@keyframes creature-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creature-popup {
+    animation: none;
+  }
+}
