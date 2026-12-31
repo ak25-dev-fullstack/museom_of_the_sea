@@ -135,6 +135,16 @@ const BY_TEXT: ReadonlyMap<string, ReplyVoice> = new Map(
   RECORDINGS.map((voice) => [recordedText(voice), voice]),
 );
 
+/**
+ * Whether a text is two recordings one after the other: an opening and an answer
+ * ("Greetings, mortal. I am Poseidon...").
+ */
+export function isTwoRecordings(text: string): boolean {
+  return Array.from(text.matchAll(/ /g)).some(
+    ({ index }) => BY_TEXT.has(text.slice(0, index)) && BY_TEXT.has(text.slice(index + 1)),
+  );
+}
+
 /** The reply with its recording, or unchanged when it has none. Call it once the text is final. */
 export function withRecording(reply: ChatReply): ChatReply {
   const voice = reply.mode === 'immersion' ? BY_TEXT.get(reply.text) : undefined;

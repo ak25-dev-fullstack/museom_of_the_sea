@@ -24,11 +24,10 @@ console.info(
   askClaude ? `AI fallback on (up to ${env.AI_DAILY_LIMIT} questions a day).` : 'AI fallback off.',
 );
 
-// The voice of the AI's answers is off unless AI_VOICE=true. Without the AI there is nothing to say.
-const speak =
-  askClaude && env.AI_VOICE
-    ? limitCharactersPerDay(createSpeak(env.ELEVENLABS_API_KEY), env.AI_VOICE_DAILY_CHARACTERS)
-    : null;
+// The voice of replies without a recording is off unless AI_VOICE=true.
+const speak = env.AI_VOICE
+  ? limitCharactersPerDay(createSpeak(env.ELEVENLABS_API_KEY), env.AI_VOICE_DAILY_CHARACTERS)
+  : null;
 console.info(
   speak
     ? `AI voice on (up to ${env.AI_VOICE_DAILY_CHARACTERS} characters a day).`

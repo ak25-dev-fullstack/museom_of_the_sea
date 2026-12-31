@@ -1,7 +1,7 @@
 /**
  * @module routes/voice
  *
- * `GET /api/voice/<id>.mp3`: a spoken AI answer (see ai/aiVoice.ts). The address
+ * `GET /api/voice/<id>.mp3`: a spoken reply (see ai/aiVoice.ts). The address
  * comes with the reply. Safari only plays audio from a server that can send
  * parts of a file, so this answers `Range` requests.
  */

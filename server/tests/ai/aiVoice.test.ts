@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ClipStore, limitCharactersPerDay, type Speak } from '../../src/ai/aiVoice.js';
+import {
+  ClipStore,
+  limitCharactersPerDay,
+  rememberSpeech,
+  type Speak,
+} from '../../src/ai/aiVoice.js';
 
 describe('limitCharactersPerDay', () => {
   it('speaks what fits in the day, and starts again the next UTC day', async () => {
@@ -13,6 +18,37 @@ describe('limitCharactersPerDay', () => {
 
     now = new Date('2026-12-29T00:00:01Z');
     expect(await limited('123456')).not.toBeNull();
+  });
+});
+
+describe('rememberSpeech', () => {
+  const speech = { audio: Buffer.from('mp3'), cues: [] };
+
+  it('speaks the same text once, also when it is asked for twice at once', async () => {
+    const speak = vi.fn<Speak>(async () => speech);
+    const remembered = rememberSpeech(speak);
+    expect(await Promise.all([remembered('a'), remembered('a')])).toEqual([speech, speech]);
+    expect(await remembered('a')).toBe(speech);
+    expect(speak).toHaveBeenCalledTimes(1);
+  });
+
+  it('tries again after a failure', async () => {
+    const speak = vi
+      .fn<Speak>()
+      .mockResolvedValueOnce(null)
+      .mockRejectedValueOnce(new Error('no'))
+      .mockResolvedValue(speech);
+    const remembered = rememberSpeech(speak);
+    expect(await remembered('a')).toBeNull();
+    await expect(remembered('a')).rejects.toThrow('no');
+    expect(await remembered('a')).toBe(speech);
+  });
+
+  it('forgets the oldest text when it is full', async () => {
+    const speak = vi.fn<Speak>(async () => speech);
+    const remembered = rememberSpeech(speak, 2);
+    for (const text of ['a', 'b', 'c', 'c', 'a']) await remembered(text);
+    expect(speak.mock.calls.flat()).toEqual(['a', 'b', 'c', 'a']);
   });
 });
 
