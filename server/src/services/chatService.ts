@@ -55,6 +55,7 @@ import { entriesNext, isOffered, shortName, suggestionFor, suggestNext } from '.
 import {
   ADDRESS_WORDS,
   FAMILY_ENTRIES,
+  FAMILY_TREE_PHRASES,
   INTRODUCTION_LEAD,
   SELF_REPLIES,
   SELF_QUESTION_FILLER,
@@ -225,15 +226,18 @@ const FAMILY_FILLER_WORDS: ReadonlySet<string> = new Set([
   'favourite',
   'favorite',
   ...['best', 'most', 'like', 'love', 'closest', 'many', 'all', 'called', 'names', 'name'],
+  ...['tree', 'members', 'show', 'see', 'open', 'want'],
 ]);
 
 /**
  * The entry for a question about Poseidon's family or animals ("Who is your
  * father?" -> 'god_kronos'), or null. Every word must be a family word or
- * filler, so "Who is your brother Hades?" is left to the search.
+ * filler, so "Who is your brother Hades?" is left to the search. "Family tree"
+ * on its own is about his.
  */
 export function familyEntryId(text: string): string | null {
-  if (!refersToPoseidon(text) && !namesPoseidon(text)) return null;
+  const asksForTree = FAMILY_TREE_PHRASES.includes(wholeMessage(text));
+  if (!asksForTree && !refersToPoseidon(text) && !namesPoseidon(text)) return null;
   let found: string | null = null;
   for (const token of tokenise(text)) {
     const id = FAMILY_ENTRIES[token];

@@ -5,11 +5,13 @@
  */
 
 import { useCallback, useRef, useState, type KeyboardEvent } from 'react';
+import type { FamilyTreeFocus } from '@museum/shared';
 import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/museumOfTheSea';
 import { MAX_MESSAGE_LENGTH } from '../utils/messageLimit';
 import CitationBox from './CitationBox';
 import CopyButton from './CopyButton';
+import FamilyTreeInvite from './FamilyTreeInvite';
 import Trident from './icons/Trident';
 import ReplyRecording from './ReplyRecording';
 import SpokenText from './SpokenText';
@@ -26,6 +28,8 @@ interface MessageBubbleProps {
   onDelete?: (messageId: string) => void;
   /** Called when the visitor clicks "Switch to Immersion Mode" on a fourth-wall reply in Learning Mode. */
   onSwitchToImmersion?: () => void;
+  /** Called when the visitor opens the family tree. Left out: replies never offer it. */
+  onOpenFamilyTree?: (focus: FamilyTreeFocus) => void;
   /** Called as a new reply appears word by word, so the feed can keep it in view. */
   onGrow?: () => void;
   /** Called with the message id once the whole reply is showing. */
@@ -60,6 +64,7 @@ export default function MessageBubble({
   onEdit,
   onDelete,
   onSwitchToImmersion,
+  onOpenFamilyTree,
   onGrow,
   onSpoken,
   onVoiceChange,
@@ -296,6 +301,14 @@ export default function MessageBubble({
           />
         ) : (
           <p className="poseidon-node-text">{message.text}</p>
+        )}
+
+        {message.familyTree && onOpenFamilyTree && (
+          <FamilyTreeInvite
+            focus={message.familyTree}
+            mode={message.mode}
+            onOpen={onOpenFamilyTree}
+          />
         )}
 
         {hasCitations && showCitations && message.citations && (

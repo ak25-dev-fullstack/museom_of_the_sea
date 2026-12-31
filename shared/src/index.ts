@@ -104,6 +104,32 @@ export interface ReplyVoice {
   cues: VoiceCue[];
 }
 
+/**
+ * Who Poseidon's family tree opens on: `everyone` for the whole tree, or one
+ * relative. Their stories are in `client/src/content/familyTree.ts`.
+ */
+export type FamilyTreeFocus =
+  | 'everyone'
+  | 'kronos'
+  | 'rhea'
+  | 'hestia'
+  | 'demeter'
+  | 'hera'
+  | 'hades'
+  | 'zeus'
+  | 'amphitrite'
+  | 'medusa'
+  | 'thoosa'
+  | 'aethra'
+  | 'triton'
+  | 'pegasus'
+  | 'polyphemus'
+  | 'theseus'
+  | 'athena'
+  | 'ares'
+  | 'apollo'
+  | 'artemis';
+
 /** Poseidon's answer to one visitor message. */
 export interface ChatReply {
   /** The mode this answer was written for. */
@@ -118,6 +144,8 @@ export interface ChatReply {
   citation: ChatCitation | null;
   /** Poseidon's recording of `text`. Immersion Mode only, and left out when there is none. */
   voice?: ReplyVoice;
+  /** Set when the visitor asked about his family: offer the family tree, opened on this relative. */
+  familyTree?: FamilyTreeFocus;
 }
 
 /**

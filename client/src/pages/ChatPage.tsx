@@ -8,11 +8,13 @@
  * unless there is nothing to lose.
  */
 import { useCallback, useState } from 'react';
+import type { FamilyTreeFocus } from '@museum/shared';
 import { unlockReplyPlayer } from '../audio/replyPlayer';
 import { StormAudio } from '../audio/stormAudio';
 import { chooseStormLevel } from '../audio/stormLevels';
 import ChatFeed from '../components/ChatFeed';
 import CommandDock from '../components/CommandDock';
+import FamilyTreeDialog from '../components/FamilyTreeDialog';
 import ModeSwitchModal from '../components/ModeSwitchModal';
 import Nav from '../components/Header';
 import NewAudienceModal from '../components/NewAudienceModal';
@@ -73,6 +75,8 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   const [visit, setVisit] = useState(0);
   const [hasDraft, setHasDraft] = useState(false);
   const [isConfirmingReset, setIsConfirmingReset] = useState(false);
+  /** Who the family tree is open on. Null while it is closed. */
+  const [treeFocus, setTreeFocus] = useState<FamilyTreeFocus | null>(null);
 
   function toggleVoice() {
     if (!voiceOn) unlockReplyPlayer();
@@ -216,6 +220,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           onEdit={editMessage}
           onDelete={deleteMessage}
           onSwitchToImmersion={() => handleRequestModeChange('immersion')}
+          onOpenFamilyTree={setTreeFocus}
           regeneration={regeneration}
           onRegenerate={regenerate}
           isLocked={showLocked}
@@ -267,6 +272,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
         onConfirm={startNewVisit}
         onCancel={() => setIsConfirmingReset(false)}
       />
+      <FamilyTreeDialog focus={treeFocus} mode={mode} onClose={() => setTreeFocus(null)} />
     </div>
   );
 }

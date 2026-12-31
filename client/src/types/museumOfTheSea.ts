@@ -1,4 +1,4 @@
-import type { ReplyKind, ReplyVoice } from '@museum/shared';
+import type { FamilyTreeFocus, ReplyKind, ReplyVoice } from '@museum/shared';
 
 export type ChatMode = 'learning' | 'immersion';
 
@@ -37,6 +37,8 @@ export interface ChatMessage {
   isSpoken?: boolean;
   /** The recording of this reply, if there is one. Only played while the voice is on. */
   voice?: ReplyVoice;
+  /** Set when the reply is about his family: who the family tree opens on. */
+  familyTree?: FamilyTreeFocus;
 }
 
 export interface TributeOffering {

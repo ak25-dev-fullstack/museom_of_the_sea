@@ -39,6 +39,7 @@ import {
   SessionStore,
 } from '../services/sessions.js';
 import { suggestNext } from '../services/suggestions.js';
+import { withFamilyTree } from '../services/familyTree.js';
 import { RECENT_LINES, varyLine } from '../services/lineVariants.js';
 import { applyLateInsult, applyOffering, applyPatience, toState } from '../services/patience.js';
 import { withRecording } from '../services/recordings.js';
@@ -228,9 +229,10 @@ export function createChatRouter(
         retry: canRegenerate ? { text, mode, entryId, previousEntryId: session.lastEntryId } : null,
       });
     }
+    const shownReply = withFamilyTree({ ...reply, text: varied.text }, text, entryId);
     const body: ChatResponse = {
       // Last, when the words are final: a voice must say exactly what is shown.
-      reply: await withAiVoice(withRecording({ ...reply, text: varied.text }), voice, aiVoice),
+      reply: await withAiVoice(withRecording(shownReply), voice, aiVoice),
       suggestions,
       sessionId: session.id,
       state: toState(patience),
@@ -275,7 +277,9 @@ export function createChatRouter(
         history: replaceReply(latest.history, missed.text, reply.text),
       });
     }
-    const spoken = reply && (await withAiVoice(reply, voice, aiVoice));
+    // The old answer came from the wrong entry, so only the question decides about the tree.
+    const shownReply = reply && withFamilyTree(reply, text, null);
+    const spoken = shownReply && (await withAiVoice(shownReply, voice, aiVoice));
     res.json({ reply: spoken } satisfies RegenerateResponse);
   });
 

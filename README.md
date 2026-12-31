@@ -50,6 +50,14 @@ Open http://localhost:3001. When hosted behind a proxy, also set `TRUST_PROXY=1`
 Conversations are kept in memory for 30 minutes and are never written to disk. With the AI on, a
 question the museum can't answer, or got wrong, is sent to Anthropic with the last few messages.
 
+## The family tree
+
+A question about Poseidon's family ("Show me your family tree", "Who is Athena?") gets a reply with
+a way into his family tree. `server/src/services/familyTree.ts` decides when, and who it opens on.
+The people and their stories are in `client/src/content/familyTree.ts`, and their pictures in
+`client/public/images/family-tree/`. The pictures are the project's own artwork or paintings in the
+public domain, with a credit on each card.
+
 ## Check it
 
 ```

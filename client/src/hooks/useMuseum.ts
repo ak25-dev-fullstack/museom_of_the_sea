@@ -214,6 +214,7 @@ export function useMuseumChat(voiceOn = false) {
         mode: activeMode,
         kind: reply.kind,
         citations: mapReplyCitations(reply.citation, activeMode),
+        familyTree: reply.familyTree,
         isFourthWall: activeMode === 'learning' && reply.kind === 'insult',
         isSpoken: !isCare,
       };
@@ -273,6 +274,7 @@ export function useMuseumChat(voiceOn = false) {
         mode: reply.mode,
         kind: reply.kind,
         citations: mapReplyCitations(reply.citation, reply.mode),
+        familyTree: reply.familyTree,
         isSpoken: true,
       };
       setMessages((prev) => prev.map((m) => (m.id === messageId ? better : m)));

@@ -53,3 +53,43 @@ describe('MessageBubble care reply', () => {
     expect(screen.getByText('116 123').tagName).toBe('STRONG');
   });
 });
+
+describe('MessageBubble family tree', () => {
+  afterEach(cleanup);
+
+  const reply = { id: '1', sender: 'poseidon', text: 'My niece.', timestamp: 1 } as const;
+
+  it('offers the whole tree, in the words of each mode', async () => {
+    const onOpen = vi.fn();
+    const { rerender } = render(
+      <MessageBubble
+        message={{ ...reply, mode: 'immersion', familyTree: 'everyone' }}
+        onOpenFamilyTree={onOpen}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'See my family' }));
+    expect(onOpen).toHaveBeenCalledWith('everyone');
+
+    rerender(
+      <MessageBubble
+        message={{ ...reply, mode: 'learning', familyTree: 'everyone' }}
+        onOpenFamilyTree={onOpen}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'See Poseidon’s family tree' })).toBeInTheDocument();
+  });
+
+  it('offers the tree opened on one relative', async () => {
+    const onOpen = vi.fn();
+    render(
+      <MessageBubble message={{ ...reply, familyTree: 'athena' }} onOpenFamilyTree={onOpen} />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'See Athena in the family tree' }));
+    expect(onOpen).toHaveBeenCalledWith('athena');
+  });
+
+  it('offers nothing with any other reply (guard)', () => {
+    render(<MessageBubble message={reply} onOpenFamilyTree={vi.fn()} />);
+    expect(screen.queryByRole('button', { name: /family/i })).not.toBeInTheDocument();
+  });
+});
