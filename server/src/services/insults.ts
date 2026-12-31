@@ -17,6 +17,7 @@
 /** Phrases that are rude on their own, whoever they are aimed at. */
 export const RUDE_PHRASES: readonly string[] = [
   'shut up', 'go away', 'get lost', 'i hate you', 'you suck', 'nobody cares', 'shut it',
+  'nobody likes you',
 ]; // prettier-ignore
 
 /** Rude in a statement ("Zeus is better than you"), fair in a question ("Is he stronger than you?"). */
@@ -44,7 +45,7 @@ const ASKING_WORDS: readonly string[] = ['who', 'what', 'which', 'why', 'how'];
 export const INSULT_WORDS: readonly string[] = [
   'boring', 'dumb', 'fake', 'fool', 'idiot', 'lame', 'loser', 'moron', 'pathetic', 'rubbish',
   'stupid', 'suck', 'sucks', 'trash', 'ugly', 'useless', 'weak', 'worthless', 'annoying',
-  'cringe', 'liar', 'coward',
+  'cringe', 'liar', 'coward', 'terrible',
 ]; // prettier-ignore
 
 /**
@@ -52,7 +53,7 @@ export const INSULT_WORDS: readonly string[] = [
  * Zeus?", "Are you fake?"). They count only in a statement ("You are weak").
  */
 export const DESCRIBING_WORDS: readonly string[] = [
-  'boring', 'fake', 'lame', 'weak', 'ugly', 'annoying',
+  'boring', 'fake', 'lame', 'weak', 'ugly', 'annoying', 'terrible',
 ]; // prettier-ignore
 
 /** Small words allowed between the aim and the insult word: "you are SO stupid". */
@@ -112,6 +113,9 @@ function insultAimedAtHim(words: readonly string[]): boolean {
     if (!INSULT_WORDS.includes(word)) continue;
     const asked = QUESTION_WORDS.includes(words[at - 1] ?? '');
     if (asked && DESCRIBING_WORDS.includes(word)) continue;
+    // "Tell me about your terrible storms" is about the storms, not about him.
+    const after = words[next + 1];
+    if (aim === 'your' && word === 'terrible' && after && !ALONE_WORDS.includes(after)) continue;
     return true;
   }
   return false;

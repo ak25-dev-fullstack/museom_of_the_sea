@@ -27,6 +27,9 @@ describe('isInsult', () => {
     'idiot',
     'hate you',
     'You are not a real god',
+    "You're a terrible god and nobody likes you.",
+    'You are terrible',
+    'Nobody likes you',
   ])('spots "%s"', (text) => {
     expect(isInsult(text)).toBe(true);
   });
@@ -50,6 +53,9 @@ describe('isInsult', () => {
     'Can you help me, I feel stupid',
     'Thank you, you are not boring at all',
     'Who cares about the ocean?',
+    'Tell me about your terrible storms',
+    'Are you terrible at chess?',
+    'What was the most terrible shipwreck?',
     'Why did Odysseus call Polyphemus a fool, do you know?',
   ])('leaves "%s" alone (guard)', (text) => {
     expect(isInsult(text)).toBe(false);
