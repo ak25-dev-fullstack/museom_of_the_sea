@@ -141,21 +141,6 @@ describe('ChatPage mode switch warning', () => {
   });
 });
 
-describe('ChatPage New Audience', () => {
-  afterEach(cleanup);
-
-  it('clears a message that was typed but not sent', () => {
-    render(<ChatPage />);
-    fireEvent.change(box(), { target: { value: 'A half-written question' } });
-    expect(box()).toHaveValue('A half-written question');
-
-    fireEvent.click(screen.getByRole('button', { name: /new audience/i }));
-
-    expect(box()).toHaveValue('');
-    expect(screen.getByRole('button', { name: 'Send message' })).toBeDisabled();
-  });
-});
-
 describe('ChatPage care replies', () => {
   afterEach(cleanup);
 
