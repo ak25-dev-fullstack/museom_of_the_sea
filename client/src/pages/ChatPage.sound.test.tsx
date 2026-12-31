@@ -48,6 +48,13 @@ describe('ChatPage storm sounds', () => {
   beforeEach(() => {
     // Replies show at once.
     vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    // jsdom has no dialogs. These open and close the New Audience warning.
+    HTMLDialogElement.prototype.showModal = function () {
+      this.open = true;
+    };
+    HTMLDialogElement.prototype.close = function () {
+      this.open = false;
+    };
     storm = new StormAudio();
     for (const method of ['start', 'setMuted', 'setLevel', 'setPaused', 'strike'] as const) {
       vi.spyOn(storm, method).mockImplementation(() => undefined);
@@ -73,6 +80,7 @@ describe('ChatPage storm sounds', () => {
     await waitFor(() => expect(storm.setLevel).toHaveBeenLastCalledWith('locked'));
 
     fireEvent.click(screen.getByRole('button', { name: /new audience/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start new conversation' }));
     expect(storm.setLevel).toHaveBeenLastCalledWith('calm');
   });
 

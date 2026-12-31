@@ -159,7 +159,10 @@
         "smith",
         "weapon",
         "thunderbolt",
-        "lipara"
+        "lipara",
+        "who made your trident",
+        "made the trident",
+        "forged the trident"
       ],
       "historicalContext": "Brontes (Thunder), Steropes (Lightning), and Arges (Bright) were three primordial one-eyed smiths, distinct from Homer's later pastoral Cyclopes such as Polyphemus. Freed from Tartarus by Zeus during the Titanomachy, they forged the thunderbolt for Zeus, the helmet of invisibility for Hades, and the trident for Poseidon. Later poetry by Callimachus still depicts them hammering away at their Lipara forge to build a drinking trough for Poseidon's sea horses, though another tradition credits the Telchines with crafting the trident.",
       "poseidonDialogue": "Three brothers, one eye each, and the finest hands ever to swing a hammer. The Elder Cyclopes forged my trident. Do not confuse them with my son Polyphemus. He is different blood.",
@@ -352,7 +355,9 @@
         "equal",
         "rivalry",
         "atlantis",
-        "aegina"
+        "aegina",
+        "god of the sky",
+        "sea instead of sky"
       ],
       "historicalContext": "Zeus (Roman Jupiter) freed Poseidon from Kronos, fought beside him against the Titans and Giants, and drew lots with Poseidon and Hades to split the cosmos into sky, sea, and underworld. Their relationship remained fiercely competitive: Poseidon joined Hera and Athena in a failed plot to bind Zeus, lost the island of Aegina to him, rivalled him for Thetis, and defied his ban on intervening in the Trojan War until Zeus sent Iris to force him back. Even so, Zeus respected Poseidon's pride enough to let him petrify the Phaeacian ship after they carried Odysseus home, while in Plato's Critias Zeus gathers the gods to punish Poseidon's corrupt island of Atlantis.",
       "poseidonDialogue": "Zeus and I shook lots in a bronze helmet. He drew the sky and I drew the sea, by chance and not by merit. Mortals call him king, but I am his equal in honour.",
@@ -1152,7 +1157,9 @@
         "phaeacians",
         "raft",
         "tiresias",
-        "oar"
+        "oar",
+        "hate odysseus",
+        "grudge"
       ],
       "historicalContext": "Odysseus (Roman Ulysses), king of Ithaca, is the hero of Homer's Odyssey, an epic about his ten-year journey home from the Trojan War. After he blinded the Cyclops Polyphemus and shouted out his own name, Polyphemus prayed to his father Poseidon, who kept Odysseus from home and later wrecked his raft with a storm. When the Phaeacians finally carried him to Ithaca, Poseidon turned their ship to stone. The prophet Tiresias told Odysseus to make peace with the god by carrying an oar inland, to people who had never seen the sea, and offering a sacrifice there.",
       "poseidonDialogue": "Odysseus. He blinded my son, sailed off laughing, and shouted his own name, so I knew whom to drown. I gave him ten years to regret it.",

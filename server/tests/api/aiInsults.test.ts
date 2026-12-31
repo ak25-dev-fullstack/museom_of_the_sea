@@ -88,6 +88,18 @@ describe('POST /api/chat with an insult only the AI spots', () => {
     }
   });
 
+  it('still counts when the insult loosely matches an entry', async () => {
+    const text = 'You smell like a rotten whale carcass on a hot beach';
+    expect((await visitor(null).say(text)).reply.kind).toBe('answer');
+    const { reply, state, suggestions, canRegenerate } = await visitor(async () => FLAGGED).say(
+      text,
+    );
+    expect(reply).toMatchObject({ kind: 'insult', text: INSULT_LINES.calm, citation: null });
+    expect(state.patience).toBe(66);
+    expect(suggestions).toEqual([]);
+    expect(canRegenerate).toBe(false);
+  });
+
   it('ignores the flag when the visitor asks again (guard)', async () => {
     const { say, regenerate } = visitor(async () => FLAGGED);
     await say('Who is Medusa?');

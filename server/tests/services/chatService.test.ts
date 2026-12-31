@@ -707,3 +707,69 @@ describe('respond: follow-ups', () => {
     );
   });
 });
+
+describe('loose matches', () => {
+  it.each([
+    'What are family dinners on Olympus like?',
+    'Whose side were you on in the Trojan War?',
+    'What happens if someone steals your trident?',
+    'How much of the Earth is covered by water?',
+    'My brother always gets more attention than me. Any advice?',
+    'What three things would you take to a desert island?',
+    'Write a short poem about a storm.',
+    'Hello, write a short poem about a storm.',
+    // They name an entry that does not answer them
+    'Does Amphitrite know about all of your affairs?',
+    'How do tsunamis form?',
+    'What were the Isthmian Games?',
+    'How can I tell you apart from Zeus in a statue?',
+    'Rate Zeus, Hades and yourself out of ten.',
+    'Why did you marry Aphrodite?',
+  ])('marks "%s", in both modes', (text) => {
+    for (const mode of ['learning', 'immersion'] as const) {
+      const answer = respond(text, mode);
+      expect(answer.reply.kind).toBe('answer');
+      expect(answer.isLoose).toBe(true);
+      expect(answer.reply).not.toHaveProperty('isLoose');
+    }
+  });
+
+  it.each([
+    'Was a salt water spring really the best gift you could think of?',
+    'What happened between you and Medusa?',
+    'Why do ocean tides happen?',
+    'The floating plastic island',
+    'What was the weather like when the Titanic sank?',
+    'What was the weather like when the Titanik sank?',
+    'Tell me about yourself',
+    'Who is Zeus?',
+    'How did you meet Amphitrite?',
+    'Who did Aphrodite marry?',
+    'Tell me about the Thera tsunami',
+    'Who is Poseidon?',
+  ])('does not mark "%s" (guard)', (text) => {
+    const answer = respond(text, 'immersion');
+    expect(answer.reply.kind).toBe('answer');
+    expect(answer).not.toHaveProperty('isLoose');
+  });
+
+  it('does not mark a follow-up about the last entry (guard)', () => {
+    const answer = respond('When did it sink?', 'learning', undefined, 'rms_titanic_solas_1912');
+    expect(answer.entryId).toBe('rms_titanic_solas_1912');
+    expect(answer).not.toHaveProperty('isLoose');
+  });
+});
+
+describe('questions that need his extra lines or another topic', () => {
+  it('tells of the plot against Zeus, and "Tell me more" does not repeat it', () => {
+    const answer = respond('Did you ever try to overthrow Zeus?', 'immersion');
+    expect(answer.reply.text).toContain('bind him in chains');
+    expect(answer.gaveMore).toBe(true);
+  });
+
+  it('leaves questions about real earthquakes to the search (guard)', () => {
+    expect(selfTopic('What caused the Lisbon earthquake?')).toBeNull();
+    expect(selfTopic('Did you cause the Lisbon earthquake?')).toBeNull();
+    expect(selfTopic('What causes earthquakes?')).toBeNull();
+  });
+});

@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent } from 'react';
 import type { Mood } from '@museum/shared';
+import { VISIT_COPY } from '../content/guide';
 import type { VoiceReturnPhase } from '../hooks/useMuseum';
 import type { ChatMode } from '../types/museumOfTheSea';
 import { MAX_MESSAGE_LENGTH } from '../utils/messageLimit';
@@ -17,6 +18,8 @@ interface CommandDockProps {
   isThinking: boolean;
   /** True while his reply is still appearing. The visitor can type, but not send yet. */
   isSpeaking?: boolean;
+  /** True while his voice is playing. Trying to send then gets a sharp answer. */
+  isVoicePlaying?: boolean;
   /** True while `state.lockedUntil` is still in the future. */
   isLocked?: boolean;
   /** Poseidon's mood, used for the dock's boiling water layer. */
@@ -29,6 +32,8 @@ interface CommandDockProps {
   isWrathBlackout?: boolean;
   /** Called with the trimmed text when the visitor submits a message. */
   onSend: (text: string) => void;
+  /** Told whether there is an unsent message. Pass a stable function, such as a state setter. */
+  onDraftChange?: (hasDraft: boolean) => void;
   /** Called when the visitor clicks the mode toggle button. */
   onRequestModeChange: (mode: ChatMode) => void;
 }
@@ -68,24 +73,40 @@ export default function CommandDock({
   mode,
   isThinking,
   isSpeaking = false,
+  isVoicePlaying = false,
   isLocked = false,
   mood = 'calm',
   voicePhase = 'idle',
   isWrathMode = false,
   isWrathBlackout = false,
   onSend,
+  onDraftChange,
   onRequestModeChange,
 }: CommandDockProps) {
   const [inputText, setInputText] = useState<string>('');
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const dockCardRef = useRef<HTMLDivElement | null>(null);
 
+  const waitingHintId = useId();
+  /** Counts the times he has started to speak, so the waiting lines take turns. */
+  const [speeches, setSpeeches] = useState(0);
+  const [wasPlaying, setWasPlaying] = useState(false);
+  /** True once the visitor has tried to send while he speaks. */
+  const [hasInterrupted, setHasInterrupted] = useState(false);
+  if (isVoicePlaying !== wasPlaying) {
+    setWasPlaying(isVoicePlaying);
+    setHasInterrupted(false);
+    if (isVoicePlaying) setSpeeches(speeches + 1);
+  }
+
   const isLearning = mode === 'learning';
   const hasText = inputText.trim().length > 0;
   const dockUnavailable = isWrathBlackout || voicePhase !== 'idle';
   const dockSubmerged = isWrathBlackout || voicePhase === 'consecrating';
   const isVoiceBlocked = isThinking || dockUnavailable;
-  const canSend = hasText && !isVoiceBlocked && !isSpeaking;
+  const canSend = hasText && !isVoiceBlocked && !isSpeaking && !isVoicePlaying;
+  const wouldInterrupt = hasText && !isVoiceBlocked && isVoicePlaying;
+  const waitingLine = VISIT_COPY.waiting[Math.max(0, speeches - 1) % VISIT_COPY.waiting.length];
   const sealCopy = isLocked
     ? 'The abyss has swallowed your voice'
     : voicePhase === 'consecrating'
@@ -121,7 +142,12 @@ export default function CommandDock({
     if (!isVoiceBlocked) textareaRef.current?.focus();
   }, [isVoiceBlocked]);
 
+  useEffect(() => {
+    onDraftChange?.(hasText);
+  }, [hasText, onDraftChange]);
+
   function handleSendMessage() {
+    if (wouldInterrupt) setHasInterrupted(true);
     if (!canSend) return;
 
     onSend(inputText.trim());
@@ -178,7 +204,19 @@ export default function CommandDock({
           ))}
         </div>
 
-        {sealCopy && (
+        {/* There as soon as he speaks, because screen readers only announce changes to a status they know. */}
+        {isVoicePlaying && (
+          <span className="visually-hidden" role="status">
+            {hasInterrupted && `${VISIT_COPY.interrupted} ${VISIT_COPY.waitingHint}`}
+          </span>
+        )}
+        {hasInterrupted && (
+          <p className="voice-swallow-seal voice-interrupted" aria-hidden="true">
+            {VISIT_COPY.interrupted}
+          </p>
+        )}
+
+        {sealCopy && !hasInterrupted && (
           <p className="voice-swallow-seal" role="status" aria-live="polite" aria-atomic="true">
             {sealCopy}
           </p>
@@ -225,14 +263,22 @@ export default function CommandDock({
                       : 'The abyss has swallowed your voice...'
                     : isLocked
                       ? 'Offer an apology, or speak if you need help...'
-                      : isLearning
-                        ? 'Ask about Greek myth or marine science...'
-                        : 'Speak to Poseidon...'
+                      : isVoicePlaying
+                        ? waitingLine
+                        : isLearning
+                          ? 'Ask about Greek myth or marine science...'
+                          : 'Speak to Poseidon...'
                 }
                 readOnly={isThinking}
                 disabled={dockUnavailable}
                 aria-label="Message Poseidon"
+                aria-describedby={isVoicePlaying ? waitingHintId : undefined}
               />
+              {isVoicePlaying && (
+                <span id={waitingHintId} hidden>
+                  {VISIT_COPY.waitingHint}
+                </span>
+              )}
             </div>
 
             {/* Right Slot: Optical Centred Send Button */}
@@ -240,7 +286,9 @@ export default function CommandDock({
               <button
                 type="button"
                 className={`dock-send-btn${canSend ? ' dock-send-btn-active' : ''}`}
-                disabled={!canSend}
+                disabled={!canSend && !wouldInterrupt}
+                aria-disabled={wouldInterrupt || undefined}
+                aria-describedby={wouldInterrupt ? waitingHintId : undefined}
                 onClick={handleSendMessage}
                 title="Send message"
                 aria-label="Send message"

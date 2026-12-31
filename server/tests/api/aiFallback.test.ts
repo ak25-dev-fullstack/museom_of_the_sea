@@ -62,3 +62,73 @@ describe('POST /api/chat with the AI fallback', () => {
     expect(res.body.reply.kind).toBe('notFound');
   });
 });
+
+describe('POST /api/chat with a loose match', () => {
+  const POEM = 'Write a short poem about a storm.'; // finds Aeolus, only for "storm"
+
+  function visitor(ask: AskClaude | null, mode = 'immersion') {
+    const app = createApp(ask ? { askClaude: ask } : {});
+    let sessionId: string | undefined;
+    return async (text: string) => {
+      const { body } = await request(app).post('/api/chat').send({ text, mode, sessionId });
+      sessionId = body.sessionId;
+      return body;
+    };
+  }
+
+  it('gives the AI answer, and does not remember the entry', async () => {
+    const ask = vi.fn<AskClaude>(async () => ({ onTopic: true, answer: 'Waves rise.' }));
+    const say = visitor(ask);
+    await say('Who is Medusa?');
+    expect(ask).not.toHaveBeenCalled();
+    const { reply, suggestions } = await say(POEM);
+    expect(reply).toMatchObject({ kind: 'ai', text: 'Waves rise.' });
+    expect(suggestions).toEqual((await visitor(null)('Why is the ocean blue?')).suggestions);
+    await say('Do you like it?');
+    expect(ask.mock.calls[1]![0].lastEntry?.title).toContain('Medusa');
+  });
+
+  it('says "not found" when the AI finds it off topic', async () => {
+    const say = visitor(async () => ({ onTopic: false, answer: 'No poems.' }));
+    const { reply } = await say(POEM);
+    expect(reply.kind).toBe('notFound');
+    expect(reply.voice.src).toContain('/not-found-');
+  });
+
+  it.each([
+    ['the AI is off', null],
+    ['the AI has no answer', async () => null],
+    [
+      'the AI fails',
+      async () => {
+        throw new Error('network down');
+      },
+    ],
+    ['the answer is empty', async () => ({ onTopic: true, answer: '' })],
+  ] as [string, AskClaude | null][])(
+    'keeps the entry and its recording when %s',
+    async (_, ask) => {
+      const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const { reply } = await visitor(ask)(POEM);
+      expect(reply.kind).toBe('answer');
+      expect(reply.voice.src).toContain('/god_aeolus.mp3');
+      error.mockRestore();
+    },
+  );
+
+  it('remembers the entry when it was kept', async () => {
+    const ask = vi.fn<AskClaude>(async () => null);
+    const say = visitor(ask);
+    await say(POEM);
+    await say('Do you like it?');
+    expect(ask.mock.calls[1]![0].lastEntry?.title).toContain('Aeolus');
+  });
+
+  it('never asks the AI during a lockout (guard)', async () => {
+    const ask = vi.fn<AskClaude>(async () => ({ onTopic: true, answer: 'Waves rise.' }));
+    const say = visitor(ask);
+    for (let i = 0; i < 3; i++) await say('You are stupid');
+    expect((await say(POEM)).reply.kind).toBe('locked');
+    expect(ask).not.toHaveBeenCalled();
+  });
+});

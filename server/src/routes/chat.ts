@@ -2,7 +2,7 @@
  * @module routes/chat
  *
  * `POST /api/chat`: the visitor sends a message and gets Poseidon's reply.
- * When no entry answers, the AI fallback may (see ai/aiFallback.ts).
+ * When no entry answers the question well, the AI fallback may (see ai/aiFallback.ts).
  * `POST /api/chat/regenerate`: the last answer was not what the visitor asked,
  * so Claude answers that question instead. Only when the AI fallback is on.
  * `POST /api/chat/offering`: the visitor picks an offering, which ends a lockout.
@@ -22,6 +22,7 @@ import type {
 } from '@museum/shared';
 import { HttpError } from '../errors.js';
 import {
+  getSearchIndex,
   isApology,
   lastEntryFacts,
   namesEntry,
@@ -37,6 +38,7 @@ import {
   SESSION_ID_PATTERN,
   SessionStore,
 } from '../services/sessions.js';
+import { suggestNext } from '../services/suggestions.js';
 import { RECENT_LINES, varyLine } from '../services/lineVariants.js';
 import { applyLateInsult, applyOffering, applyPatience, toState } from '../services/patience.js';
 import { withRecording } from '../services/recordings.js';
@@ -167,13 +169,20 @@ export function createChatRouter(
     const answer = respond(text, mode, undefined, session.lastEntryId, random, hadMore, told);
     const result = applyPatience(session.patience, answer.reply, mode, Date.now(), isApology(text));
     const locked = result.reply.kind === 'locked';
+    // What to remember of the entry. A locked Poseidon refuses to answer, so the visitor was not told.
+    const shown = locked
+      ? {}
+      : {
+          lastEntryId: answer.entryId ?? session.lastEntryId,
+          hadMoreOf: answer.gaveMore ? answer.entryId : session.hadMoreOf,
+          toldEntryIds: addTold(answer.startsAgain ? [] : told, answer.entryId),
+        };
+    // Claude may answer instead of a loose match, so that entry is remembered only if it is shown.
+    const mayBeReplaced = askClaude !== null && answer.isLoose === true && !locked;
     // Saved before Claude is asked, so a message sent meanwhile is not overwritten.
     sessions.save({
       ...session,
-      lastEntryId: locked ? session.lastEntryId : (answer.entryId ?? session.lastEntryId),
-      hadMoreOf: answer.gaveMore && !locked ? answer.entryId : session.hadMoreOf,
-      // A locked Poseidon refuses to answer, so the visitor was not told.
-      toldEntryIds: locked ? told : addTold(answer.startsAgain ? [] : told, answer.entryId),
+      ...(mayBeReplaced ? {} : shown),
       patience: result.patience,
       retry: null,
     });
@@ -182,7 +191,10 @@ export function createChatRouter(
       { reply: result.reply, suggestions: locked ? [] : answer.suggestions },
       { text, mode, history: session.history, lastEntry: lastEntryFacts(session.lastEntryId) },
       askClaude,
+      answer.isLoose,
     );
+    const isReplaced = mayBeReplaced && answered.reply.kind !== 'answer';
+    const entryId = isReplaced ? null : answer.entryId;
     // Read the session again: another message may have changed it meanwhile.
     const latest = sessions.get(session.id);
     // An insult the word lists missed and Claude spotted.
@@ -195,7 +207,8 @@ export function createChatRouter(
           Date.now(),
         )
       : { reply: answered.reply, patience: result.patience };
-    const suggestions = lateInsult ? [] : answered.suggestions;
+    const next = isReplaced ? suggestNext(reply, null, getSearchIndex()) : answered.suggestions;
+    const suggestions = lateInsult ? [] : next;
     const varied = varyLine(reply.text, session.recentLines, random);
     // Museum answers can miss the question. A surprise has no question to miss.
     const canRegenerate =
@@ -206,14 +219,13 @@ export function createChatRouter(
     if (reply.kind !== 'care') {
       sessions.save({
         ...latest,
+        ...(mayBeReplaced && !isReplaced ? shown : {}),
         patience: lateInsult ? patience : latest.patience,
         history: addTurns(latest.history, text, varied.text),
         recentLines: varied.line
           ? [...latest.recentLines, varied.line].slice(-RECENT_LINES)
           : latest.recentLines,
-        retry: canRegenerate
-          ? { text, mode, entryId: answer.entryId, previousEntryId: session.lastEntryId }
-          : null,
+        retry: canRegenerate ? { text, mode, entryId, previousEntryId: session.lastEntryId } : null,
       });
     }
     const body: ChatResponse = {

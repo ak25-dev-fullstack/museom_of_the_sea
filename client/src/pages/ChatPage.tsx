@@ -4,7 +4,8 @@
  * The conversation with the guide. Chat state comes from `useMuseumChat`,
  * which sends questions to `/api/chat`. Switching mode asks for confirmation
  * first (ModeSwitchModal) unless the visitor chose "Don't ask again" for
- * that direction this visit.
+ * that direction this visit. New Audience asks first too (NewAudienceModal),
+ * unless there is nothing to lose.
  */
 import { useCallback, useState } from 'react';
 import { unlockReplyPlayer } from '../audio/replyPlayer';
@@ -14,6 +15,7 @@ import ChatFeed from '../components/ChatFeed';
 import CommandDock from '../components/CommandDock';
 import ModeSwitchModal from '../components/ModeSwitchModal';
 import Nav from '../components/Header';
+import NewAudienceModal from '../components/NewAudienceModal';
 import { PoseidonMoodBackdrop } from '../components/PoseidonMoodBackdrop';
 import { WrathBlackout } from '../components/PoseidonRitual';
 import { PoseidonShadow } from '../components/PoseidonShadow';
@@ -69,6 +71,8 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   } = useMuseumChat(voiceOn);
   const [pendingMode, setPendingMode] = useState<ChatMode | null>(null);
   const [visit, setVisit] = useState(0);
+  const [hasDraft, setHasDraft] = useState(false);
+  const [isConfirmingReset, setIsConfirmingReset] = useState(false);
 
   function toggleVoice() {
     if (!voiceOn) unlockReplyPlayer();
@@ -92,8 +96,11 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   const handleSpoken = useCallback((id: string) => {
     setSpokenIds((ids) => (ids.has(id) ? ids : new Set(ids).add(id)));
   }, []);
-  // The next question waits until the whole answer is showing.
-  const isSpeaking = messages.some((m) => m.isSpoken && !spokenIds.has(m.id));
+  /** True while his voice is playing. Stays false for a care reply, so that one blocks nothing. */
+  const [isVoicePlaying, setIsVoicePlaying] = useState(false);
+  // The next question waits until the whole answer is showing, and until he has finished saying it.
+  const isAppearing = messages.some((m) => m.isSpoken && !spokenIds.has(m.id));
+  const isSpeaking = isAppearing || isVoicePlaying;
 
   /** Turns his voice off too, so he doesn't start speaking on the way back to Immersion Mode. */
   function changeMode(newMode: ChatMode) {
@@ -119,6 +126,16 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   }
 
   function handleNewAudience() {
+    // A fresh conversation holds only the opening greeting.
+    if (messages.length > 1 || hasDraft) {
+      setIsConfirmingReset(true);
+      return;
+    }
+    startNewVisit();
+  }
+
+  function startNewVisit() {
+    setIsConfirmingReset(false);
     clearSkipModeSwitchWarning();
     resetChat();
     setVisit((n) => n + 1);
@@ -210,6 +227,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           isThinking={isThinking}
           isSpeaking={isSpeaking}
           onSpoken={handleSpoken}
+          onVoiceChange={setIsVoicePlaying}
           speakingId={voiceOn ? (newest?.id ?? null) : null}
         />
       </div>
@@ -226,12 +244,14 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           mode={mode}
           isThinking={isThinking}
           isSpeaking={isSpeaking}
+          isVoicePlaying={isVoicePlaying}
           isLocked={showLocked}
           mood={shownMood}
           voicePhase={voicePhase}
           isWrathMode={showWrath}
           isWrathBlackout={isWrathBlackout}
           onSend={sendMessage}
+          onDraftChange={setHasDraft}
           onRequestModeChange={handleRequestModeChange}
         />
       </footer>
@@ -241,6 +261,11 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
         targetMode={pendingMode ?? 'learning'}
         onConfirm={handleConfirmModeSwitch}
         onCancel={() => setPendingMode(null)}
+      />
+      <NewAudienceModal
+        isOpen={isConfirmingReset}
+        onConfirm={startNewVisit}
+        onCancel={() => setIsConfirmingReset(false)}
       />
     </div>
   );
