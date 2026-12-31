@@ -14,18 +14,25 @@ import type { StormLevel } from '../audio/stormLevels';
  * @param storm - The storm started on the intro, so it carries on without a break.
  * @param level - How angry the storm sounds, from `chooseStormLevel`.
  * @param startsOn - Whether the visitor left the sound on in the intro.
+ * @param isHeld - Whether to hold the storm, while a song plays.
  * @returns Whether the sound is on, and a function that turns it on or off.
  */
-export function useStormSound(storm: StormAudio, level: StormLevel, startsOn: boolean) {
+export function useStormSound(
+  storm: StormAudio,
+  level: StormLevel,
+  startsOn: boolean,
+  isHeld = false,
+) {
   const [soundOn, setSoundOn] = useState(startsOn);
 
   useEffect(() => storm.setLevel(level), [storm, level]);
 
   useEffect(() => {
-    const update = () => storm.setPaused(document.hidden);
+    const update = () => storm.setPaused(document.hidden || isHeld);
+    update();
     document.addEventListener('visibilitychange', update);
     return () => document.removeEventListener('visibilitychange', update);
-  }, [storm]);
+  }, [storm, isHeld]);
 
   /** Must be called from a click, because browsers only allow sound after one. */
   function toggleSound() {

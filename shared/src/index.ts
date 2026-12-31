@@ -104,6 +104,14 @@ export interface ReplyVoice {
   cues: VoiceCue[];
 }
 
+/** A song that plays with a reply, from its official YouTube video. */
+export interface ReplySong {
+  title: string;
+  artist: string;
+  /** The id in the video's address: youtube.com/watch?v=<id>. */
+  youtubeId: string;
+}
+
 /** Poseidon's answer to one visitor message. */
 export interface ChatReply {
   /** The mode this answer was written for. */
@@ -118,6 +126,8 @@ export interface ChatReply {
   citation: ChatCitation | null;
   /** Poseidon's recording of `text`. Immersion Mode only, and left out when there is none. */
   voice?: ReplyVoice;
+  /** Only when he was asked about music, in Immersion Mode: his favourite song. */
+  song?: ReplySong;
 }
 
 /**

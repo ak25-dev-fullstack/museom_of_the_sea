@@ -15,6 +15,7 @@ import {
   MORE_INSULT_LINES,
   MORE_SMALL_TALK,
 } from '../../src/services/lineVariants.js';
+import { FAVOURITE_SONG_TEXT } from '../../src/services/music.js';
 import {
   APOLOGY_HINT,
   INSULT_LINES,
@@ -79,6 +80,7 @@ describe('RECORDINGS', () => {
     PARDON_TEXT.immersion,
     NO_PARDON_TEXT.immersion,
     CARE_TEXT.grief.immersion,
+    FAVOURITE_SONG_TEXT,
     // Openings, said before an answer
     INTRODUCTION_LEAD.immersion,
     ...immersion(SMALL_TALK_LEADS),
@@ -156,6 +158,7 @@ describe('POST /api/chat with recordings', () => {
     ['Tell me about the Exxon Valdez', 'exxon_valdez_oil_spill_1989'],
     ['How old are you?', 'self-age'],
     ['What can I ask you?', 'help-what-can-i-ask'],
+    ['What music do you like?', 'favourite-song'],
     // Test questions that used to get another recording (B-68)
     ['Why did you hate Odysseus so much?', 'odysseus'],
     ['How did you become god of the sea instead of the sky?', 'god_zeus'],
