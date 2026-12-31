@@ -6,9 +6,9 @@
  *
  * A recording belongs to an entry's `poseidonDialogue`, its `poseidonMore` or one
  * of his lines, not to a question: every question that gets those words gets it.
- * A reply with other words in it ("Greetings, mortal. I am Poseidon...") has
- * none, so the voice never says something else than the text. The openings
- * (`opening-*.json`) are recorded for when the two can be sent together.
+ * A reply with other words in it has none, so the voice never says something else
+ * than the text. An opening (`opening-*.json`) and an answer ("Greetings, mortal.
+ * I am Poseidon...") are joined into one recording, served by `routes/voice.ts`.
  *
  * To add one: put the audio in that folder and its phrases in a JSON file in
  * `server/src/data/recordings/`, which is read when the server starts. The first
@@ -16,9 +16,14 @@
  * or remove its recording (a test checks this).
  */
 import { readdirSync, readFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import type { ChatReply, ReplyVoice, VoiceCue } from '@museum/shared';
+import { FRAME_SECONDS, joinFrames, readFrames, type Frames } from './joinRecordings.js';
 
 const FOLDER = '/audio/poseidon/replies';
+
+/** The audio files. The page loads single recordings from here itself. */
+const AUDIO_FOLDER = new URL(`../../../client/public${FOLDER}/`, import.meta.url);
 
 const DATA_FOLDER = new URL('../data/recordings/', import.meta.url);
 
@@ -135,8 +140,128 @@ const BY_TEXT: ReadonlyMap<string, ReplyVoice> = new Map(
   RECORDINGS.map((voice) => [recordedText(voice), voice]),
 );
 
+/** The name of a recording: its file without the folder and ".mp3". */
+const nameOf = (voice: ReplyVoice): string => basename(voice.src, '.mp3');
+
+const BY_NAME: ReadonlyMap<string, ReplyVoice> = new Map(
+  RECORDINGS.map((voice) => [nameOf(voice), voice]),
+);
+
+/** Two recordings that are heard one after the other. */
+type Pair = readonly [first: ReplyVoice, second: ReplyVoice];
+
+/** The opening and the answer a text is made of, or null when it is not two recordings. */
+function findPair(text: string): Pair | null {
+  for (const { index } of text.matchAll(/ /g)) {
+    const first = BY_TEXT.get(text.slice(0, index));
+    const second = first && BY_TEXT.get(text.slice(index + 1));
+    if (second) return [first, second];
+  }
+  return null;
+}
+
+/**
+ * Whether a text is two recordings one after the other: an opening and an answer
+ * ("Greetings, mortal. I am Poseidon...").
+ */
+export function isTwoRecordings(text: string): boolean {
+  return findPair(text) !== null;
+}
+
+/** Silence he leaves between an opening and an answer, about as long as between two sentences. */
+const PAUSE_SECONDS = 0.5;
+
+/** Stands between the two names in the address of a joined recording. */
+const JOINT = '--';
+
+const readRecording = (voice: ReplyVoice): Frames =>
+  readFrames(readFileSync(new URL(nameOf(voice) + '.mp3', AUDIO_FOLDER)));
+
+/**
+ * How many silent frames go between two recordings. The silence they already have
+ * at the end and the start counts too. There is always one, so the first can fade out.
+ */
+function silentFramesBetween([first, second]: Pair, firstFrames: number): number {
+  const silenceAfter = firstFrames * FRAME_SECONDS - (first.cues.at(-1)?.end ?? 0);
+  const silenceBefore = second.cues[0]?.start ?? 0;
+  const missing = PAUSE_SECONDS - silenceAfter - silenceBefore;
+  return Math.max(1, Math.round(missing / FRAME_SECONDS));
+}
+
+/** The voice of each pair that was asked for. Small: only an address and the times. */
+const joinedVoices = new Map<string, ReplyVoice>();
+
+/** One recording that says a pair, with the times of the second part moved to match. */
+function joinVoices(pair: Pair): ReplyVoice {
+  const [first, second] = pair;
+  const name = nameOf(first) + JOINT + nameOf(second);
+  let voice = joinedVoices.get(name);
+  if (!voice) {
+    const { count } = readRecording(first);
+    const shift = (count + silentFramesBetween(pair, count)) * FRAME_SECONDS;
+    const move = (seconds: number) => Number((seconds + shift).toFixed(3));
+    voice = {
+      src: `/api/voice/${name}.mp3`,
+      cues: [
+        ...first.cues,
+        ...second.cues.map((cue) => ({ ...cue, start: move(cue.start), end: move(cue.end) })),
+      ],
+    };
+    joinedVoices.set(name, voice);
+  }
+  return voice;
+}
+
+/** How many joined files are kept in memory. They are a few hundred KB each. */
+const MAX_JOINED_FILES = 50;
+
+const joinedFiles = new Map<string, Buffer>();
+
+/**
+ * The audio of a joined recording, by the name in its address
+ * ("opening-greeting--god_zeus"). It is made the first time and then kept. The
+ * oldest go first, and are made again when somebody asks.
+ *
+ * @returns The MP3 file, or undefined when the name is not two recordings.
+ */
+export function getJoinedRecording(name: string): Buffer | undefined {
+  const known = joinedFiles.get(name);
+  if (known) return known;
+  // Only names from the list are used, so an address can't reach any other file.
+  const [first, second, ...rest] = name.split(JOINT).map((part) => BY_NAME.get(part));
+  if (!first || !second || rest.length > 0) return undefined;
+
+  const start = readRecording(first);
+  const audio = joinFrames(
+    start,
+    silentFramesBetween([first, second], start.count),
+    readRecording(second),
+  );
+  joinedFiles.set(name, audio);
+  for (const oldest of joinedFiles.keys()) {
+    if (joinedFiles.size <= MAX_JOINED_FILES) break;
+    joinedFiles.delete(oldest);
+  }
+  return audio;
+}
+
+/** The recording that says a text, joined from two when needed. */
+function findVoice(text: string): ReplyVoice | undefined {
+  const voice = BY_TEXT.get(text);
+  if (voice) return voice;
+  const pair = findPair(text);
+  if (!pair) return undefined;
+  try {
+    return joinVoices(pair);
+  } catch (error) {
+    // The visitor still gets the text.
+    console.error('Joining two recordings failed:', error);
+    return undefined;
+  }
+}
+
 /** The reply with its recording, or unchanged when it has none. Call it once the text is final. */
 export function withRecording(reply: ChatReply): ChatReply {
-  const voice = reply.mode === 'immersion' ? BY_TEXT.get(reply.text) : undefined;
+  const voice = reply.mode === 'immersion' ? findVoice(reply.text) : undefined;
   return voice ? { ...reply, voice } : reply;
 }

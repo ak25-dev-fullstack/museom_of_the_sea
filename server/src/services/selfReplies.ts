@@ -64,6 +64,29 @@ export const SELF_TOPIC_WORDS: Readonly<Record<SelfTopic, readonly string[]>> = 
   names: ['name', 'called'],
 };
 
+/**
+ * Questions about himself that need more than one topic word, or a word that
+ * is a museum name too: "How do you make an earthquake?". Each has a list of
+ * words that must all be there, and they win over SELF_TOPIC_WORDS.
+ */
+export const SELF_QUESTIONS: readonly { topic: SelfTopic; words: readonly string[] }[] = [
+  { topic: 'domain', words: ['earth', 'shaker'] },
+  { topic: 'domain', words: ['earthshaker'] },
+  { topic: 'domain', words: ['earthquake'] },
+  { topic: 'domain', words: ['earthquakes'] },
+  { topic: 'names', words: ['same', 'neptune'] },
+  // "Which of your children is your favourite?" asks for a favourite, not how many.
+  { topic: 'favourite', words: ['children', 'favourite'] },
+  { topic: 'favourite', words: ['children', 'favorite'] },
+  { topic: 'favourite', words: ['kids', 'favourite'] },
+  { topic: 'favourite', words: ['kids', 'favorite'] },
+];
+
+/** Words that may stand next to the words of a self question: "MAKE an earthquake". */
+export const SELF_QUESTION_FILLER: readonly string[] = [
+  'make', 'create', 'cause', 'start', 'same', 'person', 'known',
+]; // prettier-ignore
+
 /** Poseidon's reply for each topic. Awaiting content owner approval. */
 export const SELF_REPLIES: Readonly<Record<SelfTopic, ModeLines>> = {
   children: {

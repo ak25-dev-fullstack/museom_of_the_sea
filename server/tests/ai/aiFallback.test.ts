@@ -8,6 +8,7 @@ import {
   type AskClaude,
 } from '../../src/ai/aiFallback.js';
 import { respond } from '../../src/services/chatService.js';
+import { INSULT_TEXT } from '../../src/services/insults.js';
 
 const notFound = respond('Why is the ocean blue?', 'learning');
 const question = { text: 'Why is the ocean blue?', mode: 'learning' as const };
@@ -18,6 +19,14 @@ describe('parseAiAnswer', () => {
       onTopic: true,
       answer: 'Deep.',
     });
+  });
+
+  it('counts only a real true as an insult', () => {
+    const answer = { onTopic: false, answer: '' };
+    expect(parseAiAnswer({ ...answer, insult: true })?.insult).toBe(true);
+    for (const insult of [false, 'true', 1, null]) {
+      expect(parseAiAnswer({ ...answer, insult })).toEqual(answer);
+    }
   });
 
   it.each([null, 'text', {}, { onTopic: 'yes', answer: 'x' }, { onTopic: true }])(
@@ -39,6 +48,13 @@ describe('aiReply', () => {
       matched: false,
       citation: null,
     });
+  });
+
+  it("gives the museum's insult line for an insult, not Claude's words", () => {
+    const answer = { onTopic: true, answer: 'How rude!', insult: true };
+    for (const mode of ['learning', 'immersion'] as const) {
+      expect(aiReply(answer, mode)).toMatchObject({ kind: 'insult', text: INSULT_TEXT[mode] });
+    }
   });
 
   it('shows nothing for off-topic, empty or too-long answers', () => {

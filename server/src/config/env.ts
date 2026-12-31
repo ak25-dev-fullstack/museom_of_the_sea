@@ -26,7 +26,7 @@ export interface Env {
   AI_FALLBACK: boolean;
   /** Most questions sent to Claude per UTC day. */
   AI_DAILY_LIMIT: number;
-  /** True only when `AI_VOICE=true`: ElevenLabs speaks the AI's answers. */
+  /** True only when `AI_VOICE=true`: ElevenLabs speaks the replies that have no recording. */
   AI_VOICE: boolean;
   /** Empty when it is not set. Needed for AI_VOICE. */
   ELEVENLABS_API_KEY: string;

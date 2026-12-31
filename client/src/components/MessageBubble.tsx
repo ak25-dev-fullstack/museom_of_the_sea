@@ -30,6 +30,8 @@ interface MessageBubbleProps {
   onGrow?: () => void;
   /** Called with the message id once the whole reply is showing. */
   onSpoken?: (messageId: string) => void;
+  /** Called when his voice starts and stops, but never for a care reply. Must be stable. */
+  onVoiceChange?: (isPlaying: boolean) => void;
   /** Called when the visitor says the reply is not what they asked. Left out: no button. */
   onRegenerate?: () => void;
   /** True when the visitor asked for a better reply and there was none. */
@@ -60,6 +62,7 @@ export default function MessageBubble({
   onSwitchToImmersion,
   onGrow,
   onSpoken,
+  onVoiceChange,
   onRegenerate,
   hasNoBetterReply = false,
   isVoiceOn = false,
@@ -282,12 +285,14 @@ export default function MessageBubble({
       </div>
 
       <div className="poseidon-node-body">
-        {message.isSpoken ? (
+        {/* The greeting and the error line show at once, unless he is saying them. */}
+        {message.isSpoken || (isVoiceOn && message.voice) ? (
           <SpokenText
             text={message.text}
             voice={isVoiceOn ? message.voice : null}
             onGrow={onGrow}
             onDone={handleSpoken}
+            onVoiceChange={onVoiceChange}
           />
         ) : (
           <p className="poseidon-node-text">{message.text}</p>

@@ -50,12 +50,14 @@ interface ChatFeedProps {
   consecratingOffering?: OfferingItem | null;
   /** True while a reply is on its way, so the live region can announce it. */
   isThinking?: boolean;
-  /** True while a reply is still appearing word by word. */
+  /** True while a reply is still appearing word by word, or Poseidon is saying it. */
   isSpeaking?: boolean;
   /** The reply Poseidon speaks, if it has a recording. Null while his voice is off. */
   speakingId?: string | null;
   /** Called with a message id once the whole reply is showing. */
   onSpoken?: (messageId: string) => void;
+  /** Called when his voice starts and stops, but never for a care reply. Must be stable. */
+  onVoiceChange?: (isPlaying: boolean) => void;
 }
 
 export default function ChatFeed({
@@ -76,6 +78,7 @@ export default function ChatFeed({
   isSpeaking = false,
   speakingId = null,
   onSpoken,
+  onVoiceChange,
 }: ChatFeedProps) {
   const feedRef = useRef<HTMLElement>(null);
 
@@ -132,6 +135,7 @@ export default function ChatFeed({
             onSwitchToImmersion={onSwitchToImmersion}
             onGrow={keepInView}
             onSpoken={onSpoken}
+            onVoiceChange={onVoiceChange}
             isVoiceOn={message.id === speakingId}
             onRegenerate={
               regeneration?.messageId === message.id && regeneration.canAsk

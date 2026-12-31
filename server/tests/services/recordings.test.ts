@@ -156,6 +156,16 @@ describe('POST /api/chat with recordings', () => {
     ['Tell me about the Exxon Valdez', 'exxon_valdez_oil_spill_1989'],
     ['How old are you?', 'self-age'],
     ['What can I ask you?', 'help-what-can-i-ask'],
+    // Test questions that used to get another recording (B-68)
+    ['Why did you hate Odysseus so much?', 'odysseus'],
+    ['How did you become god of the sea instead of the sky?', 'god_zeus'],
+    ['Who made your trident?', 'god_cyclopes_elder'],
+    ['Why is a sea god also the god of horses?', 'creature_first_horse'],
+    ['Which of your children is your favourite?', 'self-favourite'],
+    ['Did you ever try to overthrow Zeus?', 'god_zeus-more'],
+    ['Why are you called the Earth-Shaker?', 'self-domain'],
+    ['How do you make an earthquake?', 'self-domain'],
+    ['Are you the same person as Neptune?', 'self-names'],
   ])('"%s" gets %s.mp3, with the words of the reply', async (text, file) => {
     const { reply } = await visitor()(text);
     expect(reply.voice?.src).toBe(`${FOLDER}/${file}.mp3`);
@@ -177,7 +187,7 @@ describe('POST /api/chat with recordings', () => {
   );
 
   it.each([
-    ['Hello, who are you?', 'immersion'],
+    ['Hello, who are you?', 'learning'],
     ['Who are you?', 'learning'],
   ] as const)('"%s" in %s mode has no voice field', async (text, mode) => {
     const { reply } = await visitor()(text, mode);
@@ -185,13 +195,16 @@ describe('POST /api/chat with recordings', () => {
     expect(reply).not.toHaveProperty('voice');
   });
 
-  it('has none when a sharp line comes before the answer, but has one while he is locked', async () => {
+  it('has the sharp line and the answer joined, and one recording while he is locked', async () => {
     const say = visitor();
     await say('You are weak');
     await say('You are weak');
     const sharp = await say('Who are you?');
     expect(sharp.reply.text).toContain('I am Poseidon.');
-    expect(sharp.reply).not.toHaveProperty('voice');
+    expect(sharp.reply.voice?.src).toMatch(
+      /^\/api\/voice\/opening-(agitated|furious)-\d--who-are-you\.mp3$/,
+    );
+    expect(recordedText(sharp.reply.voice!)).toBe(sharp.reply.text);
     await say('You are weak');
     await say('You are weak');
     const locked = await say('Who are you?');

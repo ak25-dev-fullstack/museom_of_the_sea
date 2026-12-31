@@ -40,7 +40,7 @@ export interface ChatRequest {
   /** What the visitor typed (1 to 500 characters after trimming). */
   text: string;
   mode: ChatMode;
-  /** True when the visitor has Poseidon's voice on, so an AI answer is spoken too. */
+  /** True when the visitor has Poseidon's voice on, so a reply without a recording is spoken too. */
   voice?: boolean;
 }
 
@@ -96,7 +96,8 @@ export interface VoiceCue {
 export interface ReplyVoice {
   /**
    * Address of the audio file, e.g. `/audio/poseidon/replies/odysseus.mp3`, or
-   * `/api/voice/<id>.mp3` for an AI answer. The server keeps those only for a while.
+   * `/api/voice/<id>.mp3` for a reply spoken on the spot or joined from two recordings. The
+   * server keeps the ones spoken on the spot only for a while.
    */
   src: string;
   /** Its phrases in order. Joined with spaces they are exactly the reply's `text`. */

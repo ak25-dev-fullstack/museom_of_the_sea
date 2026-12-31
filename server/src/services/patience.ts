@@ -194,6 +194,26 @@ export function applyPatience(
 }
 
 /**
+ * Updates patience for an insult only Claude spotted. By then the message was
+ * already counted as a harmless one, which gave patience back. So it is counted
+ * again from `before`, and costs the same as an insult from the word lists.
+ * When another message changed his patience meanwhile, that change is kept and
+ * the insult is counted on top of it.
+ *
+ * @param before - His patience before the message.
+ * @param counted - His patience after it was counted as a harmless message.
+ * @param latest - His patience now.
+ */
+export function applyLateInsult(
+  { before, counted, latest }: Record<'before' | 'counted' | 'latest', Patience>,
+  reply: ChatReply,
+  mode: ChatMode,
+  now: number,
+): { reply: ChatReply; patience: Patience } {
+  return applyPatience(latest === counted ? before : latest, reply, mode, now);
+}
+
+/**
  * An offering from the shelf. During a lockout it ends it at
  * PATIENCE_AFTER_LOCKOUT, every time, so he comes back agitated. A lockout
  * that has already run out ends the same way. Otherwise nothing changes.

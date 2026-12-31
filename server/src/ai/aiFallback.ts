@@ -1,17 +1,22 @@
 /**
  * @module ai/aiFallback
  *
- * The AI fallback: when no museum entry answers a question, Claude may.
+ * The AI fallback: when no museum entry answers a question well, Claude may.
  *
  * Rules:
- * - It runs only for "not found" replies. Answers, small talk, help and
- *   insults never reach it.
+ * - It runs for "not found" replies, and for a loose match: an entry that
+ *   probably misses the question (see isLooseMatch in services/chatService.ts).
+ *   Other answers, small talk, help and insults never reach it.
  * - Claude says whether the question is on topic (the sea, its creatures,
  *   Greek myth, the ocean today). Off-topic questions keep the "not found"
  *   line, so the guide doesn't become a homework helper.
+ * - Claude also says whether the message insults Poseidon, for insults the word
+ *   lists miss (see services/insults.ts). It only flags them: the reply is the
+ *   museum's own insult line, and the route decides what it costs.
  * - Its replies have kind "ai". The client labels them "AI, unverified".
  * - Any failure (no key, network, timeout, refusal, a bad answer) keeps the
- *   "not found" reply. The visitor never sees an error from it.
+ *   reply the museum had: "not found", or the loosely matching entry with its
+ *   recording. The visitor never sees an error from it.
  *
  * The visitor can also ask for a better answer to a question the museum got
  * wrong (askAgain). The same checks apply, and any failure keeps the old answer.
@@ -20,6 +25,8 @@
  * so tests pass a fake one and never call the real API.
  */
 import type { ChatMode, ChatReply } from '@museum/shared';
+import { FALLBACK_TEXT } from '../services/chatService.js';
+import { INSULT_TEXT } from '../services/insults.js';
 
 /** What Claude is asked. */
 export interface AiQuestion {
@@ -40,10 +47,12 @@ export interface MissedAnswer {
   entry: { title: string; facts: string } | null;
 }
 
-/** What Claude answers: whether the question is on topic, and the answer. */
+/** What Claude answers: whether the question is on topic, the answer, and whether it is an insult. */
 export interface AiAnswer {
   onTopic: boolean;
   answer: string;
+  /** True when the message insults Poseidon himself. Left out: it does not. */
+  insult?: boolean;
 }
 
 /** Asks Claude. Resolves to null when there is no answer to give. */
@@ -54,17 +63,27 @@ export const MAX_AI_ANSWER_LENGTH = 800;
 
 /**
  * Checks Claude's answer by hand. Null unless it is an object with a true or
- * false `onTopic` and a string `answer`.
+ * false `onTopic` and a string `answer`. Only a real `true` counts as an insult.
  */
 export function parseAiAnswer(value: unknown): AiAnswer | null {
   if (typeof value !== 'object' || value === null) return null;
-  const { onTopic, answer } = value as { onTopic?: unknown; answer?: unknown };
+  const { onTopic, answer, insult } = value as {
+    onTopic?: unknown;
+    answer?: unknown;
+    insult?: unknown;
+  };
   if (typeof onTopic !== 'boolean' || typeof answer !== 'string') return null;
-  return { onTopic, answer: answer.trim() };
+  return { onTopic, answer: answer.trim(), ...(insult === true ? { insult } : {}) };
 }
 
-/** The reply for Claude's answer, or null when it should not be shown. */
+/**
+ * The reply for Claude's answer, or null when it should not be shown.
+ * An insult gets the museum's insult line, never Claude's words.
+ */
 export function aiReply(answer: AiAnswer | null, mode: ChatMode): ChatReply | null {
+  if (answer?.insult) {
+    return { mode, kind: 'insult', text: INSULT_TEXT[mode], matched: false, citation: null };
+  }
   if (!answer || !answer.onTopic) return null;
   if (answer.answer === '' || answer.answer.length > MAX_AI_ANSWER_LENGTH) return null;
   return { mode, kind: 'ai', text: answer.answer, matched: false, citation: null };
@@ -84,17 +103,35 @@ export async function askAgain(
 }
 
 /**
- * Replaces a "not found" reply with Claude's answer when there is one.
- * Every other response comes back unchanged, and so do the suggestions.
+ * Replaces a "not found" reply or a loose match with Claude's answer when there
+ * is one. A loose match becomes "not found" when Claude says the question is off
+ * topic. Every other response comes back unchanged, and so do the suggestions.
  *
  * @param askClaude - Null when the fallback is off (the default, and in tests).
+ * @param isLoose - Whether the reply is an entry that probably misses the question.
  */
 export async function withAiFallback<T extends { reply: ChatReply }>(
   response: T,
   question: AiQuestion,
   askClaude: AskClaude | null,
+  isLoose = false,
 ): Promise<T> {
-  if (askClaude === null || response.reply.kind !== 'notFound') return response;
-  const reply = await askAgain(question, askClaude);
+  const { kind } = response.reply;
+  const mayAsk = kind === 'notFound' || (kind === 'answer' && isLoose);
+  if (askClaude === null || !mayAsk) return response;
+  let answer: AiAnswer | null = null;
+  try {
+    answer = await askClaude(question);
+  } catch (error) {
+    console.error('AI fallback failed:', error);
+  }
+  const { mode } = question;
+  // An insult is usually off topic too, so it is left for aiReply.
+  if (kind === 'answer' && answer?.onTopic === false && !answer.insult) {
+    const text = FALLBACK_TEXT[mode];
+    const reply: ChatReply = { mode, kind: 'notFound', text, matched: false, citation: null };
+    return { ...response, reply };
+  }
+  const reply = aiReply(answer, mode);
   return reply ? { ...response, reply } : response;
 }

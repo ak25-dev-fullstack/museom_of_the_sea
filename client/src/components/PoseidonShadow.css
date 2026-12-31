@@ -14,15 +14,16 @@
 }
 
 /* A see-through dark layer over him, so the chat stays the main focus. It is darkest behind the
-   message column (768px wide) and lighter at the sides, where he shows best. */
+   message column (768px wide) and lighter at the sides, where the storm shows best. Below 0.7 the
+   gold names no longer reach a contrast of 4.5:1 in front of his eyes and the lightning. */
 .poseidon-shadow__shade {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to right,
-    rgba(4, 11, 20, 0.25) calc(50% - 540px),
-    rgba(4, 11, 20, 0.76) calc(50% - 384px),
-    rgba(4, 11, 20, 0.76) calc(50% + 384px),
-    rgba(4, 11, 20, 0.25) calc(50% + 540px)
+    rgba(4, 11, 20, 0.12) calc(50% - 540px),
+    rgba(4, 11, 20, 0.7) calc(50% - 384px),
+    rgba(4, 11, 20, 0.7) calc(50% + 384px),
+    rgba(4, 11, 20, 0.12) calc(50% + 540px)
   );
 }

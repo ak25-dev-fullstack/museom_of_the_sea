@@ -1,18 +1,22 @@
 /**
  * @module routes/voice
  *
- * `GET /api/voice/<id>.mp3`: a spoken AI answer (see ai/aiVoice.ts). The address
- * comes with the reply. Safari only plays audio from a server that can send
+ * `GET /api/voice/<id>.mp3`: a spoken reply (see ai/aiVoice.ts), or an opening and
+ * an answer joined into one (see services/recordings.ts). The address comes with
+ * the reply. Safari only plays audio from a server that can send
  * parts of a file, so this answers `Range` requests.
  */
 import { Router } from 'express';
 import { HttpError } from '../errors.js';
 import type { ClipStore } from '../ai/aiVoice.js';
+import { getJoinedRecording } from '../services/recordings.js';
 
-export function createVoiceRouter(clips: ClipStore): Router {
+/** @param clips - Replies spoken on the spot. Null when that voice is off. */
+export function createVoiceRouter(clips: ClipStore | null): Router {
   const router = Router();
   router.get('/:file', (req, res) => {
-    const audio = clips.get(req.params.file.replace(/\.mp3$/, ''));
+    const id = req.params.file.replace(/\.mp3$/, '');
+    const audio = clips?.get(id) ?? getJoinedRecording(id);
     if (!audio) throw new HttpError(404, 'NOT_FOUND', 'This recording is no longer here.');
 
     res.set({ 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, max-age=3600' });

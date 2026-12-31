@@ -7,7 +7,7 @@
  *
  * - Model: Claude Opus 5.5 at low effort, which is quick enough for chat.
  * - Claude must answer in a fixed JSON shape (ANSWER_SCHEMA): is the question
- *   on topic, and the answer.
+ *   on topic, the answer, and does the message insult Poseidon.
  * - If Claude declines, the API retries on a suitable model in the same call
  *   (server-side fallbacks). A final refusal returns null.
  * - Any error returns null and is logged. The API key stays on the server.
@@ -41,20 +41,29 @@ export const ANSWER_SCHEMA = {
         'True if the question is about the sea, sea creatures, Greek myth, ships and sea history, or the ocean today.',
     },
     answer: { type: 'string', description: 'The reply shown to the visitor.' },
+    insult: {
+      type: 'boolean',
+      description:
+        'True only if the newest message is clearly an insult aimed at Poseidon himself.',
+    },
   },
-  required: ['onTopic', 'answer'],
+  required: ['onTopic', 'answer', 'insult'],
   additionalProperties: false,
 } as const;
 
 /** What Claude is told before every question. */
 export const SYSTEM_PROMPT = `You answer visitors' questions at the Museum of the Sea, an \
-interactive exhibit where visitors talk to Poseidon. The museum's own entries had no answer to \
+interactive exhibit where visitors talk to Poseidon. The museum's own entries had no good answer to \
 this question, so you answer from your own knowledge. Your reply is labelled "AI, unverified".
 
 Rules:
 - Set onTopic to true only if the question is about the sea, sea creatures, Greek myth, ships \
 and sea history, or the ocean today. For anything else set onTopic to false and answer with \
 one short sentence saying it is outside the museum.
+- Set insult to true only if the newest message clearly insults or mocks Poseidon himself, the \
+one the visitor is talking to. These are not insults: a fair or critical question ("Were you \
+weak against Zeus?"), doubt that he is real, criticism of the myths or the museum, rudeness \
+about someone else, friendly teasing, an apology. If you are not sure, set it to false.
 - Keep the answer very short: 20 to 30 words, never more than 30. It may be read aloud. Use \
 plain text, no lists, no markdown.
 - Be truthful. Keep myth and history apart ("the myths tell..."). If you are not sure of a \

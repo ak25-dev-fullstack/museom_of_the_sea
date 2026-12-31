@@ -96,18 +96,16 @@ export const FORBIDDEN_OFFERING: OfferingItem = {
   icon: '🐟',
 };
 
+// These texts and the two below are recorded (`recordings.ts`). Edit one and it must be recorded again.
 export const FORBIDDEN_OFFERING_REBUKE_TEXT =
-  'YOU DARE CAST FILTH UPON MY ALTAR?! I WILL TAKE YOUR VOICE. The abyss seals your throat until you crawl back with a true offering.';
+  'YOU CAST FILTH UPON MY ALTAR?! I WILL TAKE YOUR VOICE.';
 
 export const WRATH_BLACKOUT_HEADLINE_LINES = ['HOW DARE YOU', 'MERE MORTAL'] as const;
 
 export const TRIBUTE_ACCEPTANCE_TEXT: Readonly<Record<TributeTier, string>> = {
-  minor:
-    'A modest gift for the sovereign of the seas. Consecrated mountain water cools the coastal rage, yet a sliver of favor is fragile. The ocean gates stir open. Speak with care, mortal, for the depths are still restless.',
-  medium:
-    'The sweet wine and sacred libations mingle with the salt brine. The whitecaps recede and the tempest settles into tranquil swells. The ocean gates stand open. Speak with reverent clarity.',
-  grand:
-    'The abyssal depths roar in majestic approval! The sacred stallion plunges into the foaming surge, honoring the ancient pacts of the sea. The tempests cease and tranquil glass covers the Aegean. Speak, mortal, for my favor is absolute.',
+  minor: 'A modest gift. My rage cools, for now. Speak with care, mortal.',
+  medium: 'A worthy gift. The tempest settles. Speak with reverence, mortal.',
+  grand: 'The depths roar their approval! The sea lies smooth as glass. Speak, mortal.',
 };
 
 /** A fresh shelf: one random offering per tier, plus the cursed fish until used. */

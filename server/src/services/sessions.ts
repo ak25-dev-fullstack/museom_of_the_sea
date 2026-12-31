@@ -30,6 +30,11 @@ export function addTurns(history: readonly Turn[], question: string, reply: stri
   return [...history, ...added].slice(-HISTORY_TURNS);
 }
 
+/** Adds an entry to those the visitor was told about, once. Null adds nothing. */
+export function addTold(told: readonly string[], entryId: string | null): readonly string[] {
+  return entryId === null || told.includes(entryId) ? told : [...told, entryId];
+}
+
 /** Puts a better reply in place of the last one that said `oldReply`. */
 export function replaceReply(history: readonly Turn[], oldReply: string, reply: string): Turn[] {
   const index = history.findLastIndex(
@@ -55,6 +60,8 @@ export interface Session {
   lastEntryId: string | null;
   /** The entry whose extra lines "Tell me more" already got, or null. */
   hadMoreOf: string | null;
+  /** Every entry the visitor was told about, so "Surprise me" doesn't repeat them. */
+  toldEntryIds: readonly string[];
   /** The last few messages, oldest first. Only the server writes them. */
   history: Turn[];
   /** The small-talk and "not found" lines shown lately, so they don't repeat. */
@@ -95,6 +102,7 @@ export class SessionStore {
       id: randomUUID(),
       lastEntryId: null,
       hadMoreOf: null,
+      toldEntryIds: [],
       history: [],
       recentLines: [],
       patience: START_PATIENCE,

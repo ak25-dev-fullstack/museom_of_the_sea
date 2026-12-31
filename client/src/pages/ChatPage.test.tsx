@@ -23,6 +23,13 @@ vi.mock('../components/PoseidonShadow', () => ({ PoseidonShadow: () => null }));
 // Replies show at once, so the tests stay fast. The "while he speaks" tests turn this off.
 beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
+  // jsdom has no modal dialogs, so open and close them by attribute.
+  HTMLDialogElement.prototype.showModal = function () {
+    this.setAttribute('open', '');
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute('open');
+  };
 });
 
 const toLearning = () =>
@@ -62,13 +69,6 @@ describe('ChatPage mode switch warning', () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.sessionStorage.clear();
-    // jsdom has no modal dialogs, so open and close them by attribute.
-    HTMLDialogElement.prototype.showModal = function () {
-      this.setAttribute('open', '');
-    };
-    HTMLDialogElement.prototype.close = function () {
-      this.removeAttribute('open');
-    };
   });
 
   afterEach(cleanup);
@@ -167,6 +167,72 @@ describe('ChatPage mode switch warning', () => {
 
     toLearning();
     expect(screen.getByRole('dialog', { name: 'Switch to Learning Mode?' })).toBeInTheDocument();
+  });
+});
+
+describe('ChatPage New Audience', () => {
+  afterEach(cleanup);
+
+  const newAudience = () => fireEvent.click(screen.getByRole('button', { name: /new audience/i }));
+  const warning = () => screen.queryByRole('dialog', { name: 'Start a new conversation?' });
+  const confirm = () =>
+    fireEvent.click(screen.getByRole('button', { name: 'Start new conversation' }));
+
+  it('does not ask when there is nothing to lose', () => {
+    render(<ChatPage />);
+    fireEvent.change(box(), { target: { value: '   ' } });
+    newAudience();
+
+    expect(warning()).not.toBeInTheDocument();
+    expect(box()).toHaveValue('');
+  });
+
+  it('asks before clearing a message that was typed but not sent', () => {
+    render(<ChatPage />);
+    fireEvent.change(box(), { target: { value: 'A half-written question' } });
+    newAudience();
+
+    expect(warning()).toBeInTheDocument();
+    expect(box()).toHaveValue('A half-written question');
+
+    confirm();
+    expect(warning()).not.toBeInTheDocument();
+    expect(box()).toHaveValue('');
+    expect(box()).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Send message' })).toBeDisabled();
+
+    // The new conversation is empty, so there is nothing to ask about.
+    newAudience();
+    expect(warning()).not.toBeInTheDocument();
+  });
+
+  it('asks before clearing the conversation', async () => {
+    render(<ChatPage />);
+    await ask('answer', 'I am Poseidon.');
+    newAudience();
+    expect(warning()).toBeInTheDocument();
+    expect(screen.getAllByText('I am Poseidon.')).not.toHaveLength(0);
+
+    confirm();
+    expect(warning()).not.toBeInTheDocument();
+    expect(screen.queryAllByText('I am Poseidon.')).toHaveLength(0);
+  });
+
+  it.each([
+    ['Cancel', () => fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))],
+    ['a click on the backdrop', () => fireEvent.click(warning()!)],
+    // Escape makes the browser close the dialog, which then says so.
+    ['Escape', () => fireEvent(warning()!, new Event('close'))],
+  ])('keeps everything on %s', async (_name, dismiss) => {
+    render(<ChatPage />);
+    await ask('answer', 'I am Poseidon.');
+    fireEvent.change(box(), { target: { value: 'A half-written question' } });
+    newAudience();
+    dismiss();
+
+    expect(warning()).not.toBeInTheDocument();
+    expect(screen.getAllByText('I am Poseidon.')).not.toHaveLength(0);
+    expect(box()).toHaveValue('A half-written question');
   });
 });
 

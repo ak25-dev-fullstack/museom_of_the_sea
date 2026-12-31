@@ -51,12 +51,14 @@ import {
   sameFact,
   sameStart,
 } from './followUps.js';
-import { entriesNext, isOffered, shortName, suggestNext } from './suggestions.js';
+import { entriesNext, isOffered, shortName, suggestionFor, suggestNext } from './suggestions.js';
 import {
   ADDRESS_WORDS,
   FAMILY_ENTRIES,
   INTRODUCTION_LEAD,
   SELF_REPLIES,
+  SELF_QUESTION_FILLER,
+  SELF_QUESTIONS,
   SELF_TOPIC_WORDS,
   SELF_TOPICS,
   SMALL_TALK,
@@ -264,9 +266,23 @@ export function asksAboutPoseidonHimself(text: string): boolean {
  * The topic of a general question about Poseidon ("How old are you?" or
  * "How old is Poseidon?" -> 'age'), from its first topic word. Null for
  * other questions and for "Who are you?", which has no topic word.
+ * SELF_QUESTIONS come first ("How do you make an earthquake?" -> 'domain').
  */
 export function selfTopic(text: string): SelfTopic | null {
   if (!refersToPoseidon(text) && !namesPoseidon(text)) return null;
+  const words = tokenise(text);
+  const question = SELF_QUESTIONS.find(
+    (item) =>
+      item.words.every((word) => words.includes(word)) &&
+      words.every(
+        (word) =>
+          item.words.includes(word) ||
+          SELF_QUESTION_FILLER.includes(word) ||
+          ABOUT_SELF_WORDS.has(word) ||
+          POSEIDON_NAMES.has(word),
+      ),
+  );
+  if (question) return question.topic;
   if (!asksAboutPoseidonHimself(text)) return null;
   for (const token of tokenise(text)) {
     const topic = SELF_TOPICS.find((name) => SELF_TOPIC_WORDS[name].includes(token));
@@ -336,6 +352,87 @@ function entryReply(entry: ContentEntry, mode: ChatMode): ChatReply {
   return { mode, kind: 'answer', text: entry.poseidonDialogue, matched: true, citation: null };
 }
 
+/** Questions to him that an entry's `poseidonMore` answers and its short reply does not. */
+const MORE_LINE_WORDS: Readonly<Record<string, readonly string[]>> = {
+  // "Once I did try to bind him in chains."
+  god_zeus: ['overthrow', 'overthrew', 'dethrone', 'rebel', 'rebelled', 'revolt', 'bind', 'chains'],
+};
+
+/** Whether Poseidon's extra lines answer the question better: "Did you ever try to overthrow Zeus?". */
+function wantsMoreLine(text: string, entry: ContentEntry): boolean {
+  if (!refersToPoseidon(text) && !namesPoseidon(text)) return false;
+  const words = MORE_LINE_WORDS[entry.id] ?? [];
+  return tokenise(text).some((word) => words.includes(word));
+}
+
+/**
+ * Words in a question to him that this entry does not answer, although the
+ * question names it: "Why did you marry Aphrodite?". These are loose matches too.
+ */
+const UNANSWERED_WORDS: Readonly<Record<string, readonly string[]>> = {
+  god_amphitrite: ['affair', 'affairs'],
+  god_aphrodite: ['marry', 'married'],
+  god_zeus: ['statue', 'statues', 'rate'],
+};
+
+/** The same for questions to anyone: "How do tsunamis form?" finds one tsunami, not how they form. */
+const UNANSWERED_TOPICS: Readonly<Record<string, readonly string[]>> = {
+  god_poseidon: ['isthmian'],
+  thera_eruption_minoan_tsunami: ['form', 'formed'],
+};
+
+/** Whether the entry is known not to answer the question. */
+function isUnanswered(text: string, entry: ContentEntry): boolean {
+  const aboutHim = refersToPoseidon(text) || namesPoseidon(text);
+  const words = [
+    ...(UNANSWERED_TOPICS[entry.id] ?? []),
+    ...(aboutHim ? (UNANSWERED_WORDS[entry.id] ?? []) : []),
+  ];
+  return tokenise(text).some((word) => words.includes(word));
+}
+
+/** An entry that covers less than this share of the question's words is a loose match. */
+export const LOOSE_MATCH_SHARE = 0.5;
+
+/** Shorter questions are never a loose match: "Why do ocean tides happen?" is mostly the name. */
+export const LOOSE_MATCH_MIN_WORDS = 4;
+
+/**
+ * Whether the search found an entry that probably does not answer the
+ * question: it has less than half of the question's words, and the question
+ * does not name it the way the museum does ("Titanic"). "Write a short poem
+ * about a storm" finds Aeolus, but only for the word "storm". Poseidon's own
+ * lines count too, and spelling mistakes are forgiven. A general question
+ * about him is never a loose match. A few questions are listed by hand (see
+ * UNANSWERED_WORDS).
+ */
+export function isLooseMatch(text: string, entry: ContentEntry, index: SearchIndex): boolean {
+  if (isUnanswered(text, entry)) return true;
+  const asked = [...new Set(tokenise(text))];
+  if (asked.length < LOOSE_MATCH_MIN_WORDS || asksAboutPoseidonHimself(text)) return false;
+  // The words of its suggestion: "What happened to the Titanic?" -> "titanic".
+  const name = tokenise(suggestionFor(entry)).filter((word) => !FOLLOW_UP_WORDS.has(word));
+  if (name.every((word) => asked.includes(word))) return false;
+  const words = tokenise(
+    [
+      entry.title,
+      ...entry.keywords,
+      entry.historicalContext,
+      entry.poseidonDialogue,
+      entry.poseidonMore ?? '',
+    ].join(' '),
+  );
+  const covered = asked.filter((word) => words.some((other) => sameFact(word, other))).length;
+  if (covered >= asked.length * LOOSE_MATCH_SHARE) return false;
+  const corrected = correctSpelling(index, text);
+  return corrected === null || isLooseMatch(corrected, entry, index);
+}
+
+/** A reply, marked when the entry it came from is a loose match (see isLooseMatch). */
+interface FoundReply extends ChatReply {
+  isLoose?: true;
+}
+
 /** The entry with this id, or null when the index doesn't have it. */
 function entryById(index: SearchIndex, id: string): ContentEntry | null {
   return index.entries.find((item) => item.entry.id === id)?.entry ?? null;
@@ -361,7 +458,7 @@ export function answerMessage(
   text: string,
   mode: ChatMode,
   index: SearchIndex = getSearchIndex(),
-): ChatReply {
+): FoundReply {
   const care = careTopic(text);
   if (care) {
     return { mode, kind: 'care', text: CARE_TEXT[care][mode], matched: false, citation: null };
@@ -430,7 +527,11 @@ export function answerMessage(
     return { mode, kind: 'notFound', text: FALLBACK_TEXT[mode], matched: false, citation: null };
   }
 
-  return entryReply(entry, mode);
+  const reply = entryReply(entry, mode);
+  if (mode === 'immersion' && entry.poseidonMore && wantsMoreLine(text, entry)) {
+    return { ...reply, text: entry.poseidonMore };
+  }
+  return isLooseMatch(text, entry, index) ? { ...reply, isLoose: true } : reply;
 }
 
 /** Words that point back at the last answer: "Who killed her?". */
@@ -574,7 +675,7 @@ function answerInContext(
   mode: ChatMode,
   index: SearchIndex,
   lastEntryId: string | null,
-): ChatReply {
+): FoundReply {
   const reply = answerMessage(text, mode, index);
   const last = lastEntryId ? entryById(index, lastEntryId) : null;
   if (!last || (reply.kind !== 'answer' && reply.kind !== 'notFound' && reply.kind !== 'help')) {
@@ -587,7 +688,9 @@ function answerInContext(
     // "How much did the Titanic weigh?" right after the Titanic: the detail, not the same reply.
     const isSameAgain = mode === 'immersion' && reply.text === last.poseidonDialogue;
     const fact = isSameAgain ? factFor(text, last, mode) : null;
-    return fact !== null && last.poseidonMore?.includes(fact) ? { ...reply, text: fact } : reply;
+    return fact !== null && last.poseidonMore?.includes(fact)
+      ? { ...entryReply(last, mode), text: fact }
+      : reply;
   }
   if (!isFollowUp(text, last, mode)) return reply;
   if (MORE_PHRASES.includes(words)) {
@@ -627,6 +730,10 @@ export interface ChatAnswer extends Pick<ChatResponse, 'reply' | 'suggestions'> 
   entryId: string | null;
   /** Set when "Tell me more" got the entry's extra lines, so they are not given twice. */
   gaveMore?: true;
+  /** Set when the entry probably misses the question, so the AI may answer instead. */
+  isLoose?: true;
+  /** Set when every surprise had been told, so the list of told entries starts again. */
+  startsAgain?: true;
 }
 
 /**
@@ -649,11 +756,13 @@ export function surpriseLead(text: string, mode: ChatMode): string | null {
  * In Immersion Mode the reply has no citation, so the entry is found by
  * answering the same text in Learning Mode (the mode never changes the entry).
  *
- * "Surprise me" gets a random entry of those the museum offers, never the one just shown.
+ * "Surprise me" gets a random entry of those the museum offers that the visitor was not
+ * told about yet. Once all were told it starts again, but never with the one just shown.
  *
  * @param lastEntryId - The entry of the visitor's last answer, for follow-ups.
  * @param random - Picks the surprise. Tests pass their own.
  * @param hadMore - Whether "Tell me more" already got the extra lines of the last entry.
+ * @param told - The entries the visitor was already told about.
  */
 export function respond(
   text: string,
@@ -662,16 +771,24 @@ export function respond(
   lastEntryId: string | null = null,
   random: () => number = Math.random,
   hadMore = false,
+  told: readonly string[] = [],
 ): ChatAnswer {
   const lead = surpriseLead(text, mode);
   if (lead !== null && index.entries.length > 0) {
     const others = index.entries.filter(
       ({ entry }) => isOffered(entry) && entry.id !== lastEntryId,
     );
-    const { entry } = others[Math.floor(random() * others.length)] ?? index.entries[0]!;
+    const untold = others.filter(({ entry }) => !told.includes(entry.id));
+    const choices = untold.length > 0 ? untold : others;
+    const { entry } = choices[Math.floor(random() * choices.length)] ?? index.entries[0]!;
     const answer = entryReply(entry, mode);
     const reply = lead ? { ...answer, text: `${lead} ${answer.text}` } : answer;
-    return { reply, suggestions: suggestNext(reply, entry.id, index), entryId: entry.id };
+    return {
+      reply,
+      suggestions: suggestNext(reply, entry.id, index),
+      entryId: entry.id,
+      ...(untold.length > 0 ? {} : { startsAgain: true }),
+    };
   }
   const last = lastEntryId ? entryById(index, lastEntryId) : null;
   if (mode === 'immersion' && !hadMore && last?.poseidonMore) {
@@ -682,9 +799,14 @@ export function respond(
     }
   }
   const learning = answerInContext(text, 'learning', index, lastEntryId);
-  const reply = mode === 'learning' ? learning : answerInContext(text, mode, index, lastEntryId);
+  const { isLoose, ...reply } =
+    mode === 'learning' ? learning : answerInContext(text, mode, index, lastEntryId);
   // Only Immersion Mode has an answer when the fact is in Poseidon's own lines about the last entry.
   const found = learning.kind === 'answer' ? learning.citation?.entryId : lastEntryId;
   const entryId = reply.kind === 'answer' ? (found ?? null) : null;
-  return { reply, suggestions: suggestNext(reply, entryId, index), entryId };
+  const answer: ChatAnswer = { reply, suggestions: suggestNext(reply, entryId, index), entryId };
+  if (isLoose) answer.isLoose = true;
+  // His extra lines are already the answer, so "Tell me more" must not repeat them.
+  if (entryId && reply.text === entryById(index, entryId)?.poseidonMore) answer.gaveMore = true;
+  return answer;
 }

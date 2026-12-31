@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ChatCitation as ApiCitation, Mood } from '@museum/shared';
+import type { ChatCitation as ApiCitation, Mood, ReplyVoice } from '@museum/shared';
 import { ApiError, regenerateReply, sendChatMessage, sendOffering } from '../api/client';
+import {
+  FORBIDDEN_OFFERING_VOICE,
+  GREETING_VOICE,
+  TRIBUTE_ACCEPTANCE_VOICE,
+  UNREACHABLE_VOICE,
+} from '../content/recordings';
 import {
   FORBIDDEN_OFFERING_REBUKE_TEXT,
   TRIBUTE_ACCEPTANCE_TEXT,
@@ -16,7 +22,7 @@ export const OPENING_GREETING = 'Speak, mortal. The ocean listens.';
 /** Fallback error lines shown when the API cannot be reached. */
 export const ERROR_REPLY: { learning: string; immersion: string } = {
   learning: 'The deep archive could not be reached just now. Ask your question again in a moment.',
-  immersion: 'The rough tides swallowed your words, mortal. Speak again once the waters calm.',
+  immersion: 'The tides swallowed your words, mortal. Speak again.',
 };
 
 /** Stages of the dock animation after Poseidon accepts a genuine offering. */
@@ -38,6 +44,24 @@ const VOICE_RETURN_SURFACE_MS = 750;
 const VOICE_RETURN_SETTLE_MS = 1400;
 const WRATH_BLACKOUT_DURATION_MS = 5000;
 
+/** The recording of a line written in the page. He is only heard in Immersion Mode. */
+function voiceIn(mode: ChatMode, voice: ReplyVoice): ReplyVoice | undefined {
+  return mode === 'immersion' ? voice : undefined;
+}
+
+/** The message for a request that failed: the server's own when there are too many, or his. */
+function createErrorMessage(error: unknown, mode: ChatMode): ChatMessage {
+  const isBusy = error instanceof ApiError && error.status === 429;
+  return {
+    id: `msg-err-${Date.now()}`,
+    sender: 'poseidon',
+    text: isBusy ? error.message : ERROR_REPLY[mode],
+    timestamp: Date.now(),
+    mode,
+    voice: isBusy ? undefined : voiceIn(mode, UNREACHABLE_VOICE),
+  };
+}
+
 function createOpeningMessages(mode: ChatMode): ChatMessage[] {
   return [
     {
@@ -46,6 +70,7 @@ function createOpeningMessages(mode: ChatMode): ChatMessage[] {
       text: OPENING_GREETING,
       timestamp: Date.now(),
       mode,
+      voice: voiceIn(mode, GREETING_VOICE),
     },
   ];
 }
@@ -200,18 +225,7 @@ export function useMuseumChat(voiceOn = false) {
     } catch (error) {
       if (audience !== audienceRef.current) return;
 
-      const errorMsg: ChatMessage = {
-        id: `msg-err-${Date.now()}`,
-        sender: 'poseidon',
-        text:
-          error instanceof ApiError && error.status === 429
-            ? error.message
-            : ERROR_REPLY[activeMode],
-        timestamp: Date.now(),
-        mode: activeMode,
-      };
-
-      setMessages((prev) => [...prev, errorMsg]);
+      setMessages((prev) => [...prev, createErrorMessage(error, activeMode)]);
     } finally {
       if (audience === audienceRef.current) setIsThinking(false);
     }
@@ -288,6 +302,7 @@ export function useMuseumChat(voiceOn = false) {
           timestamp: Date.now(),
           mode,
           isSpoken: true,
+          voice: voiceIn(mode, FORBIDDEN_OFFERING_VOICE),
         },
       ]);
       return;
@@ -338,21 +353,14 @@ export function useMuseumChat(voiceOn = false) {
             mode,
             isTributeAcceptance: true,
             isSpoken: true,
+            voice: voiceIn(mode, TRIBUTE_ACCEPTANCE_VOICE[tier]),
           },
         ]);
       }
     } catch (error) {
       if (audience !== audienceRef.current) return;
 
-      const errorMsg: ChatMessage = {
-        id: `msg-err-${Date.now()}`,
-        sender: 'poseidon',
-        text: error instanceof ApiError && error.status === 429 ? error.message : ERROR_REPLY[mode],
-        timestamp: Date.now(),
-        mode,
-      };
-
-      setMessages((prev) => [...prev, errorMsg]);
+      setMessages((prev) => [...prev, createErrorMessage(error, mode)]);
     } finally {
       if (audience === audienceRef.current) setIsThinking(false);
     }
