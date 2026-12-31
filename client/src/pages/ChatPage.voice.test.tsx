@@ -90,7 +90,7 @@ describe("ChatPage: Poseidon's voice", () => {
     // jsdom cannot play audio.
     audio.removeAttribute('src');
     Object.assign(audio, { play, pause, load: vi.fn() });
-    // jsdom has no dialogs. This opens the mode switch warning.
+    // jsdom has no dialogs. These open and close the warnings.
     HTMLDialogElement.prototype.showModal = function () {
       this.open = true;
     };
@@ -276,6 +276,7 @@ describe("ChatPage: Poseidon's voice", () => {
     await ask('Who are you?', makeReply('I am Poseidon.', 'who'));
     pause.mockClear();
     fireEvent.click(screen.getByRole('button', { name: /new audience/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start new conversation' }));
     expect(pause).toHaveBeenCalled();
     expect(played).toEqual([GREETING, '/who.mp3', GREETING]);
   });
