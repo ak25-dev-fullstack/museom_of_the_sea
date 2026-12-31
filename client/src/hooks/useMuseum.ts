@@ -216,6 +216,7 @@ export function useMuseumChat(voiceOn = false) {
         mode: activeMode,
         kind: reply.kind,
         citations: mapReplyCitations(reply.citation, activeMode),
+        entryId: response.entryId,
         isFourthWall: activeMode === 'learning' && reply.kind === 'insult',
         isSpoken: !isCare,
       };

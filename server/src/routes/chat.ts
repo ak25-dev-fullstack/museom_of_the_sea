@@ -237,6 +237,8 @@ export function createChatRouter(
         aiVoice,
       ),
       suggestions,
+      // Only for an answer: a locked Poseidon refuses, although the entry was found.
+      ...(reply.kind === 'answer' && entryId ? { entryId } : {}),
       sessionId: session.id,
       state: toState(patience),
       canRegenerate,

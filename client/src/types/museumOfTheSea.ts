@@ -37,6 +37,8 @@ export interface ChatMessage {
   isSpoken?: boolean;
   /** The recording of this reply, if there is one. Only played while the voice is on. */
   voice?: ReplyVoice;
+  /** The museum entry this reply came from, e.g. `creature_scylla`. Its picture pops up. */
+  entryId?: string;
   /** The animation shown with this reply, such as Odysseus's wanted poster. */
   animation?: ReplyAnimation;
   /** His favourite song, when he was asked about music. */
