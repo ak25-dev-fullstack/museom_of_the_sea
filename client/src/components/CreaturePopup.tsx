@@ -1,9 +1,9 @@
 /**
  * @module components/CreaturePopup
  *
- * The picture that pops up when Poseidon talks about a creature. It sits beside the chat on a wide
- * screen and above the message box on a small one, so it never covers his words. The visitor can
- * keep reading and typing, close it, or click the picture to see it large.
+ * The picture that pops up in Learning Mode when Poseidon talks about a creature. It sits beside the
+ * chat on a wide screen and above the message box on a small one, so it never covers his words. The
+ * visitor can keep reading and typing, close it, or click the picture to see it large.
  */
 import { useRef } from 'react';
 import type { CreaturePicture } from '../content/creaturePictures';

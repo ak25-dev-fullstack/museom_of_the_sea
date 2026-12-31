@@ -6,8 +6,8 @@
  * first (ModeSwitchModal) unless the visitor chose "Don't ask again" for
  * that direction this visit. New Audience asks first too (NewAudienceModal),
  * unless there is nothing to lose. A question about Medusa turns the page to
- * stone (StoneSpell) once Poseidon has answered it. An answer about a creature brings up its
- * picture (CreaturePopup).
+ * stone (StoneSpell) once Poseidon has answered it. In Learning Mode, an answer about a creature
+ * brings up its picture (CreaturePopup).
  */
 import { useCallback, useEffect, useState } from 'react';
 import { unlockReplyPlayer } from '../audio/replyPlayer';
@@ -185,8 +185,10 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   const { soundOn, toggleSound } = useStormSound(storm, stormLevel, startsWithSound);
   // The picture stays while the next answer is on its way, and goes when its reply is deleted.
   const hasNewest = isThinking || messages.some((m) => m.id === newest?.id);
+  // Only in Learning Mode, and only for an answer given in it.
+  const canShowPicture = mode === 'learning' && newest?.mode === 'learning' && hasNewest;
   const picture =
-    hasNewest && !isLocked && !isWrathBlackout ? findCreaturePicture(newest?.entryId) : null;
+    canShowPicture && !isLocked && !isWrathBlackout ? findCreaturePicture(newest.entryId) : null;
   // A closed picture stays closed until he talks about another creature.
   if (picture && closedPicture !== null && picture.src !== closedPicture) setClosedPicture(null);
   // Medusa turns the page to stone after his whole answer, once for each question about her.

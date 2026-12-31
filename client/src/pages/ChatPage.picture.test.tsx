@@ -49,6 +49,12 @@ async function ask(question: string, entryId?: string, lockedUntil: number | nul
   await settle();
 }
 
+function switchTo(mode: 'Learning' | 'Immersion') {
+  const toggle = new RegExp(`switch to ${mode} mode`, 'i');
+  fireEvent.click(screen.getByRole('button', { name: toggle }));
+  fireEvent.click(screen.getByRole('button', { name: `Enter ${mode} Mode` }));
+}
+
 describe('ChatPage: the picture of a creature', () => {
   beforeEach(() => {
     vi.useFakeTimers();
@@ -63,6 +69,7 @@ describe('ChatPage: the picture of a creature', () => {
       this.open = false;
     };
     render(<ChatPage storm={new StormAudio()} />);
+    switchTo('Learning');
   });
 
   afterEach(() => {
@@ -81,6 +88,22 @@ describe('ChatPage: the picture of a creature', () => {
     );
 
     await ask('Who is Zeus?', 'god_zeus');
+    expect(anyPopup()).not.toBeInTheDocument();
+  });
+
+  it('never shows for an answer given in Immersion Mode', async () => {
+    switchTo('Immersion');
+    await ask('Who is Scylla?', 'creature_scylla');
+    expect(anyPopup()).not.toBeInTheDocument();
+
+    switchTo('Learning');
+    expect(anyPopup()).not.toBeInTheDocument();
+  });
+
+  it('goes when the visitor switches to Immersion Mode', async () => {
+    await ask('Who is Scylla?', 'creature_scylla');
+    expect(popup('Scylla')).toBeInTheDocument();
+    switchTo('Immersion');
     expect(anyPopup()).not.toBeInTheDocument();
   });
 
