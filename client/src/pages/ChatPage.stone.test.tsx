@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 // The client has no shared test setup, so this file sets up its own DOM.
 import '@testing-library/jest-dom/vitest';
-import type { ChatMode, ReplyKind } from '@museum/shared';
+import type { ChatMode, FamilyTreeFocus, ReplyKind } from '@museum/shared';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { sendChatMessage } from '../api/client';
 import { StormAudio } from '../audio/stormAudio';
+import { FAMILY_TREE_COPY } from '../content/familyTree';
 import { ChatPage } from './ChatPage';
 
 vi.mock('../api/client', async (importOriginal) => ({
@@ -25,9 +26,9 @@ const A_WHILE = 5000;
 const stone = () => screen.queryByRole('button', { name: 'Break the stone' });
 const pass = (ms: number) => act(async () => vi.advanceTimersByTimeAsync(ms));
 
-async function ask(question: string, kind: ReplyKind = 'answer') {
+async function ask(question: string, kind: ReplyKind = 'answer', familyTree?: FamilyTreeFocus) {
   vi.mocked(sendChatMessage).mockImplementationOnce(async (_text: string, mode: ChatMode) => ({
-    reply: { mode, kind, text: 'A tale.', matched: true, citation: null },
+    reply: { mode, kind, text: 'A tale.', matched: true, citation: null, familyTree },
     suggestions: [],
     sessionId: 'session-1',
     state: { patience: 100, mood: 'calm', lockedUntil: null },
@@ -54,6 +55,14 @@ describe('ChatPage: turned to stone', () => {
     vi.useFakeTimers();
     // Replies show at once.
     vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    // jsdom has no layout, which the family tree measures.
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
     // jsdom has no dialogs.
     HTMLDialogElement.prototype.showModal = function () {
       this.open = true;
@@ -99,6 +108,17 @@ describe('ChatPage: turned to stone', () => {
 
     await pass(A_WHILE);
     expect(stone()).not.toBeInTheDocument();
+  });
+
+  it('waits while the family tree is open', async () => {
+    await ask('Who is Medusa?', 'answer', 'medusa');
+    fireEvent.click(screen.getByRole('button', { name: 'See Medusa in the family tree' }));
+    await pass(A_WHILE);
+    expect(stone()).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: FAMILY_TREE_COPY.close }));
+    await pass(A_WHILE);
+    expect(stone()).toBeInTheDocument();
   });
 
   it.each([

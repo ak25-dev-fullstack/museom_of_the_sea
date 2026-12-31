@@ -12,12 +12,14 @@
  * (CreaturePopup).
  */
 import { useCallback, useEffect, useState } from 'react';
+import type { FamilyTreeFocus } from '@museum/shared';
 import { unlockReplyPlayer } from '../audio/replyPlayer';
 import { StormAudio } from '../audio/stormAudio';
 import { chooseStormLevel } from '../audio/stormLevels';
 import ChatFeed from '../components/ChatFeed';
 import CommandDock from '../components/CommandDock';
 import { CreaturePopup } from '../components/CreaturePopup';
+import FamilyTreeDialog from '../components/FamilyTreeDialog';
 import ModeSwitchModal from '../components/ModeSwitchModal';
 import Nav from '../components/Header';
 import NewAudienceModal from '../components/NewAudienceModal';
@@ -84,6 +86,8 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   const [visit, setVisit] = useState(0);
   const [hasDraft, setHasDraft] = useState(false);
   const [isConfirmingReset, setIsConfirmingReset] = useState(false);
+  /** Who the family tree is open on. Null while it is closed. */
+  const [treeFocus, setTreeFocus] = useState<FamilyTreeFocus | null>(null);
   /** The `src` of the creature picture the visitor closed. */
   const [closedPicture, setClosedPicture] = useState<string | null>(null);
 
@@ -236,6 +240,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
     !isThinking &&
     !isSpeaking &&
     pendingMode === null &&
+    treeFocus === null &&
     !isConfirmingReset;
   useEffect(() => {
     if (!isStoneDue) return undefined;
@@ -293,6 +298,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           onEdit={saveEdit}
           onDelete={deleteMessage}
           onSwitchToImmersion={() => handleRequestModeChange('immersion')}
+          onOpenFamilyTree={setTreeFocus}
           regeneration={regeneration}
           onRegenerate={regenerate}
           isLocked={showLocked}
@@ -354,6 +360,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
         onConfirm={startNewVisit}
         onCancel={() => setIsConfirmingReset(false)}
       />
+      <FamilyTreeDialog focus={treeFocus} mode={mode} onClose={() => setTreeFocus(null)} />
       {stone !== 'none' && (
         <StoneSpell
           onCrack={(strength) => storm.crack(strength)}

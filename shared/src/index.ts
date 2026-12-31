@@ -105,6 +105,32 @@ export interface ReplyVoice {
 }
 
 /**
+ * Who Poseidon's family tree opens on: `everyone` for the whole tree, or one
+ * relative. Their stories are in `client/src/content/familyTree.ts`.
+ */
+export type FamilyTreeFocus =
+  | 'everyone'
+  | 'kronos'
+  | 'rhea'
+  | 'hestia'
+  | 'demeter'
+  | 'hera'
+  | 'hades'
+  | 'zeus'
+  | 'amphitrite'
+  | 'medusa'
+  | 'thoosa'
+  | 'aethra'
+  | 'triton'
+  | 'pegasus'
+  | 'polyphemus'
+  | 'theseus'
+  | 'athena'
+  | 'ares'
+  | 'apollo'
+  | 'artemis';
+
+/**
  * An animation the client plays with a reply.
  * - wantedPoster: a wanted poster of Odysseus drops into the chat
  */
@@ -132,6 +158,8 @@ export interface ChatReply {
   citation: ChatCitation | null;
   /** Poseidon's recording of `text`. Immersion Mode only, and left out when there is none. */
   voice?: ReplyVoice;
+  /** Set when the visitor asked about his family: offer the family tree, opened on this relative. */
+  familyTree?: FamilyTreeFocus;
   /** What to play with the reply. Immersion Mode only, and left out when there is none. */
   animation?: ReplyAnimation;
   /** Only when he was asked about music, in Immersion Mode: his favourite song. */
