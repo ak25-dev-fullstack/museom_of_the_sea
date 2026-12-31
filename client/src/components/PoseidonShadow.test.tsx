@@ -41,6 +41,17 @@ describe('blendLook', () => {
   });
 });
 
+describe('SHADOW_LOOKS', () => {
+  it('holds up his hand only during a lockout, with lightning but no strikes', () => {
+    const { calm, agitated, furious, sunken } = SHADOW_LOOKS;
+    expect([calm, agitated, furious].map((look) => look.halt)).toEqual([0, 0, 0]);
+    expect(sunken.halt).toBe(1);
+    expect(sunken.storm).toBeGreaterThan(0);
+    // Strikes, and the thunder that follows them, start above 0.6.
+    expect(sunken.storm).toBeLessThanOrEqual(0.6);
+  });
+});
+
 describe('PoseidonShadow', () => {
   let frames: FrameRequestCallback[] = [];
   let now = 0;
@@ -80,6 +91,20 @@ describe('PoseidonShadow', () => {
     cleanup();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  it('draws less often on a slow device, to leave time for the chat', () => {
+    vi.mocked(drawShadowFrame).mockImplementation(() => {
+      now += 60;
+    });
+    render(<PoseidonShadow look="calm" />);
+    for (let i = 0; i < 300; i++) {
+      now += 16;
+      frames.splice(0).forEach((frame) => frame(now));
+    }
+    const share = (drawn().length * 60) / now;
+    vi.mocked(drawShadowFrame).mockReset();
+    expect(share).toBeLessThan(0.45);
   });
 
   it('is hidden from screen readers', () => {
