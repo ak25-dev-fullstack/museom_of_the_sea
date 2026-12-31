@@ -107,6 +107,9 @@ export function entryText(entry: ContentEntry, mode: ChatMode): string {
   return mode === 'learning' ? entry.historicalContext : entry.poseidonDialogue;
 }
 
+/** Starts the Immersion reply that lists an entry's sources. */
+export const SOURCES_LINE = 'You doubt a god? Then ask my witnesses on';
+
 /** The reply to a message about the last answer. */
 export function aboutAnswerText(about: AboutAnswer, last: ContentEntry, mode: ChatMode): string {
   const name = shortName(last.title);
@@ -118,7 +121,7 @@ export function aboutAnswerText(about: AboutAnswer, last: ContentEntry, mode: Ch
   }
   return mode === 'learning'
     ? `That comes from the museum's entry on ${name}. Sources: ${sources}.`
-    : `You doubt a god? Then ask my witnesses on ${name}: ${sources}.`;
+    : `${SOURCES_LINE} ${name}: ${sources}.`;
 }
 
 /** Starts the Immersion line below. lineVariants.ts has other ways to say it. */

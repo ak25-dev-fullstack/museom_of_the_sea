@@ -150,7 +150,7 @@ export function parseRegenerateRequest(body: unknown): RegenerateRequest {
  * @param askClaude - Asks Claude when no entry answers. Null turns the AI fallback off.
  * @param sessions - Where conversations are remembered. Tests pass their own.
  * @param random - Picks between lines that mean the same. Tests pass their own.
- * @param aiVoice - Speaks the AI's answers. Null leaves them as text only.
+ * @param aiVoice - Speaks the replies that have no recording. Null leaves them as text only.
  */
 export function createChatRouter(
   askClaude: AskClaude | null = null,
