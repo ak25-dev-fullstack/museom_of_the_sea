@@ -627,6 +627,8 @@ export interface ChatAnswer extends Pick<ChatResponse, 'reply' | 'suggestions'> 
   entryId: string | null;
   /** Set when "Tell me more" got the entry's extra lines, so they are not given twice. */
   gaveMore?: true;
+  /** Set when every surprise had been told, so the list of told entries starts again. */
+  startsAgain?: true;
 }
 
 /**
@@ -649,11 +651,13 @@ export function surpriseLead(text: string, mode: ChatMode): string | null {
  * In Immersion Mode the reply has no citation, so the entry is found by
  * answering the same text in Learning Mode (the mode never changes the entry).
  *
- * "Surprise me" gets a random entry of those the museum offers, never the one just shown.
+ * "Surprise me" gets a random entry of those the museum offers that the visitor was not
+ * told about yet. Once all were told it starts again, but never with the one just shown.
  *
  * @param lastEntryId - The entry of the visitor's last answer, for follow-ups.
  * @param random - Picks the surprise. Tests pass their own.
  * @param hadMore - Whether "Tell me more" already got the extra lines of the last entry.
+ * @param told - The entries the visitor was already told about.
  */
 export function respond(
   text: string,
@@ -662,16 +666,24 @@ export function respond(
   lastEntryId: string | null = null,
   random: () => number = Math.random,
   hadMore = false,
+  told: readonly string[] = [],
 ): ChatAnswer {
   const lead = surpriseLead(text, mode);
   if (lead !== null && index.entries.length > 0) {
     const others = index.entries.filter(
       ({ entry }) => isOffered(entry) && entry.id !== lastEntryId,
     );
-    const { entry } = others[Math.floor(random() * others.length)] ?? index.entries[0]!;
+    const untold = others.filter(({ entry }) => !told.includes(entry.id));
+    const choices = untold.length > 0 ? untold : others;
+    const { entry } = choices[Math.floor(random() * choices.length)] ?? index.entries[0]!;
     const answer = entryReply(entry, mode);
     const reply = lead ? { ...answer, text: `${lead} ${answer.text}` } : answer;
-    return { reply, suggestions: suggestNext(reply, entry.id, index), entryId: entry.id };
+    return {
+      reply,
+      suggestions: suggestNext(reply, entry.id, index),
+      entryId: entry.id,
+      ...(untold.length > 0 ? {} : { startsAgain: true }),
+    };
   }
   const last = lastEntryId ? entryById(index, lastEntryId) : null;
   if (mode === 'immersion' && !hadMore && last?.poseidonMore) {
