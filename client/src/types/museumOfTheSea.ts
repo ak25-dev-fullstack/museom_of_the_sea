@@ -1,4 +1,4 @@
-import type { ReplyKind, ReplyVoice } from '@museum/shared';
+import type { ReplyKind, ReplySong, ReplyVoice } from '@museum/shared';
 
 export type ChatMode = 'learning' | 'immersion';
 
@@ -37,6 +37,8 @@ export interface ChatMessage {
   isSpoken?: boolean;
   /** The recording of this reply, if there is one. Only played while the voice is on. */
   voice?: ReplyVoice;
+  /** His favourite song, when he was asked about music. */
+  song?: ReplySong;
 }
 
 export interface TributeOffering {

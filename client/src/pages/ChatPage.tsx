@@ -5,7 +5,8 @@
  * which sends questions to `/api/chat`. Switching mode asks for confirmation
  * first (ModeSwitchModal) unless the visitor chose "Don't ask again" for
  * that direction this visit. New Audience asks first too (NewAudienceModal),
- * unless there is nothing to lose.
+ * unless there is nothing to lose. Asked about music, Poseidon plays his
+ * favourite song once he has answered, until the next question.
  */
 import { useCallback, useState } from 'react';
 import { unlockReplyPlayer } from '../audio/replyPlayer';
@@ -102,9 +103,35 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   const isAppearing = messages.some((m) => m.isSpoken && !spokenIds.has(m.id));
   const isSpeaking = isAppearing || isVoicePlaying;
 
+  /** The reply whose song is playing. It starts by itself once he has finished his answer. */
+  const [songId, setSongId] = useState<string | null>(null);
+  const [lastStartedSongId, setLastStartedSongId] = useState<string | null>(null);
+  if (newest?.song && newest.id !== lastStartedSongId && !isSpeaking && mode === 'immersion') {
+    setLastStartedSongId(newest.id);
+    setSongId(newest.id);
+  }
+  // A deleted reply takes its song with it.
+  const openSongId = messages.some((m) => m.id === songId) ? songId : null;
+
+  function toggleSong(id: string) {
+    setSongId(id === openSongId ? null : id);
+  }
+
+  /** Stops the song first, so it never plays under his next answer. */
+  function ask(text: string) {
+    setSongId(null);
+    void sendMessage(text);
+  }
+
+  function saveEdit(messageId: string, newText: string) {
+    setSongId(null);
+    void editMessage(messageId, newText);
+  }
+
   /** Turns his voice off too, so he doesn't start speaking on the way back to Immersion Mode. */
   function changeMode(newMode: ChatMode) {
     setVoiceOn(false);
+    setSongId(null);
     switchMode(newMode);
   }
 
@@ -170,7 +197,12 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
     isWrathMode: showWrath,
     isWrathBlackout,
   });
-  const { soundOn, toggleSound } = useStormSound(storm, stormLevel, startsWithSound);
+  const { soundOn, toggleSound } = useStormSound(
+    storm,
+    stormLevel,
+    startsWithSound,
+    openSongId !== null,
+  );
   const dockSubmerged = showLocked || voicePhase === 'consecrating';
 
   return (
@@ -213,7 +245,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
         <ChatFeed
           messages={messages}
           onCopy={handleCopy}
-          onEdit={editMessage}
+          onEdit={saveEdit}
           onDelete={deleteMessage}
           onSwitchToImmersion={() => handleRequestModeChange('immersion')}
           regeneration={regeneration}
@@ -228,6 +260,8 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           isSpeaking={isSpeaking}
           onSpoken={handleSpoken}
           onVoiceChange={setIsVoicePlaying}
+          openSongId={openSongId}
+          onToggleSong={toggleSong}
           speakingId={voiceOn ? (newest?.id ?? null) : null}
         />
       </div>
@@ -235,7 +269,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
         {!isLocked && !isCare && !isWrathBlackout && voicePhase === 'idle' && (
           <StarterChips
             prompts={prompts}
-            onSelectPrompt={sendMessage}
+            onSelectPrompt={ask}
             disabled={isThinking || isSpeaking}
           />
         )}
@@ -250,7 +284,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           voicePhase={voicePhase}
           isWrathMode={showWrath}
           isWrathBlackout={isWrathBlackout}
-          onSend={sendMessage}
+          onSend={ask}
           onDraftChange={setHasDraft}
           onRequestModeChange={handleRequestModeChange}
         />
