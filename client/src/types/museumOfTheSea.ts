@@ -1,4 +1,10 @@
-import type { FamilyTreeFocus, ReplyKind, ReplyVoice } from '@museum/shared';
+import type {
+  FamilyTreeFocus,
+  ReplyAnimation,
+  ReplyKind,
+  ReplySong,
+  ReplyVoice,
+} from '@museum/shared';
 
 export type ChatMode = 'learning' | 'immersion';
 
@@ -39,6 +45,12 @@ export interface ChatMessage {
   voice?: ReplyVoice;
   /** Set when the reply is about his family: who the family tree opens on. */
   familyTree?: FamilyTreeFocus;
+  /** The museum entry this reply came from, e.g. `creature_scylla`. Its picture pops up. */
+  entryId?: string;
+  /** The animation shown with this reply, such as Odysseus's wanted poster. */
+  animation?: ReplyAnimation;
+  /** His favourite song, when he was asked about music. */
+  song?: ReplySong;
 }
 
 export interface TributeOffering {

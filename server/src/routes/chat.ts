@@ -40,6 +40,7 @@ import {
 } from '../services/sessions.js';
 import { suggestNext } from '../services/suggestions.js';
 import { withFamilyTree } from '../services/familyTree.js';
+import { withAnimation } from '../services/animations.js';
 import { RECENT_LINES, varyLine } from '../services/lineVariants.js';
 import { applyLateInsult, applyOffering, applyPatience, toState } from '../services/patience.js';
 import { withRecording } from '../services/recordings.js';
@@ -232,8 +233,10 @@ export function createChatRouter(
     const shownReply = withFamilyTree({ ...reply, text: varied.text }, text, entryId);
     const body: ChatResponse = {
       // Last, when the words are final: a voice must say exactly what is shown.
-      reply: await withAiVoice(withRecording(shownReply), voice, aiVoice),
+      reply: await withAiVoice(withAnimation(withRecording(shownReply)), voice, aiVoice),
       suggestions,
+      // Only for an answer: a locked Poseidon refuses, although the entry was found.
+      ...(reply.kind === 'answer' && entryId ? { entryId } : {}),
       sessionId: session.id,
       state: toState(patience),
       canRegenerate,

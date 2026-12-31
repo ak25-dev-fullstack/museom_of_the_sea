@@ -84,6 +84,7 @@ describe('POST /api/chat', () => {
     expect(Object.keys(res.body)).toEqual([
       'reply',
       'suggestions',
+      'entryId',
       'sessionId',
       'state',
       'canRegenerate',
@@ -99,6 +100,38 @@ describe('POST /api/chat suggestions', () => {
     expect(res.status).toBe(200);
     expect(res.body.suggestions).toHaveLength(3);
     expect(res.body.suggestions[0]).toMatch(/^Tell me about /);
+  });
+});
+
+describe('POST /api/chat entry id', () => {
+  const post = (body: object) => request(app).post('/api/chat').send(body);
+
+  it.each(['learning', 'immersion'])('names the entry of an answer in %s mode', async (mode) => {
+    const res = await post({ text: 'Who is Scylla?', mode });
+    expect(res.body.entryId).toBe('creature_scylla');
+  });
+
+  it('names the same entry for a follow-up', async () => {
+    const first = await post({ text: 'Who is Scylla?', mode: 'immersion' });
+    const { sessionId } = first.body as { sessionId: string };
+    const next = await post({ text: 'Tell me more', mode: 'immersion', sessionId });
+    expect(next.body.entryId).toBe('creature_scylla');
+  });
+
+  it.each(['Hello', 'How do I bake a cake?'])('leaves it out for "%s"', async (text) => {
+    const res = await post({ text, mode: 'immersion' });
+    expect(res.body).not.toHaveProperty('entryId');
+  });
+
+  it('leaves it out while Poseidon refuses to answer', async () => {
+    let sessionId: string | undefined;
+    for (const text of ['You are stupid', 'You are stupid', 'You are stupid']) {
+      const res = await post({ text, mode: 'immersion', sessionId });
+      sessionId = (res.body as { sessionId: string }).sessionId;
+    }
+    const res = await post({ text: 'Who is Scylla?', mode: 'immersion', sessionId });
+    expect(res.body.reply.kind).toBe('locked');
+    expect(res.body).not.toHaveProperty('entryId');
   });
 });
 

@@ -236,6 +236,49 @@ export class StormAudio {
     rumble.stop(t + duration);
   }
 
+  /**
+   * Plays stone cracking: a few dry snaps close together, with a low thud under the loud ones.
+   *
+   * @param strength - From 0 to 1. Stronger is louder, with more snaps.
+   */
+  crack(strength = 1): void {
+    const { ctx, master, brownNoise, whiteNoise } = this;
+    if (!ctx || !master || !brownNoise || !whiteNoise) return;
+
+    /** Noise that starts at full volume and dies away. */
+    const burst = (
+      noise: AudioBuffer,
+      type: BiquadFilterType,
+      frequency: number,
+      volume: number,
+      at: number,
+      seconds: number,
+    ) => {
+      const source = ctx.createBufferSource();
+      source.buffer = noise;
+      const filter = ctx.createBiquadFilter();
+      filter.type = type;
+      filter.frequency.value = frequency;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(volume, at);
+      gain.gain.exponentialRampToValueAtTime(0.001, at + seconds);
+      source.connect(filter).connect(gain).connect(master);
+      source.start(at, Math.random() * 3);
+      source.stop(at + seconds);
+    };
+
+    let at = ctx.currentTime;
+    const snaps = 3 + Math.round(strength * 6);
+    for (let i = 0; i < snaps; i++) {
+      const volume = (0.5 + strength) * between([0.5, 1]);
+      burst(whiteNoise, 'bandpass', between([900, 3200]), volume, at, between([0.03, 0.09]));
+      at += between([0.02, 0.09]);
+    }
+    if (strength > 0.5) {
+      burst(brownNoise, 'lowpass', 220, 2 * strength, ctx.currentTime, 0.4 + strength * 0.8);
+    }
+  }
+
   /** Fades out and releases the audio device. */
   stop(): void {
     const { ctx, master } = this;

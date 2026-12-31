@@ -27,7 +27,8 @@
  * Insults are checked next (see insults.ts): Learning Mode
  * says insults have no effect there, Immersion Mode answers with his temper.
  * Help messages ("What can I ask?", "Tell me more", "gods") come after small
- * talk and get kind "help" (see help.ts).
+ * talk and get kind "help" (see help.ts). Before them, in Immersion Mode only,
+ * a question about music gets his favourite song (see music.ts).
  */
 import type { ChatCitation, ChatMode, ChatReply, ChatResponse } from '@museum/shared';
 import type { ContentEntry } from '../content/schema.js';
@@ -39,6 +40,7 @@ import { isExplainedApology } from './apologies.js';
 import { CARE_TEXT, careTopic } from './care.js';
 import { INSULT_TEXT, isInsult } from './insults.js';
 import { afterIntroduction } from './introductions.js';
+import { FAVOURITE_SONG, FAVOURITE_SONG_TEXT, asksAboutMusic } from './music.js';
 import { HELP_TEXT, broadWordText, helpTopic, wantsSurprise, wholeMessage } from './help.js';
 import {
   ABOUT_ANSWER,
@@ -500,6 +502,17 @@ export function answerMessage(
 
   const withoutThanks = dropTrailingThanks(text);
   if (withoutThanks !== null) return answerMessage(withoutThanks, mode, index);
+
+  if (mode === 'immersion' && asksAboutMusic(text)) {
+    return {
+      mode,
+      kind: 'smallTalk',
+      text: FAVOURITE_SONG_TEXT,
+      matched: false,
+      citation: null,
+      song: FAVOURITE_SONG,
+    };
+  }
 
   const help = helpTopic(text);
   const broad = help ? null : broadWordText(text, mode, index);

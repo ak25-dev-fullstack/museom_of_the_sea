@@ -61,6 +61,10 @@ interface ChatFeedProps {
   onSpoken?: (messageId: string) => void;
   /** Called when his voice starts and stops, but never for a care reply. Must be stable. */
   onVoiceChange?: (isPlaying: boolean) => void;
+  /** The reply whose song is playing. */
+  openSongId?: string | null;
+  /** Called with a message id when the visitor plays or stops its song. */
+  onToggleSong?: (messageId: string) => void;
 }
 
 export default function ChatFeed({
@@ -83,6 +87,8 @@ export default function ChatFeed({
   speakingId = null,
   onSpoken,
   onVoiceChange,
+  openSongId = null,
+  onToggleSong,
 }: ChatFeedProps) {
   const feedRef = useRef<HTMLElement>(null);
 
@@ -142,6 +148,8 @@ export default function ChatFeed({
             onSpoken={onSpoken}
             onVoiceChange={onVoiceChange}
             isVoiceOn={message.id === speakingId}
+            isSongOpen={message.id === openSongId}
+            onToggleSong={onToggleSong}
             onRegenerate={
               regeneration?.messageId === message.id && regeneration.canAsk
                 ? onRegenerate

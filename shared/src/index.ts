@@ -130,6 +130,20 @@ export type FamilyTreeFocus =
   | 'apollo'
   | 'artemis';
 
+/**
+ * An animation the client plays with a reply.
+ * - wantedPoster: a wanted poster of Odysseus drops into the chat
+ */
+export type ReplyAnimation = 'wantedPoster';
+
+/** A song that plays with a reply, from its official YouTube video. */
+export interface ReplySong {
+  title: string;
+  artist: string;
+  /** The id in the video's address: youtube.com/watch?v=<id>. */
+  youtubeId: string;
+}
+
 /** Poseidon's answer to one visitor message. */
 export interface ChatReply {
   /** The mode this answer was written for. */
@@ -146,6 +160,10 @@ export interface ChatReply {
   voice?: ReplyVoice;
   /** Set when the visitor asked about his family: offer the family tree, opened on this relative. */
   familyTree?: FamilyTreeFocus;
+  /** What to play with the reply. Immersion Mode only, and left out when there is none. */
+  animation?: ReplyAnimation;
+  /** Only when he was asked about music, in Immersion Mode: his favourite song. */
+  song?: ReplySong;
 }
 
 /**
@@ -161,6 +179,11 @@ export interface ChatResponse {
    * The client can show them as buttons that send the text as a message.
    */
   suggestions: string[];
+  /**
+   * The museum entry the reply came from, e.g. `creature_scylla`, in both modes, so the client can
+   * show its picture. Left out when the reply is not from an entry.
+   */
+  entryId?: string;
   /** Send this back as `sessionId` with the next message. */
   sessionId: string;
   /** Poseidon's patience and mood after this message, for the mood indicator. */
