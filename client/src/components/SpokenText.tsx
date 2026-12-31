@@ -25,12 +25,20 @@ interface SpokenTextProps {
   onGrow?: () => void;
   /**
    * Called once the whole reply is showing. A voice is slower, so with one this is called when the
-   * text alone would be done: the visitor need not hear him out before asking again.
+   * text alone would be done. `onVoiceChange` says when he has finished speaking.
    */
   onDone?: () => void;
+  /** Called with true when he starts to speak, and with false when he stops. Must be stable. */
+  onVoiceChange?: (isPlaying: boolean) => void;
 }
 
-export default function SpokenText({ text, voice = null, onGrow, onDone }: SpokenTextProps) {
+export default function SpokenText({
+  text,
+  voice = null,
+  onGrow,
+  onDone,
+  onVoiceChange,
+}: SpokenTextProps) {
   // Each word keeps the space after it, so joining them gives back the same text.
   const words = text.match(/\s*\S+\s*/g) ?? [];
   const total = words.length;
@@ -45,7 +53,7 @@ export default function SpokenText({ text, voice = null, onGrow, onDone }: Spoke
   }
   const shown = wasStopped ? total : timed;
   const isDone = shown >= total;
-  const { spoken, showAll } = useSpokenWords(voice);
+  const { spoken, showAll } = useSpokenWords(voice, onVoiceChange);
   // Without a voice, or if it can't be played, the words keep their usual pace.
   const visible = spoken === null || reducedMotion() ? shown : Math.min(total, Math.max(1, spoken));
 

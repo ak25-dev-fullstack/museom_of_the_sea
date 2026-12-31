@@ -92,8 +92,11 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   const handleSpoken = useCallback((id: string) => {
     setSpokenIds((ids) => (ids.has(id) ? ids : new Set(ids).add(id)));
   }, []);
-  // The next question waits until the whole answer is showing.
-  const isSpeaking = messages.some((m) => m.isSpoken && !spokenIds.has(m.id));
+  /** True while his voice is playing. Stays false for a care reply, so that one blocks nothing. */
+  const [isVoicePlaying, setIsVoicePlaying] = useState(false);
+  // The next question waits until the whole answer is showing, and until he has finished saying it.
+  const isAppearing = messages.some((m) => m.isSpoken && !spokenIds.has(m.id));
+  const isSpeaking = isAppearing || isVoicePlaying;
 
   /** Turns his voice off too, so he doesn't start speaking on the way back to Immersion Mode. */
   function changeMode(newMode: ChatMode) {
@@ -210,6 +213,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           isThinking={isThinking}
           isSpeaking={isSpeaking}
           onSpoken={handleSpoken}
+          onVoiceChange={setIsVoicePlaying}
           speakingId={voiceOn ? (newest?.id ?? null) : null}
         />
       </div>
@@ -226,6 +230,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           mode={mode}
           isThinking={isThinking}
           isSpeaking={isSpeaking}
+          isVoicePlaying={isVoicePlaying}
           isLocked={showLocked}
           mood={shownMood}
           voicePhase={voicePhase}

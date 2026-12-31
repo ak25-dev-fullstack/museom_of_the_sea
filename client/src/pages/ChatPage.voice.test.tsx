@@ -6,6 +6,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError, regenerateReply, sendChatMessage } from '../api/client';
 import { getReplyPlayer } from '../audio/replyPlayer';
+import { VISIT_COPY } from '../content/guide';
 import { GREETING_VOICE, UNREACHABLE_VOICE } from '../content/recordings';
 import { ERROR_REPLY } from '../hooks/useMuseum';
 import { ChatPage } from './ChatPage';
@@ -40,7 +41,12 @@ function makeReply(text: string, recording?: string, kind: ReplyKind = 'answer')
   };
 }
 
+/** The recording that is playing comes to its end. */
+const finish = () => fireEvent(getReplyPlayer(), new Event('ended'));
+
+/** Hears him out first, because nothing can be sent while he speaks. */
 function send(question: string) {
+  finish();
   fireEvent.change(screen.getByRole('textbox', { name: 'Message Poseidon' }), {
     target: { value: question },
   });
@@ -60,6 +66,10 @@ async function ask(question: string, reply: ChatReply) {
   // The buttons work again once the page knows that the whole reply is showing.
   await act(async () => undefined);
 }
+
+const box = () => screen.getByRole('textbox', { name: 'Message Poseidon' });
+const sendButton = () => screen.getByRole('button', { name: 'Send message' });
+const type = (text: string) => fireEvent.change(box(), { target: { value: text } });
 
 describe("ChatPage: Poseidon's voice", () => {
   const audio = getReplyPlayer();
@@ -122,17 +132,6 @@ describe("ChatPage: Poseidon's voice", () => {
     expect(played).toHaveLength(3);
   });
 
-  it('carries on until the next reply arrives', async () => {
-    render(<ChatPage />);
-    fireEvent.click(hear());
-    await ask('Who are you?', makeReply('I am Poseidon.', 'who'));
-    pause.mockClear();
-    vi.mocked(sendChatMessage).mockReturnValueOnce(new Promise(() => undefined));
-    send('Who is Zeus?');
-    expect(await screen.findByText('Who is Zeus?')).toBeInTheDocument();
-    expect(pause).not.toHaveBeenCalled();
-  });
-
   it('does not go back to an older reply when the newest is edited away', async () => {
     render(<ChatPage />);
     fireEvent.click(hear());
@@ -142,6 +141,7 @@ describe("ChatPage: Poseidon's voice", () => {
     await ask('Who is Zeus?', makeReply('My brother.', 'zeus'));
 
     vi.mocked(sendChatMessage).mockReturnValueOnce(new Promise(() => undefined));
+    finish();
     pause.mockClear();
     fireEvent.click(screen.getAllByRole('button', { name: /edit/i }).at(-1)!);
     fireEvent.change(screen.getByRole('textbox', { name: 'Edit your message' }), {
@@ -158,6 +158,7 @@ describe("ChatPage: Poseidon's voice", () => {
     fireEvent.click(hear());
     await ask('What storm?', makeReply('Which storm?', 'which'));
     vi.mocked(regenerateReply).mockResolvedValueOnce({ reply: makeReply('That storm.', 'that') });
+    finish();
     fireEvent.click(screen.getByRole('button', { name: /not what i asked/i }));
     await screen.findAllByText('That storm.');
     expect(played).toEqual([GREETING, '/which.mp3', '/that.mp3']);
@@ -182,15 +183,75 @@ describe("ChatPage: Poseidon's voice", () => {
     expect(played.at(-1)).toBe('/ai.mp3');
   });
 
-  it('says the greeting without holding up the first question', () => {
+  it('makes the visitor hear him out, and keeps what they typed', async () => {
     render(<ChatPage />);
-    expect(played).toEqual([]);
     fireEvent.click(hear());
     expect(played).toEqual([GREETING]);
-    fireEvent.change(screen.getByRole('textbox', { name: 'Message Poseidon' }), {
-      target: { value: 'Who are you?' },
-    });
-    expect(screen.getByRole('button', { name: 'Send message' })).toBeEnabled();
+    expect(box()).toHaveAttribute('placeholder', VISIT_COPY.waiting[0]);
+    expect(box()).toHaveAccessibleDescription(VISIT_COPY.waitingHint);
+    expect(screen.getByRole('button', { name: 'Surprise me' })).toBeDisabled();
+
+    vi.mocked(sendChatMessage).mockClear();
+    type('Who are you?');
+    expect(sendButton()).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.queryByText(VISIT_COPY.interrupted)).toBeNull();
+    fireEvent.click(sendButton());
+    fireEvent.keyDown(box(), { key: 'Enter' });
+    expect(screen.getByText(VISIT_COPY.interrupted)).toBeInTheDocument();
+    expect(sendChatMessage).not.toHaveBeenCalled();
+    expect(box()).toHaveValue('Who are you?');
+
+    finish();
+    expect(screen.queryByText(VISIT_COPY.interrupted)).toBeNull();
+    expect(sendButton()).toBeEnabled();
+    expect(sendButton()).not.toHaveAttribute('aria-disabled');
+    expect(screen.getByRole('button', { name: 'Surprise me' })).toBeEnabled();
+    await ask('Who are you?', makeReply('I am Poseidon.', 'who'));
+    expect(box()).toHaveAttribute('placeholder', VISIT_COPY.waiting[1]);
+    expect(screen.getByRole('button', { name: /not what i asked/i })).toBeDisabled();
+  });
+
+  it('gives the turn back when he is stopped or the recording fails', () => {
+    render(<ChatPage />);
+    fireEvent.click(hear());
+    type('Who are you?');
+    fireEvent.click(textOnly());
+    expect(sendButton()).not.toHaveAttribute('aria-disabled');
+    expect(sendButton()).toBeEnabled();
+
+    fireEvent.click(hear());
+    expect(sendButton()).toHaveAttribute('aria-disabled', 'true');
+    fireEvent(audio, new Event('error'));
+    expect(sendButton()).not.toHaveAttribute('aria-disabled');
+    expect(sendButton()).toBeEnabled();
+  });
+
+  it('gives the turn back when the recording stands still', () => {
+    vi.useFakeTimers();
+    try {
+      render(<ChatPage />);
+      fireEvent.click(hear());
+      type('Who are you?');
+      act(() => void vi.advanceTimersByTime(9_000));
+      expect(sendButton()).toHaveAttribute('aria-disabled', 'true');
+      act(() => void vi.advanceTimersByTime(2_000));
+      expect(sendButton()).not.toHaveAttribute('aria-disabled');
+      expect(sendButton()).toBeEnabled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('never holds up a visitor after a care reply, even while he speaks', async () => {
+    render(<ChatPage />);
+    fireEvent.click(hear());
+    finish();
+    await ask('I feel sad', makeReply('I will lower my voice.', 'grief', 'care'));
+    expect(played.at(-1)).toBe('/grief.mp3');
+    type('Please help');
+    expect(sendButton()).toBeEnabled();
+    expect(sendButton()).not.toHaveAttribute('aria-disabled');
+    expect(box()).not.toHaveAttribute('aria-describedby');
   });
 
   it('says so when the server cannot be reached, but not when there are too many messages', async () => {
