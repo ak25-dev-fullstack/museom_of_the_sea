@@ -38,7 +38,7 @@ import {
   SessionStore,
 } from '../services/sessions.js';
 import { RECENT_LINES, varyLine } from '../services/lineVariants.js';
-import { applyOffering, applyPatience, toState } from '../services/patience.js';
+import { applyLateInsult, applyOffering, applyPatience, toState } from '../services/patience.js';
 import { withRecording } from '../services/recordings.js';
 
 const MAX_TEXT_LENGTH = 500;
@@ -178,23 +178,35 @@ export function createChatRouter(
       retry: null,
     });
     // A locked reply is never "not found", so it never reaches Claude.
-    const { reply, suggestions } = await withAiFallback(
+    const answered = await withAiFallback(
       { reply: result.reply, suggestions: locked ? [] : answer.suggestions },
       { text, mode, history: session.history, lastEntry: lastEntryFacts(session.lastEntryId) },
       askClaude,
     );
-    // Care messages are never kept: they are private and must not reach Claude.
     // Read the session again: another message may have changed it meanwhile.
+    const latest = sessions.get(session.id);
+    // An insult the word lists missed and Claude spotted.
+    const lateInsult = answered.reply.kind === 'insult' && result.reply.kind !== 'insult';
+    const { reply, patience } = lateInsult
+      ? applyLateInsult(
+          { before: session.patience, counted: result.patience, latest: latest.patience },
+          answered.reply,
+          mode,
+          Date.now(),
+        )
+      : { reply: answered.reply, patience: result.patience };
+    const suggestions = lateInsult ? [] : answered.suggestions;
     const varied = varyLine(reply.text, session.recentLines, random);
     // Museum answers can miss the question. A surprise has no question to miss.
     const canRegenerate =
       askClaude !== null &&
       (reply.kind === 'answer' || reply.kind === 'notFound') &&
       surpriseLead(text, mode) === null;
+    // Care messages are never kept: they are private and must not reach Claude.
     if (reply.kind !== 'care') {
-      const latest = sessions.get(session.id);
       sessions.save({
         ...latest,
+        patience: lateInsult ? patience : latest.patience,
         history: addTurns(latest.history, text, varied.text),
         recentLines: varied.line
           ? [...latest.recentLines, varied.line].slice(-RECENT_LINES)
@@ -209,7 +221,7 @@ export function createChatRouter(
       reply: await withAiVoice(withRecording({ ...reply, text: varied.text }), voice, aiVoice),
       suggestions,
       sessionId: session.id,
-      state: toState(result.patience),
+      state: toState(patience),
       canRegenerate,
     };
     res.json(body);
@@ -227,7 +239,7 @@ export function createChatRouter(
     // Used up before Claude is asked, so a double click asks only once.
     sessions.save({ ...session, retry: null });
     const { text, mode, entryId, previousEntryId } = retry;
-    const reply = await askAgain(
+    const again = await askAgain(
       {
         text,
         mode,
@@ -237,6 +249,8 @@ export function createChatRouter(
       },
       askClaude,
     );
+    // Asking again never changes his patience, so an insult flagged here is ignored.
+    const reply = again?.kind === 'ai' ? again : null;
     if (reply) {
       const latest = sessions.get(session.id);
       // Follow-ups go back to the entry before, unless the question named this one.

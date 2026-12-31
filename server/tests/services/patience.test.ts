@@ -10,10 +10,12 @@ import {
   PATIENCE_AFTER_LOCKOUT,
   PATIENCE_MAX,
   START_PATIENCE,
+  applyLateInsult,
   applyOffering,
   applyPatience,
   moodFor,
   toState,
+  type Patience,
 } from '../../src/services/patience.js';
 
 const insult: ChatReply = {
@@ -144,5 +146,36 @@ describe('applyOffering', () => {
   it('changes nothing when he is not locked (guard)', () => {
     const current = { patience: 66, lockedUntil: null };
     expect(applyOffering(current)).toBe(current);
+  });
+});
+
+describe('applyLateInsult', () => {
+  const late = (before: Patience, counted: Patience, latest = counted) =>
+    applyLateInsult({ before, counted, latest }, insult, 'immersion', 1000);
+
+  it('takes back the patience the message gave', () => {
+    const { patience, reply } = late(
+      { patience: 40, lockedUntil: null },
+      { patience: 45, lockedUntil: null },
+    );
+    expect(patience.patience).toBe(40 - INSULT_COST);
+    expect(reply.text).toBe(INSULT_LINES.agitated);
+  });
+
+  it('counts on top of a message that came in meanwhile', () => {
+    const { patience } = late(
+      START_PATIENCE,
+      { patience: 100, lockedUntil: null },
+      { patience: 66, lockedUntil: null },
+    );
+    expect(patience.patience).toBe(66 - INSULT_COST);
+  });
+
+  it('does not let an insult dressed as an apology end a lockout', () => {
+    const before = { patience: 0, lockedUntil: 5000 };
+    const pardoned = { patience: PATIENCE_AFTER_LOCKOUT, lockedUntil: null, pardoned: true };
+    const { patience, reply } = late(before, pardoned);
+    expect(patience).toBe(before);
+    expect(reply.kind).toBe('locked');
   });
 });

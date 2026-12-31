@@ -9,6 +9,9 @@
  * - Claude says whether the question is on topic (the sea, its creatures,
  *   Greek myth, the ocean today). Off-topic questions keep the "not found"
  *   line, so the guide doesn't become a homework helper.
+ * - Claude also says whether the message insults Poseidon, for insults the word
+ *   lists miss (see services/insults.ts). It only flags them: the reply is the
+ *   museum's own insult line, and the route decides what it costs.
  * - Its replies have kind "ai". The client labels them "AI, unverified".
  * - Any failure (no key, network, timeout, refusal, a bad answer) keeps the
  *   "not found" reply. The visitor never sees an error from it.
@@ -20,6 +23,7 @@
  * so tests pass a fake one and never call the real API.
  */
 import type { ChatMode, ChatReply } from '@museum/shared';
+import { INSULT_TEXT } from '../services/insults.js';
 
 /** What Claude is asked. */
 export interface AiQuestion {
@@ -40,10 +44,12 @@ export interface MissedAnswer {
   entry: { title: string; facts: string } | null;
 }
 
-/** What Claude answers: whether the question is on topic, and the answer. */
+/** What Claude answers: whether the question is on topic, the answer, and whether it is an insult. */
 export interface AiAnswer {
   onTopic: boolean;
   answer: string;
+  /** True when the message insults Poseidon himself. Left out: it does not. */
+  insult?: boolean;
 }
 
 /** Asks Claude. Resolves to null when there is no answer to give. */
@@ -54,17 +60,27 @@ export const MAX_AI_ANSWER_LENGTH = 800;
 
 /**
  * Checks Claude's answer by hand. Null unless it is an object with a true or
- * false `onTopic` and a string `answer`.
+ * false `onTopic` and a string `answer`. Only a real `true` counts as an insult.
  */
 export function parseAiAnswer(value: unknown): AiAnswer | null {
   if (typeof value !== 'object' || value === null) return null;
-  const { onTopic, answer } = value as { onTopic?: unknown; answer?: unknown };
+  const { onTopic, answer, insult } = value as {
+    onTopic?: unknown;
+    answer?: unknown;
+    insult?: unknown;
+  };
   if (typeof onTopic !== 'boolean' || typeof answer !== 'string') return null;
-  return { onTopic, answer: answer.trim() };
+  return { onTopic, answer: answer.trim(), ...(insult === true ? { insult } : {}) };
 }
 
-/** The reply for Claude's answer, or null when it should not be shown. */
+/**
+ * The reply for Claude's answer, or null when it should not be shown.
+ * An insult gets the museum's insult line, never Claude's words.
+ */
 export function aiReply(answer: AiAnswer | null, mode: ChatMode): ChatReply | null {
+  if (answer?.insult) {
+    return { mode, kind: 'insult', text: INSULT_TEXT[mode], matched: false, citation: null };
+  }
   if (!answer || !answer.onTopic) return null;
   if (answer.answer === '' || answer.answer.length > MAX_AI_ANSWER_LENGTH) return null;
   return { mode, kind: 'ai', text: answer.answer, matched: false, citation: null };
