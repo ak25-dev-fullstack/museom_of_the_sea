@@ -28,18 +28,25 @@ export interface PoseidonShadowProps {
   look: ShadowLookName;
   /** True while a reply is on its way: his eyes and the light behind him brighten. */
   isThinking?: boolean;
+  /** True while the page is turned to stone: he stands still. */
+  isFrozen?: boolean;
   /** Called with every flash of lightning, so thunder can follow. Never with reduced motion. */
   onStrike?: () => void;
 }
 
-export function PoseidonShadow({ look, isThinking = false, onStrike }: PoseidonShadowProps) {
+export function PoseidonShadow({
+  look,
+  isThinking = false,
+  isFrozen = false,
+  onStrike,
+}: PoseidonShadowProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   // The animation starts once and reads the newest props from here, so a new mood only changes
   // what it blends towards.
-  const latest = useRef({ look, isThinking, onStrike });
+  const latest = useRef({ look, isThinking, isFrozen, onStrike });
   useEffect(() => {
-    latest.current = { look, isThinking, onStrike };
-  }, [look, isThinking, onStrike]);
+    latest.current = { look, isThinking, isFrozen, onStrike };
+  }, [look, isThinking, isFrozen, onStrike]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -90,7 +97,8 @@ export function PoseidonShadow({ look, isThinking = false, onStrike }: PoseidonS
 
       if (now - last < Math.max(FRAME_MS, drawMs / MAX_SHARE) - 2) return;
       // Capped, so a tab that was in the background carries on without a jump.
-      const dt = Math.min((now - last) / 1000, 0.1);
+      const frozen = latest.current.isFrozen;
+      const dt = frozen ? 0 : Math.min((now - last) / 1000, 0.1);
       last = now;
       stillLook = null;
       current = blendLook(current, SHADOW_LOOKS[name], 1 - Math.exp(-dt / BLEND_SECONDS));
@@ -100,7 +108,7 @@ export function PoseidonShadow({ look, isThinking = false, onStrike }: PoseidonS
       // One fading flash as he turns furious, then one every 6 to 11 seconds. Strikes are never
       // closer than that, far below the limit of three flashes a second.
       flash *= Math.exp(-dt / 0.35);
-      if (current.storm > 0.6 && now >= nextStrike) {
+      if (!frozen && current.storm > 0.6 && now >= nextStrike) {
         flash = 1;
         strike += 1;
         latest.current.onStrike?.();
