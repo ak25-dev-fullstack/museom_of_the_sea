@@ -29,6 +29,8 @@ interface CommandDockProps {
   isWrathBlackout?: boolean;
   /** Called with the trimmed text when the visitor submits a message. */
   onSend: (text: string) => void;
+  /** Told whether there is an unsent message. Pass a stable function, such as a state setter. */
+  onDraftChange?: (hasDraft: boolean) => void;
   /** Called when the visitor clicks the mode toggle button. */
   onRequestModeChange: (mode: ChatMode) => void;
 }
@@ -74,6 +76,7 @@ export default function CommandDock({
   isWrathMode = false,
   isWrathBlackout = false,
   onSend,
+  onDraftChange,
   onRequestModeChange,
 }: CommandDockProps) {
   const [inputText, setInputText] = useState<string>('');
@@ -120,6 +123,10 @@ export default function CommandDock({
   useEffect(() => {
     if (!isVoiceBlocked) textareaRef.current?.focus();
   }, [isVoiceBlocked]);
+
+  useEffect(() => {
+    onDraftChange?.(hasText);
+  }, [hasText, onDraftChange]);
 
   function handleSendMessage() {
     if (!canSend) return;
