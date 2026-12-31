@@ -113,6 +113,23 @@ describe('useMuseumChat sessionId', () => {
     expect(sentSessionIds()).toEqual([undefined, 'session-1']);
   });
 
+  it("keeps the animation that comes with a reply, such as Odysseus's poster", async () => {
+    const response = makeResponse('session-1');
+    response.reply.animation = 'wantedPoster';
+    vi.mocked(sendChatMessage).mockResolvedValueOnce(response);
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('Who is Odysseus?');
+    });
+    await act(async () => {
+      await result.current.sendMessage('Who is Medusa?');
+    });
+
+    const replies = result.current.messages.filter((m) => m.sender === 'poseidon').slice(1);
+    expect(replies.map((m) => m.animation)).toEqual(['wantedPoster', undefined]);
+  });
+
   it('starts a new session after resetChat', async () => {
     const { result } = renderHook(() => useMuseumChat());
 

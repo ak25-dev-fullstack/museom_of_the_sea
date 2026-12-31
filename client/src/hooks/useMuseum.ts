@@ -210,6 +210,7 @@ export function useMuseumChat(voiceOn = false) {
         sender: 'poseidon',
         text: reply.text,
         voice: reply.voice,
+        animation: reply.animation,
         song: reply.song,
         timestamp: Date.now(),
         mode: activeMode,

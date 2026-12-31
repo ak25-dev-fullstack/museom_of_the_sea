@@ -14,6 +14,7 @@ import Trident from './icons/Trident';
 import ReplyRecording from './ReplyRecording';
 import SongPlayer from './SongPlayer';
 import SpokenText from './SpokenText';
+import WantedPoster from './WantedPoster';
 import './MessageBubble.css';
 
 interface MessageBubbleProps {
@@ -292,6 +293,8 @@ export default function MessageBubble({
       </div>
 
       <div className="poseidon-node-body">
+        {message.animation === 'wantedPoster' && <WantedPoster />}
+
         {/* The greeting and the error line show at once, unless he is saying them. */}
         {message.isSpoken || (isVoiceOn && message.voice) ? (
           <SpokenText

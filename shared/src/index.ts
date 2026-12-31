@@ -104,6 +104,12 @@ export interface ReplyVoice {
   cues: VoiceCue[];
 }
 
+/**
+ * An animation the client plays with a reply.
+ * - wantedPoster: a wanted poster of Odysseus drops into the chat
+ */
+export type ReplyAnimation = 'wantedPoster';
+
 /** A song that plays with a reply, from its official YouTube video. */
 export interface ReplySong {
   title: string;
@@ -126,6 +132,8 @@ export interface ChatReply {
   citation: ChatCitation | null;
   /** Poseidon's recording of `text`. Immersion Mode only, and left out when there is none. */
   voice?: ReplyVoice;
+  /** What to play with the reply. Immersion Mode only, and left out when there is none. */
+  animation?: ReplyAnimation;
   /** Only when he was asked about music, in Immersion Mode: his favourite song. */
   song?: ReplySong;
 }

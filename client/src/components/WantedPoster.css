@@ -1,0 +1,250 @@
+/* Poseidon's wanted poster for Odysseus. Every size follows --poster-width, so it shrinks as one
+   piece. The width comes from the height of the screen: what the header, the dock and the reply
+   leave free (430px, or 550px on a phone, where the reply takes more lines). */
+.wanted-poster {
+  --poster-width: clamp(180px, (100dvh - 430px) * 0.66, 288px);
+  --poster-ink: #1c110b;
+  --poster-clay: #c65f2e;
+  --poster-wine: #7a2318;
+
+  position: relative;
+  width: var(--poster-width);
+  /* The trident sticks out above the paper, beside Poseidon's name. */
+  margin: calc(var(--poster-width) * 0.1) auto 1.25rem;
+}
+
+/* The shadow is on the sheet and the torn edge on the paper, because clipping cuts a shadow off. */
+.wanted-poster__sheet {
+  transform: rotate(-1.5deg);
+  transform-origin: 50% 7%;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6));
+  animation: wanted-poster-drop 1800ms backwards;
+}
+
+.wanted-poster__paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--poster-width) * 0.13) calc(var(--poster-width) * 0.08)
+    calc(var(--poster-width) * 0.09);
+  color: var(--poster-ink);
+  text-align: center;
+  /* Papyrus: uneven upright fibres, fainter ones across, and darker edges. */
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(94, 52, 18, 0.4) 100%),
+    repeating-linear-gradient(
+      90.4deg,
+      rgba(94, 52, 18, 0.09) 0 2px,
+      transparent 2px 5px,
+      rgba(94, 52, 18, 0.05) 5px 9px,
+      transparent 9px 16px,
+      rgba(255, 236, 190, 0.16) 16px 19px,
+      transparent 19px 23px
+    ),
+    repeating-linear-gradient(179.6deg, rgba(94, 52, 18, 0.04) 0 3px, transparent 3px 11px), #dcbd84;
+  clip-path: polygon(
+    1% 1.5%,
+    14% 0.4%,
+    31% 1.3%,
+    48% 0.2%,
+    67% 1.2%,
+    84% 0.3%,
+    99% 1.4%,
+    98.2% 17%,
+    99.6% 33%,
+    98.4% 52%,
+    99.5% 68%,
+    98.3% 83%,
+    99.4% 97.4%,
+    91% 98.6%,
+    86% 97.2%,
+    72% 99.4%,
+    58% 98.3%,
+    41% 99.8%,
+    27% 98.2%,
+    12% 99.5%,
+    0.8% 98%,
+    1.8% 81%,
+    0.4% 64%,
+    1.6% 47%,
+    0.5% 29%,
+    1.7% 14%
+  );
+}
+
+.wanted-poster__paper p {
+  margin: 0;
+}
+
+.wanted-poster__title {
+  font-family: var(--font-display);
+  font-size: calc(var(--poster-width) * 0.172);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--poster-wine);
+}
+
+.wanted-poster__name {
+  font-family: var(--font-display);
+  font-size: calc(var(--poster-width) * 0.098);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wanted-poster__crime {
+  font-family: var(--font-serif);
+  font-size: max(1rem, calc(var(--poster-width) * 0.072));
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* The portrait */
+.wanted-poster__portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: calc(var(--poster-width) * 0.025) 0 calc(var(--poster-width) * 0.04);
+  border: 2px solid var(--poster-ink);
+}
+
+.wanted-poster__clay {
+  fill: var(--poster-clay);
+}
+
+.wanted-poster__figure {
+  fill: var(--poster-ink);
+}
+
+.wanted-poster__cloak {
+  fill: var(--poster-wine);
+}
+
+.wanted-poster__ember {
+  fill: #ffd27a;
+}
+
+.wanted-poster__eye {
+  fill: var(--poster-clay);
+}
+
+.wanted-poster__line,
+.wanted-poster__wave {
+  fill: none;
+  stroke: var(--poster-clay);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+/* The trident */
+.wanted-poster__trident {
+  position: absolute;
+  bottom: calc(100% - var(--poster-width) * 0.13);
+  left: 50%;
+  width: calc(var(--poster-width) * 0.3);
+  translate: -50%;
+  overflow: visible;
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.45));
+  animation: wanted-poster-pin 520ms 480ms backwards;
+}
+
+.wanted-poster__trident path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.wanted-poster__bronze {
+  stroke: #8a5410;
+  stroke-width: 7;
+}
+
+.wanted-poster__shine {
+  stroke: var(--gold-light);
+  stroke-width: 2.2;
+}
+
+.wanted-poster__trident .wanted-poster__barb {
+  fill: #c98a24;
+}
+
+.wanted-poster__collar {
+  stroke: var(--gold-base);
+  stroke-width: 4;
+}
+
+.wanted-poster__slit {
+  stroke: #2a160a;
+  stroke-width: 3;
+}
+
+/* The sheet falls, the trident hits it at 620ms, and it swings from there until it hangs still. */
+@keyframes wanted-poster-drop {
+  0% {
+    transform: translateY(-75dvh) rotate(-9deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.6);
+  }
+  31% {
+    transform: translateY(0) rotate(4deg);
+    animation-timing-function: ease-out;
+  }
+  35% {
+    transform: translateY(2px) rotate(3deg);
+    animation-timing-function: ease-in-out;
+  }
+  50% {
+    transform: rotate(-6deg);
+    animation-timing-function: ease-in-out;
+  }
+  66% {
+    transform: rotate(2.5deg);
+    animation-timing-function: ease-in-out;
+  }
+  82% {
+    transform: rotate(-3deg);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: rotate(-1.5deg);
+  }
+}
+
+@keyframes wanted-poster-pin {
+  0% {
+    transform: translateY(-90dvh);
+    animation-timing-function: ease-in;
+  }
+  28% {
+    transform: translateY(0);
+  }
+  42% {
+    transform: rotate(3deg);
+  }
+  58% {
+    transform: rotate(-2deg);
+  }
+  78% {
+    transform: rotate(1deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .wanted-poster {
+    --poster-width: clamp(180px, (100dvh - 550px) * 0.66, 260px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wanted-poster__sheet,
+  .wanted-poster__trident {
+    animation: none;
+  }
+}
