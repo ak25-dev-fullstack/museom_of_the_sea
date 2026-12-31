@@ -93,6 +93,20 @@ describe('PoseidonShadow', () => {
     vi.restoreAllMocks();
   });
 
+  it('draws less often on a slow device, to leave time for the chat', () => {
+    vi.mocked(drawShadowFrame).mockImplementation(() => {
+      now += 60;
+    });
+    render(<PoseidonShadow look="calm" />);
+    for (let i = 0; i < 300; i++) {
+      now += 16;
+      frames.splice(0).forEach((frame) => frame(now));
+    }
+    const share = (drawn().length * 60) / now;
+    vi.mocked(drawShadowFrame).mockReset();
+    expect(share).toBeLessThan(0.45);
+  });
+
   it('is hidden from screen readers', () => {
     const { container } = render(<PoseidonShadow look="calm" />);
     expect(container.querySelector('.poseidon-shadow')).toHaveAttribute('aria-hidden', 'true');

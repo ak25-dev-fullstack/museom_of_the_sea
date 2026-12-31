@@ -18,6 +18,8 @@ const RESOLUTION = 0.6;
 const MAX_WIDTH = 1100;
 /** Plenty for slow waves, and it leaves time for typing and scrolling. */
 const FRAME_MS = 1000 / 30;
+/** On a slow device he moves less smoothly, so that drawing takes at most a third of the time. */
+const MAX_SHARE = 1 / 3;
 /** Storm time used for the still picture. */
 const STILL_TIME = 4;
 
@@ -58,6 +60,8 @@ export function PoseidonShadow({ look, isThinking = false, onStrike }: PoseidonS
     let nextStrike = 0;
     let last = performance.now();
     let request = 0;
+    /** How long a frame takes to draw, averaged. */
+    let drawMs = 0;
 
     const resize = () => {
       const scale = Math.min(RESOLUTION, MAX_WIDTH / Math.max(1, canvas.clientWidth));
@@ -84,7 +88,7 @@ export function PoseidonShadow({ look, isThinking = false, onStrike }: PoseidonS
         return;
       }
 
-      if (now - last < FRAME_MS - 2) return;
+      if (now - last < Math.max(FRAME_MS, drawMs / MAX_SHARE) - 2) return;
       // Capped, so a tab that was in the background carries on without a jump.
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
@@ -102,7 +106,9 @@ export function PoseidonShadow({ look, isThinking = false, onStrike }: PoseidonS
         latest.current.onStrike?.();
         nextStrike = now + 6000 + Math.random() * 5000;
       }
+      const started = performance.now();
       drawShadowFrame(ctx, layers, { look: current, t: stormTime, stir, flash, strike });
+      drawMs = mix(drawMs, performance.now() - started, 0.1);
     };
 
     resize();
