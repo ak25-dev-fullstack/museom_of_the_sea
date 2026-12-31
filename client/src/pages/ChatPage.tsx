@@ -5,9 +5,11 @@
  * which sends questions to `/api/chat`. Switching mode asks for confirmation
  * first (ModeSwitchModal) unless the visitor chose "Don't ask again" for
  * that direction this visit. New Audience asks first too (NewAudienceModal),
- * unless there is nothing to lose.
+ * unless there is nothing to lose. Asked about music, Poseidon plays his
+ * favourite song once he has answered, until the next question. A question
+ * about Medusa turns the page to stone (StoneSpell) once he has answered it.
  */
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { unlockReplyPlayer } from '../audio/replyPlayer';
 import { StormAudio } from '../audio/stormAudio';
 import { chooseStormLevel } from '../audio/stormLevels';
@@ -21,9 +23,11 @@ import { WrathBlackout } from '../components/PoseidonRitual';
 import { PoseidonShadow } from '../components/PoseidonShadow';
 import { chooseShadowLook } from '../components/poseidonShadowLooks';
 import StarterChips from '../components/StarterChips';
+import { StoneSpell } from '../components/StoneSpell';
 import { useMuseumChat } from '../hooks/useMuseum';
 import { useStormSound } from '../hooks/useStormSound';
 import type { ChatMode } from '../types/museumOfTheSea';
+import { findMedusaQuestion } from '../utils/medusa';
 import { clearSkipModeSwitchWarning, shouldSkipModeSwitchWarning } from '../utils/modeSwitchChoice';
 import './ChatPage.css';
 
@@ -37,6 +41,9 @@ const STARTER_PROMPTS = [
 
 /** Always the last chip. The server answers it with a random museum entry. */
 const SURPRISE_PROMPT = 'Surprise me';
+
+/** Time to take in the end of his answer before the page turns to stone, in ms. */
+const STONE_DELAY_MS = 1200;
 
 export interface ChatPageProps {
   /** The storm from the intro. Without one, the page makes its own. */
@@ -102,9 +109,35 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   const isAppearing = messages.some((m) => m.isSpoken && !spokenIds.has(m.id));
   const isSpeaking = isAppearing || isVoicePlaying;
 
+  /** The reply whose song is playing. It starts by itself once he has finished his answer. */
+  const [songId, setSongId] = useState<string | null>(null);
+  const [lastStartedSongId, setLastStartedSongId] = useState<string | null>(null);
+  if (newest?.song && newest.id !== lastStartedSongId && !isSpeaking && mode === 'immersion') {
+    setLastStartedSongId(newest.id);
+    setSongId(newest.id);
+  }
+  // A deleted reply takes its song with it.
+  const openSongId = messages.some((m) => m.id === songId) ? songId : null;
+
+  function toggleSong(id: string) {
+    setSongId(id === openSongId ? null : id);
+  }
+
+  /** Stops the song first, so it never plays under his next answer. */
+  function ask(text: string) {
+    setSongId(null);
+    void sendMessage(text);
+  }
+
+  function saveEdit(messageId: string, newText: string) {
+    setSongId(null);
+    void editMessage(messageId, newText);
+  }
+
   /** Turns his voice off too, so he doesn't start speaking on the way back to Immersion Mode. */
   function changeMode(newMode: ChatMode) {
     setVoiceOn(false);
+    setSongId(null);
     switchMode(newMode);
   }
 
@@ -170,7 +203,34 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
     isWrathMode: showWrath,
     isWrathBlackout,
   });
-  const { soundOn, toggleSound } = useStormSound(storm, stormLevel, startsWithSound);
+  const { soundOn, toggleSound } = useStormSound(
+    storm,
+    stormLevel,
+    startsWithSound,
+    openSongId !== null,
+  );
+  // Medusa turns the page to stone after his whole answer, once for each question about her.
+  const [stone, setStone] = useState<'none' | 'whole' | 'broken'>('none');
+  const [lastStoneQuestion, setLastStoneQuestion] = useState<string | null>(null);
+  const medusaQuestion = findMedusaQuestion(messages);
+  const isStoneDue =
+    medusaQuestion !== null &&
+    medusaQuestion !== lastStoneQuestion &&
+    mode === 'immersion' &&
+    !isLocked &&
+    !isThinking &&
+    !isSpeaking &&
+    pendingMode === null &&
+    !isConfirmingReset;
+  useEffect(() => {
+    if (!isStoneDue) return undefined;
+    const timer = setTimeout(() => {
+      setLastStoneQuestion(medusaQuestion);
+      setStone('whole');
+    }, STONE_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [isStoneDue, medusaQuestion]);
+
   const dockSubmerged = showLocked || voicePhase === 'consecrating';
 
   return (
@@ -183,6 +243,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
       data-voice-ripped={dockSubmerged ? 'true' : 'false'}
       data-voice-phase={voicePhase}
       data-wrath-blackout={isWrathBlackout ? 'true' : 'false'}
+      data-stone={stone === 'whole' ? 'true' : 'false'}
     >
       <div className="ocean-glow" aria-hidden="true" />
       <PoseidonMoodBackdrop
@@ -200,6 +261,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           isWrathBlackout,
         })}
         isThinking={isThinking}
+        isFrozen={stone === 'whole'}
         onStrike={() => storm.strike()}
       />
       <Nav
@@ -213,7 +275,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
         <ChatFeed
           messages={messages}
           onCopy={handleCopy}
-          onEdit={editMessage}
+          onEdit={saveEdit}
           onDelete={deleteMessage}
           onSwitchToImmersion={() => handleRequestModeChange('immersion')}
           regeneration={regeneration}
@@ -228,6 +290,8 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           isSpeaking={isSpeaking}
           onSpoken={handleSpoken}
           onVoiceChange={setIsVoicePlaying}
+          openSongId={openSongId}
+          onToggleSong={toggleSong}
           speakingId={voiceOn ? (newest?.id ?? null) : null}
         />
       </div>
@@ -235,7 +299,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
         {!isLocked && !isCare && !isWrathBlackout && voicePhase === 'idle' && (
           <StarterChips
             prompts={prompts}
-            onSelectPrompt={sendMessage}
+            onSelectPrompt={ask}
             disabled={isThinking || isSpeaking}
           />
         )}
@@ -250,7 +314,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           voicePhase={voicePhase}
           isWrathMode={showWrath}
           isWrathBlackout={isWrathBlackout}
-          onSend={sendMessage}
+          onSend={ask}
           onDraftChange={setHasDraft}
           onRequestModeChange={handleRequestModeChange}
         />
@@ -267,6 +331,13 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
         onConfirm={startNewVisit}
         onCancel={() => setIsConfirmingReset(false)}
       />
+      {stone !== 'none' && (
+        <StoneSpell
+          onCrack={(strength) => storm.crack(strength)}
+          onBreak={() => setStone('broken')}
+          onDone={() => setStone('none')}
+        />
+      )}
     </div>
   );
 }

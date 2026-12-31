@@ -152,7 +152,7 @@ export function applyPatience(
   let { patience, lockedUntil } = current;
   if (lockedUntil !== null && now < lockedUntil) {
     if (apology && !current.pardoned) {
-      const text = reply.kind === 'smallTalk' ? PARDON_TEXT[mode] : reply.text;
+      const text = reply.kind === 'smallTalk' && !reply.song ? PARDON_TEXT[mode] : reply.text;
       return {
         reply: { ...reply, text },
         patience: { patience: PATIENCE_AFTER_LOCKOUT, lockedUntil: null, pardoned: true },

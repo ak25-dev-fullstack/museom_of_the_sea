@@ -211,6 +211,7 @@ export function useMuseumChat(voiceOn = false) {
         text: reply.text,
         voice: reply.voice,
         animation: reply.animation,
+        song: reply.song,
         timestamp: Date.now(),
         mode: activeMode,
         kind: reply.kind,

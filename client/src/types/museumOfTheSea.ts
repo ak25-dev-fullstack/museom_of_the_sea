@@ -1,4 +1,4 @@
-import type { ReplyAnimation, ReplyKind, ReplyVoice } from '@museum/shared';
+import type { ReplyAnimation, ReplyKind, ReplySong, ReplyVoice } from '@museum/shared';
 
 export type ChatMode = 'learning' | 'immersion';
 
@@ -39,6 +39,8 @@ export interface ChatMessage {
   voice?: ReplyVoice;
   /** The animation shown with this reply, such as Odysseus's wanted poster. */
   animation?: ReplyAnimation;
+  /** His favourite song, when he was asked about music. */
+  song?: ReplySong;
 }
 
 export interface TributeOffering {

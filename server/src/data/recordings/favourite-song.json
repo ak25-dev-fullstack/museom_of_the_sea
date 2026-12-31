@@ -1,0 +1,9 @@
+{
+  "src": "/audio/poseidon/replies/favourite-song.mp3",
+  "cues": [
+    { "text": "Ocean Eyes,", "start": 0.06, "end": 1.08 },
+    { "text": "Billie Eilish.", "start": 1.5, "end": 2.56 },
+    { "text": "I assumed it was about me.", "start": 3.12, "end": 4.84 },
+    { "text": "Nobody has dared correct me.", "start": 5.26, "end": 7.44 }
+  ]
+}
