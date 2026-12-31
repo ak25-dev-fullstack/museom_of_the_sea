@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CSSProperties, KeyboardEvent } from 'react';
+import type { CSSProperties, KeyboardEvent, MouseEvent } from 'react';
 import type { Mood } from '@museum/shared';
 import type { VoiceReturnPhase } from '../hooks/useMuseum';
 import type { ChatMode } from '../types/museumOfTheSea';
@@ -140,8 +140,9 @@ export default function CommandDock({
     }
   }
 
-  function handleModeClick() {
+  function handleModeClick(event: MouseEvent<HTMLButtonElement>) {
     if (isVoiceBlocked) return;
+    event.currentTarget.focus();
     const nextMode: ChatMode = isLearning ? 'immersion' : 'learning';
     onRequestModeChange(nextMode);
   }
