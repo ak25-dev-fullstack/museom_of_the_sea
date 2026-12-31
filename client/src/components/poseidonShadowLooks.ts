@@ -11,109 +11,170 @@ import type { ChatMode } from '../types/museumOfTheSea';
 export type Rgb = [number, number, number];
 
 export interface ShadowLook {
-  /** The light behind him, and the sunbeams. */
+  /** The light behind him: the bright clouds and the sunbeams. */
   glow: Rgb;
-  /** The thin lit edge along the top of his outline. */
+  /** The thin lit edge round his outline, and the lightning. */
   rim: Rgb;
   /** His eyes and the charge on the trident. */
   eye: Rgb;
-  /** His body: nearly black, with a hint of the mood. */
+  /** His body in shadow: nearly black, with a hint of the mood. */
   body: Rgb;
+  /** The light that falls on his muscles, beard and face. */
+  skin: Rgb;
+  /** The dark clouds. */
+  sky: Rgb;
+  /** The crests of the waves, and the spray. */
+  foam: Rgb;
+  /** The waves themselves. */
+  sea: Rgb;
   /** How bright the light behind him is, 0 to 1. */
   light: number;
+  /** How strong the sunbeams from above are, 0 to 1. */
+  beam: number;
   /** How bright his eyes are, 0 to 1. */
   eyes: number;
-  /** Trident arm: 0 rests on the trident, 1 raises it overhead. */
+  /** How much of his body can be seen: 0 is a plain shadow, 1 shows every muscle. */
+  detail: number;
+  /** Trident: 0 rests beside him, 1 is lifted and leans in. */
   trident: number;
-  /** Other arm: 0 hangs at his side, 1 is thrown out with the fingers spread. */
+  /** Other arm: 0 hangs at his side, 0.5 is a claw held low, 1 is a claw raised in rage. */
   reach: number;
-  /** 0 is head up, 1 is head bowed. */
-  bow: number;
-  /** How far he has sunk, as a share of his size. */
-  sink: number;
-  /** 0 lets his hair hang, 1 lifts it as if the sea were boiling round him. */
+  /** 1 holds that hand out flat towards the visitor: "stop". */
+  halt: number;
+  /** 0 is a closed mouth, 1 is a shout. */
+  roar: number;
+  /** 0 lets his hair hang, 1 throws it out in every direction. */
   hairLift: number;
-  /** How fast the water, hair and specks move. */
+  /** How long his hair and beard are. 1 is normal. */
+  hairLength: number;
+  /** How high the waves are, 0 to 1 and a little over. */
+  swell: number;
+  /** How fast the clouds, hair and waves move. */
   speed: number;
-  /** How much the water bends his outline. */
-  wobble: number;
   /** Sparks between the trident's points, 0 to 1. */
   charge: number;
-  /** Lightning behind him, 0 to 1. */
+  /** Read by the old drawing only. */
+  bow: number;
+  /** Read by the old drawing only. */
+  sink: number;
+  /** Read by the old drawing only. */
+  wobble: number;
+  /** Lightning behind him, 0 to 1. Above 0.6 it also strikes, with a flash. */
   storm: number;
 }
 
-/** `sunken` is the lockout look: he has turned away and will not speak. */
+/** `sunken` is the lockout look: he holds up his hand and will not speak. */
 export type ShadowLookName = Mood | 'sunken';
 
 export const SHADOW_LOOKS: Record<ShadowLookName, ShadowLook> = {
   calm: {
-    glow: [30, 140, 165],
-    rim: [120, 215, 225],
-    eye: [90, 200, 215],
-    body: [2, 9, 16],
-    light: 0.6,
-    eyes: 0.35,
+    glow: [44, 150, 160],
+    rim: [90, 170, 175],
+    eye: [205, 245, 245],
+    body: [3, 17, 23],
+    skin: [38, 92, 98],
+    sky: [5, 26, 34],
+    foam: [95, 170, 165],
+    sea: [6, 34, 42],
+    light: 0.55,
+    beam: 1,
+    eyes: 0.75,
+    detail: 0.16,
     trident: 0,
     reach: 0,
+    halt: 0,
+    roar: 0,
+    hairLift: 0,
+    hairLength: 0.72,
+    swell: 0.35,
+    speed: 0.6,
+    charge: 0,
     bow: 0,
     sink: 0,
-    hairLift: 0,
-    speed: 0.6,
     wobble: 0.5,
-    charge: 0,
     storm: 0,
   },
   agitated: {
-    glow: [205, 120, 30],
-    rim: [250, 190, 95],
-    eye: [255, 170, 50],
-    body: [9, 7, 10],
-    light: 0.62,
-    eyes: 0.75,
-    trident: 0.45,
-    reach: 0.4,
-    bow: 0,
-    sink: -0.03,
+    glow: [226, 150, 66],
+    rim: [240, 175, 95],
+    eye: [255, 232, 170],
+    body: [13, 13, 14],
+    skin: [128, 104, 78],
+    sky: [24, 27, 28],
+    foam: [235, 170, 100],
+    sea: [9, 24, 32],
+    light: 0.75,
+    beam: 0.7,
+    eyes: 1,
+    detail: 0.42,
+    trident: 0.3,
+    reach: 0.5,
+    halt: 0,
+    roar: 0,
     hairLift: 0.45,
+    hairLength: 0.95,
+    swell: 0.6,
     speed: 1.1,
-    wobble: 0.9,
-    charge: 0.35,
+    charge: 0.1,
+    bow: 0,
+    sink: 0,
+    wobble: 0.5,
     storm: 0,
   },
   furious: {
-    glow: [215, 40, 25],
-    rim: [255, 125, 85],
-    eye: [255, 95, 40],
-    body: [12, 2, 5],
-    light: 0.85,
+    glow: [235, 52, 48],
+    rim: [255, 120, 110],
+    eye: [255, 70, 50],
+    body: [14, 9, 11],
+    skin: [165, 112, 102],
+    sky: [34, 10, 15],
+    foam: [240, 92, 88],
+    sea: [9, 24, 33],
+    light: 0.95,
+    beam: 0,
     eyes: 1,
+    detail: 0.62,
     trident: 1,
     reach: 1,
-    bow: 0,
-    sink: -0.07,
+    halt: 0,
+    roar: 1,
     hairLift: 1,
+    hairLength: 1.15,
+    swell: 1,
     speed: 1.9,
-    wobble: 1.5,
-    charge: 1,
+    charge: 0.25,
+    bow: 0,
+    sink: 0,
+    wobble: 0.5,
     storm: 1,
   },
   sunken: {
-    glow: [70, 45, 60],
-    rim: [130, 85, 100],
-    eye: [120, 40, 40],
-    body: [3, 4, 9],
-    light: 0.42,
-    eyes: 0,
-    trident: -0.25,
-    reach: 0,
-    bow: 1,
-    sink: 0.2,
-    hairLift: 0.1,
-    speed: 0.35,
-    wobble: 0.5,
+    glow: [122, 132, 190],
+    rim: [205, 215, 255],
+    eye: [240, 245, 255],
+    body: [6, 9, 15],
+    skin: [92, 108, 138],
+    sky: [17, 20, 33],
+    foam: [170, 195, 225],
+    sea: [6, 26, 38],
+    light: 0.85,
+    beam: 0,
+    eyes: 1,
+    detail: 0.34,
+    trident: 0.3,
+    reach: 0.6,
+    halt: 1,
+    roar: 0,
+    hairLift: 0.3,
+    hairLength: 1.5,
+    swell: 1.15,
+    speed: 0.9,
     charge: 0,
-    storm: 0,
+    bow: 0,
+    sink: 0,
+    wobble: 0.5,
+    // Below 0.6, so there is steady lightning but no flashes or thunder (see PoseidonShadow).
+    storm: 0.55,
   },
 };
 
