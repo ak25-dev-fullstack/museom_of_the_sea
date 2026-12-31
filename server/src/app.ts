@@ -73,7 +73,7 @@ export function createApp(options: AppOptions = {}): Express {
     chatLimiter,
     createChatRouter(options.askClaude ?? null, undefined, undefined, aiVoice),
   );
-  if (aiVoice) app.use('/api/voice', createVoiceRouter(aiVoice.clips));
+  app.use('/api/voice', createVoiceRouter(aiVoice?.clips ?? null));
 
   const { clientDir } = options;
   if (clientDir) {
