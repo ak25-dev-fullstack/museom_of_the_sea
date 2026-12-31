@@ -12,7 +12,9 @@ import CitationBox from './CitationBox';
 import CopyButton from './CopyButton';
 import Trident from './icons/Trident';
 import ReplyRecording from './ReplyRecording';
+import SongPlayer from './SongPlayer';
 import SpokenText from './SpokenText';
+import WantedPoster from './WantedPoster';
 import './MessageBubble.css';
 
 interface MessageBubbleProps {
@@ -38,6 +40,10 @@ interface MessageBubbleProps {
   hasNoBetterReply?: boolean;
   /** Whether to play this reply's recording, if it has one. */
   isVoiceOn?: boolean;
+  /** Whether this reply's song is playing, if it has one. */
+  isSongOpen?: boolean;
+  /** Called with the message id when the visitor plays or stops the song. */
+  onToggleSong?: (messageId: string) => void;
   /** True until Poseidon has finished answering, so an edit cannot be sent yet. */
   isBusy?: boolean;
 }
@@ -66,6 +72,8 @@ export default function MessageBubble({
   onRegenerate,
   hasNoBetterReply = false,
   isVoiceOn = false,
+  isSongOpen = false,
+  onToggleSong,
   isBusy = false,
 }: MessageBubbleProps) {
   const [isEditing, setIsEditing] = useState(false);
@@ -285,6 +293,8 @@ export default function MessageBubble({
       </div>
 
       <div className="poseidon-node-body">
+        {message.animation === 'wantedPoster' && <WantedPoster />}
+
         {/* The greeting and the error line show at once, unless he is saying them. */}
         {message.isSpoken || (isVoiceOn && message.voice) ? (
           <SpokenText
@@ -296,6 +306,15 @@ export default function MessageBubble({
           />
         ) : (
           <p className="poseidon-node-text">{message.text}</p>
+        )}
+
+        {message.song && (
+          <SongPlayer
+            song={message.song}
+            isOpen={isSongOpen}
+            onToggle={() => onToggleSong?.(message.id)}
+            onGrow={onGrow}
+          />
         )}
 
         {hasCitations && showCitations && message.citations && (

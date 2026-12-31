@@ -39,6 +39,7 @@ import {
   SessionStore,
 } from '../services/sessions.js';
 import { suggestNext } from '../services/suggestions.js';
+import { withAnimation } from '../services/animations.js';
 import { RECENT_LINES, varyLine } from '../services/lineVariants.js';
 import { applyLateInsult, applyOffering, applyPatience, toState } from '../services/patience.js';
 import { withRecording } from '../services/recordings.js';
@@ -230,7 +231,11 @@ export function createChatRouter(
     }
     const body: ChatResponse = {
       // Last, when the words are final: a voice must say exactly what is shown.
-      reply: await withAiVoice(withRecording({ ...reply, text: varied.text }), voice, aiVoice),
+      reply: await withAiVoice(
+        withAnimation(withRecording({ ...reply, text: varied.text })),
+        voice,
+        aiVoice,
+      ),
       suggestions,
       // Only for an answer: a locked Poseidon refuses, although the entry was found.
       ...(reply.kind === 'answer' && entryId ? { entryId } : {}),
