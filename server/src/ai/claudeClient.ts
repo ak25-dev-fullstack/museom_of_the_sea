@@ -48,7 +48,7 @@ export const ANSWER_SCHEMA = {
 
 /** What Claude is told before every question. */
 export const SYSTEM_PROMPT = `You answer visitors' questions at the Museum of the Sea, an \
-interactive exhibit where visitors talk to Poseidon. The museum's own entries had no answer to \
+interactive exhibit where visitors talk to Poseidon. The museum's own entries had no good answer to \
 this question, so you answer from your own knowledge. Your reply is labelled "AI, unverified".
 
 Rules:

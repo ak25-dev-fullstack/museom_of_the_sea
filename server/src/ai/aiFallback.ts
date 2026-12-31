@@ -1,17 +1,19 @@
 /**
  * @module ai/aiFallback
  *
- * The AI fallback: when no museum entry answers a question, Claude may.
+ * The AI fallback: when no museum entry answers a question well, Claude may.
  *
  * Rules:
- * - It runs only for "not found" replies. Answers, small talk, help and
- *   insults never reach it.
+ * - It runs for "not found" replies, and for a loose match: an entry that
+ *   probably misses the question (see isLooseMatch in services/chatService.ts).
+ *   Other answers, small talk, help and insults never reach it.
  * - Claude says whether the question is on topic (the sea, its creatures,
  *   Greek myth, the ocean today). Off-topic questions keep the "not found"
  *   line, so the guide doesn't become a homework helper.
  * - Its replies have kind "ai". The client labels them "AI, unverified".
  * - Any failure (no key, network, timeout, refusal, a bad answer) keeps the
- *   "not found" reply. The visitor never sees an error from it.
+ *   reply the museum had: "not found", or the loosely matching entry with its
+ *   recording. The visitor never sees an error from it.
  *
  * The visitor can also ask for a better answer to a question the museum got
  * wrong (askAgain). The same checks apply, and any failure keeps the old answer.
@@ -20,6 +22,7 @@
  * so tests pass a fake one and never call the real API.
  */
 import type { ChatMode, ChatReply } from '@museum/shared';
+import { FALLBACK_TEXT } from '../services/chatService.js';
 
 /** What Claude is asked. */
 export interface AiQuestion {
@@ -84,17 +87,34 @@ export async function askAgain(
 }
 
 /**
- * Replaces a "not found" reply with Claude's answer when there is one.
- * Every other response comes back unchanged, and so do the suggestions.
+ * Replaces a "not found" reply or a loose match with Claude's answer when there
+ * is one. A loose match becomes "not found" when Claude says the question is off
+ * topic. Every other response comes back unchanged, and so do the suggestions.
  *
  * @param askClaude - Null when the fallback is off (the default, and in tests).
+ * @param isLoose - Whether the reply is an entry that probably misses the question.
  */
 export async function withAiFallback<T extends { reply: ChatReply }>(
   response: T,
   question: AiQuestion,
   askClaude: AskClaude | null,
+  isLoose = false,
 ): Promise<T> {
-  if (askClaude === null || response.reply.kind !== 'notFound') return response;
-  const reply = await askAgain(question, askClaude);
+  const { kind } = response.reply;
+  const mayAsk = kind === 'notFound' || (kind === 'answer' && isLoose);
+  if (askClaude === null || !mayAsk) return response;
+  let answer: AiAnswer | null = null;
+  try {
+    answer = await askClaude(question);
+  } catch (error) {
+    console.error('AI fallback failed:', error);
+  }
+  const { mode } = question;
+  if (kind === 'answer' && answer?.onTopic === false) {
+    const text = FALLBACK_TEXT[mode];
+    const reply: ChatReply = { mode, kind: 'notFound', text, matched: false, citation: null };
+    return { ...response, reply };
+  }
+  const reply = aiReply(answer, mode);
   return reply ? { ...response, reply } : response;
 }
