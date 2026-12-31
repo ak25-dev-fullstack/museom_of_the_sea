@@ -133,6 +133,11 @@ export interface ChatResponse {
    * The client can show them as buttons that send the text as a message.
    */
   suggestions: string[];
+  /**
+   * The museum entry the reply came from, e.g. `creature_scylla`, in both modes, so the client can
+   * show its picture. Left out when the reply is not from an entry.
+   */
+  entryId?: string;
   /** Send this back as `sessionId` with the next message. */
   sessionId: string;
   /** Poseidon's patience and mood after this message, for the mood indicator. */

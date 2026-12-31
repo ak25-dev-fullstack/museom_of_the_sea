@@ -232,6 +232,8 @@ export function createChatRouter(
       // Last, when the words are final: a voice must say exactly what is shown.
       reply: await withAiVoice(withRecording({ ...reply, text: varied.text }), voice, aiVoice),
       suggestions,
+      // Only for an answer: a locked Poseidon refuses, although the entry was found.
+      ...(reply.kind === 'answer' && entryId ? { entryId } : {}),
       sessionId: session.id,
       state: toState(patience),
       canRegenerate,
