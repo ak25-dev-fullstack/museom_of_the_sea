@@ -87,6 +87,7 @@ describe('the voice of replies put together on the spot', () => {
     const { speak, say } = visitor();
     const reply = await say('Hi, who is Medusa?');
     expect(reply.text).toMatch(/^Greetings, mortal\. /);
+    expect(reply.voice?.src).toContain('opening-greeting--');
     expect(speak).not.toHaveBeenCalled();
   });
 

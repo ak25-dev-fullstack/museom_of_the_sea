@@ -10,8 +10,8 @@
  * - Only Immersion Mode replies of the kinds in SPOKEN_KINDS, and only when the
  *   visitor has the voice on. Text sent by a visitor is never spoken.
  * - Lists of sources stay silent: they are long and hard to follow by ear.
- * - An opening and an answer that are both recorded are left silent, because
- *   speaking them again would use up the daily limit.
+ * - An opening and an answer that are both recorded are joined, not spoken again
+ *   (services/recordings.ts). If that fails they stay silent, to save the daily limit.
  * - Any failure, or a used-up daily limit, leaves the reply as text only.
  *
  * ElevenLabs is reached through a `Speak` function (see elevenLabsClient.ts),

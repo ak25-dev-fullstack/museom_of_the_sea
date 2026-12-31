@@ -177,7 +177,7 @@ describe('POST /api/chat with recordings', () => {
   );
 
   it.each([
-    ['Hello, who are you?', 'immersion'],
+    ['Hello, who are you?', 'learning'],
     ['Who are you?', 'learning'],
   ] as const)('"%s" in %s mode has no voice field', async (text, mode) => {
     const { reply } = await visitor()(text, mode);
@@ -185,13 +185,16 @@ describe('POST /api/chat with recordings', () => {
     expect(reply).not.toHaveProperty('voice');
   });
 
-  it('has none when a sharp line comes before the answer, but has one while he is locked', async () => {
+  it('has the sharp line and the answer joined, and one recording while he is locked', async () => {
     const say = visitor();
     await say('You are weak');
     await say('You are weak');
     const sharp = await say('Who are you?');
     expect(sharp.reply.text).toContain('I am Poseidon.');
-    expect(sharp.reply).not.toHaveProperty('voice');
+    expect(sharp.reply.voice?.src).toMatch(
+      /^\/api\/voice\/opening-(agitated|furious)-\d--who-are-you\.mp3$/,
+    );
+    expect(recordedText(sharp.reply.voice!)).toBe(sharp.reply.text);
     await say('You are weak');
     await say('You are weak');
     const locked = await say('Who are you?');

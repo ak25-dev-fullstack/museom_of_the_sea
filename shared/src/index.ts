@@ -96,7 +96,8 @@ export interface VoiceCue {
 export interface ReplyVoice {
   /**
    * Address of the audio file, e.g. `/audio/poseidon/replies/odysseus.mp3`, or
-   * `/api/voice/<id>.mp3` for a reply spoken on the spot. The server keeps those only for a while.
+   * `/api/voice/<id>.mp3` for a reply spoken on the spot or joined from two recordings. The
+   * server keeps the ones spoken on the spot only for a while.
    */
   src: string;
   /** Its phrases in order. Joined with spaces they are exactly the reply's `text`. */
