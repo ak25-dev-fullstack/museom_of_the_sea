@@ -30,7 +30,13 @@ import {
 } from '../services/chatService.js';
 import { askAgain, withAiFallback, type AskClaude } from '../ai/aiFallback.js';
 import { withAiVoice, type AiVoice } from '../ai/aiVoice.js';
-import { addTurns, replaceReply, SESSION_ID_PATTERN, SessionStore } from '../services/sessions.js';
+import {
+  addTold,
+  addTurns,
+  replaceReply,
+  SESSION_ID_PATTERN,
+  SessionStore,
+} from '../services/sessions.js';
 import { RECENT_LINES, varyLine } from '../services/lineVariants.js';
 import { applyOffering, applyPatience, toState } from '../services/patience.js';
 import { withRecording } from '../services/recordings.js';
@@ -157,7 +163,8 @@ export function createChatRouter(
     const { text, mode, sessionId, voice = false } = parseChatRequest(req.body);
     const session = sessions.get(sessionId);
     const hadMore = session.lastEntryId !== null && session.hadMoreOf === session.lastEntryId;
-    const answer = respond(text, mode, undefined, session.lastEntryId, random, hadMore);
+    const told = session.toldEntryIds;
+    const answer = respond(text, mode, undefined, session.lastEntryId, random, hadMore, told);
     const result = applyPatience(session.patience, answer.reply, mode, Date.now(), isApology(text));
     const locked = result.reply.kind === 'locked';
     // Saved before Claude is asked, so a message sent meanwhile is not overwritten.
@@ -165,6 +172,8 @@ export function createChatRouter(
       ...session,
       lastEntryId: locked ? session.lastEntryId : (answer.entryId ?? session.lastEntryId),
       hadMoreOf: answer.gaveMore && !locked ? answer.entryId : session.hadMoreOf,
+      // A locked Poseidon refuses to answer, so the visitor was not told.
+      toldEntryIds: locked ? told : addTold(answer.startsAgain ? [] : told, answer.entryId),
       patience: result.patience,
       retry: null,
     });
