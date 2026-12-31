@@ -282,7 +282,8 @@ export default function MessageBubble({
       </div>
 
       <div className="poseidon-node-body">
-        {message.isSpoken ? (
+        {/* The greeting and the error line show at once, unless he is saying them. */}
+        {message.isSpoken || (isVoiceOn && message.voice) ? (
           <SpokenText
             text={message.text}
             voice={isVoiceOn ? message.voice : null}

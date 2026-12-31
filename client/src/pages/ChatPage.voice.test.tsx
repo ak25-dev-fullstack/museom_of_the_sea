@@ -4,8 +4,10 @@ import '@testing-library/jest-dom/vitest';
 import type { ChatMode, ChatReply, ReplyKind } from '@museum/shared';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { regenerateReply, sendChatMessage } from '../api/client';
+import { ApiError, regenerateReply, sendChatMessage } from '../api/client';
 import { getReplyPlayer } from '../audio/replyPlayer';
+import { GREETING_VOICE, UNREACHABLE_VOICE } from '../content/recordings';
+import { ERROR_REPLY } from '../hooks/useMuseum';
 import { ChatPage } from './ChatPage';
 
 vi.mock('../api/client', async (importOriginal) => ({
@@ -19,6 +21,9 @@ vi.mock('../utils/wait', () => ({ wait: async () => undefined }));
 
 // Drawn on a canvas, which jsdom does not have.
 vi.mock('../components/PoseidonShadow', () => ({ PoseidonShadow: () => null }));
+
+/** Played as soon as the voice is turned on, while the greeting is the newest message. */
+const GREETING = GREETING_VOICE.src;
 
 const hear = () => screen.getByRole('button', { name: 'Hear Poseidon speak' });
 const textOnly = () => screen.getByRole('button', { name: 'Text only' });
@@ -109,12 +114,12 @@ describe("ChatPage: Poseidon's voice", () => {
     fireEvent.click(hear());
     await ask('Who are you?', makeReply('I am Poseidon.', 'who'));
     await ask('Who is Zeus?', makeReply('My brother.', 'zeus'));
-    expect(played).toEqual(['/who.mp3', '/zeus.mp3']);
+    expect(played).toEqual([GREETING, '/who.mp3', '/zeus.mp3']);
 
     pause.mockClear();
     await ask('And then?', makeReply('Something new.'));
     expect(pause).toHaveBeenCalled();
-    expect(played).toHaveLength(2);
+    expect(played).toHaveLength(3);
   });
 
   it('carries on until the next reply arrives', async () => {
@@ -145,7 +150,7 @@ describe("ChatPage: Poseidon's voice", () => {
     fireEvent.click(screen.getByRole('button', { name: /save|send$/i }));
     await waitFor(() => expect(screen.queryByText('My brother.')).toBeNull());
     expect(pause).toHaveBeenCalled();
-    expect(played).toEqual(['/who.mp3', '/zeus.mp3']);
+    expect(played).toEqual([GREETING, '/who.mp3', '/zeus.mp3']);
   });
 
   it('speaks a better answer in place of the old one', async () => {
@@ -155,16 +160,16 @@ describe("ChatPage: Poseidon's voice", () => {
     vi.mocked(regenerateReply).mockResolvedValueOnce({ reply: makeReply('That storm.', 'that') });
     fireEvent.click(screen.getByRole('button', { name: /not what i asked/i }));
     await screen.findAllByText('That storm.');
-    expect(played).toEqual(['/which.mp3', '/that.mp3']);
+    expect(played).toEqual([GREETING, '/which.mp3', '/that.mp3']);
   });
 
   it('speaks a care reply that is recorded, and never one that is not', async () => {
     render(<ChatPage />);
     fireEvent.click(hear());
     await ask('I feel sad', makeReply('I will lower my voice.', 'grief', 'care'));
-    expect(played).toEqual(['/grief.mp3']);
+    expect(played).toEqual([GREETING, '/grief.mp3']);
     await ask('I am in danger', makeReply('Call for help now.', undefined, 'care'));
-    expect(played).toHaveLength(1);
+    expect(played).toHaveLength(2);
   });
 
   it('tells the server whether the voice is on, so AI answers can be spoken', async () => {
@@ -177,14 +182,41 @@ describe("ChatPage: Poseidon's voice", () => {
     expect(played.at(-1)).toBe('/ai.mp3');
   });
 
-  it('stops for a new audience', async () => {
+  it('says the greeting without holding up the first question', () => {
+    render(<ChatPage />);
+    expect(played).toEqual([]);
+    fireEvent.click(hear());
+    expect(played).toEqual([GREETING]);
+    fireEvent.change(screen.getByRole('textbox', { name: 'Message Poseidon' }), {
+      target: { value: 'Who are you?' },
+    });
+    expect(screen.getByRole('button', { name: 'Send message' })).toBeEnabled();
+  });
+
+  it('says so when the server cannot be reached, but not when there are too many messages', async () => {
+    render(<ChatPage />);
+    fireEvent.click(hear());
+    vi.mocked(sendChatMessage).mockRejectedValueOnce(new Error('offline'));
+    send('Who are you?');
+    await screen.findAllByText(ERROR_REPLY.immersion);
+    expect(played).toEqual([GREETING, UNREACHABLE_VOICE.src]);
+
+    vi.mocked(sendChatMessage).mockRejectedValueOnce(
+      new ApiError(429, 'RATE_LIMITED', 'Too many messages.'),
+    );
+    send('Who are you?');
+    await screen.findByText('Too many messages.');
+    expect(played).toHaveLength(2);
+  });
+
+  it('stops for a new audience, then greets it', async () => {
     render(<ChatPage />);
     fireEvent.click(hear());
     await ask('Who are you?', makeReply('I am Poseidon.', 'who'));
     pause.mockClear();
     fireEvent.click(screen.getByRole('button', { name: /new audience/i }));
     expect(pause).toHaveBeenCalled();
-    expect(played).toHaveLength(1);
+    expect(played).toEqual([GREETING, '/who.mp3', GREETING]);
   });
 
   it('is off, with no button, outside Immersion Mode', async () => {

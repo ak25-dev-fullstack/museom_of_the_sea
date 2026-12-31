@@ -12,6 +12,7 @@ import {
   sendOffering,
 } from '../api/client';
 import { wait } from '../utils/wait';
+import { FORBIDDEN_OFFERING_VOICE, TRIBUTE_ACCEPTANCE_VOICE } from '../content/recordings';
 import { ERROR_REPLY, MIN_THINKING_MS, useMuseumChat } from './useMuseum';
 
 vi.mock('../api/client', async (importOriginal) => ({
@@ -473,6 +474,7 @@ describe('useMuseumChat offerings', () => {
     expect(result.current.consecratingOffering?.id).toBe(medium!.id);
     const last = result.current.messages[result.current.messages.length - 1];
     expect(last?.isTributeAcceptance).toBe(true);
+    expect(last?.voice).toBe(TRIBUTE_ACCEPTANCE_VOICE.medium);
 
     act(() => {
       vi.advanceTimersByTime(750);
@@ -562,6 +564,29 @@ describe('useMuseumChat offerings', () => {
     expect(last?.isTributeAcceptance).toBeFalsy();
   });
 
+  it('gives the lines written in the page no voice in Learning Mode', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] });
+    const { result } = renderHook(() => useMuseumChat());
+    act(() => result.current.switchMode('learning'));
+    act(() => result.current.resetChat());
+    await act(async () => {
+      await result.current.sendMessage('Shut up');
+    });
+    for (const tier of ['forbidden', 'medium']) {
+      const offering = result.current.offerings.find((item) => item.tier === tier)!;
+      await act(async () => {
+        await result.current.selectOffering(offering);
+      });
+      // The darkness passes.
+      act(() => {
+        vi.advanceTimersByTime(5_000);
+      });
+    }
+    const { messages } = result.current;
+    expect(messages.at(-1)?.isTributeAcceptance).toBe(true);
+    expect(messages.filter((message) => message.voice)).toEqual([]);
+  });
+
   it('punishes the cursed anchovy with the blackout and then gives three offerings', async () => {
     vi.useFakeTimers({
       toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'],
@@ -585,6 +610,7 @@ describe('useMuseumChat offerings', () => {
     expect(result.current.offerings).toEqual([]);
     const rebuke = result.current.messages[result.current.messages.length - 1];
     expect(rebuke?.text).toMatch(/filth upon my altar/i);
+    expect(rebuke?.voice).toBe(FORBIDDEN_OFFERING_VOICE);
 
     act(() => {
       vi.advanceTimersByTime(5_000);
