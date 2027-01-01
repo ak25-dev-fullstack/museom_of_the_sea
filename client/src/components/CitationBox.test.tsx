@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mapReplyCitations } from '../hooks/useMuseum';
 import CitationBox from './CitationBox';
 
@@ -11,6 +11,9 @@ function renderBox(entryName: string, topic: string, sources: string[]) {
 }
 
 describe('CitationBox', () => {
+  beforeEach(() => {
+    Element.prototype.scrollIntoView = vi.fn();
+  });
   afterEach(cleanup);
 
   it('shows the title and topic once, then every source', () => {
