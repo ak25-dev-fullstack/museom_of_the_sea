@@ -125,15 +125,51 @@ describe('CommandDock lockout', () => {
 describe('CommandDock message length', () => {
   afterEach(cleanup);
 
-  it('stops at the 500 characters the server accepts', async () => {
+  const type = (text: string) =>
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: text } });
+  const send = () => screen.getByRole('button', { name: 'Send message' });
+
+  it('counts down the last 50 characters', () => {
+    render(<CommandDock {...baseProps} />);
+    type('a'.repeat(449));
+    expect(screen.queryByText(/left$/)).toBeNull();
+
+    type('a'.repeat(450));
+    expect(screen.getByRole('textbox')).toHaveAccessibleDescription('50 characters left');
+    type('a'.repeat(499));
+    expect(screen.getByText('1 character left')).toBeVisible();
+    // Screen readers are told once, not with every letter.
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Your message is close to the limit of 500 characters.',
+    );
+  });
+
+  it('sends 500 characters, not counting the spaces around them', () => {
     const onSend = vi.fn();
     render(<CommandDock {...baseProps} onSend={onSend} />);
+    type(`  ${'a'.repeat(500)}  `);
+    expect(screen.getByText('0 characters left')).toBeVisible();
+    fireEvent.click(send());
+    expect(onSend).toHaveBeenCalledWith('a'.repeat(500));
+  });
 
-    await userEvent.click(screen.getByRole('textbox'));
-    await userEvent.paste('a'.repeat(600));
+  it('keeps a message that is too long, and says why it cannot be sent', async () => {
+    const onSend = vi.fn();
+    render(<CommandDock {...baseProps} onSend={onSend} />);
+    const input = screen.getByRole('textbox');
+    await userEvent.click(input);
+    await userEvent.paste('a'.repeat(512));
     await userEvent.keyboard('{Enter}');
 
-    expect(onSend).toHaveBeenCalledWith('a'.repeat(500));
+    expect(onSend).not.toHaveBeenCalled();
+    expect(send()).toBeDisabled();
+    expect(input).toHaveValue('a'.repeat(512));
+    expect(input).toBeInvalid();
+    expect(input).toHaveAccessibleDescription('Too long to send: 512 of 500 characters.');
+    expect(screen.getByRole('status')).toHaveTextContent('Your message is too long to send.');
+
+    type('a'.repeat(500));
+    expect(send()).toBeEnabled();
   });
 });
 
