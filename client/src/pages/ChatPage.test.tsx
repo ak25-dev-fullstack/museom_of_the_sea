@@ -32,12 +32,10 @@ beforeEach(() => {
   };
 });
 
-const chooseMode = (label: 'Learning' | 'Immersion') => {
-  fireEvent.click(screen.getByRole('button', { name: /^conversation mode: /i }));
-  fireEvent.click(screen.getByRole('menuitemradio', { name: new RegExp(`^${label}`, 'i') }));
-};
-const toLearning = () => chooseMode('Learning');
-const toImmersion = () => chooseMode('Immersion');
+const toLearning = () =>
+  fireEvent.click(screen.getByRole('button', { name: /switch to learning mode/i }));
+const toImmersion = () =>
+  fireEvent.click(screen.getByRole('button', { name: /switch to immersion mode/i }));
 
 const box = () => screen.getByRole('textbox', { name: 'Message Poseidon' });
 const chips = () => screen.queryByRole('group', { name: 'Suggested questions' });
@@ -93,9 +91,7 @@ describe('ChatPage mode switch warning', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: 'Conversation mode: Immersion' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /switch to learning mode/i })).toBeInTheDocument();
   });
 
   it.each([

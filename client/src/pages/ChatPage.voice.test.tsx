@@ -286,8 +286,7 @@ describe("ChatPage: Poseidon's voice", () => {
     fireEvent.click(hear());
     await ask('Who are you?', makeReply('I am Poseidon.', 'who'));
     pause.mockClear();
-    fireEvent.click(screen.getByRole('button', { name: /^conversation mode: /i }));
-    fireEvent.click(screen.getByRole('menuitemradio', { name: /^learning/i }));
+    fireEvent.click(screen.getByRole('button', { name: /switch to learning mode/i }));
     fireEvent.click(screen.getByRole('button', { name: 'Enter Learning Mode' }));
     expect(pause).toHaveBeenCalled();
     expect(screen.queryByRole('button', { name: 'Hear Poseidon speak' })).toBeNull();

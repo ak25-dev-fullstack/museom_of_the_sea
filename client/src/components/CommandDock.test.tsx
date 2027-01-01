@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // The client has no shared test setup, so this file sets up its own DOM.
 import '@testing-library/jest-dom/vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import CommandDock from './CommandDock';
@@ -134,97 +134,5 @@ describe('CommandDock message length', () => {
     await userEvent.keyboard('{Enter}');
 
     expect(onSend).toHaveBeenCalledWith('a'.repeat(500));
-  });
-});
-
-describe('CommandDock mode picker', () => {
-  afterEach(cleanup);
-
-  const trigger = (label: 'Learning' | 'Immersion') =>
-    screen.getByRole('button', { name: `Conversation mode: ${label}` });
-  const option = (label: 'Learning' | 'Immersion') =>
-    screen.getByRole('menuitemradio', { name: new RegExp(`^${label}`, 'i') });
-
-  it('shows the active mode on the trigger, with the menu collapsed', () => {
-    const { rerender } = render(<CommandDock {...baseProps} mode="immersion" />);
-    const immersion = trigger('Immersion');
-    expect(immersion).toHaveTextContent('Immersion');
-    expect(immersion).toHaveAttribute('aria-haspopup', 'menu');
-    expect(immersion).toHaveAttribute('aria-expanded', 'false');
-
-    rerender(<CommandDock {...baseProps} mode="learning" />);
-    expect(trigger('Learning')).toHaveTextContent('Learning');
-    expect(trigger('Learning')).toHaveAttribute('aria-expanded', 'false');
-  });
-
-  it('offers both modes as radios, with the active one checked and focused', () => {
-    render(<CommandDock {...baseProps} mode="learning" />);
-    fireEvent.click(trigger('Learning'));
-
-    const menu = screen.getByRole('menu', { name: 'Conversation mode' });
-    expect(within(menu).getAllByRole('menuitemradio')).toHaveLength(2);
-    expect(option('Learning')).toHaveAttribute('aria-checked', 'true');
-    expect(option('Immersion')).toHaveAttribute('aria-checked', 'false');
-    expect(trigger('Learning')).toHaveAttribute('aria-expanded', 'true');
-    expect(document.activeElement).toBe(option('Learning'));
-  });
-
-  it('asks for the other mode and hands focus back to the trigger first', () => {
-    const onRequestModeChange = vi.fn(() => document.activeElement);
-    render(
-      <CommandDock {...baseProps} mode="learning" onRequestModeChange={onRequestModeChange} />,
-    );
-
-    fireEvent.click(trigger('Learning'));
-    fireEvent.click(option('Immersion'));
-
-    expect(onRequestModeChange).toHaveBeenCalledWith('immersion');
-    expect(onRequestModeChange.mock.results.at(0)?.value).toBe(trigger('Learning'));
-    expect(screen.queryByRole('menu')).toBeNull();
-    expect(trigger('Learning')).toHaveAttribute('aria-expanded', 'false');
-  });
-});
-
-describe('CommandDock height', () => {
-  afterEach(cleanup);
-
-  const input = () => screen.getByRole('textbox');
-
-  it('stays small when the app focuses it, and opens when the visitor clicks it', () => {
-    render(<CommandDock {...baseProps} />);
-    expect(input()).toHaveFocus();
-    expect(card()).toHaveAttribute('data-expanded', 'false');
-
-    fireEvent.click(input());
-    expect(card()).toHaveAttribute('data-expanded', 'true');
-  });
-
-  it('closes after a click elsewhere, but not while there is a draft', async () => {
-    render(<CommandDock {...baseProps} />);
-    fireEvent.click(input());
-    fireEvent.pointerDown(document.body);
-    expect(card()).toHaveAttribute('data-expanded', 'true');
-    fireEvent.click(document.body);
-    expect(card()).toHaveAttribute('data-expanded', 'false');
-
-    await userEvent.type(input(), 'Who is Triton?');
-    fireEvent.click(document.body);
-    expect(card()).toHaveAttribute('data-expanded', 'true');
-  });
-
-  it('stays open while the visitor chooses a mode and answers the warning', () => {
-    render(
-      <>
-        <CommandDock {...baseProps} />
-        <dialog open>
-          <button type="button">Enter Learning Mode</button>
-        </dialog>
-      </>,
-    );
-    fireEvent.click(input());
-    fireEvent.click(screen.getByRole('button', { name: /^conversation mode/i }));
-    fireEvent.click(screen.getByRole('menuitemradio', { name: /^learning/i }));
-    fireEvent.click(screen.getByRole('button', { name: 'Enter Learning Mode' }));
-    expect(card()).toHaveAttribute('data-expanded', 'true');
   });
 });
