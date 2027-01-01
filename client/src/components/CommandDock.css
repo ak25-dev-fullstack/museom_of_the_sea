@@ -33,13 +33,13 @@
   background: var(--surface-dock, rgba(11, 29, 53, 0.92));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  padding: 6px 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+  padding: 8px 8px 66px;
   transform-origin: 50% 100%;
-  transition-property: border-color, box-shadow, background-color, transform, opacity, filter;
-  transition-duration: var(--duration-fast, 150ms);
+  transition-property:
+    padding-bottom, border-color, box-shadow, background-color, transform, opacity, filter;
+  transition-duration:
+    var(--duration-normal), var(--duration-fast), var(--duration-fast), var(--duration-fast),
+    var(--duration-fast), var(--duration-fast), var(--duration-fast);
   transition-timing-function: var(--ease-out-standard, ease-out);
 }
 
@@ -51,48 +51,47 @@
     0 12px 36px -4px rgba(0, 0, 0, 0.75);
 }
 
-.command-dock-slots {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.5rem;
-  width: 100%;
-}
-
-.dock-slot-left,
-.dock-slot-right {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.dock-composer {
+  position: relative;
 }
 
 .dock-slot-center {
-  flex: 1;
-  min-width: 0;
   display: flex;
+}
+
+/* Wide screens: one row until the visitor opens it. */
+@media (min-width: 641px) {
+  .command-dock-card[data-expanded='false'] {
+    padding: 8px 52px 8px 8px;
+  }
+
+  /* See-through and not removed, so the Tab key and screen readers still reach it. */
+  .command-dock-card[data-expanded='false'] .dock-mode-btn {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .command-dock-card[data-expanded='false'] .dock-send-btn {
+    right: 4px;
+    bottom: 4px;
+  }
 }
 
 .dock-mode-btn,
 .dock-send-btn {
-  position: relative;
-  width: 36px;
-  height: 36px;
+  position: absolute;
+  bottom: 8px;
+  height: 44px;
   padding: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
   user-select: none;
-  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
-  transition-duration: var(--duration-fast, 150ms);
+  transition-property:
+    right, bottom, background-color, border-color, color, box-shadow, transform, opacity;
+  transition-duration: var(--duration-normal);
   transition-timing-function: var(--ease-out-standard, ease-out);
-}
-
-.dock-mode-btn::after,
-.dock-send-btn::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
 }
 
 .dock-mode-btn:disabled,
@@ -103,43 +102,205 @@
 }
 
 .dock-mode-btn {
-  background: rgba(148, 163, 184, 0.08);
-  border: 1px solid var(--border-subtle, rgba(148, 163, 184, 0.2));
-  color: var(--text-secondary, #cbd5e1);
+  left: 8px;
+  gap: 0.25rem;
+  padding: 0 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
   cursor: pointer;
-}
-
-.dock-mode-btn.mode-learning {
-  color: var(--accent-cyan, #38bdf8);
-  border-color: rgba(56, 189, 248, 0.28);
-  background: rgba(56, 189, 248, 0.08);
-}
-
-.dock-mode-btn.mode-immersion {
-  color: var(--accent-gold-bright, #fbbf24);
-  border-color: var(--border-gold, rgba(251, 191, 36, 0.42));
-  background: rgba(245, 158, 11, 0.12);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 @media (hover: hover) {
   .dock-mode-btn:hover:not(:disabled) {
-    background: rgba(148, 163, 184, 0.16);
-    border-color: var(--border-ocean, rgba(56, 189, 248, 0.35));
-    color: var(--text-primary, #f8fafc);
+    background: rgba(125, 211, 252, 0.1);
+  }
+}
+
+.dock-mode-btn-chevron {
+  flex-shrink: 0;
+  color: var(--color-muted);
+}
+
+/* `display` waits for the exit to finish. A browser without this closes the menu at once. */
+.dock-mode-layer {
+  transition: display var(--duration-normal) allow-discrete;
+}
+
+.dock-mode-layer[hidden] {
+  pointer-events: none;
+}
+
+/* Outside the card, because the card's blur would keep the phone sheet inside it. */
+.dock-mode-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 3;
+  width: min(304px, 100%);
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.6);
+  transition-property: opacity, transform;
+  transition-duration: var(--duration-normal);
+  transition-timing-function: var(--ease-out-standard);
+}
+
+.dock-mode-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 60px;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out-standard);
+}
+
+.dock-mode-option[aria-checked='true'] {
+  background: rgba(125, 211, 252, 0.1);
+}
+
+@media (hover: hover) {
+  .dock-mode-option:hover {
+    background: rgba(125, 211, 252, 0.16);
+  }
+}
+
+.dock-mode-option:focus-visible {
+  outline: 2px solid var(--focus-cyan);
+  outline-offset: -2px;
+}
+
+.dock-mode-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.dock-mode-option-title {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.dock-mode-option-description {
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--color-muted);
+}
+
+.dock-mode-option-check {
+  flex-shrink: 0;
+  color: var(--accent-cyan);
+}
+
+.dock-mode-menu.mode-immersion .dock-mode-option-check {
+  color: var(--accent-gold-bright);
+}
+
+@media (min-width: 641px) {
+  .dock-mode-layer[hidden] .dock-mode-menu {
+    opacity: 0;
+    transform: translateY(8px);
   }
 
-  .dock-mode-btn.mode-learning:hover:not(:disabled) {
-    background: rgba(56, 189, 248, 0.16);
-    border-color: var(--accent-cyan, #38bdf8);
-    color: #ffffff;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+  @starting-style {
+    .dock-mode-menu {
+      opacity: 0;
+      transform: translateY(8px);
+    }
   }
 
-  .dock-mode-btn.mode-immersion:hover:not(:disabled) {
-    background: rgba(245, 158, 11, 0.22);
-    border-color: var(--accent-gold-bright, #fbbf24);
-    color: #ffffff;
-    box-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
+  /* The menu covers only some of the chips, so they all make way for it. */
+  .visit-dock .starter-chips {
+    transition: opacity var(--duration-normal) var(--ease-out-standard);
+    transition-property: opacity, visibility;
+  }
+
+  .visit-dock:has(.dock-mode-layer:not([hidden])) .starter-chips {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Above the page header, so the scrim dims that too. */
+  .visit-dock:has(.dock-mode-layer:not([hidden])) {
+    z-index: 25;
+    transition-delay: 0s;
+  }
+
+  .visit-dock {
+    transition: z-index 0s var(--duration-normal);
+  }
+
+  .dock-mode-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    background: rgba(2, 6, 12, 0.66);
+    transition: opacity var(--duration-normal) var(--ease-out-standard);
+  }
+
+  .dock-mode-layer[hidden] .dock-mode-scrim {
+    opacity: 0;
+  }
+
+  .dock-mode-layer[hidden] .dock-mode-menu {
+    transform: translateY(100%);
+  }
+
+  @starting-style {
+    .dock-mode-scrim {
+      opacity: 0;
+    }
+
+    .dock-mode-menu {
+      transform: translateY(100%);
+    }
+  }
+
+  .dock-mode-menu {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 4;
+    width: auto;
+    padding: 32px 12px calc(24px + env(safe-area-inset-bottom, 0px));
+    border: none;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .dock-mode-menu::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: rgba(148, 163, 184, 0.45);
+    transform: translateX(-50%);
+  }
+
+  .dock-mode-option {
+    min-height: 64px;
   }
 }
 
@@ -155,7 +316,7 @@
   line-height: 1.375;
   outline: none;
   resize: none;
-  padding: 7px 4px;
+  padding: 7px;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(56, 189, 248, 0.3) transparent;
@@ -172,8 +333,10 @@
 }
 
 .dock-send-btn {
+  right: 8px;
+  width: 44px;
   border: 1px solid transparent;
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(125, 211, 252, 0.12);
   color: var(--text-muted, #94a3b8);
   cursor: not-allowed;
 }
@@ -216,20 +379,16 @@
   .floating-dock-outer {
     padding: 0 0.5rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
   }
-
-  .command-dock-card {
-    border-radius: 16px;
-    padding: 5px 6px;
-  }
-
-  .dock-textarea {
-    padding: 6px 4px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .command-dock-card,
   .dock-mode-btn,
+  .dock-mode-layer,
+  .dock-mode-layer .dock-mode-scrim,
+  .dock-mode-menu,
+  .dock-mode-option,
+  .visit-dock .starter-chips,
   .dock-send-btn {
     animation: none;
     transition-duration: 1ms;
@@ -331,7 +490,8 @@
   position: absolute;
   left: -12px;
   right: -12px;
-  bottom: -12px;
+  /* Most of it is above the card, so the bubbles are seen whatever the card's height. */
+  top: -34px;
   height: 96px;
   pointer-events: none;
   z-index: 1;
