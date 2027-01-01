@@ -112,6 +112,8 @@ export function useMuseumChat(voiceOn = false) {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [mood, setMood] = useState<Mood>('calm');
   const [lockedUntil, setLockedUntil] = useState<number | null>(null);
+  /** True once he has accepted an apology during a lockout. He accepts only one. */
+  const [isApologySpent, setIsApologySpent] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [offerings, setOfferings] = useState<OfferingItem[]>([]);
   const [lockoutCount, setLockoutCount] = useState(0);
@@ -192,6 +194,7 @@ export function useMuseumChat(voiceOn = false) {
       setSuggestions(response.suggestions);
       setMood(response.state.mood);
       setLockedUntil(nextLockedUntil);
+      setIsApologySpent(response.state.apologySpent === true);
       setNowMs(now);
 
       if (startedLockout) {
@@ -408,6 +411,7 @@ export function useMuseumChat(voiceOn = false) {
     setSuggestions(null);
     setMood('calm');
     setLockedUntil(null);
+    setIsApologySpent(false);
     setOfferings([]);
     setLockoutCount(0);
     setWrathMode(false);
@@ -427,6 +431,7 @@ export function useMuseumChat(voiceOn = false) {
     mood,
     isLocked,
     remainingLockoutSeconds,
+    isApologySpent,
     offerings,
     wrathMode,
     isWrathBlackout,

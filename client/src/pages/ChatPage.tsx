@@ -69,6 +69,8 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
     regeneration,
     mood,
     isLocked,
+    remainingLockoutSeconds,
+    isApologySpent,
     offerings,
     wrathMode,
     isWrathBlackout,
@@ -340,6 +342,8 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           isSpeaking={isSpeaking}
           isVoicePlaying={isVoicePlaying}
           isLocked={showLocked}
+          lockoutSeconds={remainingLockoutSeconds}
+          isApologySpent={isApologySpent}
           mood={shownMood}
           voicePhase={voicePhase}
           isWrathMode={showWrath}

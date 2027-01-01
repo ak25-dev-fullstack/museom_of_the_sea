@@ -443,6 +443,24 @@
   margin-bottom: 6px;
 }
 
+/* How to end a lockout, and the time left. In the font and colour of his messages. */
+.lockout-guide {
+  margin: 4px 0 8px;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.lockout-guide p {
+  margin: 0;
+}
+
+.lockout-guide [role='timer'] {
+  font-variant-numeric: tabular-nums;
+}
+
 @keyframes voice-swallow-in {
   from {
     opacity: 0;

@@ -95,7 +95,12 @@ describe('apologies and patience', () => {
     expect((await say('Who is Zeus?')).reply.text).toContain('apology');
     const pardon = await say('Sorry for calling you stupid');
     expect(pardon.reply.kind).toBe('smallTalk');
-    expect(pardon.state).toEqual({ patience: 50, mood: 'agitated', lockedUntil: null });
+    expect(pardon.state).toEqual({
+      patience: 50,
+      mood: 'agitated',
+      lockedUntil: null,
+      apologySpent: true,
+    });
     expect((await say('Who is Zeus?')).reply.kind).toBe('answer');
     for (let i = 0; i < 2; i++) await say('You are stupid');
     expect((await say('sorry')).reply.kind).toBe('locked');

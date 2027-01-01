@@ -20,6 +20,10 @@ interface CommandDockProps {
   isVoicePlaying?: boolean;
   /** True while `state.lockedUntil` is still in the future. */
   isLocked?: boolean;
+  /** Seconds until he answers again by himself, shown while `isLocked`. */
+  lockoutSeconds?: number;
+  /** True once he has accepted an apology. Another one won't end a lockout. */
+  isApologySpent?: boolean;
   /** Poseidon's mood, used for the dock's boiling water layer. */
   mood?: Mood;
   /** The tide-turn phase while an offering is being consecrated. */
@@ -92,6 +96,8 @@ export default function CommandDock({
   isSpeaking = false,
   isVoicePlaying = false,
   isLocked = false,
+  lockoutSeconds = 0,
+  isApologySpent = false,
   mood = 'calm',
   voicePhase = 'idle',
   isWrathMode = false,
@@ -132,8 +138,12 @@ export default function CommandDock({
   const canSend = hasText && !isVoiceBlocked && !isSpeaking && !isVoicePlaying;
   const wouldInterrupt = hasText && !isVoiceBlocked && isVoicePlaying;
   const waitingLine = VISIT_COPY.waiting[Math.max(0, speeches - 1) % VISIT_COPY.waiting.length];
+  // Once the dock sinks, an apology can't be typed, so the ways out are not shown.
+  const showWaysOut = isLocked && !dockUnavailable;
   const sealCopy = isLocked
-    ? 'The abyss has swallowed your voice'
+    ? showWaysOut
+      ? VISIT_COPY.lockedSeal
+      : 'The abyss has swallowed your voice'
     : voicePhase === 'consecrating'
       ? 'The abyss receives your offering'
       : voicePhase === 'surfacing'
@@ -145,7 +155,9 @@ export default function CommandDock({
       ? 'The abyss returns your voice...'
       : 'The abyss has swallowed your voice...'
     : isLocked
-      ? 'Offer an apology, or speak if you need help...'
+      ? isApologySpent
+        ? 'Speak if you need help...'
+        : 'Offer an apology, or speak if you need help...'
       : isVoicePlaying
         ? waitingLine
         : isLearning
@@ -320,6 +332,18 @@ export default function CommandDock({
           <p className="voice-swallow-seal" role="status" aria-live="polite" aria-atomic="true">
             {sealCopy}
           </p>
+        )}
+
+        {showWaysOut && (
+          <div className="lockout-guide">
+            <p role="status">
+              {isApologySpent ? VISIT_COPY.lockedHowToEndApologySpent : VISIT_COPY.lockedHowToEnd}
+            </p>
+            {/* On its own, so screen readers don't read out every second. */}
+            <p role="timer">
+              Or wait {lockoutSeconds} {lockoutSeconds === 1 ? 'second' : 'seconds'}.
+            </p>
+          </div>
         )}
 
         <div className="dock-composer" ref={composerRef}>
