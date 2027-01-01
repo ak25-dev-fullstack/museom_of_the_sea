@@ -159,6 +159,8 @@ textarea {
   background-color: rgba(11, 29, 53, 0.72);
   border: 1px solid rgba(125, 211, 252, 0.28);
   animation: citationFadeIn 0.2s ease-out both;
+  /* Opening scrolls to the box. This leaves room for the fade above it and the button below it. */
+  scroll-margin: 1.5rem 0 4.5rem;
 }
 
 .citation-heading {

@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react';
 import type { ChatCitation } from '../types/museumOfTheSea';
+import { reducedMotion } from '../utils/reducedMotion';
 
 interface CitationBoxProps {
   id: string;
@@ -7,11 +9,20 @@ interface CitationBoxProps {
 }
 
 export default function CitationBox({ id, citations }: CitationBoxProps) {
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    boxRef.current?.scrollIntoView({
+      block: 'nearest',
+      behavior: reducedMotion() ? 'auto' : 'smooth',
+    });
+  }, []);
+
   const entry = citations[0];
   if (!entry) return null;
 
   return (
-    <div id={id} className="citation-box" role="region" aria-label="Source citations">
+    <div ref={boxRef} id={id} className="citation-box" role="region" aria-label="Source citations">
       <p className="citation-heading">Sources</p>
 
       <div className="citation-meta">

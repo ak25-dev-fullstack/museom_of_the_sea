@@ -4,7 +4,7 @@
  * A single row in the chat feed: either a visitor's message or Poseidon's reply.
  */
 
-import { useCallback, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type { FamilyTreeFocus } from '@museum/shared';
 import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/museumOfTheSea';
@@ -85,9 +85,27 @@ export default function MessageBubble({
   const [showCitations, setShowCitations] = useState(false);
   const [draftText, setDraftText] = useState(message.text);
   const deleteDialogRef = useRef<HTMLDialogElement>(null);
+  const citationToggleRef = useRef<HTMLButtonElement>(null);
+  const toggleTopBeforeOpen = useRef<number | null>(null);
 
   const messageId = message.id;
   const handleSpoken = useCallback(() => onSpoken?.(messageId), [onSpoken, messageId]);
+
+  useLayoutEffect(() => {
+    const toggle = citationToggleRef.current;
+    const scroller = toggle?.closest('.visit__scroll');
+    if (showCitations || toggleTopBeforeOpen.current === null || !toggle || !scroller) return;
+
+    scroller.scrollTop += toggle.getBoundingClientRect().top - toggleTopBeforeOpen.current;
+    toggleTopBeforeOpen.current = null;
+  }, [showCitations]);
+
+  function handleToggleCitations() {
+    if (!showCitations) {
+      toggleTopBeforeOpen.current = citationToggleRef.current?.getBoundingClientRect().top ?? null;
+    }
+    setShowCitations(!showCitations);
+  }
 
   function handleStartEdit() {
     setDraftText(message.text);
@@ -360,15 +378,14 @@ export default function MessageBubble({
 
         {hasCitations && (
           <button
+            ref={citationToggleRef}
             type="button"
             className={`citation-toggle-btn node-action-btn ${
               showCitations ? 'node-action-active' : ''
             }`}
-            onClick={() => setShowCitations((prev) => !prev)}
+            onClick={handleToggleCitations}
             aria-expanded={showCitations}
             aria-controls={citationBoxId}
-            aria-label={showCitations ? 'Hide source citations' : 'Show source citations'}
-            title={showCitations ? 'Hide sources' : 'View sources'}
           >
             <svg
               width="14"
@@ -384,6 +401,7 @@ export default function MessageBubble({
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
             </svg>
+            <span>Sources ({message.citations?.length})</span>
           </button>
         )}
 
