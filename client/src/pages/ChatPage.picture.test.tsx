@@ -50,8 +50,8 @@ async function ask(question: string, entryId?: string, lockedUntil: number | nul
 }
 
 function switchTo(mode: 'Learning' | 'Immersion') {
-  const toggle = new RegExp(`switch to ${mode} mode`, 'i');
-  fireEvent.click(screen.getByRole('button', { name: toggle }));
+  fireEvent.click(screen.getByRole('button', { name: /^conversation mode: /i }));
+  fireEvent.click(screen.getByRole('menuitemradio', { name: new RegExp(`^${mode}`, 'i') }));
   fireEvent.click(screen.getByRole('button', { name: `Enter ${mode} Mode` }));
 }
 
