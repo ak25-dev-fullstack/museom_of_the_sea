@@ -263,6 +263,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
       data-voice-ripped={dockSubmerged ? 'true' : 'false'}
       data-voice-phase={voicePhase}
       data-wrath-blackout={isWrathBlackout ? 'true' : 'false'}
+      data-reading={messages.some((m) => m.sender === 'user')}
       data-stone={stone === 'whole' ? 'true' : 'false'}
     >
       <div className="ocean-glow" aria-hidden="true" />
