@@ -5,8 +5,6 @@ import { VISIT_COPY } from '../content/guide';
 import type { VoiceReturnPhase } from '../hooks/useMuseum';
 import type { ChatMode } from '../types/museumOfTheSea';
 import { MAX_MESSAGE_LENGTH } from '../utils/messageLimit';
-import Book from './icons/Book';
-import Trident from './icons/Trident';
 import SendPlane from './icons/SendPlane';
 import './CommandDock.css';
 
@@ -34,12 +32,31 @@ interface CommandDockProps {
   onSend: (text: string) => void;
   /** Told whether there is an unsent message. Pass a stable function, such as a state setter. */
   onDraftChange?: (hasDraft: boolean) => void;
-  /** Called when the visitor clicks the mode toggle button. */
+  /** Called when the visitor chooses the other conversation mode. */
   onRequestModeChange: (mode: ChatMode) => void;
 }
 
 const MIN_TEXTAREA_HEIGHT = 36;
 const MAX_TEXTAREA_HEIGHT = 180;
+
+interface ModeOption {
+  value: ChatMode;
+  label: string;
+  description: string;
+}
+
+const MODE_OPTIONS: readonly ModeOption[] = [
+  {
+    value: 'learning',
+    label: 'Learning',
+    description: 'Factual answers with citations',
+  },
+  {
+    value: 'immersion',
+    label: 'Immersion',
+    description: 'Poseidon speaks in character',
+  },
+];
 
 interface DockBubbleSpec {
   id: string;
@@ -64,7 +81,7 @@ const DOCK_BUBBLES: readonly DockBubbleSpec[] = Array.from({ length: 24 }, (_, i
 }));
 
 /**
- * Floating message composer with mode toggle, auto-expanding textarea,
+ * Floating message composer with mode picker, auto-expanding textarea,
  * boiling water layer and lockout seal. Stays usable during a lockout so
  * visitors can apologise or reach care replies; only sinks and goes inert
  * during the wrath blackout or offering tide turn.
@@ -86,6 +103,12 @@ export default function CommandDock({
   const [inputText, setInputText] = useState<string>('');
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const dockCardRef = useRef<HTMLDivElement | null>(null);
+  const [isOpened, setIsOpened] = useState(false);
+  const composerRef = useRef<HTMLDivElement | null>(null);
+  const [isModeMenuOpen, setIsModeMenuOpen] = useState(false);
+  const modeMenuRef = useRef<HTMLDivElement | null>(null);
+  const modeTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const modeOptionRefs = useRef<Partial<Record<ChatMode, HTMLButtonElement | null>>>({});
 
   const waitingHintId = useId();
   /** Counts the times he has started to speak, so the waiting lines take turns. */
@@ -100,7 +123,9 @@ export default function CommandDock({
   }
 
   const isLearning = mode === 'learning';
+  const activeOption = MODE_OPTIONS.find((option) => option.value === mode)!;
   const hasText = inputText.trim().length > 0;
+  const isExpanded = isOpened || inputText.length > 0;
   const dockUnavailable = isWrathBlackout || voicePhase !== 'idle';
   const dockSubmerged = isWrathBlackout || voicePhase === 'consecrating';
   const isVoiceBlocked = isThinking || dockUnavailable;
@@ -115,6 +140,18 @@ export default function CommandDock({
         ? 'The abyss returns your voice'
         : '';
 
+  const placeholder = dockUnavailable
+    ? voicePhase === 'surfacing'
+      ? 'The abyss returns your voice...'
+      : 'The abyss has swallowed your voice...'
+    : isLocked
+      ? 'Offer an apology, or speak if you need help...'
+      : isVoicePlaying
+        ? waitingLine
+        : isLearning
+          ? 'Ask about Greek myth or marine science...'
+          : 'Speak to Poseidon...';
+
   useEffect(() => {
     const el = textareaRef.current;
     if (!el) return;
@@ -124,7 +161,7 @@ export default function CommandDock({
       MAX_TEXTAREA_HEIGHT,
     );
     el.style.height = `${nextHeight}px`;
-  }, [inputText]);
+  }, [inputText, isExpanded, placeholder]);
 
   useEffect(() => {
     const card = dockCardRef.current;
@@ -146,12 +183,48 @@ export default function CommandDock({
     onDraftChange?.(hasText);
   }, [hasText, onDraftChange]);
 
+  useEffect(() => {
+    if (!isOpened) return;
+    function handleOutsideClick(event: MouseEvent) {
+      const isInside = event
+        .composedPath()
+        .some((node) => node === composerRef.current || node instanceof HTMLDialogElement);
+      if (!isInside) setIsOpened(false);
+    }
+    document.addEventListener('click', handleOutsideClick);
+    return () => document.removeEventListener('click', handleOutsideClick);
+  }, [isOpened]);
+
+  if (isVoiceBlocked && isModeMenuOpen) setIsModeMenuOpen(false);
+
+  useEffect(() => {
+    if (!isModeMenuOpen) return;
+    modeOptionRefs.current[mode]?.focus();
+  }, [isModeMenuOpen, mode]);
+
+  useEffect(() => {
+    if (!isModeMenuOpen) return;
+    function handleOutsidePress(event: Event) {
+      const { target } = event;
+      if (!(target instanceof Node)) return;
+      if (modeMenuRef.current?.contains(target) || modeTriggerRef.current?.contains(target)) return;
+      setIsModeMenuOpen(false);
+    }
+    document.addEventListener('mousedown', handleOutsidePress);
+    document.addEventListener('pointerdown', handleOutsidePress);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsidePress);
+      document.removeEventListener('pointerdown', handleOutsidePress);
+    };
+  }, [isModeMenuOpen]);
+
   function handleSendMessage() {
     if (wouldInterrupt) setHasInterrupted(true);
     if (!canSend) return;
 
     onSend(inputText.trim());
     setInputText('');
+    setIsOpened(false);
 
     if (textareaRef.current) {
       textareaRef.current.style.height = `${MIN_TEXTAREA_HEIGHT}px`;
@@ -166,10 +239,58 @@ export default function CommandDock({
     }
   }
 
-  function handleModeClick() {
+  function closeModeMenu() {
+    setIsModeMenuOpen(false);
+    modeTriggerRef.current?.focus();
+  }
+
+  function toggleModeMenu() {
     if (isVoiceBlocked) return;
-    const nextMode: ChatMode = isLearning ? 'immersion' : 'learning';
-    onRequestModeChange(nextMode);
+    if (isModeMenuOpen) closeModeMenu();
+    else setIsModeMenuOpen(true);
+  }
+
+  function selectMode(nextMode: ChatMode) {
+    closeModeMenu();
+    if (nextMode !== mode) onRequestModeChange(nextMode);
+  }
+
+  function handleModeMenuKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeModeMenu();
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      closeModeMenu();
+      return;
+    }
+
+    const focusedIndex = MODE_OPTIONS.findIndex(
+      (option) => modeOptionRefs.current[option.value] === document.activeElement,
+    );
+    const last = MODE_OPTIONS.length - 1;
+    let nextIndex: number;
+    switch (event.key) {
+      case 'ArrowDown':
+        nextIndex = focusedIndex < 0 ? 0 : (focusedIndex + 1) % MODE_OPTIONS.length;
+        break;
+      case 'ArrowUp':
+        nextIndex =
+          focusedIndex < 0 ? last : (focusedIndex - 1 + MODE_OPTIONS.length) % MODE_OPTIONS.length;
+        break;
+      case 'Home':
+        nextIndex = 0;
+        break;
+      case 'End':
+        nextIndex = last;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    modeOptionRefs.current[MODE_OPTIONS[nextIndex]!.value]?.focus();
   }
 
   return (
@@ -184,27 +305,6 @@ export default function CommandDock({
       data-wrath-blackout={isWrathBlackout ? 'true' : 'false'}
     >
       <div className="floating-dock-wrapper">
-        <div className="dock-boil-layer" aria-hidden="true">
-          <div className="dock-boil-underglow" />
-          {DOCK_BUBBLES.map((bubble) => (
-            <span
-              key={bubble.id}
-              className={`dock-bubble dock-bubble-${bubble.tier}`}
-              style={
-                {
-                  '--bubble-left': `${bubble.left}%`,
-                  '--bubble-size': `${bubble.size}px`,
-                  '--bubble-dur': `${bubble.dur}s`,
-                  '--bubble-delay': `${bubble.delay}s`,
-                  '--bubble-drift': `${bubble.drift}px`,
-                  '--bubble-travel': `${bubble.travel}px`,
-                } as CSSProperties
-              }
-            />
-          ))}
-        </div>
-
-        {/* There as soon as he speaks, because screen readers only announce changes to a status they know. */}
         {isVoicePlaying && (
           <span className="visually-hidden" role="status">
             {hasInterrupted && `${VISIT_COPY.interrupted} ${VISIT_COPY.waitingHint}`}
@@ -222,31 +322,81 @@ export default function CommandDock({
           </p>
         )}
 
-        <div className="command-dock-card" ref={dockCardRef}>
-          <div className="command-dock-slots">
-            {/* Left Slot: Mode Switch Button */}
-            <div className="dock-slot-left">
-              <button
-                type="button"
-                className={`dock-mode-btn mode-${mode}`}
-                disabled={isVoiceBlocked}
-                onClick={handleModeClick}
-                title={
-                  isLearning
-                    ? 'Learning Mode active. Click to switch to Immersion Mode'
-                    : 'Immersion Mode active. Click to switch to Learning Mode'
+        <div className="dock-composer" ref={composerRef}>
+          <div className="dock-boil-layer" aria-hidden="true">
+            <div className="dock-boil-underglow" />
+            {DOCK_BUBBLES.map((bubble) => (
+              <span
+                key={bubble.id}
+                className={`dock-bubble dock-bubble-${bubble.tier}`}
+                style={
+                  {
+                    '--bubble-left': `${bubble.left}%`,
+                    '--bubble-size': `${bubble.size}px`,
+                    '--bubble-dur': `${bubble.dur}s`,
+                    '--bubble-delay': `${bubble.delay}s`,
+                    '--bubble-drift': `${bubble.drift}px`,
+                    '--bubble-travel': `${bubble.travel}px`,
+                  } as CSSProperties
                 }
-                aria-label={
-                  isLearning
-                    ? 'Learning Mode active. Switch to Immersion Mode'
-                    : 'Immersion Mode active. Switch to Learning Mode'
-                }
-              >
-                {isLearning ? <Book size={16} /> : <Trident size={16} />}
-              </button>
-            </div>
+              />
+            ))}
+          </div>
 
-            {/* Centre Slot: Auto-Expanding Textarea */}
+          <div
+            ref={modeMenuRef}
+            className="dock-mode-layer"
+            hidden={!isModeMenuOpen}
+            onKeyDown={handleModeMenuKeyDown}
+          >
+            <div className="dock-mode-scrim" onClick={closeModeMenu} />
+            <div
+              className={`dock-mode-menu mode-${mode}`}
+              role="menu"
+              aria-label="Conversation mode"
+            >
+              {MODE_OPTIONS.map((option) => {
+                const isSelected = option.value === mode;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={isSelected}
+                    tabIndex={-1}
+                    className="dock-mode-option"
+                    ref={(element) => {
+                      modeOptionRefs.current[option.value] = element;
+                    }}
+                    onClick={() => selectMode(option.value)}
+                  >
+                    <span className="dock-mode-option-text">
+                      <span className="dock-mode-option-title">{option.label}</span>
+                      <span className="dock-mode-option-description">{option.description}</span>
+                    </span>
+                    {isSelected && (
+                      <svg
+                        className="dock-mode-option-check"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="command-dock-card" data-expanded={isExpanded} ref={dockCardRef}>
             <div className="dock-slot-center">
               <textarea
                 ref={textareaRef}
@@ -255,20 +405,9 @@ export default function CommandDock({
                 className="dock-textarea"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
+                onClick={() => setIsOpened(true)}
                 onKeyDown={handleTextareaKeyDown}
-                placeholder={
-                  dockUnavailable
-                    ? voicePhase === 'surfacing'
-                      ? 'The abyss returns your voice...'
-                      : 'The abyss has swallowed your voice...'
-                    : isLocked
-                      ? 'Offer an apology, or speak if you need help...'
-                      : isVoicePlaying
-                        ? waitingLine
-                        : isLearning
-                          ? 'Ask about Greek myth or marine science...'
-                          : 'Speak to Poseidon...'
-                }
+                placeholder={placeholder}
                 readOnly={isThinking}
                 disabled={dockUnavailable}
                 aria-label="Message Poseidon"
@@ -281,21 +420,46 @@ export default function CommandDock({
               )}
             </div>
 
-            {/* Right Slot: Optical Centred Send Button */}
-            <div className="dock-slot-right">
-              <button
-                type="button"
-                className={`dock-send-btn${canSend ? ' dock-send-btn-active' : ''}`}
-                disabled={!canSend && !wouldInterrupt}
-                aria-disabled={wouldInterrupt || undefined}
-                aria-describedby={wouldInterrupt ? waitingHintId : undefined}
-                onClick={handleSendMessage}
-                title="Send message"
-                aria-label="Send message"
+            <button
+              type="button"
+              ref={modeTriggerRef}
+              className="dock-mode-btn"
+              disabled={isVoiceBlocked}
+              aria-haspopup="menu"
+              aria-expanded={isModeMenuOpen}
+              aria-label={`Conversation mode: ${activeOption.label}`}
+              onClick={toggleModeMenu}
+              onFocus={() => setIsOpened(true)}
+            >
+              <span>{activeOption.label}</span>
+              <svg
+                className="dock-mode-btn-chevron"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
               >
-                <SendPlane className="dock-send-icon" />
-              </button>
-            </div>
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              className={`dock-send-btn${canSend ? ' dock-send-btn-active' : ''}`}
+              disabled={!canSend && !wouldInterrupt}
+              aria-disabled={wouldInterrupt || undefined}
+              aria-describedby={wouldInterrupt ? waitingHintId : undefined}
+              onClick={handleSendMessage}
+              title="Send message"
+              aria-label="Send message"
+            >
+              <SendPlane className="dock-send-icon" />
+            </button>
           </div>
         </div>
       </div>
