@@ -46,7 +46,12 @@
   margin-top: 3.25rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-  mask-image: linear-gradient(to bottom, transparent, #000 1.25rem);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 1.25rem calc(100% - 1.25rem),
+    transparent
+  );
 }
 
 .visit .chat-feed-wrapper {
@@ -70,15 +75,6 @@
 /* The dock sits inside .visit-dock, which already sets the width and padding. */
 .visit-dock .floating-dock-outer {
   padding: 0;
-}
-
-.visit-dock::before {
-  content: '';
-  position: absolute;
-  inset: -2.5rem -50vw 0;
-  z-index: -1;
-  background: linear-gradient(to bottom, transparent, var(--bg-abyss) 2.5rem);
-  pointer-events: none;
 }
 
 .visually-hidden {
