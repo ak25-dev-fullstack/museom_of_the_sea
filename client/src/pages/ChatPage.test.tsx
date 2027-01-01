@@ -211,6 +211,49 @@ describe('ChatPage New Audience', () => {
   });
 });
 
+describe('ChatPage editing an earlier question', () => {
+  beforeEach(() => vi.mocked(sendChatMessage).mockClear());
+  afterEach(cleanup);
+
+  const warning = () => screen.queryByRole('dialog', { name: 'Confirm edit' });
+  const edit = (question: number, text: string) => {
+    fireEvent.click(screen.getAllByRole('button', { name: 'Edit message' })[question]!);
+    fireEvent.change(screen.getByRole('textbox', { name: 'Edit your message' }), {
+      target: { value: text },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save and Resend' }));
+  };
+
+  it('warns before it removes later questions, and changes nothing on Cancel', async () => {
+    render(<ChatPage />);
+    await ask('answer', 'First answer.');
+    await ask('answer', 'Second answer.');
+    edit(0, 'Who is Triton?');
+
+    expect(warning()).toHaveTextContent('This removes the question you asked after this one');
+    fireEvent.click(within(warning()!).getByRole('button', { name: 'Cancel' }));
+    expect(warning()).not.toBeInTheDocument();
+    expect(sendChatMessage).toHaveBeenCalledTimes(2);
+    expect(screen.getAllByText('Second answer.')).not.toHaveLength(0);
+    expect(screen.getByDisplayValue('Who is Triton?')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save and Resend' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove and Resend' }));
+    await waitFor(() => expect(sendChatMessage).toHaveBeenCalledTimes(3));
+    expect(screen.queryAllByText('Second answer.')).toHaveLength(0);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('does not warn for the latest question', async () => {
+    render(<ChatPage />);
+    await ask('answer', 'First answer.');
+    edit(0, 'Who is Triton?');
+
+    expect(warning()).not.toBeInTheDocument();
+    await waitFor(() => expect(sendChatMessage).toHaveBeenCalledTimes(2));
+  });
+});
+
 describe('ChatPage care replies', () => {
   afterEach(cleanup);
 
