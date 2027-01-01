@@ -26,6 +26,8 @@ interface MessageBubbleProps {
   onCopy?: (text: string) => Promise<boolean>;
   /** Called with the message id and the new text when the visitor saves an edit to their own message. */
   onEdit?: (messageId: string, newText: string) => void;
+  /** How many questions come after this one. Saving an edit removes them, so it asks first. */
+  laterQuestions?: number;
   /** Called with the message id when the visitor deletes their own message. */
   onDelete?: (messageId: string) => void;
   /** Called when the visitor clicks "Switch to Immersion Mode" on a fourth-wall reply in Learning Mode. */
@@ -68,6 +70,7 @@ export default function MessageBubble({
   message,
   onCopy,
   onEdit,
+  laterQuestions = 0,
   onDelete,
   onSwitchToImmersion,
   onOpenFamilyTree,
@@ -85,6 +88,7 @@ export default function MessageBubble({
   const [showCitations, setShowCitations] = useState(false);
   const [draftText, setDraftText] = useState(message.text);
   const deleteDialogRef = useRef<HTMLDialogElement>(null);
+  const editDialogRef = useRef<HTMLDialogElement>(null);
   const citationToggleRef = useRef<HTMLButtonElement>(null);
   const toggleTopBeforeOpen = useRef<number | null>(null);
 
@@ -115,6 +119,11 @@ export default function MessageBubble({
   function handleCancelEdit() {
     setDraftText(message.text);
     setIsEditing(false);
+  }
+
+  function handleSaveClick() {
+    if (laterQuestions > 0) editDialogRef.current?.showModal();
+    else handleSaveEdit();
   }
 
   function handleSaveEdit() {
@@ -170,11 +179,44 @@ export default function MessageBubble({
                 type="button"
                 className="user-edit-btn user-edit-save-btn"
                 disabled={!canSave}
-                onClick={handleSaveEdit}
+                onClick={handleSaveClick}
               >
                 Save and Resend
               </button>
             </div>
+
+            {/* The keys stop React from reusing this open dialog as the delete one. */}
+            <dialog
+              key="edit"
+              ref={editDialogRef}
+              className="delete-dialog"
+              aria-label="Confirm edit"
+            >
+              <p className="delete-dialog-text">
+                {laterQuestions === 1
+                  ? 'This removes the question you asked after this one, and its answer.'
+                  : `This removes the ${laterQuestions} questions you asked after this one, and their answers.`}{' '}
+                You can&apos;t get them back.
+              </p>
+
+              <div className="user-edit-actions">
+                <button
+                  type="button"
+                  className="user-edit-btn user-edit-cancel-btn"
+                  onClick={() => editDialogRef.current?.close()}
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="button"
+                  className="user-edit-btn user-edit-save-btn"
+                  onClick={handleSaveEdit}
+                >
+                  Remove and Resend
+                </button>
+              </div>
+            </dialog>
           </div>
         </div>
       );
@@ -250,7 +292,12 @@ export default function MessageBubble({
             </button>
           </div>
 
-          <dialog ref={deleteDialogRef} className="delete-dialog" aria-label="Confirm delete">
+          <dialog
+            key="delete"
+            ref={deleteDialogRef}
+            className="delete-dialog"
+            aria-label="Confirm delete"
+          >
             <p className="delete-dialog-text">Are you sure you want to delete this message?</p>
 
             <div className="user-edit-actions">

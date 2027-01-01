@@ -162,30 +162,36 @@ export default function ChatFeed({
         aria-live="polite"
         aria-label={`Conversation with ${GUIDE_NAME}`}
       >
-        {messages.map((message) => (
-          <MessageBubble
-            key={message.id}
-            message={message}
-            onCopy={onCopy}
-            onEdit={onEdit}
-            onDelete={onDelete}
-            onSwitchToImmersion={onSwitchToImmersion}
-            onOpenFamilyTree={onOpenFamilyTree}
-            onGrow={keepInView}
-            onSpoken={onSpoken}
-            onVoiceChange={onVoiceChange}
-            isVoiceOn={message.id === speakingId}
-            isSongOpen={message.id === openSongId}
-            onToggleSong={onToggleSong}
-            onRegenerate={
-              regeneration?.messageId === message.id && regeneration.canAsk
-                ? onRegenerate
-                : undefined
-            }
-            hasNoBetterReply={regeneration?.messageId === message.id && regeneration.hasFailed}
-            isBusy={isThinking || isSpeaking}
-          />
-        ))}
+        {messages.map((message, index) => {
+          const laterMessages = messages.slice(index + 1);
+          const laterQuestions = laterMessages.filter((m) => m.sender === 'user').length;
+
+          return (
+            <MessageBubble
+              key={message.id}
+              message={message}
+              onCopy={onCopy}
+              onEdit={onEdit}
+              laterQuestions={laterQuestions}
+              onDelete={onDelete}
+              onSwitchToImmersion={onSwitchToImmersion}
+              onOpenFamilyTree={onOpenFamilyTree}
+              onGrow={keepInView}
+              onSpoken={onSpoken}
+              onVoiceChange={onVoiceChange}
+              isVoiceOn={message.id === speakingId}
+              isSongOpen={message.id === openSongId}
+              onToggleSong={onToggleSong}
+              onRegenerate={
+                regeneration?.messageId === message.id && regeneration.canAsk
+                  ? onRegenerate
+                  : undefined
+              }
+              hasNoBetterReply={regeneration?.messageId === message.id && regeneration.hasFailed}
+              isBusy={isThinking || isSpeaking}
+            />
+          );
+        })}
 
         {isLocked && !isWrathBlackout && offerings.length > 0 && (
           <OfferingShelf
