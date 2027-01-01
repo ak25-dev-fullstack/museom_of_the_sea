@@ -146,6 +146,7 @@
 
 .poseidon-node-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem;
   opacity: 0.6;
@@ -189,6 +190,7 @@
 }
 
 /* Doubled, because the size and colour of .node-action-btn are for icons. */
+.node-action-btn.citation-toggle-btn,
 .node-action-btn.regenerate-btn {
   width: auto;
   min-height: 44px;
@@ -196,6 +198,10 @@
   color: var(--text-primary);
   font-family: inherit;
   font-size: 0.85rem;
+}
+
+.node-action-btn.citation-toggle-btn {
+  gap: 0.4rem;
 }
 
 .regenerate-btn:focus-visible {

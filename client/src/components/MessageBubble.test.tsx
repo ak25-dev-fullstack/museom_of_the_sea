@@ -2,7 +2,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import MessageBubble from './MessageBubble';
 
 describe('MessageBubble edit box', () => {
@@ -91,5 +91,83 @@ describe('MessageBubble family tree', () => {
   it('offers nothing with any other reply (guard)', () => {
     render(<MessageBubble message={reply} onOpenFamilyTree={vi.fn()} />);
     expect(screen.queryByRole('button', { name: /family/i })).not.toBeInTheDocument();
+  });
+});
+
+describe('MessageBubble sources', () => {
+  const scrollIntoView = vi.fn();
+
+  beforeEach(() => {
+    scrollIntoView.mockClear();
+    Element.prototype.scrollIntoView = scrollIntoView;
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  function renderReply(sources: string[]) {
+    const { container } = render(
+      <div className="visit__scroll">
+        <MessageBubble
+          message={{
+            id: '1',
+            sender: 'poseidon',
+            text: 'The deepest trench.',
+            timestamp: 1,
+            mode: 'learning',
+            citations: sources.map((source) => ({
+              id: source,
+              title: 'The Mariana Trench',
+              topic: 'Deep-Sea Exploration',
+              source,
+            })),
+          }}
+        />
+      </div>,
+    );
+    return container.firstElementChild as HTMLElement;
+  }
+
+  it('says how many sources there are', () => {
+    renderReply(['NOAA', 'National Geographic']);
+    expect(screen.getByRole('button', { name: 'Sources (2)' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+  });
+
+  it('has no button without sources', () => {
+    renderReply([]);
+    expect(screen.queryByRole('button', { name: /sources/i })).not.toBeInTheDocument();
+  });
+
+  it('brings the sources into view when they open', async () => {
+    renderReply(['NOAA']);
+    expect(scrollIntoView).not.toHaveBeenCalled();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Sources (1)' }));
+    expect(scrollIntoView.mock.contexts).toEqual([
+      screen.getByRole('region', { name: 'Source citations' }),
+    ]);
+  });
+
+  it('goes back to what the visitor was reading when they close', async () => {
+    const scroller = renderReply(['NOAA']);
+    const button = screen.getByRole('button', { name: 'Sources (1)' });
+    // jsdom has no layout. The button is 1000px down, and the open sources push it 300px lower.
+    vi.spyOn(button, 'getBoundingClientRect').mockImplementation(() => {
+      const pushed = screen.queryByRole('region', { name: 'Source citations' }) ? 300 : 0;
+      return new DOMRect(0, 1000 + pushed - scroller.scrollTop, 100, 44);
+    });
+    scroller.scrollTop = 600;
+
+    await userEvent.click(button);
+    scroller.scrollTop = 950;
+    await userEvent.click(button);
+
+    expect(screen.queryByRole('region', { name: 'Source citations' })).not.toBeInTheDocument();
+    expect(scroller.scrollTop).toBe(600);
   });
 });
