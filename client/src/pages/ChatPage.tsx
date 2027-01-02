@@ -67,6 +67,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
     isThinking,
     suggestions,
     regeneration,
+    canRetry,
     mood,
     isLocked,
     offerings,
@@ -75,6 +76,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
     voicePhase,
     consecratingOffering,
     sendMessage,
+    retryQuestion,
     regenerate,
     selectOffering,
     editMessage,
@@ -137,6 +139,11 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   function ask(text: string) {
     setSongId(null);
     void sendMessage(text);
+  }
+
+  function retry() {
+    setSongId(null);
+    void retryQuestion();
   }
 
   function saveEdit(messageId: string, newText: string) {
@@ -302,6 +309,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
           onOpenFamilyTree={setTreeFocus}
           regeneration={regeneration}
           onRegenerate={regenerate}
+          onRetry={canRetry ? retry : undefined}
           isLocked={showLocked}
           isWrathBlackout={isWrathBlackout}
           wrathMode={showWrath}

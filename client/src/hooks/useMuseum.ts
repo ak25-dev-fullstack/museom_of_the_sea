@@ -25,6 +25,12 @@ export const ERROR_REPLY: { learning: string; immersion: string } = {
   immersion: 'The tides swallowed your words, mortal. Speak again.',
 };
 
+/** Shown when the server refuses the question itself, so it has to be changed first. */
+export const REJECTED_REPLY: { learning: string; immersion: string } = {
+  learning: 'The archive could not accept that question. Edit it, then send it again.',
+  immersion: 'The sea will not carry those words, mortal. Change them, then speak again.',
+};
+
 /** Stages of the dock animation after Poseidon accepts a genuine offering. */
 export type VoiceReturnPhase = 'idle' | 'consecrating' | 'surfacing';
 
@@ -49,17 +55,22 @@ function voiceIn(mode: ChatMode, voice: ReplyVoice): ReplyVoice | undefined {
   return mode === 'immersion' ? voice : undefined;
 }
 
-/** The message for a request that failed: the server's own when there are too many, or his. */
+/** The message for a request that failed, which depends on what went wrong. */
 function createErrorMessage(error: unknown, mode: ChatMode): ChatMessage {
-  const isBusy = error instanceof ApiError && error.status === 429;
-  return {
+  const message: ChatMessage = {
     id: `msg-err-${Date.now()}`,
     sender: 'poseidon',
-    text: isBusy ? error.message : ERROR_REPLY[mode],
+    text: ERROR_REPLY[mode],
     timestamp: Date.now(),
     mode,
-    voice: isBusy ? undefined : voiceIn(mode, UNREACHABLE_VOICE),
+    canRetry: true,
   };
+
+  if (error instanceof ApiError && error.isRateLimited) return { ...message, text: error.message };
+  if (error instanceof ApiError && error.isRejected) {
+    return { ...message, text: REJECTED_REPLY[mode], canRetry: false };
+  }
+  return { ...message, voice: voiceIn(mode, UNREACHABLE_VOICE) };
 }
 
 function createOpeningMessages(mode: ChatMode): ChatMessage[] {
@@ -128,6 +139,11 @@ export function useMuseumChat(voiceOn = false) {
     lockedUntil === null ? 0 : Math.max(0, Math.ceil((lockedUntil - nowMs) / 1000));
   const isLocked = remainingLockoutSeconds > 0;
   const isWrathBlackout = wrathBlackoutUntil !== null;
+
+  // There is no question above the error if an offering failed, or if the visitor deleted it.
+  const beforeLast = messages.at(-2);
+  const hasFailedQuestion = messages.at(-1)?.canRetry && beforeLast?.sender === 'user';
+  const failedQuestion = hasFailedQuestion ? beforeLast : undefined;
 
   function clearVoiceTimers() {
     voiceTimersRef.current.forEach((timerId) => window.clearTimeout(timerId));
@@ -251,6 +267,14 @@ export function useMuseumChat(voiceOn = false) {
 
     setMessages((prev) => [...prev, userMsg]);
     await fetchPoseidonReply(trimmed, mode);
+  }
+
+  /** Asks the failed question again. The error line goes, and the question stays where it is. */
+  async function retryQuestion() {
+    if (!failedQuestion || isThinking || isWrathBlackout || voicePhase !== 'idle') return;
+
+    setMessages((prev) => prev.slice(0, -1));
+    await fetchPoseidonReply(failedQuestion.text, mode);
   }
 
   /** Asks for a better answer to the last question. It takes the old one's place. */
@@ -424,6 +448,7 @@ export function useMuseumChat(voiceOn = false) {
     isThinking,
     suggestions,
     regeneration,
+    canRetry: failedQuestion !== undefined,
     mood,
     isLocked,
     remainingLockoutSeconds,
@@ -433,6 +458,7 @@ export function useMuseumChat(voiceOn = false) {
     voicePhase,
     consecratingOffering,
     sendMessage,
+    retryQuestion,
     regenerate,
     selectOffering,
     editMessage,

@@ -5,6 +5,7 @@ import type { ChatResponse, ReplyKind } from '@museum/shared';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { regenerateReply, sendChatMessage } from '../api/client';
+import { ERROR_REPLY } from '../hooks/useMuseum';
 import { MODE_SWITCH_SKIP_KEY } from '../utils/modeSwitchChoice';
 import { ChatPage } from './ChatPage';
 
@@ -482,5 +483,47 @@ describe('ChatPage asking for a better answer', () => {
     render(<ChatPage />);
     await ask('answer', 'The first answer.');
     expect(button()).not.toBeInTheDocument();
+  });
+});
+
+describe('ChatPage retrying a failed question', () => {
+  afterEach(cleanup);
+
+  const retryButton = () => screen.queryByRole('button', { name: 'Retry' });
+
+  async function askAndFail(question: string) {
+    vi.mocked(sendChatMessage).mockRejectedValueOnce(new Error('offline'));
+    fireEvent.change(box(), { target: { value: question } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
+    await waitFor(() => expect(retryButton()).toBeEnabled());
+  }
+
+  it('answers the question in place of the error', async () => {
+    render(<ChatPage />);
+    await askAndFail('Who is Triton?');
+
+    vi.mocked(sendChatMessage).mockResolvedValueOnce({
+      reply: { mode: 'immersion', kind: 'answer', text: 'My son.', matched: true, citation: null },
+      suggestions: [],
+      sessionId: 'session-1',
+      state: { patience: 100, mood: 'calm', lockedUntil: null },
+      canRegenerate: false,
+    });
+    fireEvent.click(retryButton()!);
+
+    expect(await screen.findAllByText('My son.')).not.toHaveLength(0);
+    expect(vi.mocked(sendChatMessage).mock.lastCall?.[0]).toBe('Who is Triton?');
+    expect(screen.getAllByText('Who is Triton?')).toHaveLength(1);
+    expect(screen.queryByText(ERROR_REPLY.immersion)).not.toBeInTheDocument();
+    expect(retryButton()).not.toBeInTheDocument();
+  });
+
+  it('is gone once the visitor asks something else', async () => {
+    render(<ChatPage />);
+    await askAndFail('Who is Triton?');
+    await ask('answer', 'The sea remembers.');
+
+    expect(screen.getByText(ERROR_REPLY.immersion)).toBeInTheDocument();
+    expect(retryButton()).not.toBeInTheDocument();
   });
 });
