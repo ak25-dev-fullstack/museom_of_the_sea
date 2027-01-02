@@ -120,8 +120,13 @@ export interface Patience {
 export const START_PATIENCE: Patience = { patience: PATIENCE_MAX, lockedUntil: null };
 
 /** The state the client is sent. */
-export function toState({ patience, lockedUntil }: Patience): ChatState {
-  return { patience, mood: moodFor(patience), lockedUntil };
+export function toState({ patience, lockedUntil, pardoned }: Patience): ChatState {
+  return {
+    patience,
+    mood: moodFor(patience),
+    lockedUntil,
+    ...(pardoned && { apologySpent: true }),
+  };
 }
 
 /**

@@ -83,6 +83,11 @@ export interface ChatState {
    * kind "locked". Null when he is talking.
    */
   lockedUntil: number | null;
+  /**
+   * True once an apology has ended a lockout. It works only once, so from then on only an offering
+   * or waiting ends one. Left out until then.
+   */
+  apologySpent?: true;
 }
 
 /** One spoken phrase of a recording, with when it is heard (seconds from the start). */

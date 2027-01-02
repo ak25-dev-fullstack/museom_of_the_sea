@@ -361,6 +361,27 @@ describe('useMuseumChat lockout', () => {
     expect(result.current.remainingLockoutSeconds).toBe(0);
   });
 
+  it('remembers that he has accepted an apology, until New Audience', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+    await act(async () => {
+      await result.current.sendMessage('Shut up');
+    });
+    expect(result.current.isApologySpent).toBe(false);
+
+    const pardon = makeResponse('session-1', 'agitated', 'smallTalk');
+    pardon.state.apologySpent = true;
+    vi.mocked(sendChatMessage).mockResolvedValueOnce(pardon);
+    await act(async () => {
+      await result.current.sendMessage('I am sorry');
+    });
+    expect(result.current.isApologySpent).toBe(true);
+
+    act(() => {
+      result.current.resetChat();
+    });
+    expect(result.current.isApologySpent).toBe(false);
+  });
+
   it('clears the lockout on resetChat', async () => {
     const { result } = renderHook(() => useMuseumChat());
 

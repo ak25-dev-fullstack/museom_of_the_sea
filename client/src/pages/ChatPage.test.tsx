@@ -283,11 +283,14 @@ describe('ChatPage care replies', () => {
 
     await ask('locked', 'Silence.', true);
     expect(shelf()).toBeInTheDocument();
+    expect(screen.getByText('Poseidon refuses to answer you')).toBeInTheDocument();
+    expect(screen.getByRole('timer')).toHaveTextContent(/^Or wait (59|60) seconds\.$/);
 
     await ask('care', 'Please talk to someone.', true);
     expect(shelf()).not.toBeInTheDocument();
     expect(chips()).not.toBeInTheDocument();
-    expect(screen.queryByText('The abyss has swallowed your voice')).not.toBeInTheDocument();
+    expect(screen.queryByText('Poseidon refuses to answer you')).not.toBeInTheDocument();
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument();
     expect(page).toHaveAttribute('data-locked', 'false');
     expect(page).toHaveAttribute('data-mood', 'calm');
     expect(box()).toBeEnabled();

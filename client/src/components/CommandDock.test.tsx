@@ -30,8 +30,7 @@ describe('CommandDock lockout', () => {
   it('shows the seal and boiling state while keeping the dock usable during a lockout', () => {
     render(<CommandDock {...baseProps} isLocked mood="furious" />);
 
-    const seal = screen.getByRole('status');
-    expect(seal).toHaveTextContent('The abyss has swallowed your voice');
+    const seal = screen.getByText('Poseidon refuses to answer you');
     expect(seal).toBeVisible();
     expect(screen.getByRole('textbox')).not.toBeDisabled();
     expect(card()).not.toHaveAttribute('inert');
@@ -39,6 +38,38 @@ describe('CommandDock lockout', () => {
     const outer = document.querySelector('.floating-dock-outer');
     expect(outer).toHaveAttribute('data-locked', 'true');
     expect(outer).toHaveAttribute('data-voice-ripped', 'false');
+  });
+
+  it('says how to end a lockout and counts the seconds', () => {
+    const { rerender } = render(<CommandDock {...baseProps} isLocked lockoutSeconds={42} />);
+    const howToEnd = screen.getByText('To calm him, choose an offering or say sorry.');
+    expect(howToEnd).toBeVisible();
+    expect(screen.getByRole('timer')).toHaveTextContent('Or wait 42 seconds.');
+    // Screen readers would read out every second if the time were in a live region.
+    expect(screen.getByRole('timer').closest('[role="status"], [aria-live]')).toBeNull();
+
+    // It stays once the visitor types, unlike the placeholder.
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'I am' } });
+    rerender(<CommandDock {...baseProps} isLocked lockoutSeconds={1} />);
+    expect(howToEnd).toBeVisible();
+    expect(screen.getByRole('timer')).toHaveTextContent('Or wait 1 second.');
+  });
+
+  it('does not suggest an apology once he has accepted one', () => {
+    render(<CommandDock {...baseProps} isLocked lockoutSeconds={42} isApologySpent />);
+
+    expect(screen.getByText(/already accepted one apology/)).toBeVisible();
+    expect(screen.queryByText(/say sorry/)).toBeNull();
+    expect(screen.getByRole('textbox')).toHaveAttribute('placeholder', 'Speak if you need help...');
+  });
+
+  it('shows no ways out while not locked or during the wrath blackout', () => {
+    const { rerender } = render(<CommandDock {...baseProps} />);
+    expect(screen.queryByRole('timer')).toBeNull();
+
+    rerender(<CommandDock {...baseProps} isLocked lockoutSeconds={42} isWrathBlackout />);
+    expect(screen.queryByRole('timer')).toBeNull();
+    expect(screen.getByRole('status')).toHaveTextContent('The abyss has swallowed your voice');
   });
 
   it('shows the offering and release copy during the tide turn', () => {
