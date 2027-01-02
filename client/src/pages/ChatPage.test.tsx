@@ -88,6 +88,36 @@ describe('ChatPage mode switch warning', () => {
     expect(screen.getByRole('dialog', { name: 'Switch to Immersion Mode?' })).toBeInTheDocument();
   });
 
+  it('moves focus to Cancel when the modal opens', () => {
+    render(<ChatPage />);
+
+    toLearning();
+
+    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus();
+  });
+
+  it('closes on Escape without switching mode', () => {
+    render(<ChatPage />);
+
+    toLearning();
+    fireEvent(screen.getByRole('dialog'), new Event('cancel', { cancelable: true }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Conversation mode: Immersion' }),
+    ).toBeInTheDocument();
+  });
+
+  it('focuses the mode button when a mode is chosen, so focus can return to it', () => {
+    // Skip the warning so the modal does not take focus and we can see where it went.
+    window.sessionStorage.setItem(`${MODE_SWITCH_SKIP_KEY}_learning`, 'true');
+    render(<ChatPage />);
+
+    toLearning();
+
+    expect(screen.getByRole('button', { name: 'Conversation mode: Learning' })).toHaveFocus();
+  });
+
   it('stays in the same mode on Cancel', () => {
     render(<ChatPage />);
 

@@ -33,6 +33,7 @@ export default function ModeSwitchModal({
   onCancel,
 }: ModeSwitchModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
   const [dontAskAgain, setDontAskAgain] = useState(false);
   const titleId = useId();
   const descId = useId();
@@ -47,6 +48,8 @@ export default function ModeSwitchModal({
     if (isOpen && !dialog.open) {
       setDontAskAgain(false);
       dialog.showModal();
+      // Start on Cancel, the safe choice, instead of the checkbox.
+      cancelRef.current?.focus();
     } else if (!isOpen && dialog.open) {
       dialog.close();
     }
@@ -79,6 +82,8 @@ export default function ModeSwitchModal({
     <dialog
       ref={dialogRef}
       className="mode-modal"
+      role="dialog"
+      aria-modal="true"
       aria-labelledby={titleId}
       aria-describedby={descId}
       onCancel={handleCancel}
@@ -115,7 +120,12 @@ export default function ModeSwitchModal({
         </label>
 
         <div className="mode-modal-actions">
-          <button type="button" className="mode-modal-btn mode-modal-cancel-btn" onClick={onCancel}>
+          <button
+            ref={cancelRef}
+            type="button"
+            className="mode-modal-btn mode-modal-cancel-btn"
+            onClick={onCancel}
+          >
             Cancel
           </button>
           <button
