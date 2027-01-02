@@ -256,7 +256,9 @@ export function createChatRouter(
           Date.now(),
         )
       : { reply: answered.reply, patience: result.patience };
-    const next = isReplaced ? suggestNext(reply, null, getSearchIndex()) : answered.suggestions;
+    const next = isReplaced
+      ? suggestNext(reply, null, getSearchIndex(), told)
+      : answered.suggestions;
     const suggestions = lateInsult ? [] : next;
     const varied = varyLine(reply.text, session.recentLines, random);
     // Museum answers can miss the question. A surprise has no question to miss.

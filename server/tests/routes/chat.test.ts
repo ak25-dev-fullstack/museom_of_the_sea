@@ -102,6 +102,24 @@ describe('POST /api/chat suggestions', () => {
     expect(res.body.suggestions).toHaveLength(3);
     expect(res.body.suggestions[0]).toMatch(/^Tell me about /);
   });
+
+  it('never suggests what the visitor already asked about', async () => {
+    // Its own app, so these messages don't count towards the rate limit of the others.
+    const ownApp = createApp();
+    const first = await request(ownApp)
+      .post('/api/chat')
+      .send({ text: 'Who is Aeolus?', mode: 'immersion' });
+    expect(first.body.suggestions).not.toContain('Tell me about Aeolus');
+
+    const { sessionId } = first.body;
+    for (const text of ['Who is Odysseus?', 'Thanks', 'Tell me about Iris']) {
+      const res = await request(ownApp)
+        .post('/api/chat')
+        .send({ text, mode: 'immersion', sessionId });
+      expect(res.body.suggestions).toHaveLength(3);
+      expect(res.body.suggestions).not.toContain('Tell me about Aeolus');
+    }
+  });
 });
 
 describe('POST /api/chat entry id', () => {

@@ -802,7 +802,7 @@ export function respond(
     const reply = lead ? { ...answer, text: `${lead} ${answer.text}` } : answer;
     return {
       reply,
-      suggestions: suggestNext(reply, entry.id, index),
+      suggestions: suggestNext(reply, entry.id, index, untold.length > 0 ? told : []),
       entryId: entry.id,
       ...(untold.length > 0 ? {} : { startsAgain: true }),
     };
@@ -811,7 +811,7 @@ export function respond(
   if (mode === 'immersion' && !hadMore && last?.poseidonMore) {
     if (MORE_OF_SAME.has(wholeMessage(text))) {
       const reply = { ...entryReply(last, mode), text: last.poseidonMore };
-      const suggestions = suggestNext(reply, last.id, index);
+      const suggestions = suggestNext(reply, last.id, index, told);
       return { reply, suggestions, entryId: last.id, gaveMore: true };
     }
   }
@@ -821,7 +821,8 @@ export function respond(
   // Only Immersion Mode has an answer when the fact is in Poseidon's own lines about the last entry.
   const found = learning.kind === 'answer' ? learning.citation?.entryId : lastEntryId;
   const entryId = reply.kind === 'answer' ? (found ?? null) : null;
-  const answer: ChatAnswer = { reply, suggestions: suggestNext(reply, entryId, index), entryId };
+  const suggestions = suggestNext(reply, entryId, index, told);
+  const answer: ChatAnswer = { reply, suggestions, entryId };
   if (isLoose) answer.isLoose = true;
   // His extra lines are already the answer, so "Tell me more" must not repeat them.
   if (entryId && reply.text === entryById(index, entryId)?.poseidonMore) answer.gaveMore = true;

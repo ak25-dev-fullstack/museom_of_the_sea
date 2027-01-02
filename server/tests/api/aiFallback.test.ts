@@ -83,7 +83,10 @@ describe('POST /api/chat with a loose match', () => {
     expect(ask).not.toHaveBeenCalled();
     const { reply, suggestions } = await say(POEM);
     expect(reply).toMatchObject({ kind: 'ai', text: 'Waves rise.' });
-    expect(suggestions).toEqual((await visitor(null)('Why is the ocean blue?')).suggestions);
+    const other = visitor(null);
+    await other('Who is Medusa?');
+    expect(suggestions).toEqual((await other('Why is the ocean blue?')).suggestions);
+    expect(suggestions).not.toContain('Tell me about Medusa');
     await say('Do you like it?');
     expect(ask.mock.calls[1]![0].lastEntry?.title).toContain('Medusa');
   });
