@@ -169,3 +169,11 @@
     animation: none;
   }
 }
+
+@media (forced-colors: active) {
+  /* Inside the button, because the picture behind it is dark. */
+  .family-card__bar button:focus-visible {
+    background: Canvas;
+    outline-offset: -5px;
+  }
+}

@@ -292,3 +292,14 @@
     display: none;
   }
 }
+
+@media (forced-colors: active) {
+  .wrath-blackout {
+    background: Canvas;
+  }
+
+  /* The browser puts a solid box behind each line, which would cut off the line above. */
+  .wrath-blackout-headline {
+    line-height: 1.1;
+  }
+}

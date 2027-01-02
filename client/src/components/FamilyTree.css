@@ -267,3 +267,11 @@
     transition: none;
   }
 }
+
+@media (forced-colors: active) {
+  /* The picture behind is dark, so the ring gets a plain background to stand out from. */
+  .family-person:focus-visible {
+    background: Canvas;
+    outline-offset: 0;
+  }
+}
