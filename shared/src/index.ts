@@ -42,6 +42,8 @@ export interface ChatRequest {
   mode: ChatMode;
   /** True when the visitor has Poseidon's voice on, so a reply without a recording is spoken too. */
   voice?: boolean;
+  /** The `exchangeId`s of the questions the visitor deleted since the last message. */
+  forget?: string[];
 }
 
 /** Where a Learning Mode answer came from. Only sent in Learning Mode. */
@@ -189,6 +191,11 @@ export interface ChatResponse {
    * show its picture. Left out when the reply is not from an entry.
    */
   entryId?: string;
+  /**
+   * Names this question and its reply. Send it back in `forget` when the visitor deletes them.
+   * Left out of a care reply, which is never remembered.
+   */
+  exchangeId?: string;
   /** Send this back as `sessionId` with the next message. */
   sessionId: string;
   /** Poseidon's patience and mood after this message, for the mood indicator. */
@@ -206,6 +213,8 @@ export interface RegenerateRequest {
   sessionId: string;
   /** As in {@link ChatRequest}. */
   voice?: boolean;
+  /** As in {@link ChatRequest}. */
+  forget?: string[];
 }
 
 /**

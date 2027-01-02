@@ -332,6 +332,7 @@ describe('ChatPage suggested questions', () => {
       'immersion',
       'session-1',
       false,
+      [],
     );
     // A failed reply keeps the chips that were there.
     await waitFor(() => expect(chipTexts()).toContain('Tell me about Triton'));
