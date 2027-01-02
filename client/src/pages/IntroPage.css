@@ -141,6 +141,12 @@
   cursor: pointer;
 }
 
+/* Easier to tap on the opening screen, where there is room. */
+.intro__gate .intro__control {
+  min-height: 2.75rem;
+  padding-inline: 1.2rem;
+}
+
 .intro__control:hover {
   color: var(--intro-text);
 }
