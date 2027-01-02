@@ -41,6 +41,8 @@ export interface ChatMessage {
   isFourthWall?: boolean;
   /** True for replies that appear word by word. Care replies, errors and the greeting do not. */
   isSpoken?: boolean;
+  /** True on an error line when asking the same question again may work. */
+  canRetry?: boolean;
   /** The recording of this reply, if there is one. Only played while the voice is on. */
   voice?: ReplyVoice;
   /** Set when the reply is about his family: who the family tree opens on. */
