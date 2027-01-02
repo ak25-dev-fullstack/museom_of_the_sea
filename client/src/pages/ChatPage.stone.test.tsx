@@ -45,6 +45,7 @@ async function ask(question: string, kind: ReplyKind = 'answer', familyTree?: Fa
     expect.anything(),
     undefined,
     expect.anything(),
+    [],
   );
 }
 

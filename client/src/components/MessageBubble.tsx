@@ -307,7 +307,10 @@ export default function MessageBubble({
             className="delete-dialog"
             aria-label="Confirm delete"
           >
-            <p className="delete-dialog-text">Are you sure you want to delete this message?</p>
+            <p className="delete-dialog-text">
+              This deletes your question and its answer, and Poseidon forgets them. You can&apos;t
+              get them back.
+            </p>
 
             <div className="user-edit-actions">
               <button

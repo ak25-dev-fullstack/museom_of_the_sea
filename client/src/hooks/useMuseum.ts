@@ -136,6 +136,10 @@ export function useMuseumChat(voiceOn = false) {
   const voiceTimersRef = useRef<number[]>([]);
   /** Goes up with every New Audience, so a reply to the old conversation can be dropped. */
   const audienceRef = useRef(0);
+  /** Exchanges that were removed here but not on the server yet. The next request tells it. */
+  const forgetRef = useRef<string[]>([]);
+  /** Ids of the questions the visitor deleted, in case an answer is still on its way. */
+  const deletedQuestionsRef = useRef(new Set<string>());
 
   const remainingLockoutSeconds =
     lockedUntil === null ? 0 : Math.max(0, Math.ceil((lockedUntil - nowMs) / 1000));
@@ -186,14 +190,31 @@ export function useMuseumChat(voiceOn = false) {
     return () => window.clearInterval(tick);
   }, [wrathBlackoutUntil]);
 
-  async function fetchPoseidonReply(userText: string, activeMode: ChatMode) {
+  /** Makes the server forget the exchanges of these removed messages. */
+  function forgetMessages(removed: ChatMessage[]) {
+    forgetRef.current.push(...removed.flatMap((m) => m.exchangeId ?? []));
+  }
+
+  /** Drops the exchanges the server has now forgotten. Others may have been added meanwhile. */
+  function markForgotten(forgotten: string[]) {
+    forgetRef.current = forgetRef.current.filter((id) => !forgotten.includes(id));
+  }
+
+  async function fetchPoseidonReply(userText: string, activeMode: ChatMode, questionId: string) {
     const audience = audienceRef.current;
+    const forget = [...forgetRef.current];
     const askedAt = Date.now();
     setIsThinking(true);
     setRegeneration(null);
 
     try {
-      const response = await sendChatMessage(userText, activeMode, sessionId ?? undefined, voiceOn);
+      const response = await sendChatMessage(
+        userText,
+        activeMode,
+        sessionId ?? undefined,
+        voiceOn,
+        forget,
+      );
       const { reply } = response;
       // Someone may need help quickly, so care replies never wait or appear word by word.
       const isCare = reply.kind === 'care';
@@ -206,6 +227,7 @@ export function useMuseumChat(voiceOn = false) {
       const nextIsLocked = nextLockedUntil !== null && nextLockedUntil > now;
       const startedLockout = nextIsLocked && !(isLocked && lockedUntil !== null);
 
+      markForgotten(forget);
       setSessionId(response.sessionId);
       setSuggestions(response.suggestions);
       setMood(response.state.mood);
@@ -234,12 +256,19 @@ export function useMuseumChat(voiceOn = false) {
         timestamp: Date.now(),
         mode: activeMode,
         kind: reply.kind,
+        exchangeId: response.exchangeId,
         citations: mapReplyCitations(reply.citation, activeMode),
         familyTree: reply.familyTree,
         entryId: response.entryId,
         isFourthWall: activeMode === 'learning' && reply.kind === 'insult',
         isSpoken: !isCare,
       };
+
+      // The question was deleted while he was thinking, so its answer goes too. Help always shows.
+      if (!isCare && deletedQuestionsRef.current.has(questionId)) {
+        forgetMessages([poseidonMsg]);
+        return;
+      }
 
       setMessages((prev) => [...prev, poseidonMsg]);
       if (response.canRegenerate) {
@@ -269,7 +298,7 @@ export function useMuseumChat(voiceOn = false) {
     };
 
     setMessages((prev) => [...prev, userMsg]);
-    await fetchPoseidonReply(trimmed, mode);
+    await fetchPoseidonReply(trimmed, mode, userMsg.id);
   }
 
   /** Asks the failed question again. The error line goes, and the question stays where it is. */
@@ -277,7 +306,7 @@ export function useMuseumChat(voiceOn = false) {
     if (!failedQuestion || isThinking || isWrathBlackout || voicePhase !== 'idle') return;
 
     setMessages((prev) => prev.slice(0, -1));
-    await fetchPoseidonReply(failedQuestion.text, mode);
+    await fetchPoseidonReply(failedQuestion.text, mode, failedQuestion.id);
   }
 
   /** Asks for a better answer to the last question. It takes the old one's place. */
@@ -285,11 +314,13 @@ export function useMuseumChat(voiceOn = false) {
     if (!regeneration?.canAsk || !sessionId || isThinking || isWrathBlackout) return;
     const { messageId } = regeneration;
     const audience = audienceRef.current;
+    const forget = [...forgetRef.current];
     setIsThinking(true);
 
     try {
-      const { reply } = await regenerateReply(sessionId, voiceOn);
+      const { reply } = await regenerateReply(sessionId, voiceOn, forget);
       if (audience !== audienceRef.current) return;
+      markForgotten(forget);
       if (!reply) {
         setRegeneration({ messageId, canAsk: false, hasFailed: true });
         return;
@@ -307,7 +338,9 @@ export function useMuseumChat(voiceOn = false) {
         familyTree: reply.familyTree,
         isSpoken: true,
       };
-      setMessages((prev) => prev.map((m) => (m.id === messageId ? better : m)));
+      setMessages((prev) =>
+        prev.map((m) => (m.id === messageId ? { ...better, exchangeId: m.exchangeId } : m)),
+      );
       setRegeneration(null);
     } catch {
       if (audience !== audienceRef.current) return;
@@ -409,14 +442,19 @@ export function useMuseumChat(voiceOn = false) {
       .slice(0, index + 1)
       .map((m) => (m.id === messageId ? { ...m, text: trimmed, timestamp: Date.now() } : m));
 
+    forgetMessages(messages.slice(index + 1));
     setMessages(updated);
-    await fetchPoseidonReply(trimmed, mode);
+    await fetchPoseidonReply(trimmed, mode, messageId);
   }
 
+  /** Deletes a question and its answer, here and from what Poseidon remembers. */
   function deleteMessage(messageId: string) {
     const index = messages.findIndex((m) => m.id === messageId);
     if (index === -1 || messages[index]?.sender !== 'user') return;
 
+    const next = messages[index + 1];
+    if (next?.sender === 'poseidon') forgetMessages([next]);
+    deletedQuestionsRef.current.add(messageId);
     setMessages((prev) =>
       prev.filter((m, i) => m.id !== messageId && !(i === index + 1 && m.sender === 'poseidon')),
     );
@@ -428,6 +466,8 @@ export function useMuseumChat(voiceOn = false) {
 
   function resetChat() {
     audienceRef.current += 1;
+    forgetRef.current = [];
+    deletedQuestionsRef.current.clear();
     clearVoiceTimers();
     setIsThinking(false);
     setRegeneration(null);

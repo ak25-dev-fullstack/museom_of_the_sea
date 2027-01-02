@@ -35,6 +35,8 @@ export interface ChatMessage {
   citation?: string;
   /** What kind of reply the server sent. Missing on visitor messages and on lines the client writes. */
   kind?: ReplyKind;
+  /** The server's id for the question and this reply. Sent back when they are deleted. */
+  exchangeId?: string;
   isTributeAcceptance?: boolean;
   isEasterEgg?: boolean;
   /** True when Poseidon breaks character in Learning Mode; shows the "Switch to Immersion Mode" button. */

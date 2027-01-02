@@ -85,6 +85,7 @@ describe('POST /api/chat', () => {
       'reply',
       'suggestions',
       'entryId',
+      'exchangeId',
       'sessionId',
       'state',
       'canRegenerate',

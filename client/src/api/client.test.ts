@@ -119,6 +119,22 @@ it('asks for a better answer with only the session id', async () => {
   }
 });
 
+it('sends the deleted exchanges only when there are some', async () => {
+  const fetchSpy = vi
+    .spyOn(globalThis, 'fetch')
+    .mockImplementation(async () => Response.json({ reply: null }));
+  try {
+    await sendChatMessage('Where is it?', 'learning', 'session-1', false, ['exchange-1']);
+    expect(lastBody()).toMatchObject({ forget: ['exchange-1'] });
+    await regenerateReply('session-1', false, ['exchange-1']);
+    expect(lastBody()).toEqual({ sessionId: 'session-1', forget: ['exchange-1'] });
+    await sendChatMessage('Where is it?', 'learning', 'session-1', false, []);
+    expect(lastBody()).not.toHaveProperty('forget');
+  } finally {
+    fetchSpy.mockRestore();
+  }
+});
+
 describe('the time limit', () => {
   beforeEach(() => {
     vi.useFakeTimers();
