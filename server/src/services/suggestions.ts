@@ -9,6 +9,10 @@
  * - After anything else: the first three starter entries, one from each hall.
  * - After an insult or a care reply: none.
  *
+ * Entries the visitor was already told about are left out. When the topic and the
+ * starters run out, other offered entries fill the gaps. Only once everything was
+ * told do entries come back.
+ *
  * Poseidon stays at the centre: of the changing-sea entries, only those in
  * FEATURED_SEA_IDS are offered. The others still answer when somebody asks.
  *
@@ -108,11 +112,13 @@ export function suggestionFor(entry: ContentEntry): string {
  * @param reply - The reply just given.
  * @param entryId - The entry it answered with, or null. In Immersion Mode the
  *   reply has no citation, so the caller passes the id it found.
+ * @param told - The entries the visitor was already told about.
  */
 export function entriesNext(
   reply: ChatReply,
   entryId: string | null,
   index: SearchIndex,
+  told: readonly string[] = [],
 ): ContentEntry[] {
   if (reply.kind === 'insult' || reply.kind === 'care') return [];
   const entries = index.entries.map((item) => item.entry);
@@ -125,7 +131,9 @@ export function entriesNext(
     const others = [...sameTopic.slice(at + 1), ...sameTopic.slice(0, at)].filter(isOffered);
     picks = [...others, ...starters.filter((entry) => !sameTopic.includes(entry))];
   }
-  return picks.slice(0, SUGGESTION_COUNT);
+  const isUntold = (entry: ContentEntry) => entry !== current && !told.includes(entry.id);
+  const untold = [...picks, ...entries.filter(isOffered)].filter(isUntold);
+  return [...new Set([...untold, ...picks])].slice(0, SUGGESTION_COUNT);
 }
 
 /** The same entries as questions, for the `suggestions` of a reply. */
@@ -133,6 +141,7 @@ export function suggestNext(
   reply: ChatReply,
   entryId: string | null,
   index: SearchIndex,
+  told: readonly string[] = [],
 ): string[] {
-  return entriesNext(reply, entryId, index).map(suggestionFor);
+  return entriesNext(reply, entryId, index, told).map(suggestionFor);
 }

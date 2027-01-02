@@ -94,6 +94,37 @@ describe('respond', () => {
     ]);
   });
 
+  it('leaves out entries the visitor was already told about', () => {
+    const ask = (told: string[]) =>
+      respond('Who is Odysseus?', 'learning', index, null, Math.random, false, told).suggestions;
+    expect(ask([])).toContain('Tell me about Aeolus');
+    expect(ask(['god_aeolus'])).not.toContain('Tell me about Aeolus');
+    expect(ask(['god_aeolus'])).toHaveLength(SUGGESTION_COUNT);
+  });
+
+  it('leaves them out after a reply that answered nothing too', () => {
+    const told = ['god_poseidon', 'creature_medusa'];
+    const { suggestions } = respond('Thanks', 'learning', index, null, Math.random, false, told);
+    expect(suggestions).toHaveLength(SUGGESTION_COUNT);
+    expect(suggestions).not.toContain('Tell me about Poseidon');
+    expect(suggestions).not.toContain('Tell me about Medusa');
+  });
+
+  it('still suggests three entries once everything was told', () => {
+    const told = entries.map((entry) => entry.id);
+    const { suggestions } = respond(
+      'Who is Triton?',
+      'learning',
+      index,
+      null,
+      Math.random,
+      false,
+      told,
+    );
+    expect(suggestions).toHaveLength(SUGGESTION_COUNT);
+    expect(suggestions).not.toContain('Tell me about Triton');
+  });
+
   it('suggests nothing after an insult (guard)', () => {
     expect(respond('You are stupid', 'immersion', index).suggestions).toEqual([]);
   });
