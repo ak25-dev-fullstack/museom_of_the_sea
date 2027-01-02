@@ -27,6 +27,16 @@ export class ApiError extends Error {
     this.code = code;
     this.details = details;
   }
+
+  /** True when the visitor has sent too many messages and has to wait. */
+  get isRateLimited(): boolean {
+    return this.status === 429;
+  }
+
+  /** True when the server refused the message itself, so sending it again cannot help. */
+  get isRejected(): boolean {
+    return this.status >= 400 && this.status < 500 && !this.isRateLimited;
+  }
 }
 
 /** A request is stopped after this long. The server may wait 10 seconds for the AI and 12 for its voice. */
