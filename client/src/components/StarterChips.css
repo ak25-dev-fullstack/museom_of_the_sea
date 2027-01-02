@@ -1,3 +1,47 @@
+.starter-prompts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.starter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.starter-toggle:focus-visible {
+  outline: 2px solid var(--focus-cyan);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .starter-toggle:hover {
+    background-color: rgba(125, 211, 252, 0.1);
+    color: var(--color-text);
+  }
+}
+
+/* Points up while closed, because the chips open upwards, above the message box. */
+.starter-toggle-chevron {
+  flex-shrink: 0;
+  transition: rotate var(--duration-normal) var(--ease-out-standard);
+}
+
+.starter-toggle[aria-expanded='true'] .starter-toggle-chevron {
+  rotate: 180deg;
+}
+
 .starter-chips {
   display: flex;
   flex-wrap: wrap;
@@ -42,6 +86,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .starter-toggle-chevron {
+    transition: none;
+  }
+
   .starter-chip:hover,
   .starter-chip:focus-visible {
     transform: none;

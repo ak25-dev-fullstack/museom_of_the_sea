@@ -42,6 +42,7 @@ const toImmersion = () => chooseMode('Immersion');
 
 const box = () => screen.getByRole('textbox', { name: 'Message Poseidon' });
 const chips = () => screen.queryByRole('group', { name: 'Suggested questions' });
+const chipsToggle = () => screen.queryByRole('button', { name: 'Suggested questions' });
 const shelf = () => screen.queryByRole('group', { name: 'Altar Offerings' });
 
 async function ask(
@@ -272,8 +273,10 @@ describe('ChatPage care replies', () => {
       expect(chips()).not.toBeInTheDocument();
       expect(box()).toBeEnabled();
 
+      expect(chipsToggle()).not.toBeInTheDocument();
+
       await ask('smallTalk', 'You are welcome.');
-      expect(chips()).toBeInTheDocument();
+      expect(chipsToggle()).toBeInTheDocument();
     },
   );
 
@@ -315,12 +318,14 @@ describe('ChatPage suggested questions', () => {
     expect(chipTexts().at(-1)).toBe('Surprise me');
 
     await ask('answer', 'I am the sea.', false, ['Tell me about Triton', 'Tell me about Nereus']);
+    fireEvent.click(chipsToggle()!);
     expect(chipTexts()).toEqual(['Tell me about Triton', 'Tell me about Nereus', 'Surprise me']);
   });
 
   it('sends a chip as a message', async () => {
     render(<ChatPage />);
     await ask('answer', 'I am the sea.');
+    fireEvent.click(chipsToggle()!);
     const chip = screen.getByRole('button', { name: 'Tell me about Triton' });
     await waitFor(() => expect(chip).toBeEnabled());
 
@@ -342,6 +347,41 @@ describe('ChatPage suggested questions', () => {
     render(<ChatPage />);
     await ask('insult', 'Careful, mortal.');
     expect(chips()).not.toBeInTheDocument();
+    expect(chipsToggle()).not.toBeInTheDocument();
+  });
+
+  it('folds them away after the first question, and lets the visitor open them again', async () => {
+    render(<ChatPage />);
+    expect(chips()).toBeInTheDocument();
+    expect(chipsToggle()).not.toBeInTheDocument();
+
+    await ask('answer', 'I am the sea.');
+    expect(chips()).not.toBeInTheDocument();
+    expect(chipsToggle()).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(chipsToggle()!);
+    expect(chipsToggle()).toHaveAttribute('aria-expanded', 'true');
+    expect(chips()).toBeInTheDocument();
+
+    // They stay open until the visitor closes them.
+    await ask('answer', 'I am the storm.');
+    expect(chips()).toBeInTheDocument();
+    fireEvent.click(chipsToggle()!);
+    expect(chips()).not.toBeInTheDocument();
+  });
+
+  it('brings the starter questions back on New Audience, and folds them away again', async () => {
+    render(<ChatPage />);
+    await ask('answer', 'I am the sea.');
+    fireEvent.click(chipsToggle()!);
+
+    fireEvent.click(screen.getByRole('button', { name: /new audience/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start new conversation' }));
+    expect(chipsToggle()).not.toBeInTheDocument();
+    expect(chipTexts()).toContain('Who are you, Poseidon?');
+
+    await ask('answer', 'I am the storm.');
+    expect(chips()).not.toBeInTheDocument();
   });
 });
 
@@ -360,6 +400,7 @@ describe('ChatPage while he speaks', () => {
   it('takes the next question only once the whole reply is showing', async () => {
     const { container } = render(<ChatPage />);
     await ask('answer', LONG_REPLY);
+    fireEvent.click(chipsToggle()!);
 
     // Typing ahead works, but nothing is sent and the text is kept.
     fireEvent.change(box(), { target: { value: 'Who is Medusa?' } });
@@ -385,6 +426,7 @@ describe('ChatPage while he speaks', () => {
     };
     render(<ChatPage />);
     await ask('answer', LONG_REPLY);
+    fireEvent.click(chipsToggle()!);
     expect(chip()).toBeDisabled();
 
     fireEvent.click(screen.getByRole('button', { name: 'OK', hidden: true }));
