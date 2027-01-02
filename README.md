@@ -58,6 +58,16 @@ The people and their stories are in `client/src/content/familyTree.ts`, and thei
 `client/public/images/family-tree/`. The pictures are the project's own artwork or paintings in the
 public domain, with a credit on each card.
 
+## Colours and contrast
+
+The museum is dark only. `prefers-color-scheme: light` is left out on purpose, because Poseidon, the
+storm and every colour are made for the dark deep sea.
+
+Visitors who need other colours can use their system's high contrast mode (forced colours), and the
+page then takes its colours from their system, light or dark. Each component's CSS has its rules for
+this under `@media (forced-colors: active)`. To see it, open the Rendering tab in Chrome DevTools and
+set "Emulate CSS media feature forced-colors" to "active".
+
 ## Check it
 
 ```
