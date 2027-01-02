@@ -47,3 +47,10 @@
     transition: none;
   }
 }
+
+@media (forced-colors: active) {
+  /* Only decoration, and it is dark even when the visitor's own colours are light. */
+  .poseidon-shadow {
+    visibility: hidden;
+  }
+}

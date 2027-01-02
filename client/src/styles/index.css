@@ -1,4 +1,5 @@
 :root {
+  /* Dark only, on purpose. See "Colours and contrast" in the README. */
   color-scheme: dark;
 
   /* Core colour */
@@ -75,6 +76,13 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --mood-transition-ms: 0ms;
+  }
+}
+
+/* High contrast: the see-through panels become solid, so nothing behind them shows through. */
+@media (forced-colors: active) {
+  :root {
+    --surface-dock: Canvas;
   }
 }
 
