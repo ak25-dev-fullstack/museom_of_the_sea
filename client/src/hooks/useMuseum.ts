@@ -25,6 +25,12 @@ export const ERROR_REPLY: { learning: string; immersion: string } = {
   immersion: 'The tides swallowed your words, mortal. Speak again.',
 };
 
+/** Shown when the server refuses the question itself, so it has to be changed first. */
+export const REJECTED_REPLY: { learning: string; immersion: string } = {
+  learning: 'The archive could not accept that question. Edit it, then send it again.',
+  immersion: 'The sea will not carry those words, mortal. Change them, then speak again.',
+};
+
 /** Stages of the dock animation after Poseidon accepts a genuine offering. */
 export type VoiceReturnPhase = 'idle' | 'consecrating' | 'surfacing';
 
@@ -49,17 +55,22 @@ function voiceIn(mode: ChatMode, voice: ReplyVoice): ReplyVoice | undefined {
   return mode === 'immersion' ? voice : undefined;
 }
 
-/** The message for a request that failed: the server's own when there are too many, or his. */
+/** The message for a request that failed, which depends on what went wrong. */
 function createErrorMessage(error: unknown, mode: ChatMode): ChatMessage {
-  const isBusy = error instanceof ApiError && error.status === 429;
-  return {
+  const message: ChatMessage = {
     id: `msg-err-${Date.now()}`,
     sender: 'poseidon',
-    text: isBusy ? error.message : ERROR_REPLY[mode],
+    text: ERROR_REPLY[mode],
     timestamp: Date.now(),
     mode,
-    voice: isBusy ? undefined : voiceIn(mode, UNREACHABLE_VOICE),
+    canRetry: true,
   };
+
+  if (error instanceof ApiError && error.isRateLimited) return { ...message, text: error.message };
+  if (error instanceof ApiError && error.isRejected) {
+    return { ...message, text: REJECTED_REPLY[mode], canRetry: false };
+  }
+  return { ...message, voice: voiceIn(mode, UNREACHABLE_VOICE) };
 }
 
 function createOpeningMessages(mode: ChatMode): ChatMessage[] {
@@ -112,6 +123,8 @@ export function useMuseumChat(voiceOn = false) {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [mood, setMood] = useState<Mood>('calm');
   const [lockedUntil, setLockedUntil] = useState<number | null>(null);
+  /** True once he has accepted an apology during a lockout. He accepts only one. */
+  const [isApologySpent, setIsApologySpent] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [offerings, setOfferings] = useState<OfferingItem[]>([]);
   const [lockoutCount, setLockoutCount] = useState(0);
@@ -123,11 +136,20 @@ export function useMuseumChat(voiceOn = false) {
   const voiceTimersRef = useRef<number[]>([]);
   /** Goes up with every New Audience, so a reply to the old conversation can be dropped. */
   const audienceRef = useRef(0);
+  /** Exchanges that were removed here but not on the server yet. The next request tells it. */
+  const forgetRef = useRef<string[]>([]);
+  /** Ids of the questions the visitor deleted, in case an answer is still on its way. */
+  const deletedQuestionsRef = useRef(new Set<string>());
 
   const remainingLockoutSeconds =
     lockedUntil === null ? 0 : Math.max(0, Math.ceil((lockedUntil - nowMs) / 1000));
   const isLocked = remainingLockoutSeconds > 0;
   const isWrathBlackout = wrathBlackoutUntil !== null;
+
+  // There is no question above the error if an offering failed, or if the visitor deleted it.
+  const beforeLast = messages.at(-2);
+  const hasFailedQuestion = messages.at(-1)?.canRetry && beforeLast?.sender === 'user';
+  const failedQuestion = hasFailedQuestion ? beforeLast : undefined;
 
   function clearVoiceTimers() {
     voiceTimersRef.current.forEach((timerId) => window.clearTimeout(timerId));
@@ -168,14 +190,31 @@ export function useMuseumChat(voiceOn = false) {
     return () => window.clearInterval(tick);
   }, [wrathBlackoutUntil]);
 
-  async function fetchPoseidonReply(userText: string, activeMode: ChatMode) {
+  /** Makes the server forget the exchanges of these removed messages. */
+  function forgetMessages(removed: ChatMessage[]) {
+    forgetRef.current.push(...removed.flatMap((m) => m.exchangeId ?? []));
+  }
+
+  /** Drops the exchanges the server has now forgotten. Others may have been added meanwhile. */
+  function markForgotten(forgotten: string[]) {
+    forgetRef.current = forgetRef.current.filter((id) => !forgotten.includes(id));
+  }
+
+  async function fetchPoseidonReply(userText: string, activeMode: ChatMode, questionId: string) {
     const audience = audienceRef.current;
+    const forget = [...forgetRef.current];
     const askedAt = Date.now();
     setIsThinking(true);
     setRegeneration(null);
 
     try {
-      const response = await sendChatMessage(userText, activeMode, sessionId ?? undefined, voiceOn);
+      const response = await sendChatMessage(
+        userText,
+        activeMode,
+        sessionId ?? undefined,
+        voiceOn,
+        forget,
+      );
       const { reply } = response;
       // Someone may need help quickly, so care replies never wait or appear word by word.
       const isCare = reply.kind === 'care';
@@ -188,10 +227,12 @@ export function useMuseumChat(voiceOn = false) {
       const nextIsLocked = nextLockedUntil !== null && nextLockedUntil > now;
       const startedLockout = nextIsLocked && !(isLocked && lockedUntil !== null);
 
+      markForgotten(forget);
       setSessionId(response.sessionId);
       setSuggestions(response.suggestions);
       setMood(response.state.mood);
       setLockedUntil(nextLockedUntil);
+      setIsApologySpent(response.state.apologySpent === true);
       setNowMs(now);
 
       if (startedLockout) {
@@ -210,13 +251,24 @@ export function useMuseumChat(voiceOn = false) {
         sender: 'poseidon',
         text: reply.text,
         voice: reply.voice,
+        animation: reply.animation,
+        song: reply.song,
         timestamp: Date.now(),
         mode: activeMode,
         kind: reply.kind,
+        exchangeId: response.exchangeId,
         citations: mapReplyCitations(reply.citation, activeMode),
+        familyTree: reply.familyTree,
+        entryId: response.entryId,
         isFourthWall: activeMode === 'learning' && reply.kind === 'insult',
         isSpoken: !isCare,
       };
+
+      // The question was deleted while he was thinking, so its answer goes too. Help always shows.
+      if (!isCare && deletedQuestionsRef.current.has(questionId)) {
+        forgetMessages([poseidonMsg]);
+        return;
+      }
 
       setMessages((prev) => [...prev, poseidonMsg]);
       if (response.canRegenerate) {
@@ -246,7 +298,15 @@ export function useMuseumChat(voiceOn = false) {
     };
 
     setMessages((prev) => [...prev, userMsg]);
-    await fetchPoseidonReply(trimmed, mode);
+    await fetchPoseidonReply(trimmed, mode, userMsg.id);
+  }
+
+  /** Asks the failed question again. The error line goes, and the question stays where it is. */
+  async function retryQuestion() {
+    if (!failedQuestion || isThinking || isWrathBlackout || voicePhase !== 'idle') return;
+
+    setMessages((prev) => prev.slice(0, -1));
+    await fetchPoseidonReply(failedQuestion.text, mode, failedQuestion.id);
   }
 
   /** Asks for a better answer to the last question. It takes the old one's place. */
@@ -254,11 +314,13 @@ export function useMuseumChat(voiceOn = false) {
     if (!regeneration?.canAsk || !sessionId || isThinking || isWrathBlackout) return;
     const { messageId } = regeneration;
     const audience = audienceRef.current;
+    const forget = [...forgetRef.current];
     setIsThinking(true);
 
     try {
-      const { reply } = await regenerateReply(sessionId, voiceOn);
+      const { reply } = await regenerateReply(sessionId, voiceOn, forget);
       if (audience !== audienceRef.current) return;
+      markForgotten(forget);
       if (!reply) {
         setRegeneration({ messageId, canAsk: false, hasFailed: true });
         return;
@@ -273,9 +335,12 @@ export function useMuseumChat(voiceOn = false) {
         mode: reply.mode,
         kind: reply.kind,
         citations: mapReplyCitations(reply.citation, reply.mode),
+        familyTree: reply.familyTree,
         isSpoken: true,
       };
-      setMessages((prev) => prev.map((m) => (m.id === messageId ? better : m)));
+      setMessages((prev) =>
+        prev.map((m) => (m.id === messageId ? { ...better, exchangeId: m.exchangeId } : m)),
+      );
       setRegeneration(null);
     } catch {
       if (audience !== audienceRef.current) return;
@@ -377,14 +442,19 @@ export function useMuseumChat(voiceOn = false) {
       .slice(0, index + 1)
       .map((m) => (m.id === messageId ? { ...m, text: trimmed, timestamp: Date.now() } : m));
 
+    forgetMessages(messages.slice(index + 1));
     setMessages(updated);
-    await fetchPoseidonReply(trimmed, mode);
+    await fetchPoseidonReply(trimmed, mode, messageId);
   }
 
+  /** Deletes a question and its answer, here and from what Poseidon remembers. */
   function deleteMessage(messageId: string) {
     const index = messages.findIndex((m) => m.id === messageId);
     if (index === -1 || messages[index]?.sender !== 'user') return;
 
+    const next = messages[index + 1];
+    if (next?.sender === 'poseidon') forgetMessages([next]);
+    deletedQuestionsRef.current.add(messageId);
     setMessages((prev) =>
       prev.filter((m, i) => m.id !== messageId && !(i === index + 1 && m.sender === 'poseidon')),
     );
@@ -396,6 +466,8 @@ export function useMuseumChat(voiceOn = false) {
 
   function resetChat() {
     audienceRef.current += 1;
+    forgetRef.current = [];
+    deletedQuestionsRef.current.clear();
     clearVoiceTimers();
     setIsThinking(false);
     setRegeneration(null);
@@ -403,6 +475,7 @@ export function useMuseumChat(voiceOn = false) {
     setSuggestions(null);
     setMood('calm');
     setLockedUntil(null);
+    setIsApologySpent(false);
     setOfferings([]);
     setLockoutCount(0);
     setWrathMode(false);
@@ -419,15 +492,18 @@ export function useMuseumChat(voiceOn = false) {
     isThinking,
     suggestions,
     regeneration,
+    canRetry: failedQuestion !== undefined,
     mood,
     isLocked,
     remainingLockoutSeconds,
+    isApologySpent,
     offerings,
     wrathMode,
     isWrathBlackout,
     voicePhase,
     consecratingOffering,
     sendMessage,
+    retryQuestion,
     regenerate,
     selectOffering,
     editMessage,

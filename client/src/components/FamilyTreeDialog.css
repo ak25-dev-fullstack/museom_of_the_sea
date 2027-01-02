@@ -1,0 +1,39 @@
+.family-tree-dialog {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg-abyss);
+  color: var(--color-text);
+}
+
+.family-tree-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.family-tree-dialog__close {
+  align-self: flex-end;
+  min-height: 44px;
+  margin: 0.4rem 0.9rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.family-tree-dialog__close:hover {
+  border-color: var(--focus-cyan);
+}
+
+.family-tree-dialog__close:focus-visible {
+  outline: 2px solid var(--focus-cyan);
+  outline-offset: 2px;
+}

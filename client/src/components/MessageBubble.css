@@ -146,6 +146,7 @@
 
 .poseidon-node-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem;
   opacity: 0.6;
@@ -189,7 +190,9 @@
 }
 
 /* Doubled, because the size and colour of .node-action-btn are for icons. */
-.node-action-btn.regenerate-btn {
+.node-action-btn.citation-toggle-btn,
+.node-action-btn.regenerate-btn,
+.node-action-btn.retry-btn {
   width: auto;
   min-height: 44px;
   padding: 0 0.75rem;
@@ -198,12 +201,27 @@
   font-size: 0.85rem;
 }
 
-.regenerate-btn:focus-visible {
+.node-action-btn.citation-toggle-btn {
+  gap: 0.4rem;
+}
+
+/* The way on after a failure, so it stands out more than the other actions. */
+.node-action-btn.retry-btn {
+  border-color: var(--border-subtle);
+}
+
+.poseidon-node-actions:has(.retry-btn) {
+  opacity: 1;
+}
+
+.regenerate-btn:focus-visible,
+.retry-btn:focus-visible {
   outline: 2px solid var(--focus-cyan);
   outline-offset: 2px;
 }
 
-.regenerate-btn:disabled {
+.regenerate-btn:disabled,
+.retry-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }

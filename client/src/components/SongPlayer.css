@@ -1,0 +1,85 @@
+/* A gold-edged frame in the middle of the chat column, like an exhibit. */
+.song-player {
+  width: 100%;
+  max-width: 600px;
+  margin: 1.25rem auto 0.5rem;
+  overflow: hidden;
+  background: var(--surface-dock);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 16px 40px -12px rgba(0, 0, 0, 0.7),
+    0 0 36px -8px rgba(56, 189, 248, 0.25);
+}
+
+.song-player-video {
+  display: block;
+  width: 100%;
+  /* YouTube asks for at least 200px. */
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--bg-abyss);
+}
+
+.song-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.85rem 0.75rem 1.15rem;
+}
+
+.song-player-video + .song-player-bar {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.song-player-name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.song-player-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-gold-bright);
+}
+
+.song-player-artist {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.song-player-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  background: transparent;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-pill);
+  color: var(--accent-gold-bright);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out-standard);
+}
+
+@media (hover: hover) {
+  .song-player-btn:hover {
+    background: rgba(251, 191, 36, 0.12);
+  }
+}
+
+.song-player-btn:focus-visible {
+  outline: 2px solid var(--focus-cyan);
+  outline-offset: 2px;
+}

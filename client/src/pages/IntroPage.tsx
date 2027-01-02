@@ -6,7 +6,8 @@
  * sea) with lightning and thunder, the title and tagline fade in while the guide
  * speaks a short welcome (captioned word by word), and finally the
  * "Begin your visit" button appears (plus "Continue your visit" when there is a
- * saved visit). The visitor can skip straight to the buttons at any time.
+ * saved visit). The visitor can go straight to the conversation at any time: from
+ * the gate without any sound, or with "Skip intro" once the storm has started.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { StormAudio } from '../audio/stormAudio';
@@ -44,7 +45,6 @@ export interface IntroPageProps {
 /** Full-screen storm intro that ends with the Begin / Continue choice. */
 export function IntroPage({ storm, onBegin, onContinue, skipToChoices = false }: IntroPageProps) {
   const [stage, setStage] = useState<Stage>(skipToChoices ? 'choices' : 'gate');
-  const [skipped, setSkipped] = useState(skipToChoices);
   const [soundOn, setSoundOn] = useState(false);
   /** The spoken welcome; created on the "Enter" click, when browsers allow sound. */
   const voiceRef = useRef<HTMLAudioElement | null>(null);
@@ -52,7 +52,7 @@ export function IntroPage({ storm, onBegin, onContinue, skipToChoices = false }:
   const [voice, setVoice] = useState<HTMLAudioElement | null>(null);
 
   const reached = (s: Stage) => STAGES.indexOf(stage) >= STAGES.indexOf(s);
-  /** Moves forward to a stage, never backwards (so skipping is not undone by a timer). */
+  /** Moves forward to a stage, never backwards. */
   const advanceTo = useCallback(
     (next: Stage) =>
       setStage((current) => (STAGES.indexOf(next) > STAGES.indexOf(current) ? next : current)),
@@ -89,12 +89,6 @@ export function IntroPage({ storm, onBegin, onContinue, skipToChoices = false }:
     advanceTo('storm');
   };
 
-  /** Jumps to the end: Poseidon risen and the buttons showing. */
-  const skip = () => {
-    setSkipped(true);
-    advanceTo('choices');
-  };
-
   const toggleSound = () => {
     if (soundOn) {
       storm.setMuted(true);
@@ -111,7 +105,7 @@ export function IntroPage({ storm, onBegin, onContinue, skipToChoices = false }:
       <StormScene
         flashKey={strike.key}
         boltX={strike.x}
-        videoState={stage === 'gate' ? 'waiting' : skipped ? 'end' : 'play'}
+        videoState={stage === 'gate' ? 'waiting' : skipToChoices ? 'end' : 'play'}
       />
 
       {stage === 'gate' ? (
@@ -119,6 +113,10 @@ export function IntroPage({ storm, onBegin, onContinue, skipToChoices = false }:
           <p className="intro__hint">{INTRO_COPY.soundHint}</p>
           <button type="button" className="intro__button" onClick={enter} autoFocus>
             {INTRO_COPY.begin}
+          </button>
+          {/* The storm is never started here, so nothing is heard. */}
+          <button type="button" className="intro__control" onClick={() => onBegin(false)}>
+            {INTRO_COPY.skipSilently}
           </button>
         </div>
       ) : (
@@ -157,7 +155,7 @@ export function IntroPage({ storm, onBegin, onContinue, skipToChoices = false }:
             {soundOn ? 'Sound on' : 'Sound off'}
           </button>
           {!reached('choices') && (
-            <button type="button" className="intro__control" onClick={skip}>
+            <button type="button" className="intro__control" onClick={() => onBegin(soundOn)}>
               {INTRO_COPY.skip}
             </button>
           )}

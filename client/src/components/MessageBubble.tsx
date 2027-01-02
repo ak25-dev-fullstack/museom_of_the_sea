@@ -4,15 +4,20 @@
  * A single row in the chat feed: either a visitor's message or Poseidon's reply.
  */
 
-import { useCallback, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import type { FamilyTreeFocus } from '@museum/shared';
 import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/museumOfTheSea';
-import { MAX_MESSAGE_LENGTH } from '../utils/messageLimit';
+import { charactersLeft, isCountShown } from '../utils/messageLimit';
 import CitationBox from './CitationBox';
 import CopyButton from './CopyButton';
+import FamilyTreeInvite from './FamilyTreeInvite';
 import Trident from './icons/Trident';
+import MessageLength from './MessageLength';
 import ReplyRecording from './ReplyRecording';
+import SongPlayer from './SongPlayer';
 import SpokenText from './SpokenText';
+import WantedPoster from './WantedPoster';
 import './MessageBubble.css';
 
 interface MessageBubbleProps {
@@ -22,10 +27,14 @@ interface MessageBubbleProps {
   onCopy?: (text: string) => Promise<boolean>;
   /** Called with the message id and the new text when the visitor saves an edit to their own message. */
   onEdit?: (messageId: string, newText: string) => void;
+  /** How many questions come after this one. Saving an edit removes them, so it asks first. */
+  laterQuestions?: number;
   /** Called with the message id when the visitor deletes their own message. */
   onDelete?: (messageId: string) => void;
   /** Called when the visitor clicks "Switch to Immersion Mode" on a fourth-wall reply in Learning Mode. */
   onSwitchToImmersion?: () => void;
+  /** Called when the visitor opens the family tree. Left out: replies never offer it. */
+  onOpenFamilyTree?: (focus: FamilyTreeFocus) => void;
   /** Called as a new reply appears word by word, so the feed can keep it in view. */
   onGrow?: () => void;
   /** Called with the message id once the whole reply is showing. */
@@ -34,10 +43,16 @@ interface MessageBubbleProps {
   onVoiceChange?: (isPlaying: boolean) => void;
   /** Called when the visitor says the reply is not what they asked. Left out: no button. */
   onRegenerate?: () => void;
+  /** Called when the visitor asks the failed question again. Left out: no Retry button. */
+  onRetry?: () => void;
   /** True when the visitor asked for a better reply and there was none. */
   hasNoBetterReply?: boolean;
   /** Whether to play this reply's recording, if it has one. */
   isVoiceOn?: boolean;
+  /** Whether this reply's song is playing, if it has one. */
+  isSongOpen?: boolean;
+  /** Called with the message id when the visitor plays or stops the song. */
+  onToggleSong?: (messageId: string) => void;
   /** True until Poseidon has finished answering, so an edit cannot be sent yet. */
   isBusy?: boolean;
 }
@@ -58,23 +73,49 @@ export default function MessageBubble({
   message,
   onCopy,
   onEdit,
+  laterQuestions = 0,
   onDelete,
   onSwitchToImmersion,
+  onOpenFamilyTree,
   onGrow,
   onSpoken,
   onVoiceChange,
   onRegenerate,
+  onRetry,
   hasNoBetterReply = false,
   isVoiceOn = false,
+  isSongOpen = false,
+  onToggleSong,
   isBusy = false,
 }: MessageBubbleProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [showCitations, setShowCitations] = useState(false);
   const [draftText, setDraftText] = useState(message.text);
   const deleteDialogRef = useRef<HTMLDialogElement>(null);
+  const editDialogRef = useRef<HTMLDialogElement>(null);
+  const citationToggleRef = useRef<HTMLButtonElement>(null);
+  const toggleTopBeforeOpen = useRef<number | null>(null);
+
+  const lengthId = useId();
 
   const messageId = message.id;
   const handleSpoken = useCallback(() => onSpoken?.(messageId), [onSpoken, messageId]);
+
+  useLayoutEffect(() => {
+    const toggle = citationToggleRef.current;
+    const scroller = toggle?.closest('.visit__scroll');
+    if (showCitations || toggleTopBeforeOpen.current === null || !toggle || !scroller) return;
+
+    scroller.scrollTop += toggle.getBoundingClientRect().top - toggleTopBeforeOpen.current;
+    toggleTopBeforeOpen.current = null;
+  }, [showCitations]);
+
+  function handleToggleCitations() {
+    if (!showCitations) {
+      toggleTopBeforeOpen.current = citationToggleRef.current?.getBoundingClientRect().top ?? null;
+    }
+    setShowCitations(!showCitations);
+  }
 
   function handleStartEdit() {
     setDraftText(message.text);
@@ -84,6 +125,11 @@ export default function MessageBubble({
   function handleCancelEdit() {
     setDraftText(message.text);
     setIsEditing(false);
+  }
+
+  function handleSaveClick() {
+    if (laterQuestions > 0) editDialogRef.current?.showModal();
+    else handleSaveEdit();
   }
 
   function handleSaveEdit() {
@@ -110,7 +156,8 @@ export default function MessageBubble({
 
   if (message.sender === 'user') {
     if (isEditing) {
-      const canSave = draftText.trim().length > 0 && !isBusy;
+      const isTooLong = charactersLeft(draftText) < 0;
+      const canSave = draftText.trim().length > 0 && !isTooLong && !isBusy;
 
       return (
         <div className="message-row message-row-user">
@@ -118,13 +165,15 @@ export default function MessageBubble({
             <textarea
               className="user-edit-textarea"
               rows={2}
-              maxLength={MAX_MESSAGE_LENGTH}
               value={draftText}
               aria-label="Edit your message"
+              aria-invalid={isTooLong || undefined}
+              aria-describedby={isCountShown(draftText) ? lengthId : undefined}
               autoFocus
               onChange={(event) => setDraftText(event.target.value)}
               onKeyDown={handleEditKeyDown}
             />
+            <MessageLength text={draftText} id={lengthId} />
 
             <div className="user-edit-actions">
               <button
@@ -139,11 +188,44 @@ export default function MessageBubble({
                 type="button"
                 className="user-edit-btn user-edit-save-btn"
                 disabled={!canSave}
-                onClick={handleSaveEdit}
+                onClick={handleSaveClick}
               >
                 Save and Resend
               </button>
             </div>
+
+            {/* The keys stop React from reusing this open dialog as the delete one. */}
+            <dialog
+              key="edit"
+              ref={editDialogRef}
+              className="delete-dialog"
+              aria-label="Confirm edit"
+            >
+              <p className="delete-dialog-text">
+                {laterQuestions === 1
+                  ? 'This removes the question you asked after this one, and its answer.'
+                  : `This removes the ${laterQuestions} questions you asked after this one, and their answers.`}{' '}
+                You can&apos;t get them back.
+              </p>
+
+              <div className="user-edit-actions">
+                <button
+                  type="button"
+                  className="user-edit-btn user-edit-cancel-btn"
+                  onClick={() => editDialogRef.current?.close()}
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="button"
+                  className="user-edit-btn user-edit-save-btn"
+                  onClick={handleSaveEdit}
+                >
+                  Remove and Resend
+                </button>
+              </div>
+            </dialog>
           </div>
         </div>
       );
@@ -219,8 +301,16 @@ export default function MessageBubble({
             </button>
           </div>
 
-          <dialog ref={deleteDialogRef} className="delete-dialog" aria-label="Confirm delete">
-            <p className="delete-dialog-text">Are you sure you want to delete this message?</p>
+          <dialog
+            key="delete"
+            ref={deleteDialogRef}
+            className="delete-dialog"
+            aria-label="Confirm delete"
+          >
+            <p className="delete-dialog-text">
+              This deletes your question and its answer, and Poseidon forgets them. You can&apos;t
+              get them back.
+            </p>
 
             <div className="user-edit-actions">
               <button
@@ -285,6 +375,8 @@ export default function MessageBubble({
       </div>
 
       <div className="poseidon-node-body">
+        {message.animation === 'wantedPoster' && <WantedPoster />}
+
         {/* The greeting and the error line show at once, unless he is saying them. */}
         {message.isSpoken || (isVoiceOn && message.voice) ? (
           <SpokenText
@@ -296,6 +388,23 @@ export default function MessageBubble({
           />
         ) : (
           <p className="poseidon-node-text">{message.text}</p>
+        )}
+
+        {message.familyTree && onOpenFamilyTree && (
+          <FamilyTreeInvite
+            focus={message.familyTree}
+            mode={message.mode}
+            onOpen={onOpenFamilyTree}
+          />
+        )}
+
+        {message.song && (
+          <SongPlayer
+            song={message.song}
+            isOpen={isSongOpen}
+            onToggle={() => onToggleSong?.(message.id)}
+            onGrow={onGrow}
+          />
         )}
 
         {hasCitations && showCitations && message.citations && (
@@ -328,15 +437,14 @@ export default function MessageBubble({
 
         {hasCitations && (
           <button
+            ref={citationToggleRef}
             type="button"
             className={`citation-toggle-btn node-action-btn ${
               showCitations ? 'node-action-active' : ''
             }`}
-            onClick={() => setShowCitations((prev) => !prev)}
+            onClick={handleToggleCitations}
             aria-expanded={showCitations}
             aria-controls={citationBoxId}
-            aria-label={showCitations ? 'Hide source citations' : 'Show source citations'}
-            title={showCitations ? 'Hide sources' : 'View sources'}
           >
             <svg
               width="14"
@@ -352,6 +460,18 @@ export default function MessageBubble({
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
             </svg>
+            <span>Sources ({message.citations?.length})</span>
+          </button>
+        )}
+
+        {onRetry && (
+          <button
+            type="button"
+            className="node-action-btn retry-btn"
+            onClick={onRetry}
+            disabled={isBusy}
+          >
+            Retry
           </button>
         )}
 

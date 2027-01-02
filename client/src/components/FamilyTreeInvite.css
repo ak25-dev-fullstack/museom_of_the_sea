@@ -1,0 +1,87 @@
+/* The way into the family tree, under a reply. */
+.family-invite-picture {
+  position: relative;
+  display: block;
+  width: min(100%, 440px);
+  height: 148px;
+  margin-top: 0.85rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  background: var(--bg-abyss);
+  cursor: pointer;
+}
+
+.family-invite-picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 9%;
+  /* Only Poseidon is lit, as in the opening of the tree. */
+  mask-image: radial-gradient(circle at 81% 42%, #000 18%, rgb(0 0 0 / 0.14) 52%);
+  transition: scale var(--duration-slow) var(--ease-out-standard);
+}
+
+.family-invite-picture span {
+  position: absolute;
+  left: 1.1rem;
+  bottom: 0.9rem;
+  max-width: 55%;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  text-shadow: 0 1px 10px #000;
+}
+
+@media (hover: hover) {
+  .family-invite-picture:hover {
+    border-color: var(--accent-gold-bright);
+  }
+
+  .family-invite-picture:hover img {
+    scale: 1.04;
+  }
+
+  .family-invite-link:hover {
+    border-color: var(--accent-gold-bright);
+    background-color: rgba(245, 158, 11, 0.18);
+  }
+}
+
+.family-invite-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: 0.65rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-pill);
+  background-color: rgba(245, 158, 11, 0.08);
+  color: var(--accent-gold-bright);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.family-invite-picture:focus-visible,
+.family-invite-link:focus-visible {
+  outline: 2px solid var(--focus-cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-invite-picture img {
+    transition: none;
+  }
+
+  .family-invite-picture:hover img {
+    scale: none;
+  }
+}

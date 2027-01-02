@@ -27,6 +27,16 @@ export class ApiError extends Error {
     this.code = code;
     this.details = details;
   }
+
+  /** True when the visitor has sent too many messages and has to wait. */
+  get isRateLimited(): boolean {
+    return this.status === 429;
+  }
+
+  /** True when the server refused the message itself, so sending it again cannot help. */
+  get isRejected(): boolean {
+    return this.status >= 400 && this.status < 500 && !this.isRateLimited;
+  }
 }
 
 /** A request is stopped after this long. The server may wait 10 seconds for the AI and 12 for its voice. */
@@ -100,9 +110,20 @@ export function sendOffering(
   });
 }
 
-/** Asks for a better answer to the last question. Its reply is null when there is none. */
-export function regenerateReply(sessionId: string, voice = false): Promise<RegenerateResponse> {
-  const body: RegenerateRequest = { sessionId, ...(voice ? { voice } : {}) };
+/**
+ * Asks for a better answer to the last question. Its reply is null when there is none.
+ * `voice` and `forget` are as in {@link sendChatMessage}.
+ */
+export function regenerateReply(
+  sessionId: string,
+  voice = false,
+  forget: string[] = [],
+): Promise<RegenerateResponse> {
+  const body: RegenerateRequest = {
+    sessionId,
+    ...(voice ? { voice } : {}),
+    ...(forget.length > 0 ? { forget } : {}),
+  };
   return request<RegenerateResponse>('/chat/regenerate', {
     method: 'POST',
     body: JSON.stringify(body),
@@ -117,18 +138,21 @@ export function regenerateReply(sessionId: string, voice = false): Promise<Regen
  * @param sessionId - The id from the last reply, so follow-ups keep their
  * context. Omit it on the first message and the server starts a new session.
  * @param voice - Whether Poseidon's voice is on, so that an AI answer is spoken too.
+ * @param forget - The `exchangeId`s of the questions deleted since the last message.
  */
 export function sendChatMessage(
   text: string,
   mode: ChatMode,
   sessionId?: string,
   voice = false,
+  forget: string[] = [],
 ): Promise<ChatResponse> {
   const body: ChatRequest = {
     text,
     mode,
     ...(sessionId ? { sessionId } : {}),
     ...(voice ? { voice } : {}),
+    ...(forget.length > 0 ? { forget } : {}),
   };
   return request<ChatResponse>('/chat', {
     method: 'POST',

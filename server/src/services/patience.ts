@@ -120,8 +120,13 @@ export interface Patience {
 export const START_PATIENCE: Patience = { patience: PATIENCE_MAX, lockedUntil: null };
 
 /** The state the client is sent. */
-export function toState({ patience, lockedUntil }: Patience): ChatState {
-  return { patience, mood: moodFor(patience), lockedUntil };
+export function toState({ patience, lockedUntil, pardoned }: Patience): ChatState {
+  return {
+    patience,
+    mood: moodFor(patience),
+    lockedUntil,
+    ...(pardoned && { apologySpent: true }),
+  };
 }
 
 /**
@@ -152,7 +157,7 @@ export function applyPatience(
   let { patience, lockedUntil } = current;
   if (lockedUntil !== null && now < lockedUntil) {
     if (apology && !current.pardoned) {
-      const text = reply.kind === 'smallTalk' ? PARDON_TEXT[mode] : reply.text;
+      const text = reply.kind === 'smallTalk' && !reply.song ? PARDON_TEXT[mode] : reply.text;
       return {
         reply: { ...reply, text },
         patience: { patience: PATIENCE_AFTER_LOCKOUT, lockedUntil: null, pardoned: true },

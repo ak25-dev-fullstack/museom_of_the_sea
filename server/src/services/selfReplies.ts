@@ -189,6 +189,10 @@ export const FAMILY_ENTRIES: Readonly<Record<string, string>> = {
   siblings: 'god_rhea',
   sibling: 'god_rhea',
   family: 'god_rhea',
+  relatives: 'god_rhea',
+  ancestors: 'god_rhea',
+  lineage: 'god_rhea',
+  genealogy: 'god_rhea',
   grandmother: 'god_gaia',
   uncle: 'god_oceanus',
   brother: 'god_zeus',
@@ -204,6 +208,16 @@ export const FAMILY_ENTRIES: Readonly<Record<string, string>> = {
   animals: 'creature_first_horse',
   pet: 'creature_first_horse',
 };
+
+/**
+ * Whole messages that ask for his family tree without saying "your". Written as
+ * `wholeMessage` leaves them: lowercase, with no punctuation.
+ */
+export const FAMILY_TREE_PHRASES: readonly string[] = [
+  'family', 'the family', 'family tree', 'the family tree', 'show family tree',
+  'show me family tree', 'show me the family tree', 'show the family tree', 'open the family tree',
+  'see the family tree', 'can i see the family tree', 'i want to see the family tree',
+]; // prettier-ignore
 
 /** The small-talk groups, in the order that decides which one answers. */
 export const SMALL_TALK_GROUPS = [

@@ -16,16 +16,34 @@ import { START_PATIENCE, type Patience } from './patience.js';
 export interface Turn {
   role: 'user' | 'assistant';
   text: string;
+  /** The same for a question and its reply, so both can be forgotten together. */
+  exchangeId: string;
+}
+
+/** An answer that told the visitor about a museum entry. */
+export interface ToldAnswer {
+  exchangeId: string;
+  entryId: string;
+  /** True when it gave the entry's extra lines, after "Tell me more". */
+  gaveMore: boolean;
 }
 
 /** How many messages are remembered: the last 3 questions and their replies. */
 export const HISTORY_TURNS = 6;
 
+/** How many answers are kept to go back to when the visitor deletes the newest ones. */
+export const MAX_TOLD_ANSWERS = 50;
+
 /** Adds a question and its reply, dropping the oldest past HISTORY_TURNS. */
-export function addTurns(history: readonly Turn[], question: string, reply: string): Turn[] {
+export function addTurns(
+  history: readonly Turn[],
+  question: string,
+  reply: string,
+  exchangeId: string,
+): Turn[] {
   const added: Turn[] = [
-    { role: 'user', text: question },
-    { role: 'assistant', text: reply },
+    { role: 'user', text: question, exchangeId },
+    { role: 'assistant', text: reply, exchangeId },
   ];
   return [...history, ...added].slice(-HISTORY_TURNS);
 }
@@ -35,22 +53,45 @@ export function addTold(told: readonly string[], entryId: string | null): readon
   return entryId === null || told.includes(entryId) ? told : [...told, entryId];
 }
 
-/** Puts a better reply in place of the last one that said `oldReply`. */
-export function replaceReply(history: readonly Turn[], oldReply: string, reply: string): Turn[] {
-  const index = history.findLastIndex(
-    (turn) => turn.role === 'assistant' && turn.text === oldReply,
+/** Puts a better reply in place of the one in this exchange. */
+export function replaceReply(history: readonly Turn[], exchangeId: string, reply: string): Turn[] {
+  return history.map((turn) =>
+    turn.role === 'assistant' && turn.exchangeId === exchangeId ? { ...turn, text: reply } : turn,
   );
-  return history.map((turn, i) => (i === index ? { ...turn, text: reply } : turn));
+}
+
+/** The entry the visitor was last told about, leaving out this exchange. Null when there is none. */
+export function entryWithout(session: Session, exchangeId: string): string | null {
+  return session.toldAnswers.findLast((told) => told.exchangeId !== exchangeId)?.entryId ?? null;
+}
+
+/**
+ * Forgets the exchanges the visitor deleted, so follow-ups go back to what is left.
+ * Poseidon's patience stays, and "Surprise me" still skips entries the visitor has seen.
+ */
+export function forgetExchanges(session: Session, exchangeIds: readonly string[]): Session {
+  const isKept = ({ exchangeId }: { exchangeId: string }) => !exchangeIds.includes(exchangeId);
+  const history = session.history.filter(isKept);
+  const retry = session.retry && isKept(session.retry) ? session.retry : null;
+  const toldAnswers = session.toldAnswers.filter(isKept);
+  if (toldAnswers.length === session.toldAnswers.length) return { ...session, history, retry };
+  return {
+    ...session,
+    history,
+    retry,
+    toldAnswers,
+    lastEntryId: toldAnswers.at(-1)?.entryId ?? null,
+    hadMoreOf: toldAnswers.findLast((told) => told.gaveMore)?.entryId ?? null,
+  };
 }
 
 /** The last question, kept so the visitor can ask for a better answer to it. */
 export interface Retry {
+  exchangeId: string;
   text: string;
   mode: ChatMode;
   /** The entry the answer came from, or null for "not found". */
   entryId: string | null;
-  /** The entry the visitor was last told about before that. */
-  previousEntryId: string | null;
 }
 
 /** What the server remembers about one visitor. */
@@ -60,6 +101,8 @@ export interface Session {
   lastEntryId: string | null;
   /** The entry whose extra lines "Tell me more" already got, or null. */
   hadMoreOf: string | null;
+  /** The latest answers that came from an entry, oldest first. */
+  toldAnswers: readonly ToldAnswer[];
   /** Every entry the visitor was told about, so "Surprise me" doesn't repeat them. */
   toldEntryIds: readonly string[];
   /** The last few messages, oldest first. Only the server writes them. */
@@ -102,6 +145,7 @@ export class SessionStore {
       id: randomUUID(),
       lastEntryId: null,
       hadMoreOf: null,
+      toldAnswers: [],
       toldEntryIds: [],
       history: [],
       recentLines: [],

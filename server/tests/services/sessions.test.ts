@@ -51,8 +51,10 @@ describe('SessionStore', () => {
 describe('addTurns', () => {
   it('keeps only the newest messages', () => {
     let history: Turn[] = [];
-    for (let i = 1; i <= 5; i++) history = addTurns(history, `question ${i}`, `reply ${i}`);
+    for (let i = 1; i <= 5; i++) {
+      history = addTurns(history, `question ${i}`, `reply ${i}`, `id-${i}`);
+    }
     expect(history).toHaveLength(HISTORY_TURNS);
-    expect(history[0]).toEqual({ role: 'user', text: 'question 3' });
+    expect(history[0]).toEqual({ role: 'user', text: 'question 3', exchangeId: 'id-3' });
   });
 });

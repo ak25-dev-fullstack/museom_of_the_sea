@@ -13,7 +13,7 @@ import {
 } from '../api/client';
 import { wait } from '../utils/wait';
 import { FORBIDDEN_OFFERING_VOICE, TRIBUTE_ACCEPTANCE_VOICE } from '../content/recordings';
-import { ERROR_REPLY, MIN_THINKING_MS, useMuseumChat } from './useMuseum';
+import { ERROR_REPLY, MIN_THINKING_MS, REJECTED_REPLY, useMuseumChat } from './useMuseum';
 
 vi.mock('../api/client', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api/client')>()),
@@ -111,6 +111,23 @@ describe('useMuseumChat sessionId', () => {
     });
 
     expect(sentSessionIds()).toEqual([undefined, 'session-1']);
+  });
+
+  it("keeps the animation that comes with a reply, such as Odysseus's poster", async () => {
+    const response = makeResponse('session-1');
+    response.reply.animation = 'wantedPoster';
+    vi.mocked(sendChatMessage).mockResolvedValueOnce(response);
+    const { result } = renderHook(() => useMuseumChat());
+
+    await act(async () => {
+      await result.current.sendMessage('Who is Odysseus?');
+    });
+    await act(async () => {
+      await result.current.sendMessage('Who is Medusa?');
+    });
+
+    const replies = result.current.messages.filter((m) => m.sender === 'poseidon').slice(1);
+    expect(replies.map((m) => m.animation)).toEqual(['wantedPoster', undefined]);
   });
 
   it('starts a new session after resetChat', async () => {
@@ -344,6 +361,27 @@ describe('useMuseumChat lockout', () => {
     expect(result.current.remainingLockoutSeconds).toBe(0);
   });
 
+  it('remembers that he has accepted an apology, until New Audience', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+    await act(async () => {
+      await result.current.sendMessage('Shut up');
+    });
+    expect(result.current.isApologySpent).toBe(false);
+
+    const pardon = makeResponse('session-1', 'agitated', 'smallTalk');
+    pardon.state.apologySpent = true;
+    vi.mocked(sendChatMessage).mockResolvedValueOnce(pardon);
+    await act(async () => {
+      await result.current.sendMessage('I am sorry');
+    });
+    expect(result.current.isApologySpent).toBe(true);
+
+    act(() => {
+      result.current.resetChat();
+    });
+    expect(result.current.isApologySpent).toBe(false);
+  });
+
   it('clears the lockout on resetChat', async () => {
     const { result } = renderHook(() => useMuseumChat());
 
@@ -380,6 +418,7 @@ describe('useMuseumChat lockout', () => {
       'immersion',
       'session-1',
       false,
+      [],
     );
     expect(result.current.messages.length).toBe(messagesBefore + 2);
     expect(result.current.isLocked).toBe(true);
@@ -819,7 +858,7 @@ describe('useMuseumChat asking for a better answer', () => {
 
     await act(() => result.current.regenerate());
 
-    expect(regenerateReply).toHaveBeenCalledWith('session-1', false);
+    expect(regenerateReply).toHaveBeenCalledWith('session-1', false, []);
     expect(result.current.messages).toHaveLength(before.length);
     expect(result.current.messages.at(-1)).toMatchObject({ text: BETTER.text, kind: 'ai' });
     expect(result.current.regeneration).toBeNull();
@@ -872,5 +911,134 @@ describe('useMuseumChat asking for a better answer', () => {
 
     expect(result.current.messages).toHaveLength(1);
     expect(result.current.regeneration).toBeNull();
+  });
+});
+
+describe('useMuseumChat retrying a failed question', () => {
+  const RATE_LIMITED = new ApiError(429, 'RATE_LIMITED', 'Wait a minute and try again.');
+  const INVALID = new ApiError(400, 'VALIDATION_ERROR', 'Invalid chat request');
+  const SERVER_ERROR = new ApiError(500, 'INTERNAL_ERROR', 'Something went wrong.');
+
+  afterEach(cleanup);
+
+  it.each([
+    ['the server breaks', SERVER_ERROR, ERROR_REPLY.immersion, true],
+    ['there are too many messages', RATE_LIMITED, RATE_LIMITED.message, true],
+    ['the question is refused', INVALID, REJECTED_REPLY.immersion, false],
+  ])('says what went wrong when %s', async (_case, error, text, canRetry) => {
+    const { result } = renderHook(() => useMuseumChat());
+    vi.mocked(sendChatMessage).mockRejectedValueOnce(error);
+    await act(() => result.current.sendMessage('Who is Medusa?'));
+
+    expect(result.current.messages.at(-1)?.text).toBe(text);
+    expect(result.current.canRetry).toBe(canRetry);
+  });
+
+  it('has nothing to retry when the question was deleted while it was being sent', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+    let fail = () => {};
+    vi.mocked(sendChatMessage).mockReturnValueOnce(
+      new Promise((_resolve, reject) => (fail = () => reject(SERVER_ERROR))),
+    );
+    act(() => void result.current.sendMessage('Who is Medusa?'));
+    act(() => result.current.deleteMessage(result.current.messages.at(-1)!.id));
+    await act(async () => fail());
+
+    expect(result.current.messages.at(-1)?.text).toBe(ERROR_REPLY.immersion);
+    expect(result.current.canRetry).toBe(false);
+  });
+});
+
+describe('useMuseumChat forgetting deleted questions', () => {
+  let count = 0;
+
+  beforeEach(() => {
+    count = 0;
+    // Message ids come from the time, so each message needs its own.
+    let now = 1_000_000;
+    vi.spyOn(Date, 'now').mockImplementation(() => now++);
+    vi.mocked(regenerateReply).mockReset();
+    vi.mocked(sendChatMessage).mockReset();
+    vi.mocked(sendChatMessage).mockImplementation(async () => ({
+      ...makeResponse('session-1'),
+      exchangeId: `exchange-${++count}`,
+      canRegenerate: true,
+    }));
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.mocked(Date.now).mockRestore();
+  });
+
+  const lastForget = () => vi.mocked(sendChatMessage).mock.lastCall?.[4];
+
+  async function start(...questions: string[]) {
+    const { result } = renderHook(() => useMuseumChat());
+    for (const question of questions) await act(() => result.current.sendMessage(question));
+    const idOf = (text: string) => result.current.messages.find((m) => m.text === text)!.id;
+    return { result, idOf };
+  }
+
+  it('tells the server once, with the next question', async () => {
+    const { result, idOf } = await start('Who is Medusa?', 'Who is Triton?');
+    act(() => result.current.deleteMessage(idOf('Who is Medusa?')));
+    expect(result.current.messages).toHaveLength(3);
+
+    await act(() => result.current.sendMessage('Where is he?'));
+    expect(lastForget()).toEqual(['exchange-1']);
+    await act(() => result.current.sendMessage('And now?'));
+    expect(lastForget()).toEqual([]);
+  });
+
+  it('tells it again when the next question failed', async () => {
+    const { result, idOf } = await start('Who is Medusa?');
+    act(() => result.current.deleteMessage(idOf('Who is Medusa?')));
+    vi.mocked(sendChatMessage).mockRejectedValueOnce(new Error('offline'));
+    await act(() => result.current.sendMessage('Where is she?'));
+    await act(() => result.current.retryQuestion());
+    expect(lastForget()).toEqual(['exchange-1']);
+  });
+
+  it('forgets the old answer and the later questions after an edit', async () => {
+    const { result, idOf } = await start('Who is Medusa?', 'Who is Triton?');
+    await act(() => result.current.editMessage(idOf('Who is Medusa?'), 'Who is Scylla?'));
+    expect(lastForget()).toEqual(['exchange-1', 'exchange-2']);
+  });
+
+  it('forgets a better answer too', async () => {
+    const better = makeResponse('session-1').reply;
+    vi.mocked(regenerateReply).mockResolvedValue({ reply: { ...better, text: 'Better.' } });
+    const { result, idOf } = await start('Who is Medusa?');
+    await act(() => result.current.regenerate());
+    act(() => result.current.deleteMessage(idOf('Who is Medusa?')));
+    await act(() => result.current.sendMessage('Where is she?'));
+    expect(lastForget()).toEqual(['exchange-1']);
+  });
+
+  it.each([
+    ['drops the answer', 'answer', 1],
+    ['still shows a care reply', 'care', 2],
+  ] as const)('%s when the question was deleted while he was thinking', async (_, kind, left) => {
+    const { result } = await start();
+    let finish = (_response: ChatResponse) => {};
+    vi.mocked(sendChatMessage).mockReturnValueOnce(new Promise((resolve) => (finish = resolve)));
+    act(() => void result.current.sendMessage('Who is Medusa?'));
+    act(() => result.current.deleteMessage(result.current.messages.at(-1)!.id));
+    const exchangeId = kind === 'care' ? undefined : 'exchange-9';
+    await act(async () => finish({ ...makeResponse('session-1', 'calm', kind), exchangeId }));
+    expect(result.current.messages).toHaveLength(left);
+    expect(result.current.isThinking).toBe(false);
+
+    await act(() => result.current.sendMessage('Where is she?'));
+    expect(lastForget()).toEqual(exchangeId ? [exchangeId] : []);
+  });
+
+  it('has nothing to forget after New Audience', async () => {
+    const { result, idOf } = await start('Who is Medusa?');
+    act(() => result.current.deleteMessage(idOf('Who is Medusa?')));
+    act(() => result.current.resetChat());
+    await act(() => result.current.sendMessage('Who is Triton?'));
+    expect(lastForget()).toEqual([]);
   });
 });

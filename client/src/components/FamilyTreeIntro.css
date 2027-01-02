@@ -1,0 +1,54 @@
+.family-intro {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg-abyss);
+  transition: opacity 0.9s ease;
+}
+
+.family-intro__picture {
+  position: absolute;
+  max-width: none;
+}
+
+.family-intro__dark {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle var(--light-radius) at var(--light-x) var(--light-y),
+    rgba(4, 11, 20, 0) 34%,
+    rgba(4, 11, 20, 0.72) 72%,
+    rgba(4, 11, 20, 0.95)
+  );
+  transition: opacity 1.3s ease;
+}
+
+.family-intro__rain {
+  transition: opacity 0.45s ease;
+}
+
+.family-intro__rain span {
+  position: absolute;
+  top: -8%;
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(transparent, rgba(213, 230, 238, 0.5));
+  rotate: 12deg;
+  animation: family-intro-rain linear infinite;
+}
+
+.family-intro--lit .family-intro__dark,
+.family-intro--lit .family-intro__rain {
+  opacity: 0;
+}
+
+.family-intro--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes family-intro-rain {
+  to {
+    transform: translateY(118vh);
+  }
+}

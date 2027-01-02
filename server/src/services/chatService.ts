@@ -27,7 +27,8 @@
  * Insults are checked next (see insults.ts): Learning Mode
  * says insults have no effect there, Immersion Mode answers with his temper.
  * Help messages ("What can I ask?", "Tell me more", "gods") come after small
- * talk and get kind "help" (see help.ts).
+ * talk and get kind "help" (see help.ts). Before them, in Immersion Mode only,
+ * a question about music gets his favourite song (see music.ts).
  */
 import type { ChatCitation, ChatMode, ChatReply, ChatResponse } from '@museum/shared';
 import type { ContentEntry } from '../content/schema.js';
@@ -39,6 +40,7 @@ import { isExplainedApology } from './apologies.js';
 import { CARE_TEXT, careTopic } from './care.js';
 import { INSULT_TEXT, isInsult } from './insults.js';
 import { afterIntroduction } from './introductions.js';
+import { FAVOURITE_SONG, FAVOURITE_SONG_TEXT, asksAboutMusic } from './music.js';
 import { HELP_TEXT, broadWordText, helpTopic, wantsSurprise, wholeMessage } from './help.js';
 import {
   ABOUT_ANSWER,
@@ -55,6 +57,7 @@ import { entriesNext, isOffered, shortName, suggestionFor, suggestNext } from '.
 import {
   ADDRESS_WORDS,
   FAMILY_ENTRIES,
+  FAMILY_TREE_PHRASES,
   INTRODUCTION_LEAD,
   SELF_REPLIES,
   SELF_QUESTION_FILLER,
@@ -225,15 +228,18 @@ const FAMILY_FILLER_WORDS: ReadonlySet<string> = new Set([
   'favourite',
   'favorite',
   ...['best', 'most', 'like', 'love', 'closest', 'many', 'all', 'called', 'names', 'name'],
+  ...['tree', 'members', 'show', 'see', 'open', 'want'],
 ]);
 
 /**
  * The entry for a question about Poseidon's family or animals ("Who is your
  * father?" -> 'god_kronos'), or null. Every word must be a family word or
- * filler, so "Who is your brother Hades?" is left to the search.
+ * filler, so "Who is your brother Hades?" is left to the search. "Family tree"
+ * on its own is about his.
  */
 export function familyEntryId(text: string): string | null {
-  if (!refersToPoseidon(text) && !namesPoseidon(text)) return null;
+  const asksForTree = FAMILY_TREE_PHRASES.includes(wholeMessage(text));
+  if (!asksForTree && !refersToPoseidon(text) && !namesPoseidon(text)) return null;
   let found: string | null = null;
   for (const token of tokenise(text)) {
     const id = FAMILY_ENTRIES[token];
@@ -496,6 +502,17 @@ export function answerMessage(
 
   const withoutThanks = dropTrailingThanks(text);
   if (withoutThanks !== null) return answerMessage(withoutThanks, mode, index);
+
+  if (mode === 'immersion' && asksAboutMusic(text)) {
+    return {
+      mode,
+      kind: 'smallTalk',
+      text: FAVOURITE_SONG_TEXT,
+      matched: false,
+      citation: null,
+      song: FAVOURITE_SONG,
+    };
+  }
 
   const help = helpTopic(text);
   const broad = help ? null : broadWordText(text, mode, index);
@@ -785,7 +802,7 @@ export function respond(
     const reply = lead ? { ...answer, text: `${lead} ${answer.text}` } : answer;
     return {
       reply,
-      suggestions: suggestNext(reply, entry.id, index),
+      suggestions: suggestNext(reply, entry.id, index, untold.length > 0 ? told : []),
       entryId: entry.id,
       ...(untold.length > 0 ? {} : { startsAgain: true }),
     };
@@ -794,7 +811,7 @@ export function respond(
   if (mode === 'immersion' && !hadMore && last?.poseidonMore) {
     if (MORE_OF_SAME.has(wholeMessage(text))) {
       const reply = { ...entryReply(last, mode), text: last.poseidonMore };
-      const suggestions = suggestNext(reply, last.id, index);
+      const suggestions = suggestNext(reply, last.id, index, told);
       return { reply, suggestions, entryId: last.id, gaveMore: true };
     }
   }
@@ -804,7 +821,8 @@ export function respond(
   // Only Immersion Mode has an answer when the fact is in Poseidon's own lines about the last entry.
   const found = learning.kind === 'answer' ? learning.citation?.entryId : lastEntryId;
   const entryId = reply.kind === 'answer' ? (found ?? null) : null;
-  const answer: ChatAnswer = { reply, suggestions: suggestNext(reply, entryId, index), entryId };
+  const suggestions = suggestNext(reply, entryId, index, told);
+  const answer: ChatAnswer = { reply, suggestions, entryId };
   if (isLoose) answer.isLoose = true;
   // His extra lines are already the answer, so "Tell me more" must not repeat them.
   if (entryId && reply.text === entryById(index, entryId)?.poseidonMore) answer.gaveMore = true;

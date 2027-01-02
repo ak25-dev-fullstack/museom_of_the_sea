@@ -9,6 +9,7 @@
  * Each visitor has a session (see services/sessions.ts) for follow-ups and
  * for Poseidon's patience (see services/patience.ts).
  */
+import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
 import type {
   ChatMode,
@@ -34,11 +35,17 @@ import { withAiVoice, type AiVoice } from '../ai/aiVoice.js';
 import {
   addTold,
   addTurns,
+  entryWithout,
+  forgetExchanges,
+  MAX_TOLD_ANSWERS,
   replaceReply,
   SESSION_ID_PATTERN,
   SessionStore,
+  type Turn,
 } from '../services/sessions.js';
 import { suggestNext } from '../services/suggestions.js';
+import { withFamilyTree } from '../services/familyTree.js';
+import { withAnimation } from '../services/animations.js';
 import { RECENT_LINES, varyLine } from '../services/lineVariants.js';
 import { applyLateInsult, applyOffering, applyPatience, toState } from '../services/patience.js';
 import { withRecording } from '../services/recordings.js';
@@ -53,6 +60,21 @@ function isOfferingTier(value: unknown): value is OfferingTier {
   return value === 'minor' || value === 'medium' || value === 'grand';
 }
 
+/** True for a list of exchange ids. They look like session ids. */
+function isIdList(value: unknown): value is string[] {
+  return (
+    Array.isArray(value) &&
+    value.every((id) => typeof id === 'string' && SESSION_ID_PATTERN.test(id))
+  );
+}
+
+const FORGET_ERROR = 'forget must be a list of ids of 8-64 letters, digits or dashes';
+
+/** The conversation as Claude gets it, without our ids. */
+function toHistory(turns: readonly Turn[]) {
+  return turns.map(({ role, text }) => ({ role, text }));
+}
+
 /**
  * Checks the request body by hand (no Zod).
  * Extra fields (e.g. a future sessionId or a fake patience) are ignored.
@@ -64,7 +86,13 @@ export function parseChatRequest(body: unknown): ChatRequest {
     ]);
   }
 
-  const raw = body as { text?: unknown; mode?: unknown; sessionId?: unknown; voice?: unknown };
+  const raw = body as {
+    text?: unknown;
+    mode?: unknown;
+    sessionId?: unknown;
+    voice?: unknown;
+    forget?: unknown;
+  };
   const details: string[] = [];
 
   let trimmedText = '';
@@ -90,6 +118,9 @@ export function parseChatRequest(body: unknown): ChatRequest {
     details.push('sessionId must be 8-64 letters, digits or dashes');
   }
 
+  const { forget } = raw;
+  if (forget !== undefined && !isIdList(forget)) details.push(FORGET_ERROR);
+
   if (details.length > 0) {
     throw new HttpError(400, 'VALIDATION_ERROR', 'Invalid chat request', details);
   }
@@ -99,6 +130,7 @@ export function parseChatRequest(body: unknown): ChatRequest {
     mode: raw.mode as ChatMode,
     ...(raw.sessionId === undefined ? {} : { sessionId: raw.sessionId as string }),
     ...(raw.voice === true ? { voice: true } : {}),
+    ...(forget === undefined ? {} : { forget: forget as string[] }),
   };
 }
 
@@ -134,16 +166,20 @@ export function parseOfferingRequest(body: unknown): OfferingRequest {
 
 /** Checks the body of `POST /api/chat/regenerate` by hand, like parseChatRequest. */
 export function parseRegenerateRequest(body: unknown): RegenerateRequest {
-  const { sessionId, voice } = (typeof body === 'object' && body !== null ? body : {}) as {
+  const { sessionId, voice, forget } = (typeof body === 'object' && body !== null ? body : {}) as {
     sessionId?: unknown;
     voice?: unknown;
+    forget?: unknown;
   };
   if (typeof sessionId !== 'string' || !SESSION_ID_PATTERN.test(sessionId)) {
     throw new HttpError(400, 'VALIDATION_ERROR', 'Invalid regenerate request', [
       'sessionId must be 8-64 letters, digits or dashes',
     ]);
   }
-  return { sessionId, ...(voice === true ? { voice } : {}) };
+  if (forget !== undefined && !isIdList(forget)) {
+    throw new HttpError(400, 'VALIDATION_ERROR', 'Invalid regenerate request', [FORGET_ERROR]);
+  }
+  return { sessionId, ...(voice === true ? { voice } : {}), ...(forget ? { forget } : {}) };
 }
 
 /**
@@ -162,8 +198,9 @@ export function createChatRouter(
 ): Router {
   const router = Router();
   router.post('/', async (req, res) => {
-    const { text, mode, sessionId, voice = false } = parseChatRequest(req.body);
-    const session = sessions.get(sessionId);
+    const { text, mode, sessionId, voice = false, forget = [] } = parseChatRequest(req.body);
+    const session = forgetExchanges(sessions.get(sessionId), forget);
+    const exchangeId = randomUUID();
     const hadMore = session.lastEntryId !== null && session.hadMoreOf === session.lastEntryId;
     const told = session.toldEntryIds;
     const answer = respond(text, mode, undefined, session.lastEntryId, random, hadMore, told);
@@ -175,6 +212,13 @@ export function createChatRouter(
       : {
           lastEntryId: answer.entryId ?? session.lastEntryId,
           hadMoreOf: answer.gaveMore ? answer.entryId : session.hadMoreOf,
+          toldAnswers:
+            answer.entryId === null
+              ? session.toldAnswers
+              : [
+                  ...session.toldAnswers,
+                  { exchangeId, entryId: answer.entryId, gaveMore: answer.gaveMore === true },
+                ].slice(-MAX_TOLD_ANSWERS),
           toldEntryIds: addTold(answer.startsAgain ? [] : told, answer.entryId),
         };
     // Claude may answer instead of a loose match, so that entry is remembered only if it is shown.
@@ -189,7 +233,12 @@ export function createChatRouter(
     // A locked reply is never "not found", so it never reaches Claude.
     const answered = await withAiFallback(
       { reply: result.reply, suggestions: locked ? [] : answer.suggestions },
-      { text, mode, history: session.history, lastEntry: lastEntryFacts(session.lastEntryId) },
+      {
+        text,
+        mode,
+        history: toHistory(session.history),
+        lastEntry: lastEntryFacts(session.lastEntryId),
+      },
       askClaude,
       answer.isLoose,
     );
@@ -207,7 +256,9 @@ export function createChatRouter(
           Date.now(),
         )
       : { reply: answered.reply, patience: result.patience };
-    const next = isReplaced ? suggestNext(reply, null, getSearchIndex()) : answered.suggestions;
+    const next = isReplaced
+      ? suggestNext(reply, null, getSearchIndex(), told)
+      : answered.suggestions;
     const suggestions = lateInsult ? [] : next;
     const varied = varyLine(reply.text, session.recentLines, random);
     // Museum answers can miss the question. A surprise has no question to miss.
@@ -221,17 +272,21 @@ export function createChatRouter(
         ...latest,
         ...(mayBeReplaced && !isReplaced ? shown : {}),
         patience: lateInsult ? patience : latest.patience,
-        history: addTurns(latest.history, text, varied.text),
+        history: addTurns(latest.history, text, varied.text, exchangeId),
         recentLines: varied.line
           ? [...latest.recentLines, varied.line].slice(-RECENT_LINES)
           : latest.recentLines,
-        retry: canRegenerate ? { text, mode, entryId, previousEntryId: session.lastEntryId } : null,
+        retry: canRegenerate ? { exchangeId, text, mode, entryId } : null,
       });
     }
+    const shownReply = withFamilyTree({ ...reply, text: varied.text }, text, entryId);
     const body: ChatResponse = {
       // Last, when the words are final: a voice must say exactly what is shown.
-      reply: await withAiVoice(withRecording({ ...reply, text: varied.text }), voice, aiVoice),
+      reply: await withAiVoice(withAnimation(withRecording(shownReply)), voice, aiVoice),
       suggestions,
+      // Only for an answer: a locked Poseidon refuses, although the entry was found.
+      ...(reply.kind === 'answer' && entryId ? { entryId } : {}),
+      ...(reply.kind === 'care' ? {} : { exchangeId }),
       sessionId: session.id,
       state: toState(patience),
       canRegenerate,
@@ -240,23 +295,25 @@ export function createChatRouter(
   });
 
   router.post('/regenerate', async (req, res) => {
-    const { sessionId, voice = false } = parseRegenerateRequest(req.body);
-    const session = sessions.get(sessionId);
+    const { sessionId, voice = false, forget = [] } = parseRegenerateRequest(req.body);
+    const found = sessions.get(sessionId);
+    const session = forgetExchanges(found, forget);
     const { retry } = session;
     const missed = session.history.at(-1);
     if (askClaude === null || retry === null || missed === undefined) {
+      if (forget.length > 0 && found.id === sessionId) sessions.save(session);
       res.json({ reply: null } satisfies RegenerateResponse);
       return;
     }
     // Used up before Claude is asked, so a double click asks only once.
     sessions.save({ ...session, retry: null });
-    const { text, mode, entryId, previousEntryId } = retry;
+    const { exchangeId, text, mode, entryId } = retry;
     const again = await askAgain(
       {
         text,
         mode,
-        history: session.history.slice(0, -2), // without this question and its answer
-        lastEntry: lastEntryFacts(previousEntryId),
+        history: toHistory(session.history.slice(0, -2)), // without this question and its answer
+        lastEntry: lastEntryFacts(entryWithout(session, exchangeId)),
         missed: { answer: missed.text, entry: lastEntryFacts(entryId) },
       },
       askClaude,
@@ -267,15 +324,20 @@ export function createChatRouter(
       const latest = sessions.get(session.id);
       // Follow-ups go back to the entry before, unless the question named this one.
       const rightEntry = entryId !== null && namesEntry(text, entryId);
-      const isStillLast = latest.lastEntryId === session.lastEntryId;
+      const otherEntryId = entryWithout(latest, exchangeId);
+      const goesBack = !rightEntry && otherEntryId !== null;
       sessions.save({
         ...latest,
-        lastEntryId:
-          isStillLast && !rightEntry ? (previousEntryId ?? latest.lastEntryId) : latest.lastEntryId,
-        history: replaceReply(latest.history, missed.text, reply.text),
+        ...(goesBack && {
+          lastEntryId: otherEntryId,
+          toldAnswers: latest.toldAnswers.filter((told) => told.exchangeId !== exchangeId),
+        }),
+        history: replaceReply(latest.history, exchangeId, reply.text),
       });
     }
-    const spoken = reply && (await withAiVoice(reply, voice, aiVoice));
+    // The old answer came from the wrong entry, so only the question decides about the tree.
+    const shownReply = reply && withFamilyTree(reply, text, null);
+    const spoken = shownReply && (await withAiVoice(shownReply, voice, aiVoice));
     res.json({ reply: spoken } satisfies RegenerateResponse);
   });
 

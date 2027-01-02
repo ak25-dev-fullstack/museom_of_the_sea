@@ -13,6 +13,7 @@ export const INTRO_COPY = {
   soundHint: 'Best experienced with sound on',
   begin: 'Enter the storm',
   skip: 'Skip intro',
+  skipSilently: 'Skip to the conversation, without sound',
   newVisit: 'Begin your visit',
   continueVisit: 'Continue your visit',
 } as const;

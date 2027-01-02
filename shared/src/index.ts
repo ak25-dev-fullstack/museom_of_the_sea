@@ -42,6 +42,8 @@ export interface ChatRequest {
   mode: ChatMode;
   /** True when the visitor has Poseidon's voice on, so a reply without a recording is spoken too. */
   voice?: boolean;
+  /** The `exchangeId`s of the questions the visitor deleted since the last message. */
+  forget?: string[];
 }
 
 /** Where a Learning Mode answer came from. Only sent in Learning Mode. */
@@ -83,6 +85,11 @@ export interface ChatState {
    * kind "locked". Null when he is talking.
    */
   lockedUntil: number | null;
+  /**
+   * True once an apology has ended a lockout. It works only once, so from then on only an offering
+   * or waiting ends one. Left out until then.
+   */
+  apologySpent?: true;
 }
 
 /** One spoken phrase of a recording, with when it is heard (seconds from the start). */
@@ -104,6 +111,46 @@ export interface ReplyVoice {
   cues: VoiceCue[];
 }
 
+/**
+ * Who Poseidon's family tree opens on: `everyone` for the whole tree, or one
+ * relative. Their stories are in `client/src/content/familyTree.ts`.
+ */
+export type FamilyTreeFocus =
+  | 'everyone'
+  | 'kronos'
+  | 'rhea'
+  | 'hestia'
+  | 'demeter'
+  | 'hera'
+  | 'hades'
+  | 'zeus'
+  | 'amphitrite'
+  | 'medusa'
+  | 'thoosa'
+  | 'aethra'
+  | 'triton'
+  | 'pegasus'
+  | 'polyphemus'
+  | 'theseus'
+  | 'athena'
+  | 'ares'
+  | 'apollo'
+  | 'artemis';
+
+/**
+ * An animation the client plays with a reply.
+ * - wantedPoster: a wanted poster of Odysseus drops into the chat
+ */
+export type ReplyAnimation = 'wantedPoster';
+
+/** A song that plays with a reply, from its official YouTube video. */
+export interface ReplySong {
+  title: string;
+  artist: string;
+  /** The id in the video's address: youtube.com/watch?v=<id>. */
+  youtubeId: string;
+}
+
 /** Poseidon's answer to one visitor message. */
 export interface ChatReply {
   /** The mode this answer was written for. */
@@ -118,6 +165,12 @@ export interface ChatReply {
   citation: ChatCitation | null;
   /** Poseidon's recording of `text`. Immersion Mode only, and left out when there is none. */
   voice?: ReplyVoice;
+  /** Set when the visitor asked about his family: offer the family tree, opened on this relative. */
+  familyTree?: FamilyTreeFocus;
+  /** What to play with the reply. Immersion Mode only, and left out when there is none. */
+  animation?: ReplyAnimation;
+  /** Only when he was asked about music, in Immersion Mode: his favourite song. */
+  song?: ReplySong;
 }
 
 /**
@@ -133,6 +186,16 @@ export interface ChatResponse {
    * The client can show them as buttons that send the text as a message.
    */
   suggestions: string[];
+  /**
+   * The museum entry the reply came from, e.g. `creature_scylla`, in both modes, so the client can
+   * show its picture. Left out when the reply is not from an entry.
+   */
+  entryId?: string;
+  /**
+   * Names this question and its reply. Send it back in `forget` when the visitor deletes them.
+   * Left out of a care reply, which is never remembered.
+   */
+  exchangeId?: string;
   /** Send this back as `sessionId` with the next message. */
   sessionId: string;
   /** Poseidon's patience and mood after this message, for the mood indicator. */
@@ -150,6 +213,8 @@ export interface RegenerateRequest {
   sessionId: string;
   /** As in {@link ChatRequest}. */
   voice?: boolean;
+  /** As in {@link ChatRequest}. */
+  forget?: string[];
 }
 
 /**

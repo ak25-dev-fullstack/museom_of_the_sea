@@ -5,6 +5,7 @@ import type { ChatResponse, ReplyKind } from '@museum/shared';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { regenerateReply, sendChatMessage } from '../api/client';
+import { ERROR_REPLY } from '../hooks/useMuseum';
 import { MODE_SWITCH_SKIP_KEY } from '../utils/modeSwitchChoice';
 import { ChatPage } from './ChatPage';
 
@@ -32,13 +33,16 @@ beforeEach(() => {
   };
 });
 
-const toLearning = () =>
-  fireEvent.click(screen.getByRole('button', { name: /switch to learning mode/i }));
-const toImmersion = () =>
-  fireEvent.click(screen.getByRole('button', { name: /switch to immersion mode/i }));
+const chooseMode = (label: 'Learning' | 'Immersion') => {
+  fireEvent.click(screen.getByRole('button', { name: /^conversation mode: /i }));
+  fireEvent.click(screen.getByRole('menuitemradio', { name: new RegExp(`^${label}`, 'i') }));
+};
+const toLearning = () => chooseMode('Learning');
+const toImmersion = () => chooseMode('Immersion');
 
 const box = () => screen.getByRole('textbox', { name: 'Message Poseidon' });
 const chips = () => screen.queryByRole('group', { name: 'Suggested questions' });
+const chipsToggle = () => screen.queryByRole('button', { name: 'Suggested questions' });
 const shelf = () => screen.queryByRole('group', { name: 'Altar Offerings' });
 
 async function ask(
@@ -99,18 +103,19 @@ describe('ChatPage mode switch warning', () => {
     fireEvent(screen.getByRole('dialog'), new Event('cancel', { cancelable: true }));
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /switch to learning mode/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Conversation mode: Immersion' }),
+    ).toBeInTheDocument();
   });
 
-  it('focuses the mode toggle when it is clicked, so focus can return to it', () => {
+  it('focuses the mode button when a mode is chosen, so focus can return to it', () => {
     // Skip the warning so the modal does not take focus and we can see where it went.
     window.sessionStorage.setItem(`${MODE_SWITCH_SKIP_KEY}_learning`, 'true');
     render(<ChatPage />);
-    const toggle = screen.getByRole('button', { name: /switch to learning mode/i });
 
-    fireEvent.click(toggle);
+    toLearning();
 
-    expect(toggle).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Conversation mode: Learning' })).toHaveFocus();
   });
 
   it('stays in the same mode on Cancel', () => {
@@ -120,7 +125,9 @@ describe('ChatPage mode switch warning', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /switch to learning mode/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Conversation mode: Immersion' }),
+    ).toBeInTheDocument();
   });
 
   it.each([
@@ -236,6 +243,49 @@ describe('ChatPage New Audience', () => {
   });
 });
 
+describe('ChatPage editing an earlier question', () => {
+  beforeEach(() => vi.mocked(sendChatMessage).mockClear());
+  afterEach(cleanup);
+
+  const warning = () => screen.queryByRole('dialog', { name: 'Confirm edit' });
+  const edit = (question: number, text: string) => {
+    fireEvent.click(screen.getAllByRole('button', { name: 'Edit message' })[question]!);
+    fireEvent.change(screen.getByRole('textbox', { name: 'Edit your message' }), {
+      target: { value: text },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save and Resend' }));
+  };
+
+  it('warns before it removes later questions, and changes nothing on Cancel', async () => {
+    render(<ChatPage />);
+    await ask('answer', 'First answer.');
+    await ask('answer', 'Second answer.');
+    edit(0, 'Who is Triton?');
+
+    expect(warning()).toHaveTextContent('This removes the question you asked after this one');
+    fireEvent.click(within(warning()!).getByRole('button', { name: 'Cancel' }));
+    expect(warning()).not.toBeInTheDocument();
+    expect(sendChatMessage).toHaveBeenCalledTimes(2);
+    expect(screen.getAllByText('Second answer.')).not.toHaveLength(0);
+    expect(screen.getByDisplayValue('Who is Triton?')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save and Resend' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove and Resend' }));
+    await waitFor(() => expect(sendChatMessage).toHaveBeenCalledTimes(3));
+    expect(screen.queryAllByText('Second answer.')).toHaveLength(0);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('does not warn for the latest question', async () => {
+    render(<ChatPage />);
+    await ask('answer', 'First answer.');
+    edit(0, 'Who is Triton?');
+
+    expect(warning()).not.toBeInTheDocument();
+    await waitFor(() => expect(sendChatMessage).toHaveBeenCalledTimes(2));
+  });
+});
+
 describe('ChatPage care replies', () => {
   afterEach(cleanup);
 
@@ -253,8 +303,10 @@ describe('ChatPage care replies', () => {
       expect(chips()).not.toBeInTheDocument();
       expect(box()).toBeEnabled();
 
+      expect(chipsToggle()).not.toBeInTheDocument();
+
       await ask('smallTalk', 'You are welcome.');
-      expect(chips()).toBeInTheDocument();
+      expect(chipsToggle()).toBeInTheDocument();
     },
   );
 
@@ -264,11 +316,14 @@ describe('ChatPage care replies', () => {
 
     await ask('locked', 'Silence.', true);
     expect(shelf()).toBeInTheDocument();
+    expect(screen.getByText('Poseidon refuses to answer you')).toBeInTheDocument();
+    expect(screen.getByRole('timer')).toHaveTextContent(/^Or wait (59|60) seconds\.$/);
 
     await ask('care', 'Please talk to someone.', true);
     expect(shelf()).not.toBeInTheDocument();
     expect(chips()).not.toBeInTheDocument();
-    expect(screen.queryByText('The abyss has swallowed your voice')).not.toBeInTheDocument();
+    expect(screen.queryByText('Poseidon refuses to answer you')).not.toBeInTheDocument();
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument();
     expect(page).toHaveAttribute('data-locked', 'false');
     expect(page).toHaveAttribute('data-mood', 'calm');
     expect(box()).toBeEnabled();
@@ -293,12 +348,14 @@ describe('ChatPage suggested questions', () => {
     expect(chipTexts().at(-1)).toBe('Surprise me');
 
     await ask('answer', 'I am the sea.', false, ['Tell me about Triton', 'Tell me about Nereus']);
+    fireEvent.click(chipsToggle()!);
     expect(chipTexts()).toEqual(['Tell me about Triton', 'Tell me about Nereus', 'Surprise me']);
   });
 
   it('sends a chip as a message', async () => {
     render(<ChatPage />);
     await ask('answer', 'I am the sea.');
+    fireEvent.click(chipsToggle()!);
     const chip = screen.getByRole('button', { name: 'Tell me about Triton' });
     await waitFor(() => expect(chip).toBeEnabled());
 
@@ -310,6 +367,7 @@ describe('ChatPage suggested questions', () => {
       'immersion',
       'session-1',
       false,
+      [],
     );
     // A failed reply keeps the chips that were there.
     await waitFor(() => expect(chipTexts()).toContain('Tell me about Triton'));
@@ -318,6 +376,41 @@ describe('ChatPage suggested questions', () => {
   it('shows none after an insult', async () => {
     render(<ChatPage />);
     await ask('insult', 'Careful, mortal.');
+    expect(chips()).not.toBeInTheDocument();
+    expect(chipsToggle()).not.toBeInTheDocument();
+  });
+
+  it('folds them away after the first question, and lets the visitor open them again', async () => {
+    render(<ChatPage />);
+    expect(chips()).toBeInTheDocument();
+    expect(chipsToggle()).not.toBeInTheDocument();
+
+    await ask('answer', 'I am the sea.');
+    expect(chips()).not.toBeInTheDocument();
+    expect(chipsToggle()).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(chipsToggle()!);
+    expect(chipsToggle()).toHaveAttribute('aria-expanded', 'true');
+    expect(chips()).toBeInTheDocument();
+
+    // They stay open until the visitor closes them.
+    await ask('answer', 'I am the storm.');
+    expect(chips()).toBeInTheDocument();
+    fireEvent.click(chipsToggle()!);
+    expect(chips()).not.toBeInTheDocument();
+  });
+
+  it('brings the starter questions back on New Audience, and folds them away again', async () => {
+    render(<ChatPage />);
+    await ask('answer', 'I am the sea.');
+    fireEvent.click(chipsToggle()!);
+
+    fireEvent.click(screen.getByRole('button', { name: /new audience/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start new conversation' }));
+    expect(chipsToggle()).not.toBeInTheDocument();
+    expect(chipTexts()).toContain('Who are you, Poseidon?');
+
+    await ask('answer', 'I am the storm.');
     expect(chips()).not.toBeInTheDocument();
   });
 });
@@ -337,6 +430,7 @@ describe('ChatPage while he speaks', () => {
   it('takes the next question only once the whole reply is showing', async () => {
     const { container } = render(<ChatPage />);
     await ask('answer', LONG_REPLY);
+    fireEvent.click(chipsToggle()!);
 
     // Typing ahead works, but nothing is sent and the text is kept.
     fireEvent.change(box(), { target: { value: 'Who is Medusa?' } });
@@ -362,6 +456,7 @@ describe('ChatPage while he speaks', () => {
     };
     render(<ChatPage />);
     await ask('answer', LONG_REPLY);
+    fireEvent.click(chipsToggle()!);
     expect(chip()).toBeDisabled();
 
     fireEvent.click(screen.getByRole('button', { name: 'OK', hidden: true }));
@@ -464,5 +559,47 @@ describe('ChatPage asking for a better answer', () => {
     render(<ChatPage />);
     await ask('answer', 'The first answer.');
     expect(button()).not.toBeInTheDocument();
+  });
+});
+
+describe('ChatPage retrying a failed question', () => {
+  afterEach(cleanup);
+
+  const retryButton = () => screen.queryByRole('button', { name: 'Retry' });
+
+  async function askAndFail(question: string) {
+    vi.mocked(sendChatMessage).mockRejectedValueOnce(new Error('offline'));
+    fireEvent.change(box(), { target: { value: question } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
+    await waitFor(() => expect(retryButton()).toBeEnabled());
+  }
+
+  it('answers the question in place of the error', async () => {
+    render(<ChatPage />);
+    await askAndFail('Who is Triton?');
+
+    vi.mocked(sendChatMessage).mockResolvedValueOnce({
+      reply: { mode: 'immersion', kind: 'answer', text: 'My son.', matched: true, citation: null },
+      suggestions: [],
+      sessionId: 'session-1',
+      state: { patience: 100, mood: 'calm', lockedUntil: null },
+      canRegenerate: false,
+    });
+    fireEvent.click(retryButton()!);
+
+    expect(await screen.findAllByText('My son.')).not.toHaveLength(0);
+    expect(vi.mocked(sendChatMessage).mock.lastCall?.[0]).toBe('Who is Triton?');
+    expect(screen.getAllByText('Who is Triton?')).toHaveLength(1);
+    expect(screen.queryByText(ERROR_REPLY.immersion)).not.toBeInTheDocument();
+    expect(retryButton()).not.toBeInTheDocument();
+  });
+
+  it('is gone once the visitor asks something else', async () => {
+    render(<ChatPage />);
+    await askAndFail('Who is Triton?');
+    await ask('answer', 'The sea remembers.');
+
+    expect(screen.getByText(ERROR_REPLY.immersion)).toBeInTheDocument();
+    expect(retryButton()).not.toBeInTheDocument();
   });
 });

@@ -60,7 +60,17 @@ export function createApp(options: AppOptions = {}): Express {
   // gives each visitor their own rate limit instead of one for everybody.
   app.set('trust proxy', env.TRUST_PROXY);
   // The museum may be shown over plain http (a laptop in a room), so don't force https.
-  app.use(helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }));
+  // Poseidon's favourite song plays in a YouTube frame (services/music.ts).
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          upgradeInsecureRequests: null,
+          frameSrc: ["'self'", 'https://www.youtube-nocookie.com'],
+        },
+      },
+    }),
+  );
   app.use(cors({ origin: env.CLIENT_ORIGIN }));
   app.use(express.json({ limit: '10kb' }));
 
