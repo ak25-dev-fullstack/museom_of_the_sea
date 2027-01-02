@@ -452,3 +452,27 @@
     opacity: 1;
   }
 }
+
+@media (forced-colors: active) {
+  .user-bubble {
+    border: 1px solid CanvasText;
+  }
+
+  .poseidon-node-actions {
+    opacity: 1;
+  }
+
+  /* The system's grey already shows that they are off. */
+  .regenerate-btn:disabled,
+  .retry-btn:disabled,
+  .user-edit-save-btn:disabled {
+    border-color: GrayText;
+    color: GrayText;
+    opacity: 1;
+  }
+
+  .copy-icon-btn:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

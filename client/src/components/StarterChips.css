@@ -95,3 +95,17 @@
     transform: none;
   }
 }
+
+@media (forced-colors: active) {
+  /* The system's grey already shows that it is off. */
+  .starter-chip:disabled {
+    border-color: GrayText;
+    color: GrayText;
+    opacity: 1;
+  }
+
+  .starter-chip:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

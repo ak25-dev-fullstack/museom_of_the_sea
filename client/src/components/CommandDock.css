@@ -756,3 +756,39 @@
     transition-duration: 1ms;
   }
 }
+
+@media (forced-colors: active) {
+  .command-dock-card:has(.dock-textarea:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  /* The grey already shows that it is off, so it does not fade too. */
+  .dock-mode-btn:disabled,
+  .dock-send-btn:disabled,
+  .dock-send-btn[aria-disabled='true'] {
+    border-color: GrayText;
+    color: GrayText;
+    opacity: 1;
+  }
+
+  .dock-textarea[readonly],
+  .dock-textarea::placeholder {
+    opacity: 1;
+  }
+
+  /* The browser leaves the colour of an SVG alone. */
+  .dock-mode-btn-chevron,
+  .dock-mode-option-check,
+  .dock-mode-menu.mode-immersion .dock-mode-option-check {
+    color: CanvasText;
+  }
+
+  .dock-mode-menu {
+    border: 1px solid CanvasText;
+  }
+
+  .dock-boil-layer {
+    display: none;
+  }
+}

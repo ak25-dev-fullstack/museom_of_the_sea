@@ -215,3 +215,11 @@
     transition: none;
   }
 }
+
+@media (forced-colors: active) {
+  /* The browser leaves the colour of an SVG alone, so these would stay gold and blue. */
+  .brand-trident-icon,
+  .ghost-action-btn:hover .ghost-action-icon {
+    color: CanvasText;
+  }
+}
