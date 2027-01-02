@@ -52,6 +52,8 @@ interface ChatFeedProps {
   regeneration?: Regeneration | null;
   /** Called when the visitor says the latest reply is not what they asked. */
   onRegenerate?: () => void;
+  /** Called when the visitor asks the failed question again. Left out: nothing to retry. */
+  onRetry?: () => void;
   /** True while Poseidon has swallowed the visitor's voice. */
   isLocked?: boolean;
   /** Lighting from the wrath blackout; hides the shelf while it plays. */
@@ -89,6 +91,7 @@ export default function ChatFeed({
   onOpenFamilyTree,
   regeneration = null,
   onRegenerate,
+  onRetry,
   isLocked = false,
   isWrathBlackout = false,
   wrathMode = false,
@@ -165,6 +168,7 @@ export default function ChatFeed({
         {messages.map((message, index) => {
           const laterMessages = messages.slice(index + 1);
           const laterQuestions = laterMessages.filter((m) => m.sender === 'user').length;
+          const isNewest = laterMessages.length === 0;
 
           return (
             <MessageBubble
@@ -187,6 +191,7 @@ export default function ChatFeed({
                   ? onRegenerate
                   : undefined
               }
+              onRetry={isNewest ? onRetry : undefined}
               hasNoBetterReply={regeneration?.messageId === message.id && regeneration.hasFailed}
               isBusy={isThinking || isSpeaking}
             />

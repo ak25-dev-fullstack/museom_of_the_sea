@@ -42,6 +42,8 @@ interface MessageBubbleProps {
   onVoiceChange?: (isPlaying: boolean) => void;
   /** Called when the visitor says the reply is not what they asked. Left out: no button. */
   onRegenerate?: () => void;
+  /** Called when the visitor asks the failed question again. Left out: no Retry button. */
+  onRetry?: () => void;
   /** True when the visitor asked for a better reply and there was none. */
   hasNoBetterReply?: boolean;
   /** Whether to play this reply's recording, if it has one. */
@@ -78,6 +80,7 @@ export default function MessageBubble({
   onSpoken,
   onVoiceChange,
   onRegenerate,
+  onRetry,
   hasNoBetterReply = false,
   isVoiceOn = false,
   isSongOpen = false,
@@ -449,6 +452,17 @@ export default function MessageBubble({
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
             </svg>
             <span>Sources ({message.citations?.length})</span>
+          </button>
+        )}
+
+        {onRetry && (
+          <button
+            type="button"
+            className="node-action-btn retry-btn"
+            onClick={onRetry}
+            disabled={isBusy}
+          >
+            Retry
           </button>
         )}
 
