@@ -229,12 +229,12 @@
   }
 
   /* The menu covers only some of the chips, so they all make way for it. */
-  .visit-dock .starter-chips {
+  .visit-dock .starter-prompts {
     transition: opacity var(--duration-normal) var(--ease-out-standard);
     transition-property: opacity, visibility;
   }
 
-  .visit-dock:has(.dock-mode-layer:not([hidden])) .starter-chips {
+  .visit-dock:has(.dock-mode-layer:not([hidden])) .starter-prompts {
     opacity: 0;
     visibility: hidden;
   }
@@ -388,7 +388,7 @@
   .dock-mode-layer .dock-mode-scrim,
   .dock-mode-menu,
   .dock-mode-option,
-  .visit-dock .starter-chips,
+  .visit-dock .starter-prompts,
   .dock-send-btn {
     animation: none;
     transition-duration: 1ms;

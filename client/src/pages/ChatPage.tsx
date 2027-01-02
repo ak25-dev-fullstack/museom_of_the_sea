@@ -89,6 +89,8 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   const [pendingMode, setPendingMode] = useState<ChatMode | null>(null);
   const [visit, setVisit] = useState(0);
   const [hasDraft, setHasDraft] = useState(false);
+  /** Whether the visitor opened the suggested questions again after their first question. */
+  const [areChipsOpen, setAreChipsOpen] = useState(false);
   const [isConfirmingReset, setIsConfirmingReset] = useState(false);
   /** Who the family tree is open on. Null while it is closed. */
   const [treeFocus, setTreeFocus] = useState<FamilyTreeFocus | null>(null);
@@ -191,6 +193,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
     clearSkipModeSwitchWarning();
     resetChat();
     setClosedPicture(null);
+    setAreChipsOpen(false);
     setVisit((n) => n + 1);
   }
 
@@ -209,6 +212,8 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
   const questions = suggestions ?? STARTER_PROMPTS;
   // No questions, as after an insult, means no chips at all.
   const prompts = questions.length > 0 ? [...questions, SURPRISE_PROMPT] : [];
+
+  const hasAsked = messages.some((m) => m.sender === 'user');
 
   // After a care reply the page stays calm and quiet, even in a lockout, until his next reply.
   const isCare = lastReply?.kind === 'care';
@@ -272,7 +277,7 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
       data-voice-ripped={dockSubmerged ? 'true' : 'false'}
       data-voice-phase={voicePhase}
       data-wrath-blackout={isWrathBlackout ? 'true' : 'false'}
-      data-reading={messages.some((m) => m.sender === 'user')}
+      data-reading={hasAsked}
       data-stone={stone === 'whole' ? 'true' : 'false'}
     >
       <div className="ocean-glow" aria-hidden="true" />
@@ -341,6 +346,9 @@ export function ChatPage({ storm: introStorm, startsWithSound = false }: ChatPag
             prompts={prompts}
             onSelectPrompt={ask}
             disabled={isThinking || isSpeaking}
+            isCollapsible={hasAsked}
+            isOpen={areChipsOpen}
+            onToggle={() => setAreChipsOpen(!areChipsOpen)}
           />
         )}
         <CommandDock
