@@ -13,7 +13,7 @@ import {
 } from '../api/client';
 import { wait } from '../utils/wait';
 import { FORBIDDEN_OFFERING_VOICE, TRIBUTE_ACCEPTANCE_VOICE } from '../content/recordings';
-import { ERROR_REPLY, MIN_THINKING_MS, useMuseumChat } from './useMuseum';
+import { ERROR_REPLY, MIN_THINKING_MS, REJECTED_REPLY, useMuseumChat } from './useMuseum';
 
 vi.mock('../api/client', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api/client')>()),
@@ -889,5 +889,40 @@ describe('useMuseumChat asking for a better answer', () => {
 
     expect(result.current.messages).toHaveLength(1);
     expect(result.current.regeneration).toBeNull();
+  });
+});
+
+describe('useMuseumChat retrying a failed question', () => {
+  const RATE_LIMITED = new ApiError(429, 'RATE_LIMITED', 'Wait a minute and try again.');
+  const INVALID = new ApiError(400, 'VALIDATION_ERROR', 'Invalid chat request');
+  const SERVER_ERROR = new ApiError(500, 'INTERNAL_ERROR', 'Something went wrong.');
+
+  afterEach(cleanup);
+
+  it.each([
+    ['the server breaks', SERVER_ERROR, ERROR_REPLY.immersion, true],
+    ['there are too many messages', RATE_LIMITED, RATE_LIMITED.message, true],
+    ['the question is refused', INVALID, REJECTED_REPLY.immersion, false],
+  ])('says what went wrong when %s', async (_case, error, text, canRetry) => {
+    const { result } = renderHook(() => useMuseumChat());
+    vi.mocked(sendChatMessage).mockRejectedValueOnce(error);
+    await act(() => result.current.sendMessage('Who is Medusa?'));
+
+    expect(result.current.messages.at(-1)?.text).toBe(text);
+    expect(result.current.canRetry).toBe(canRetry);
+  });
+
+  it('has nothing to retry when the question was deleted while it was being sent', async () => {
+    const { result } = renderHook(() => useMuseumChat());
+    let fail = () => {};
+    vi.mocked(sendChatMessage).mockReturnValueOnce(
+      new Promise((_resolve, reject) => (fail = () => reject(SERVER_ERROR))),
+    );
+    act(() => void result.current.sendMessage('Who is Medusa?'));
+    act(() => result.current.deleteMessage(result.current.messages.at(-1)!.id));
+    await act(async () => fail());
+
+    expect(result.current.messages.at(-1)?.text).toBe(ERROR_REPLY.immersion);
+    expect(result.current.canRetry).toBe(false);
   });
 });
