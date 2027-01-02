@@ -1,0 +1,16 @@
+.message-length {
+  padding: 4px 7px 0;
+  text-align: right;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.message-length p {
+  margin: 0;
+}
+
+.message-length[data-too-long='true'] {
+  color: var(--color-error);
+}

@@ -8,7 +8,7 @@ import MessageBubble from './MessageBubble';
 describe('MessageBubble edit box', () => {
   afterEach(cleanup);
 
-  it('stops at the 500 characters the server accepts', async () => {
+  it('keeps an edit that is too long, and says why it cannot be sent', async () => {
     const onEdit = vi.fn();
     render(
       <MessageBubble
@@ -18,10 +18,16 @@ describe('MessageBubble edit box', () => {
     );
 
     await userEvent.click(screen.getByRole('button', { name: 'Edit message' }));
-    await userEvent.clear(screen.getByRole('textbox'));
-    await userEvent.paste('a'.repeat(600));
-    await userEvent.click(screen.getByRole('button', { name: 'Save and Resend' }));
+    const input = screen.getByRole('textbox');
+    const save = screen.getByRole('button', { name: 'Save and Resend' });
+    await userEvent.clear(input);
+    await userEvent.paste('a'.repeat(501));
+    expect(save).toBeDisabled();
+    expect(input).toHaveAccessibleDescription('Too long to send: 501 of 500 characters.');
 
+    await userEvent.keyboard('{Backspace}');
+    expect(screen.getByText('0 characters left')).toBeVisible();
+    await userEvent.click(save);
     expect(onEdit).toHaveBeenCalledWith('1', 'a'.repeat(500));
   });
 });

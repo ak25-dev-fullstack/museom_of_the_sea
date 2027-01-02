@@ -4,15 +4,16 @@
  * A single row in the chat feed: either a visitor's message or Poseidon's reply.
  */
 
-import { useCallback, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type { FamilyTreeFocus } from '@museum/shared';
 import { GUIDE_NAME } from '../content/guide';
 import type { ChatMessage } from '../types/museumOfTheSea';
-import { MAX_MESSAGE_LENGTH } from '../utils/messageLimit';
+import { charactersLeft, isCountShown } from '../utils/messageLimit';
 import CitationBox from './CitationBox';
 import CopyButton from './CopyButton';
 import FamilyTreeInvite from './FamilyTreeInvite';
 import Trident from './icons/Trident';
+import MessageLength from './MessageLength';
 import ReplyRecording from './ReplyRecording';
 import SongPlayer from './SongPlayer';
 import SpokenText from './SpokenText';
@@ -95,6 +96,8 @@ export default function MessageBubble({
   const citationToggleRef = useRef<HTMLButtonElement>(null);
   const toggleTopBeforeOpen = useRef<number | null>(null);
 
+  const lengthId = useId();
+
   const messageId = message.id;
   const handleSpoken = useCallback(() => onSpoken?.(messageId), [onSpoken, messageId]);
 
@@ -153,7 +156,8 @@ export default function MessageBubble({
 
   if (message.sender === 'user') {
     if (isEditing) {
-      const canSave = draftText.trim().length > 0 && !isBusy;
+      const isTooLong = charactersLeft(draftText) < 0;
+      const canSave = draftText.trim().length > 0 && !isTooLong && !isBusy;
 
       return (
         <div className="message-row message-row-user">
@@ -161,13 +165,15 @@ export default function MessageBubble({
             <textarea
               className="user-edit-textarea"
               rows={2}
-              maxLength={MAX_MESSAGE_LENGTH}
               value={draftText}
               aria-label="Edit your message"
+              aria-invalid={isTooLong || undefined}
+              aria-describedby={isCountShown(draftText) ? lengthId : undefined}
               autoFocus
               onChange={(event) => setDraftText(event.target.value)}
               onKeyDown={handleEditKeyDown}
             />
+            <MessageLength text={draftText} id={lengthId} />
 
             <div className="user-edit-actions">
               <button

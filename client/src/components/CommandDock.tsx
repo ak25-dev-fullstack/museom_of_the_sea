@@ -4,8 +4,9 @@ import type { Mood } from '@museum/shared';
 import { VISIT_COPY } from '../content/guide';
 import type { VoiceReturnPhase } from '../hooks/useMuseum';
 import type { ChatMode } from '../types/museumOfTheSea';
-import { MAX_MESSAGE_LENGTH } from '../utils/messageLimit';
+import { charactersLeft, isCountShown } from '../utils/messageLimit';
 import SendPlane from './icons/SendPlane';
+import MessageLength from './MessageLength';
 import './CommandDock.css';
 
 /** Props for the floating message composer at the bottom of the chat page. */
@@ -117,6 +118,7 @@ export default function CommandDock({
   const modeOptionRefs = useRef<Partial<Record<ChatMode, HTMLButtonElement | null>>>({});
 
   const waitingHintId = useId();
+  const lengthId = useId();
   /** Counts the times he has started to speak, so the waiting lines take turns. */
   const [speeches, setSpeeches] = useState(0);
   const [wasPlaying, setWasPlaying] = useState(false);
@@ -131,11 +133,15 @@ export default function CommandDock({
   const isLearning = mode === 'learning';
   const activeOption = MODE_OPTIONS.find((option) => option.value === mode)!;
   const hasText = inputText.trim().length > 0;
+  const isTooLong = charactersLeft(inputText) < 0;
+  const descriptionIds = [isVoicePlaying && waitingHintId, isCountShown(inputText) && lengthId]
+    .filter(Boolean)
+    .join(' ');
   const isExpanded = isOpened || inputText.length > 0;
   const dockUnavailable = isWrathBlackout || voicePhase !== 'idle';
   const dockSubmerged = isWrathBlackout || voicePhase === 'consecrating';
   const isVoiceBlocked = isThinking || dockUnavailable;
-  const canSend = hasText && !isVoiceBlocked && !isSpeaking && !isVoicePlaying;
+  const canSend = hasText && !isTooLong && !isVoiceBlocked && !isSpeaking && !isVoicePlaying;
   const wouldInterrupt = hasText && !isVoiceBlocked && isVoicePlaying;
   const waitingLine = VISIT_COPY.waiting[Math.max(0, speeches - 1) % VISIT_COPY.waiting.length];
   // Once the dock sinks, an apology can't be typed, so the ways out are not shown.
@@ -425,7 +431,6 @@ export default function CommandDock({
               <textarea
                 ref={textareaRef}
                 rows={1}
-                maxLength={MAX_MESSAGE_LENGTH}
                 className="dock-textarea"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
@@ -435,7 +440,8 @@ export default function CommandDock({
                 readOnly={isThinking}
                 disabled={dockUnavailable}
                 aria-label="Message Poseidon"
-                aria-describedby={isVoicePlaying ? waitingHintId : undefined}
+                aria-invalid={isTooLong || undefined}
+                aria-describedby={descriptionIds || undefined}
               />
               {isVoicePlaying && (
                 <span id={waitingHintId} hidden>
@@ -443,6 +449,7 @@ export default function CommandDock({
                 </span>
               )}
             </div>
+            <MessageLength text={inputText} id={lengthId} />
 
             <button
               type="button"
